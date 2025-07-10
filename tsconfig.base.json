@@ -1,0 +1,43 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "MF_BusquedaGuias/Routes": [
+        "apps/MF_BusquedaGuias/src/app/remote-entry/entry.routes.ts"
+      ],
+      "MF_EvidenciasNovedades/Routes": [
+        "apps/MF_EvidenciasNovedades/src/app/remote-entry/entry.routes.ts"
+      ],
+      "MF_GestionCambios/Routes": [
+        "apps/MF_GestionCambios/src/app/remote-entry/entry.routes.ts"
+      ],
+      "MF_HistorialDetallado/Routes": [
+        "apps/MF_HistorialDetallado/src/app/remote-entry/entry.routes.ts"
+      ],
+      "MF_Mapa/Routes": ["apps/MF_Mapa/src/app/remote-entry/entry.routes.ts"],
+      "MF_ResultadosConsulta/Routes": [
+        "apps/MF_ResultadosConsulta/src/app/remote-entry/entry.routes.ts"
+      ],
+      "MF_TrackingGrafico/Routes": [
+        "apps/MF_TrackingGrafico/src/app/remote-entry/entry.routes.ts"
+      ],
+      "MF_ValidacionID/Routes": [
+        "apps/MF_ValidacionID/src/app/remote-entry/entry.routes.ts"
+      ],
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}
