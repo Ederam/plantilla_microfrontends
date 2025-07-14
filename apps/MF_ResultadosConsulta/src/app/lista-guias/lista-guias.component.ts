@@ -1,0 +1,47 @@
+import { Component, OnInit } from '@angular/core';
+import { GuiaCardComponent } from '../guia-card/guia-card.component';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-lista-guias',
+  standalone: true,
+  imports: [CommonModule, GuiaCardComponent],
+  templateUrl: './lista-guias.component.html',
+  styleUrls: ['./lista-guias.component.scss']
+})
+export class ListaGuiasComponent implements OnInit {
+  guias: any[] = [];
+  seleccionada = '';
+
+  ngOnInit(): void {
+    // Aquí va el fetch de guías desde MF_BusquedaGuias
+    this.guias = [
+      {
+        numero: '7000052367003',
+        estado: 'Recibimos tu envío',
+        estadoClass: 'badge-info',
+        origen: { fecha: '16/02/2024', ciudad: 'Bogotá', departamento: 'Cundinamarca' },
+        destino: { fecha: '17/02/2024', ciudad: 'Medellín', departamento: 'Antioquia' }
+      },
+      {
+        numero: '7000052367005',
+        estado: '1° intento de entrega',
+        estadoClass: 'badge-warning',
+        origen: { fecha: '16/02/2024', ciudad: 'Bogotá', departamento: 'Cundinamarca' },
+        destino: { fecha: '18/02/2024', ciudad: 'Medellín', departamento: 'Antioquia' }
+      },
+      // Añade más hasta 5
+    ];
+
+    this.seleccionada = this.guias[0]?.numero;
+  }
+
+  seleccionarGuia(numero: string) {
+    this.seleccionada = numero;
+    // Reordenar
+    this.guias = [
+      this.guias.find(g => g.numero === numero)!,
+      ...this.guias.filter(g => g.numero !== numero)
+    ];
+  }
+}

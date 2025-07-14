@@ -1,0 +1,9 @@
+<div class="flex flex-col gap-4 p-4 max-h-screen overflow-y-auto">
+  <ng-container *ngFor="let guia of guias">
+    <app-guia-card
+      [guia]="guia"
+      [expandida]="guia.numero === seleccionada"
+      (click)="seleccionarGuia(guia.numero)"
+    ></app-guia-card>
+  </ng-container>
+</div>
