@@ -20,10 +20,10 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have as title 'shell'`, () => {
+  it(`should have as title 'MF_OrquestadorPrincipal'`, () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('shell');
+    expect(app.title).toEqual('MF_OrquestadorPrincipal');
   });
 
   it('should render title', fakeAsync(() => {
@@ -34,7 +34,7 @@ describe('App', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Welcome shell'
+      'Welcome MF_OrquestadorPrincipal'
     );
   }));
 });
