@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NxWelcome } from './nx-welcome';
+import { ComunicacionRecibe } from '../components/comunicacionRecibe';
 
 @Component({
-  imports: [CommonModule, NxWelcome],
+  imports: [CommonModule, ComunicacionRecibe],
   selector: 'app-MF_EvidenciasNovedades-entry',
-  template: `<app-nx-welcome></app-nx-welcome>`,
+  template: `<app-comunicacion-recibe></app-comunicacion-recibe>`,
+  standalone: true
 })
 export class RemoteEntry {}
