@@ -1,10 +1,9 @@
-import { NxWelcome } from './nx-welcome';
+import { App } from './app';
 import { Route } from '@angular/router';
 
 export const appRoutes: Route[] = [
   {
     path: 'MF_BusquedaGuias',
-    outlet: 'MF_BusquedaGuias',
     loadChildren: () =>
       import('MF_BusquedaGuias/Routes').then((m) => m!.remoteRoutes),
   },
@@ -14,7 +13,6 @@ export const appRoutes: Route[] = [
   },
   {
     path: 'MF_EvidenciasNovedades',
-    outlet: 'MF_EvidenciasNovedades',
     loadChildren: () =>
       import('MF_EvidenciasNovedades/Routes').then((m) => m!.remoteRoutes),
   },
@@ -42,5 +40,9 @@ export const appRoutes: Route[] = [
     path: 'MF_ResultadosConsulta',
     loadChildren: () =>
       import('MF_ResultadosConsulta/Routes').then((m) => m!.remoteRoutes),
-  }  
+  },
+  {
+    path: '',
+    component: App,
+  },
 ];

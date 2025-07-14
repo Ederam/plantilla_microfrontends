@@ -11,11 +11,12 @@ import {Location} from '@angular/common';
 export class App  implements OnInit {
   constructor(private router: Router, private location: Location) {}
   ngOnInit() {
-    this.router
+    console.log('entro al app');
+    /*this.router
       .navigate(
         [{ outlets: { MF_BusquedaGuias: ['MF_BusquedaGuias'], MF_EvidenciasNovedades: ['MF_EvidenciasNovedades'] } }],
         { skipLocationChange: true }
       )
-      .then(() => this.location.replaceState('/'));
+      .then(() => this.location.replaceState('/'));*/
   }
 }
