@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NxWelcome } from './nx-welcome';
+import { ComunicacionEnvia } from '../components/comunicacionEnvia';
 
 @Component({
-  imports: [CommonModule, NxWelcome],
-  selector: 'app-MF_BusquedaGuias-entry',
-  template: `<app-nx-welcome></app-nx-welcome>`,
+  selector: 'app-remote-entry',
+  imports: [CommonModule, ComunicacionEnvia],
+  template: `<app-comunicacion-envia></app-comunicacion-envia>`,
+  standalone: true
 })
 export class RemoteEntry {}
