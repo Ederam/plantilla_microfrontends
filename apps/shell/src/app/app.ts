@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import {Location} from '@angular/common';
 
 @Component({
   imports: [RouterModule],
@@ -7,6 +8,14 @@ import { RouterModule } from '@angular/router';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
-  protected title = 'shell';
+export class App  implements OnInit {
+  constructor(private router: Router, private location: Location) {}
+  ngOnInit() {
+    this.router
+      .navigate(
+        [{ outlets: { MF_BusquedaGuias: ['MF_BusquedaGuias'], MF_EvidenciasNovedades: ['MF_EvidenciasNovedades'] } }],
+        { skipLocationChange: true }
+      )
+      .then(() => this.location.replaceState('/'));
+  }
 }
