@@ -4,11 +4,10 @@ module.exports = {
   theme: {
     extend: {
       backgroundImage: {
-        'mapa': "url('/assets/imagenes/mapaInicial.svg')",
-        'mapaResponsive':"url(/assets/imagenes/mapaResponsive.svg)"
+        mapa: 'url(/assets/imagenes/mapaInicial.svg)',
+        mapaResponsive: 'url(/assets/imagenes/mapaResponsive.svg)',
       },
     },
   },
- plugins: [require("daisyui")],
-}
-
+  plugins: [require('daisyui')],
+};
