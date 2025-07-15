@@ -1,8 +1,8 @@
 export default {
-  displayName: 'shell',
+  displayName: 'MF_OrquestadorPrincipal',
   preset: '../../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
-  coverageDirectory: '../../coverage/apps/shell',
+  coverageDirectory: '../../coverage/apps/MF_OrquestadorPrincipal',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [
       'jest-preset-angular',
