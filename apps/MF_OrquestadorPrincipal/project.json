@@ -24,6 +24,11 @@
             "glob": "**/*",
             "input": "shared/src/lib/assets/imagenes",
             "output": "assets/imagenes"
+          },
+          {
+            "glob": "**/*",
+            "input": "shared/src/lib/assets/Fuentes",
+            "output": "assets/Fuentes"
           }
         ],
         "styles": ["apps/MF_OrquestadorPrincipal/src/styles.css"],

@@ -61,6 +61,8 @@ export class ComunicacionEnvia {
     [TipoMensaje.Success]: '',
     [TipoMensaje.Warning]: '',
   };
+
+  /** Devuelve el path que le corresponde al mensaje actual */
   get svgPath(): string {
     return this.iconMap[this.uiMessage().type];
   }
@@ -70,16 +72,11 @@ export class ComunicacionEnvia {
       next: (resp) => {
         if (!resp.operacionExitosa) {
           this.messageService.set(TipoMensaje.Error, resp.mensaje);
-
-          console.log(this.messageService.message);
           return;
         }
 
         //        this.messageBus.emit('guia-buscada', { resp.resultado });
-        this.messageService.set(
-          TipoMensaje.Success,
-          '¡Búsqueda completada con éxito!'
-        );
+        this.messageService.set(TipoMensaje.Success, '');
       },
       error: () => {
         this.messageService.set(

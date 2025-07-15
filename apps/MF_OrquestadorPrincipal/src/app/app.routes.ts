@@ -3,7 +3,8 @@ import { Route } from '@angular/router';
 
 export const appRoutes: Route[] = [
   {
-    path: '',
+    path: 'MF_BusquedaGuias',
+     outlet: 'MF_BusquedaGuias',
     loadChildren: () =>
       import('MF_BusquedaGuias/Routes').then((m) => m!.remoteRoutes),
   },

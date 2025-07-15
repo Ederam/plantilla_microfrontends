@@ -7,6 +7,11 @@ module.exports = {
         mapa: 'url(/assets/imagenes/mapaInicial.svg)',
         mapaResponsive: 'url(/assets/imagenes/mapaResponsive.svg)',
       },
+      fontFamily: {
+        title: ['Titulos', 'sans-serif'],
+        regular: ['Regular', 'sans-serif'],
+        body: ['Roboto', 'sans-serif'],
+      },
     },
   },
   plugins: [require('daisyui')],
