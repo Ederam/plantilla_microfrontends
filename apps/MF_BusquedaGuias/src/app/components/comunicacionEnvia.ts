@@ -65,27 +65,6 @@ export class ComunicacionEnvia {
     });
   }
 
-
-
-
-
-  // buscarGuia() {  
-  //   this._ConsultarGuias.ConsultarGuias(this.guiasConsulta).subscribe(response=>{
-  //     if(response.operacionExitosa){
-  //       console.log('Finaliza Buscando guía...');    
-  //     }else{        
-  //       this.textoInformativo=response.mensaje,
-  //       this.ClaseInformativa='text-error',
-  //       this.SvgInformativa=this.iconMap['error'];
-  //     }
-  //       console.log(response);    
-  //     })
-  //   console.log('Entra Buscando guía...');
-  //   this.bus.emit('guia-buscada', { guia: '123456789' });
-  //   console.log('Finaliza Buscando guía...');
-  // }
-
-
     onInputChange(value: string) {
     if (!value.trim()) {
      this.messageService.reset();
