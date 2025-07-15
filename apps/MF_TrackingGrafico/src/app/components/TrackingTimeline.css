@@ -1,0 +1,76 @@
+.timeline-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+  font-family: sans-serif;
+  position: relative;
+}
+
+.timeline-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin-bottom: 1rem;
+  border-top: 4px solid #333;
+  height: 40px;
+}
+
+.timeline-point {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.circle {
+  width: 10px;
+  height: 10px;
+  background-color: #fff;
+  border: 3px solid #333;
+  border-radius: 50%;
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.timeline-point.last .circle {
+  display: none;
+}
+
+.timeline-point.last .icon {
+  font-size: 28px;
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-labels {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.etapa-label {
+  flex: 1;
+}
+
+.titulo {
+  font-weight: bold;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.fecha {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.historial {
+  text-align: left;
+  margin-top: 1rem;
+}

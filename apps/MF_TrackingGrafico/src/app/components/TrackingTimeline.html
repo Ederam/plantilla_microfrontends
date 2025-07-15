@@ -39,8 +39,8 @@
   <strong>{{ getEtiqueta(etapa.etapa) }}:</strong> {{ etapa.fecha }}
 </div> -->
 
-
-<section style="max-width: 500px; margin: 2rem auto; font-family: sans-serif;">
+<!-- cargan los datos de manera vertical -->
+<!-- <section style="max-width: 500px; margin: 2rem auto; font-family: sans-serif;">
   <h2 style="text-align: center; margin-bottom: 1.5rem;">Seguimiento de Envío</h2>
 
   <ul style="list-style: none; padding: 0;">
@@ -53,4 +53,24 @@
       </div>
     </li>
   </ul>
+</section> -->
+
+<section class="timeline-container">
+  <div class="timeline-line">
+    <div class="timeline-point" *ngFor="let etapa of etapas; let i = index" [class.last]="i === etapas.length - 1">
+      <div class="icon" *ngIf="i === etapas.length - 1">🛒</div>
+      <div class="circle"></div>
+    </div>
+  </div>
+
+  <div class="timeline-labels">
+    <div class="etapa-label" *ngFor="let etapa of etapas">
+      <div class="titulo">{{ etapa.titulo }}</div>
+      <div class="fecha">{{ etapa.fecha }}</div>
+    </div>
+  </div>
+
+  <div class="historial">
+    <a href="#" style="color: #0d6efd; font-weight: bold;">Ver historial</a>
+  </div>
 </section>
