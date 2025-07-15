@@ -1,9 +1,9 @@
-import { NxWelcome } from './nx-welcome';
+import { App } from './app';
 import { Route } from '@angular/router';
 
 export const appRoutes: Route[] = [
   {
-    path: 'MF_BusquedaGuias',
+    path: '',
     loadChildren: () =>
       import('MF_BusquedaGuias/Routes').then((m) => m!.remoteRoutes),
   },
@@ -43,6 +43,6 @@ export const appRoutes: Route[] = [
   },
   {
     path: '',
-    component: NxWelcome,
+    component: App,
   },
 ];

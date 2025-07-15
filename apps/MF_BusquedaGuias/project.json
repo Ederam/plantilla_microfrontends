@@ -19,6 +19,11 @@
           {
             "glob": "**/*",
             "input": "apps/MF_BusquedaGuias/public"
+          },
+          {
+            "glob": "**/*",
+            "input": "shared/src/lib/assets/imagenes",
+            "output": "assets/imagenes"
           }
         ],
         "styles": ["apps/MF_BusquedaGuias/src/styles.css"],

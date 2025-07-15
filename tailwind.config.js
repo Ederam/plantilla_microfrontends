@@ -1,11 +1,13 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './apps/MF_ResultadosConsulta/src/**/*.{html,ts}', 
-    './libs/**/*.{html,ts}'
-  ],
+  content: ['./apps/**/*.{html,ts}'],
   theme: {
-    extend: {},
+    extend: {
+      backgroundImage: {
+        mapa: 'url(/assets/imagenes/mapaInicial.svg)',
+        mapaResponsive: 'url(/assets/imagenes/mapaResponsive.svg)',
+      },
+    },
   },
-  plugins: [require("daisyui")], 
+  plugins: [require('daisyui')],
 };

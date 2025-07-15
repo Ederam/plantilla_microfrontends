@@ -1,0 +1,64 @@
+import { Injectable } from '@angular/core';
+import { Subject, Observable } from 'rxjs';
+import { filter, map, take } from 'rxjs/operators';
+
+interface MessageEvent<T = any> {
+  type: string;
+  payload: T;
+}
+
+@Injectable({ providedIn: 'root' })
+export class MessageBusService {
+  private channel$ = new Subject<MessageEvent>();
+
+  emit<T = any>(type: string, payload: T): void {
+    this.channel$.next({ type, payload });
+  }
+
+  on<T = any>(
+    type: string,
+    filterFn: (payload: T) => boolean = () => true
+  ): Observable<T> {
+    return this.channel$.asObservable().pipe(
+      filter((event) => event.type === type && filterFn(event.payload)),
+      map((event) => event.payload)
+    );
+  }
+
+  request<TReq, TRes>(type: string, data: TReq): Promise<TRes> {
+    const requestId = `${Date.now()}-${Math.random().toString(36).substring(2)}`;
+
+    return new Promise<TRes>((resolve) => {
+      this.on<any>(
+        type,
+        (res) => res.requestId === requestId && res.__isResponse === true
+      )
+        .pipe(take(1))
+        .subscribe((res) => resolve(res.data as TRes));
+
+      this.emit(type, {
+        ...data,
+        requestId,
+        __isRequest: true
+      });
+    });
+  }
+
+  handle<TReq = any, TRes = any>(
+    type: string,
+    handler: (req: TReq) => TRes | Promise<TRes>
+  ): void {
+    this.on<TReq & { requestId: string }>(
+      type,
+      (payload) => (payload as any).__isRequest === true
+    ).subscribe(async (payload) => {
+      const responseData = await handler(payload);
+
+      this.emit(type, {
+        requestId: payload.requestId,
+        __isResponse: true,
+        data: responseData
+      });
+    });
+  }
+}
