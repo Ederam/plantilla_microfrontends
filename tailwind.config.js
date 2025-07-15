@@ -12,6 +12,7 @@ module.exports = {
       backgroundImage: {
         mapa: 'url(/assets/imagenes/mapaInicial.svg)',
         mapaResponsive: 'url(/assets/imagenes/mapaResponsive.svg)',
+        chatbot:'url(/assets/imagenes/chatbot.svg)'
       },
     },
   },
