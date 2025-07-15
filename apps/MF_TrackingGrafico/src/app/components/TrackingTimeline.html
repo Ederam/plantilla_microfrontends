@@ -1,4 +1,4 @@
-
+<!-- 
 <section style="max-width: 500px; margin: 2rem auto; font-family: sans-serif;">
   <h2 style="text-align: center; margin-bottom: 1.5rem;">Seguimiento de Envío</h2>
 
@@ -13,12 +13,44 @@
       </div>
     </li>
   </ul>
-</section>
+</section> -->
 
 
+<!-- <section style="max-width: 500px; margin: 2rem auto; font-family: sans-serif;">
+  <h2 style="text-align: center; margin-bottom: 1.5rem;">Seguimiento de Envío</h2>
 
-<!-- <h3>Estado actual: {{ estado }}</h3>
+  <ul style="list-style: none; padding: 0;">
+    <li *ngFor="let etapa of etapas; let i = index" style="margin-bottom: 1rem; display: flex; align-items: flex-start;">
+      <div [style.background]="etapa.color"
+           style="width: 20px; height: 20px; border-radius: 50%; margin-right: 1rem; flex-shrink: 0;"></div>
+      <div>
+        <strong>{{ etapa.titulo }}</strong>
+        <div style="font-size: 0.9rem; color: gray;">{{ etapa.descripcion }}</div>
+        <div style="font-size: 0.8rem; color: #888;">{{ etapa.fecha }}</div>
+      </div>
+    </li>
+  </ul>
+</section>  -->
+
+<!-- 
+<h3>Estado actual: {{ estado }}</h3>
 
 <div *ngFor="let etapa of etapas">
   <strong>{{ getEtiqueta(etapa.etapa) }}:</strong> {{ etapa.fecha }}
 </div> -->
+
+
+<section style="max-width: 500px; margin: 2rem auto; font-family: sans-serif;">
+  <h2 style="text-align: center; margin-bottom: 1.5rem;">Seguimiento de Envío</h2>
+
+  <ul style="list-style: none; padding: 0;">
+    <li *ngFor="let etapa of etapas" style="margin-bottom: 1rem; display: flex; align-items: flex-start;">
+      <div [style.background]="etapa.color"
+           style="width: 20px; height: 20px; border-radius: 50%; margin-right: 1rem; flex-shrink: 0;"></div>
+      <div>
+        <strong>{{ etapa.titulo }}</strong>
+        <div style="font-size: 0.9rem; color: gray;">{{ etapa.fecha }}</div>
+      </div>
+    </li>
+  </ul>
+</section>

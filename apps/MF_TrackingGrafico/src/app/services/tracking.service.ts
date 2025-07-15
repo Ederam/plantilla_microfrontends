@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { of } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class TrackingService {
@@ -58,4 +59,46 @@ export class TrackingService {
   obtenerEstadosDisponibles(): string[] {
     return Object.keys(this.datosPorEstado);
   }
+
+  getDatosSeguimiento(estado: string) {
+    const datosMock: any = {
+      'Envio-Exitoso': {
+        RecibimosTuEnvio: '15/07/2025 9:30 a.m.',
+        BodegaOrigen: '15/07/2025 10:15 a.m.',
+        Viajando: '15/07/2025 11:40 a.m.',
+        BodegaDestino: '15/07/2025 12:10 p.m.',
+        Entregado: '15/07/2025 1:25 p.m.',
+        Estado: 'Envio-Exitoso'
+      },
+      'Pre-Guia': {
+        PorIniciar: '15/07/2025 7:00 a.m.',
+        RecibimosTuEnvio: '15/07/2025 9:30 a.m.',
+        BodegaOrigen: '15/07/2025 10:15 a.m.',
+        Viajando: '15/07/2025 11:40 a.m.',
+        BodegaDestino: '15/07/2025 12:10 p.m.',
+        Entregado: 'Pendiente',
+        Estado: 'Pre-Guia'
+      },
+      'Entrega-Fallida': {
+        RecibimosTuEnvio: '15/07/2025 9:30 a.m.',
+        BodegaOrigen: '15/07/2025 10:15 a.m.',
+        Viajando: '15/07/2025 11:40 a.m.',
+        BodegaDestino: '15/07/2025 12:10 p.m.',
+        PrimerIntento: '15/07/2025 1:50 p.m.',
+        Estado: 'Entrega-Fallida'
+      },
+      'Entrega-Oficina': {
+        RecibimosTuEnvio: '15/07/2025 9:30 a.m.',
+        BodegaOrigen: '15/07/2025 10:15 a.m.',
+        Viajando: '15/07/2025 11:40 a.m.',
+        BodegaDestino: '15/07/2025 12:10 p.m.',
+        ReclamarOficina: '15/07/2025 4:00 p.m.',
+        Estado: 'Entrega-Oficina'
+      }
+    };
+
+    return of(datosMock[estado]);
+  }
+
+    
 }
