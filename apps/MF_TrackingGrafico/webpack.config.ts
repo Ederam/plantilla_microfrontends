@@ -1,9 +1,23 @@
 import { withModuleFederation } from '@nx/module-federation/angular';
 import config from './module-federation.config';
+import { Configuration } from 'webpack';
 
-/**
- * DTS Plugin is disabled in Nx Workspaces as Nx already provides Typing support for Module Federation
- * The DTS Plugin can be enabled by setting dts: true
- * Learn more about the DTS Plugin here: https://module-federation.io/configure/dts.html
- */
-export default withModuleFederation(config, { dts: false });
+// Aplica la configuración base de Module Federation
+const baseConfig = withModuleFederation(config, { dts: false }) as Configuration;
+
+// Agrega soporte para módulos ES (import.meta)
+baseConfig.experiments = {
+  ...(baseConfig.experiments || {}),
+  outputModule: true
+};
+
+baseConfig.output = {
+  ...baseConfig.output,
+  module: true,
+  environment: {
+    ...(baseConfig.output?.environment || {}),
+    module: true
+  }
+};
+
+export default baseConfig;

@@ -61,6 +61,7 @@
       "executor": "@nx/angular:dev-server",
       "options": {
         "port": 4204,
+        "liveReload": false,
         "publicHost": "http://localhost:4204"
       },
       "configurations": {
