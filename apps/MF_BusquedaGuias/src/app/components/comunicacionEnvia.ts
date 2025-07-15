@@ -15,16 +15,13 @@ import { TipoMensaje } from '../Modelos/ModelosGuia';
   standalone: true
 })
 export class ComunicacionEnvia {
-  private readonly destroyRef        = inject(DestroyRef);
-  private readonly messageBus        = inject(MessageBusService);
-  private readonly consultarGuiasSvc = inject(ConsultarGuiasService);
+  private readonly bus        = inject(MessageBusService);
+  private readonly _ConsultarGuias        = inject(ConsultarGuiasService);
   protected readonly uiMessage       = inject(MensajeServicio).message; // signal
   private readonly messageService = inject(MensajeServicio); 
 
-  constructor(private bus: MessageBusService, private _ConsultarGuias:ConsultarGuiasService) {}
-  guiasConsulta:string='';
-  textoInformativo:string='Puedes consultar hasta 5 guias separada por comas';
-  ClaseInformativa:string ='text-info';
+  constructor() {}
+  guiasConsulta:string=''; 
  
   iconMap: Record<TipoMensaje, string> = {
     [TipoMensaje.Info]: 'M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',
@@ -32,6 +29,7 @@ export class ComunicacionEnvia {
     [TipoMensaje.Success]: '',
     [TipoMensaje.Warning]: ''
   };
+
   /** Devuelve el path que le corresponde al mensaje actual */
   get svgPath(): string {
     return this.iconMap[this.uiMessage().type];
@@ -45,15 +43,13 @@ export class ComunicacionEnvia {
             TipoMensaje.Error,
             resp.mensaje,
           );
-
-          console.log(this.messageService.message)
           return;
         }
 
 //        this.messageBus.emit('guia-buscada', { resp.resultado });
         this.messageService.set(
           TipoMensaje.Success,
-          '¡Búsqueda completada con éxito!',
+          '',
         );
       },
       error: () => {
