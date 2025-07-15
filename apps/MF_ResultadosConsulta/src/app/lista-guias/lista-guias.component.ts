@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { GuiaCardComponent } from '../guia-card/guia-card.component';
 import { CommonModule } from '@angular/common';
+import { RouterOutlet } from '@angular/router';
+
 
 @Component({
   selector: 'app-lista-guias',
-  standalone: true,
-  imports: [CommonModule, GuiaCardComponent],
+  imports: [CommonModule, GuiaCardComponent, RouterOutlet],
   templateUrl: './lista-guias.component.html',
   styleUrls: ['./lista-guias.component.scss']
 })

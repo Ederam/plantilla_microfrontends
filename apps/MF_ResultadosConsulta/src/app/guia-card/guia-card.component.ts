@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-guia-card',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: './guia-card.component.html',
   styleUrls: ['./guia-card.component.scss']
