@@ -1,39 +1,18 @@
 .tracking-card {
-  background: white;
-  border: 1px solid #d0c9f2;
-  border-radius: 16px;
-  padding: 16px 48px;
-  max-width: 1104px;
-  margin: 2rem auto;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  position: relative;
-  font-family: sans-serif;
+  width: 100%;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
 }
-
-.tracking-header {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-
-.tracking-icon {
-  width: 48px;
-  height: 48px;
-  margin-bottom: 8px;
-}
-
 
 .timeline-bar {
   position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 6px;
-  background-color: #e5e5e5;
-  border-radius: 3px;
-  margin-bottom: 24px;
+  height: 60px; /* espacio para el carrito y los puntos */
+  border-bottom: 4px solid #d3d3d3; /* la línea base */
+  margin-bottom: 35px;
+  padding: 0 10px;
 }
 
 .timeline-point {
@@ -41,64 +20,64 @@
   flex: 1;
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .circle {
-  width: 12px;
-  height: 12px;
-  background-color: #5f3dc4; /* morado */
+  width: 14px;
+  height: 14px;
+  background-color: #5f3dc4;
   border-radius: 50%;
   position: absolute;
-  top: -3px;
+  bottom: -7px; /* justo sobre la línea base */
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
 }
 
+.carrito-svg {
+  position: absolute;
+  bottom: 18px; /* posiciona el carrito encima de la línea */
+  transform: translateY(-100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  top: -40px; /* Sube el carrito sobre la línea */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  
+}
 
 .timeline-labels {
   display: flex;
   justify-content: space-between;
-  text-align: center;
+  margin-top: 10px;
 }
 
 .etapa-label {
-  flex: 1;
+  text-align: center;
+  width: 100px;
+  font-size: 14px;
 }
 
 .titulo {
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: #000;
-  margin-bottom: 4px;
-  white-space: nowrap;
+  font-weight: bold;
 }
 
 .fecha {
-  font-size: 0.85rem;
-  color: #6c757d;
-  white-space: nowrap;
+  font-size: 13px;
+  color: #555;
 }
 
-
 .ver-historial {
+  text-align: right;
   margin-top: 1rem;
-  text-align: left;
 }
 
 .ver-historial a {
-  color: #0d6efd;
-  font-weight: 500;
-  font-size: 0.9rem;
+  color: #5f3dc4;
   text-decoration: none;
-}
-
-.ver-historial a:hover {
-  text-decoration: underline;
-}
-
-.carrito-icon {
-  position: absolute;
-  top: -40px; /* eleva el carrito sobre el punto */
-  width: 40px;
-  height: auto;
-  z-index: 10;
-  transition: left 0.3s ease;
+  font-weight: 500;
 }
