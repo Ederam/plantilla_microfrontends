@@ -13,14 +13,13 @@ class ConsultarEstadoDto {
 
 export class RespuestaDto<T = any> {
   constructor(
-    public operacionExitosa : boolean, 
+    public operacionExitosa: boolean,
     public mensaje: string,
-    public errores: string[] = [] ,
+    public errores: string[] = [],
     public resultado: T | null = null
   ) {}
 }
 
-// AQUI está el decorador aplicado correctamente
 @Component({
   selector: 'app-comunicacion-recibe',
   standalone: true,
@@ -34,6 +33,12 @@ export class ComunicacionRecibe {
   constructor(private bus: MessageBusService) {}
 
   ngOnInit(): void {
+
+    this.bus.emit('mostrar-toast', {
+      message: 'Prueba de comunicación',
+      type: 'success',
+    });
+
     this.bus.handle<ConsultarEstadoDto, RespuestaDto>(
       'consultar-estado',
       async (req) => {
