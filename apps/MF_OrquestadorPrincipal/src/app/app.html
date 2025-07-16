@@ -1,9 +1,11 @@
-<mi-org-alertas></mi-org-alertas>
 <div
-  class="bg-mapa bg-cover bg-center h-screen max-sm:bg-mapaResponsive bg-cover bg-center"
+  class="bg-mapa relative h-screen bg-cover bg-center max-sm:bg-mapaResponsive min-h-screen items-center justify-center px-4"
 >
-  <!-- <router-outlet></router-outlet> -->
-  <div class="card w-96 bg-neutral text-neutral-content"></div>
+  <div
+    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full"
+  >
+    <router-outlet name="MF_BusquedaGuias"></router-outlet>
+  </div>
 </div>
 
 <!--router-outlet name="MF_EvidenciasNovedades"></router-outlet>-->

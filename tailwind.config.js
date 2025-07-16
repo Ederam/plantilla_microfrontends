@@ -14,6 +14,11 @@ module.exports = {
         mapaResponsive: 'url(/assets/imagenes/mapaResponsive.svg)',
         chatbot:'url(/assets/imagenes/chatbot.svg)'
       },
+      fontFamily: {
+        title: ['Titulos', 'sans-serif'],
+        regular: ['Regular', 'sans-serif'],
+        body: ['Roboto', 'sans-serif'],
+      },
     },
   },
   plugins: [require('daisyui')],
