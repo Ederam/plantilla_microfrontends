@@ -36,6 +36,15 @@ export class ComunicacionEnvia {
   }
 
   buscarGuia(): void {   
+    debugger
+    if(this.guiasConsulta===""){
+         this.messageService.set(
+            TipoMensaje.Error,
+            'Para continuar debe al menos ingresar un número de guia',
+          );
+          return;
+    }
+
     this._ConsultarGuias.ConsultarGuias(this.guiasConsulta).subscribe({
       next: resp => {
         if (!resp.operacionExitosa) {
