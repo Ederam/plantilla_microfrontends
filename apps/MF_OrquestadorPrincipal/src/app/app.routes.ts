@@ -1,0 +1,48 @@
+import { App } from './app';
+import { Route } from '@angular/router';
+
+export const appRoutes: Route[] = [
+  {
+    path: '',
+    loadChildren: () =>
+      import('MF_BusquedaGuias/Routes').then((m) => m!.remoteRoutes),
+  },
+  {
+    path: 'MF_Mapa',
+    loadChildren: () => import('MF_Mapa/Routes').then((m) => m!.remoteRoutes),
+  },
+  {
+    path: 'MF_EvidenciasNovedades',
+    loadChildren: () =>
+      import('MF_EvidenciasNovedades/Routes').then((m) => m!.remoteRoutes),
+  },
+  {
+    path: 'MF_ValidacionID',
+    loadChildren: () =>
+      import('MF_ValidacionID/Routes').then((m) => m!.remoteRoutes),
+  },
+  {
+    path: 'MF_GestionCambios',
+    loadChildren: () =>
+      import('MF_GestionCambios/Routes').then((m) => m!.remoteRoutes),
+  },
+  {
+    path: 'MF_HistorialDetallado',
+    loadChildren: () =>
+      import('MF_HistorialDetallado/Routes').then((m) => m!.remoteRoutes),
+  },
+  {
+    path: 'MF_TrackingGrafico',
+    loadChildren: () =>
+      import('MF_TrackingGrafico/Routes').then((m) => m!.remoteRoutes),
+  },
+  {
+    path: 'MF_ResultadosConsulta',
+    loadChildren: () =>
+      import('MF_ResultadosConsulta/Routes').then((m) => m!.remoteRoutes),
+  },
+  {
+    path: '',
+    component: App,
+  },
+];
