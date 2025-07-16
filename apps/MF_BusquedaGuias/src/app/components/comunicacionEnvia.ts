@@ -68,7 +68,6 @@ export class ComunicacionEnvia {
   }
 
   buscarGuia(): void {
-    debugger;
     if (this.guiasConsulta === '') {
       this.messageService.set(
         TipoMensaje.Error,
@@ -77,7 +76,7 @@ export class ComunicacionEnvia {
       return;
     }
 
-    this._ConsultarGuias.ConsultarGuias(this.guiasConsulta).subscribe({
+    this.consultarGuiasSvc.ConsultarGuias(this.guiasConsulta).subscribe({
       next: (resp) => {
         if (!resp.operacionExitosa) {
           this.messageService.set(TipoMensaje.Error, resp.mensaje);
