@@ -7,28 +7,6 @@ import { ConsultarGuiasService } from '../Service/Consultar-guias.service';
 import { MensajeServicio } from '../Service/MensajeServicio';
 import { TipoMensaje } from '../Modelos/ModelosGuia';
 
-// DTO corregido sin 'public' (evita NG2003)
-class ConsultarEstadoDto {
-  guia: string;
-  usuario: string;
-  canalOrigen: string;
-
-  constructor(guia: string, usuario: string, canalOrigen: string) {
-    this.guia = guia;
-    this.usuario = usuario;
-    this.canalOrigen = canalOrigen;
-  }
-}
-
-export class RespuestaDto<T = any> {
-  constructor(
-    public operacionExitosa: boolean,
-    public mensaje: string,
-    public errores: string[] = [],
-    public resultado: T | null = null
-  ) {}
-}
-
 @Component({
   selector: 'app-comunicacion-envia',
   imports: [
@@ -50,8 +28,6 @@ export class ComunicacionEnvia {
 
   constructor() {}
   guiasConsulta = '';
-  textoInformativo = 'Puedes consultar hasta 5 guias separada por comas';
-  ClaseInformativa = 'text-info';
 
   iconMap: Record<TipoMensaje, string> = {
     [TipoMensaje.Info]:
