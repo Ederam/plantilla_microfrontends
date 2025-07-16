@@ -18,6 +18,7 @@ module.exports = {
         title: ['Titulos', 'sans-serif'],
         regular: ['Regular', 'sans-serif'],
         body: ['Roboto', 'sans-serif'],
+        carrito: 'url(/assets/imagenes/Carrito.svg)',
       },
       fontFamily: {
         ppMoriSemibold: ['PPMori-Semibold','sans-serif']
