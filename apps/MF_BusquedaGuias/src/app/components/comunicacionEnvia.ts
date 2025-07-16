@@ -31,6 +31,7 @@ export class RespuestaDto<T = any> {
   templateUrl: './comunicacionEnvia.html',
 })
 export class ComunicacionEnvia {
+  
   respuesta?: string;
 
   constructor(private bus: MessageBusService) {}
