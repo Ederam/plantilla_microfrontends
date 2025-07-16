@@ -21,6 +21,8 @@ export class TrackingTimeline implements OnInit {
   // @Input() estado = 'Entrega-Oficina'; // Valor por defecto 
   etapas_Old: { etapa: string; fecha: string }[] = [];
   etapas: Etapa[] = [];
+  ultimaEtapaConFechaIndex = 0;
+
 
   private trackingService = inject(TrackingService);
 
@@ -50,6 +52,11 @@ export class TrackingTimeline implements OnInit {
         fecha: data[clave] || 'Pendiente',
         color: colores[i % colores.length]
       }));
+      this.ultimaEtapaConFechaIndex = this.etapas.reduce((ultimo, etapa, i) =>
+        etapa.fecha && etapa.fecha !== 'Pendiente' ? i : ultimo
+      , 0);
+      
+
     });
   }
 

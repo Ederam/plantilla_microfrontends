@@ -93,3 +93,12 @@
 .ver-historial a:hover {
   text-decoration: underline;
 }
+
+.carrito-icon {
+  position: absolute;
+  top: -40px; /* eleva el carrito sobre el punto */
+  width: 40px;
+  height: auto;
+  z-index: 10;
+  transition: left 0.3s ease;
+}
