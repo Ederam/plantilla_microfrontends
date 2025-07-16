@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { ValidacionService } from '../validacion.service';
 
 @Component({
+  standalone: true,
   selector: 'app-paso2',
   templateUrl: './paso2.component.html',
   styleUrl: './paso2.component.scss',

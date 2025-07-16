@@ -3,6 +3,7 @@
   "compilerOptions": {
     "outDir": "../../dist/out-tsc",
     "types": [],
+    "module": "esnext",
     "target": "ES2020"
   },
   "include": ["src/**/*.ts"],

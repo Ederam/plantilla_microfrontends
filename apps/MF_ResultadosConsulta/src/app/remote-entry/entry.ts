@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NxWelcome } from './nx-welcome';
+import { ListaGuiasComponent } from '../lista-guias/lista-guias.component';
 
 @Component({
-  imports: [CommonModule, NxWelcome],
-  selector: 'app-MF_ResultadosConsulta-entry',
-  template: `<app-nx-welcome></app-nx-welcome>`,
+  selector: 'app-remote-entry',
+  imports: [CommonModule, ListaGuiasComponent],
+  template: `<app-lista-guias></app-lista-guias>`,
+  standalone: true
 })
 export class RemoteEntry {}
