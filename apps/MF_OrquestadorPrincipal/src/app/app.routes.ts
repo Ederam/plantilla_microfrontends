@@ -9,11 +9,6 @@ export const appRoutes: Route[] = [
       import('MF_BusquedaGuias/Routes').then((m) => m!.remoteRoutes),
   },
   {
-    path: 'principal',    
-    loadComponent: () =>
-      import('./principal/principal').then(m => m.Principal),
-    children: [
-      {
         path: 'MF_Mapa',
         outlet: 'MF_Mapa',
         loadChildren: () => import('MF_Mapa/Routes').then((m) => m!.remoteRoutes),
@@ -54,6 +49,4 @@ export const appRoutes: Route[] = [
         loadChildren: () =>
           import('MF_ResultadosConsulta/Routes').then((m) => m!.remoteRoutes),
       }
-    ]
-  }
 ];

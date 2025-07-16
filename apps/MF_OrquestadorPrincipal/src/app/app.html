@@ -6,3 +6,15 @@
 </div>
 
 <!--router-outlet name="MF_EvidenciasNovedades"></router-outlet>-->
+
+<div *ngIf="false" class="h-screen">
+    <router-outlet name="MF_Mapa" class="relative z-0"></router-outlet>
+    <div class="bg-chatbot absolute  bg-contain top-1/2 right-0 z-10 w-[175px] h-[93px] opacity-80 pointer-events-none">
+    </div>
+    <div class="card w-96 bg-base-100 card-xl shadow-sm w-[240px] h-[232px] top-[40px] right-5 z-10 absolute">
+        <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
+    </div>
+    <div>
+        <router-outlet name="MF_TrackingGrafico"></router-outlet>
+    </div>
+</div>
