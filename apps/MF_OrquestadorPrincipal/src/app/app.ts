@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import {Location} from '@angular/common';
+import { Alertas } from './components/alertas';
 
 @Component({
-  imports: [RouterModule],
+  imports: [RouterModule, Alertas],
   selector: 'miOrg-root',
   templateUrl: './app.html',
   styleUrl: './app.css',
