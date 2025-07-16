@@ -1,0 +1,75 @@
+.validation-container {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  padding: 40px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.step {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid #d3d3d3;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #c0c0c0;
+  font-weight: bold;
+  font-size: 12px;   
+}
+
+.step.completed {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+.step.active {
+  border-color: #000;
+  background: #fff;
+  color: #000;
+}
+
+.line {
+  width: 80px;
+  height: 1.5px;
+  background: #d3d3d3;
+}
+
+.line.active {
+  background: #000;
+}
+
+.question {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.options {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.option {
+  border: 1px solid #000;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  min-width: 180px; /* Fuerza mismo ancho mínimo */
+  text-align: center;  
+}

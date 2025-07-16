@@ -62,20 +62,53 @@ export class TrackingService {
 
   getDatosSeguimiento(estado: string) {
     const datosMock: any = {
+      // 'Envio-Exitoso': {
+      //   RecibimosTuEnvio: '15/07/2025 9:30 a.m.',
+      //   BodegaOrigen: '15/07/2025 10:15 a.m.',
+      //   Viajando: '15/07/2025 11:40 a.m.',
+      //   BodegaDestino: '15/07/2025 12:10 p.m.',
+      //   Entregado: '15/07/2025 1:25 p.m.',
+      //   Estado: 'Envio-Exitoso'
+      // },
+      // 'Envio-Exitoso': {
+      //   RecibimosTuEnvio: '15/07/2025 9:30 a.m.',
+      //   BodegaOrigen: '15/07/2025 10:15 a.m.',
+      //   Viajando: '15/07/2025 11:40 a.m.',
+      //   BodegaDestino: '15/07/2025 12:10 p.m.',
+      //   Entregado: '',
+      //   Estado: 'Envio-Exitoso'
+      // },
+      // 'Envio-Exitoso': {
+      //   RecibimosTuEnvio: '15/07/2025 9:30 a.m.',
+      //   BodegaOrigen: '15/07/2025 10:15 a.m.',
+      //   Viajando: '',
+      //   BodegaDestino: '',
+      //   Entregado: '',
+      //   Estado: 'Envio-Exitoso'
+      // },
       'Envio-Exitoso': {
         RecibimosTuEnvio: '15/07/2025 9:30 a.m.',
         BodegaOrigen: '15/07/2025 10:15 a.m.',
-        Viajando: '15/07/2025 11:40 a.m.',
-        BodegaDestino: '15/07/2025 12:10 p.m.',
-        Entregado: '15/07/2025 1:25 p.m.',
+        Viajando: '15/07/2025 10:15 a.m.',
+        BodegaDestino: '',
+        Entregado: '',
         Estado: 'Envio-Exitoso'
       },
+      // 'Pre-Guia': {
+      //   PorIniciar: '15/07/2025 7:00 a.m.',
+      //   RecibimosTuEnvio: '15/07/2025 9:30 a.m.',
+      //   BodegaOrigen: '15/07/2025 10:15 a.m.',
+      //   Viajando: '15/07/2025 11:40 a.m.',
+      //   BodegaDestino: '15/07/2025 12:10 p.m.',
+      //   Entregado: 'Pendiente',
+      //   Estado: 'Pre-Guia'
+      // },
       'Pre-Guia': {
         PorIniciar: '15/07/2025 7:00 a.m.',
         RecibimosTuEnvio: '15/07/2025 9:30 a.m.',
         BodegaOrigen: '15/07/2025 10:15 a.m.',
-        Viajando: '15/07/2025 11:40 a.m.',
-        BodegaDestino: '15/07/2025 12:10 p.m.',
+        Viajando: '',
+        BodegaDestino: '',
         Entregado: 'Pendiente',
         Estado: 'Pre-Guia'
       },

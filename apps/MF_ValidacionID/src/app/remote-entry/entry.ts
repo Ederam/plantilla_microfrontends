@@ -4,7 +4,7 @@ import { NxWelcome } from './nx-welcome';
 
 @Component({
   imports: [CommonModule, NxWelcome],
-  selector: 'app-MF_ValidacionID-entry',
+  selector: 'app-mf-validacionid-entry',
   template: `<app-nx-welcome></app-nx-welcome>`,
 })
 export class RemoteEntry {}
