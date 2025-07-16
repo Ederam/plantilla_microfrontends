@@ -18,7 +18,8 @@
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/MF_TrackingGrafico/public"
+            "input": "apps/MF_TrackingGrafico/public",
+            "output": "apps/MF_TrackingGrafico/src/assets"
           }
         ],
         "styles": ["apps/MF_TrackingGrafico/src/styles.css"],

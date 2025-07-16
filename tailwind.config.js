@@ -6,6 +6,7 @@ module.exports = {
       backgroundImage: {
         mapa: 'url(/assets/imagenes/mapaInicial.svg)',
         mapaResponsive: 'url(/assets/imagenes/mapaResponsive.svg)',
+        carrito: 'url(/assets/imagenes/Carrito.svg)',
       },
     },
   },
