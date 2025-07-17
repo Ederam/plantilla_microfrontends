@@ -5,6 +5,6 @@ import { NxWelcome } from './nx-welcome';
 @Component({
   imports: [CommonModule, NxWelcome],
   selector: 'app-MF_Mapa-entry',
-  template: `<app-nx-welcome></app-nx-welcome>`,
+  template: `<div class="bg-mapa relative h-screen bg-cover bg-center max-sm:bg-mapaResponsive min-h-screen  items-center justify-center px-4"></div>`,
 })
 export class RemoteEntry {}

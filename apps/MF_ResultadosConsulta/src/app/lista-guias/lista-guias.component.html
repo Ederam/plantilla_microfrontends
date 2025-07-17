@@ -1,0 +1,13 @@
+<div class="flex flex-col gap-4 p-4 max-h-screen overflow-y-auto">
+  @for (guia of guias; track $index)
+  {
+    <app-guia-card
+      [guia]="guia"
+      [expandida]="guia.numero === seleccionada"
+      (click)="seleccionarGuia(guia.numero)"
+    ></app-guia-card>
+  }
+    
+</div>
+
+ 

@@ -1,9 +1,11 @@
-import { Route } from '@angular/router';
+import { Routes } from '@angular/router';
 
-export const appRoutes: Route[] = [
+export const routes: Routes = [
   {
     path: '',
     loadChildren: () =>
       import('./remote-entry/entry.routes').then((m) => m.remoteRoutes),
   },
 ];
+
+

@@ -22,8 +22,7 @@ const config: ModuleFederationConfig = {
     'MF_GestionCambios',
     'MF_ValidacionID',
     'MF_EvidenciasNovedades',
-    'MF_Mapa',
-    'MF_BusquedaGuias',
+    'MF_Mapa'
   ],
 };
 
