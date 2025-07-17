@@ -1,27 +1,30 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, ElementRef, inject, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { DigitsCommaDirective } from '../../Directivas/comando-digitos.directive';
-import { ConsultarGuiasService } from '../Service/Consultar-guias.service';
-import { MensajeServicio } from '../Service/MensajeServicio';
-import { TipoMensaje } from '../Modelos/ModelosGuia';
-
+import { DigitsCommaDirective } from '../../../Directivas/comando-digitos.directive';
+import { ConsultarGuiasService } from '../../Service/Consultar-guias.service';
+import { MensajeServicio } from '../../Service/MensajeServicio';
+import { TipoMensaje } from '../../Modelos/ModelosGuia';
+import { RecaptchaModule, RecaptchaFormsModule } from 'ng-recaptcha-2';
 @Component({
-  selector: 'app-comunicacion-envia',
-  imports: [CommonModule,ReactiveFormsModule,DigitsCommaDirective,FormsModule],
-  templateUrl: './comunicacionEnvia.html',
-  styleUrl: './comunicacionEnvia.css',
-  standalone: true
+  selector: 'app-BuscarGuias',
+  templateUrl: './BuscarGuias.html',
+  styleUrl: './BuscarGuias.css',
+  standalone: true,
+  imports: [CommonModule,ReactiveFormsModule,DigitsCommaDirective,FormsModule,RecaptchaModule, RecaptchaFormsModule ]
 })
-export class ComunicacionEnvia {
-  private readonly bus        = inject(MessageBusService);
+export class BuscarGuiasComponent {
   private readonly _ConsultarGuias        = inject(ConsultarGuiasService);
   protected readonly uiMessage       = inject(MensajeServicio).message; // signal
   private readonly messageService = inject(MensajeServicio); 
-
-  constructor() {}
   guiasConsulta:string=''; 
+  isValidCaptcha = false;
+  siteKey = '6Lfz85scAAAAABY5UyEQzyJRMKL_lnYFuoUj9hxk';
+  @ViewChild('mensajeCaptcha') mensajeCaptcha = {} as ElementRef;
+
+  
+  constructor() {}
+
  
   iconMap: Record<TipoMensaje, string> = {
     [TipoMensaje.Info]: 'M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',
@@ -35,8 +38,7 @@ export class ComunicacionEnvia {
     return this.iconMap[this.uiMessage().type];
   }
 
-  buscarGuia(): void {   
-    debugger
+  buscarGuia(): void {    
     if(this.guiasConsulta===""){
          this.messageService.set(
             TipoMensaje.Error,
@@ -44,11 +46,10 @@ export class ComunicacionEnvia {
           );
           return;
     }
-
     this._ConsultarGuias.ConsultarGuias(this.guiasConsulta).subscribe({
       next: resp => {
         if (!resp.operacionExitosa) {
-           this.messageService.set(
+          this.messageService.set(
             TipoMensaje.Error,
             resp.mensaje,
           );
@@ -62,7 +63,7 @@ export class ComunicacionEnvia {
         );
       },
       error: () => {
-         this.messageService.set(
+                     this.messageService.set(
           TipoMensaje.Error,
           'Error de red: vuelve a intentarlo.',
         );
@@ -74,5 +75,9 @@ export class ComunicacionEnvia {
     if (!value.trim()) {
      this.messageService.reset();
     }
+  }
+
+  onSolved(token: any) {
+    /* envía token al backend */
   }
 }

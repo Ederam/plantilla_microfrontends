@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ComunicacionEnvia } from '../components/comunicacionEnvia';
+import { BuscarGuiasComponent } from '../components/BuscarGuias/BuscarGuias';
+
 
 @Component({
   selector: 'app-remote-entry',
-  imports: [CommonModule, ComunicacionEnvia],
-  template: `<app-comunicacion-envia></app-comunicacion-envia>`,
+  imports: [CommonModule, BuscarGuiasComponent],
+  template: `<app-BuscarGuias></app-BuscarGuias>`,
   standalone: true
 })
 export class RemoteEntry {}
