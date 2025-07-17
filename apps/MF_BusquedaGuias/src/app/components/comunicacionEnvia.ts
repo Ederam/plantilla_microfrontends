@@ -6,6 +6,7 @@ import { DigitsCommaDirective } from '../../Directivas/comando-digitos.directive
 import { ConsultarGuiasService } from '../Service/Consultar-guias.service';
 import { MensajeServicio } from '../Service/MensajeServicio';
 import { TipoMensaje } from '../Modelos/ModelosGuia';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-comunicacion-envia',
@@ -14,10 +15,13 @@ import { TipoMensaje } from '../Modelos/ModelosGuia';
     ReactiveFormsModule,
     DigitsCommaDirective,
     FormsModule,
+    RouterModule
+
   ],
   standalone: true,
   templateUrl: './comunicacionEnvia.html',
   styleUrl: './comunicacionEnvia.css',
+  
 })
 export class ComunicacionEnvia {
   private readonly destroyRef = inject(DestroyRef);
@@ -26,7 +30,7 @@ export class ComunicacionEnvia {
   protected readonly uiMessage = inject(MensajeServicio).message; // signal
   private readonly messageService = inject(MensajeServicio);
 
-  constructor() {}
+  constructor(private router: Router) {}
   guiasConsulta = '';
 
   iconMap: Record<TipoMensaje, string> = {
@@ -54,6 +58,7 @@ export class ComunicacionEnvia {
 
     this.consultarGuiasSvc.ConsultarGuias(this.guiasConsulta).subscribe({
       next: (resp) => {
+        
         if (!resp.operacionExitosa) {
           this.messageService.set(TipoMensaje.Error, resp.mensaje);
           return;

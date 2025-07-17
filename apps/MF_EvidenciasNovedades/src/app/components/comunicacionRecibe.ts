@@ -33,7 +33,7 @@ export class ComunicacionRecibe {
   constructor(private bus: MessageBusService) {}
 
   ngOnInit(): void {
-
+   
     this.bus.emit('mostrar-toast', {
       message: 'Prueba de comunicación',
       type: 'success',

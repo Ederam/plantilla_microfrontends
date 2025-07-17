@@ -3,13 +3,20 @@ import { Route } from '@angular/router';
 
 export const appRoutes: Route[] = [
   {
-    path: 'MF_BusquedaGuias',
-     outlet: 'MF_BusquedaGuias',
-    loadChildren: () =>
-      import('MF_BusquedaGuias/Routes').then((m) => m!.remoteRoutes),
-  },
+    path: '',
+    loadComponent: () => import('./busquedaGuias/busquedaGuias').then(m => m!.BusquedaGuias),
+    children: [
+      {
+        path: 'MF_BusquedaGuias',
+        outlet: 'MF_BusquedaGuias',
+        loadChildren: () =>
+          import('MF_BusquedaGuias/Routes').then((m) => m!.remoteRoutes),
+      }
+    ]
+  }
+  ,
   {
-    path: 'principal',    
+    path: 'principal',
     loadComponent: () =>
       import('./principal/principal').then(m => m.Principal),
     children: [
@@ -53,7 +60,7 @@ export const appRoutes: Route[] = [
         outlet: 'MF_ResultadosConsulta',
         loadChildren: () =>
           import('MF_ResultadosConsulta/Routes').then((m) => m!.remoteRoutes),
-      }
+      },
     ]
   }
 ];
