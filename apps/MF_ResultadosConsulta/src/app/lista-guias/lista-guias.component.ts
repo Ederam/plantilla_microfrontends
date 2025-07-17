@@ -6,7 +6,7 @@ import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-lista-guias',
-  imports: [CommonModule, GuiaCardComponent, RouterOutlet],
+  imports: [CommonModule, GuiaCardComponent],
   templateUrl: './lista-guias.component.html',
   styleUrls: ['./lista-guias.component.scss']
 })

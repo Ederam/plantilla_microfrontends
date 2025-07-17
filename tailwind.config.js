@@ -11,7 +11,16 @@ module.exports = {
         'font-color-inter':'#212529'
       },
       fontFamily: {
+        // Fuentes personalizadas
         'pp-mori': ['PPMori'],
+        ppMoriSemibold: ['PPMori-Semibold', 'sans-serif'],
+        ppMoriRegular: ['PPMori-Regular', 'sans-serif'],
+        ppMoriExtralight: ['PPMori-Extralight', 'sans-serif'],
+
+        // Fuentes de uso general
+        title: ['Titulos', 'sans-serif'],
+        regular: ['Regular', 'sans-serif'],
+        body: ['Roboto', 'sans-serif'],
       },
       backgroundImage: {
         mapa: 'url(/assets/imagenes/mapaInicial.svg)',
