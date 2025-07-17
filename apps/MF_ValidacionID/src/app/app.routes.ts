@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { Paso1Component } from './components/validacion/paso1/paso1.component';
-import { Paso2Component } from './components/validacion/paso2/paso2.component';
-import { Paso3Component } from './components/validacion/paso3/paso3.component';
+import { Paso1Component } from './components/validacion/seleccionActor/seleccionActor.component';
+import { Paso2Component } from './components/validacion/seleccionMedio/seleccionMedio.component';
+import { Paso3Component } from './components/validacion/ingresoOtp/ingresoOtp.component';
 
 export const routes: Routes = [
   {
