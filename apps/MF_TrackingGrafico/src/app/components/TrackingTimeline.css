@@ -39,6 +39,9 @@
 .etapa-label {
   flex: 1;
   padding: 0 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .titulo {
@@ -52,12 +55,20 @@
 }
 
 .ver-historial {
-  margin-top: 1rem;
-  text-align: right;
+  margin-top: 6px;
+  font-family: 'PP Mori', sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: #5f3dc4;
+  text-decoration: none;
 }
 
 .ver-historial a {
   color: #5f3dc4;
   text-decoration: none;
   font-weight: bold;
+  font-size: 0.75rem;
 }
