@@ -27,10 +27,12 @@ export class BuscarGuiasComponent {
 
  
   iconMap: Record<TipoMensaje, string> = {
-    [TipoMensaje.Info]: 'M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',
-    [TipoMensaje.Error]: 'M15 9l-6 6m0-6 6 6M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',
+    [TipoMensaje.Info]:
+      'M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',
+    [TipoMensaje.Error]:
+      'M15 9l-6 6m0-6 6 6M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',
     [TipoMensaje.Success]: '',
-    [TipoMensaje.Warning]: ''
+    [TipoMensaje.Warning]: '',
   };
 
   /** Devuelve el path que le corresponde al mensaje actual */
@@ -56,24 +58,21 @@ export class BuscarGuiasComponent {
           return;
         }
 
-//        this.messageBus.emit('guia-buscada', { resp.resultado });
-        this.messageService.set(
-          TipoMensaje.Success,
-          '',
-        );
+        //        this.messageBus.emit('guia-buscada', { resp.resultado });
+        this.messageService.set(TipoMensaje.Success, '');
       },
       error: () => {
                      this.messageService.set(
           TipoMensaje.Error,
-          'Error de red: vuelve a intentarlo.',
+          'Error de red: vuelve a intentarlo.'
         );
       },
     });
   }
 
-    onInputChange(value: string) {
+  onInputChange(value: string) {
     if (!value.trim()) {
-     this.messageService.reset();
+      this.messageService.reset();
     }
   }
 

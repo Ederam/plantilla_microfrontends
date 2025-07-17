@@ -1,0 +1,24 @@
+<div class="relative h-screen w-screen overflow-hidden">
+    <router-outlet name="MF_Mapa" class="absolute inset-0 z-0"></router-outlet>
+
+
+    <div class="bg-chatbot absolute bg-contain top-1/2 right-0 z-30 w-[175px] h-[93px] opacity-80 pointer-events-none">
+    </div>
+
+    <div class="absolute top-[40px] z-20 w-full px-6 flex gap-4 ">
+
+        <div class="flex-shrink-0 max-w-[432px] bg-white">
+            <router-outlet name="MF_ResultadosConsulta"></router-outlet>
+        </div>
+
+
+        <div class="flex-grow flex-1 w-full block border-hidden max-h-[232px] bg-white">
+            <router-outlet class="w-full" name="MF_TrackingGrafico"></router-outlet>
+        </div>
+
+
+        <div class="flex-shrink-0 max-w-[250px] max-h-[232px] bg-white">
+            <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
+        </div>
+    </div>
+</div>

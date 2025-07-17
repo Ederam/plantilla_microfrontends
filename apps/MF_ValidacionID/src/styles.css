@@ -1,3 +1,23 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+.my-button {
+  @apply w-36 px-6 py-2 border border-black rounded-md;
+}
+
+.step {
+  @apply w-6 h-6 flex items-center justify-center rounded-full text-sm z-10;
+}
+
+.step-active {
+  @apply bg-black text-white;
+}
+
+.step-inactive {
+  @apply bg-white border border-gray-400 text-gray-400;
+}
+
+.line {
+  @apply absolute top-1/2 left-0 right-0 h-px bg-gray-300 z-0 mx-3;
+}
