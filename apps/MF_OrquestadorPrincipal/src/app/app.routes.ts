@@ -60,6 +60,7 @@ export const appRoutes: Route[] = [
         outlet: 'MF_ResultadosConsulta',
         loadChildren: () =>
           import('MF_ResultadosConsulta/Routes').then((m) => m!.remoteRoutes),
-      }]
+      },
+    ]
   }
 ];
