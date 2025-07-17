@@ -6,6 +6,7 @@ import { ConsultarGuiasService } from '../../Service/Consultar-guias.service';
 import { MensajeServicio } from '../../Service/MensajeServicio';
 import { TipoMensaje } from '../../Modelos/ModelosGuia';
 import { RecaptchaModule, RecaptchaFormsModule } from 'ng-recaptcha-2';
+import { environment } from 'apps/MF_BusquedaGuias/src/enviroments/environment.development';
 @Component({
   selector: 'app-BuscarGuias',
   templateUrl: './BuscarGuias.html',
@@ -39,6 +40,7 @@ export class BuscarGuiasComponent {
   get svgPath(): string {
     return this.iconMap[this.uiMessage().type];
   }
+  private rutaInicio =`${environment.rutaInicio}`;
 
   buscarGuia(): void {    
     if(this.guiasConsulta===""){
@@ -51,15 +53,15 @@ export class BuscarGuiasComponent {
     this._ConsultarGuias.ConsultarGuias(this.guiasConsulta).subscribe({
       next: resp => {
         if (!resp.operacionExitosa) {
+
           this.messageService.set(
             TipoMensaje.Error,
             resp.mensaje,
           );
           return;
         }
-
-        //        this.messageBus.emit('guia-buscada', { resp.resultado });
         this.messageService.set(TipoMensaje.Success, '');
+        window.location.assign(`${this.rutaInicio}?emp=${resp.resultado.guid}`);
       },
       error: () => {
                      this.messageService.set(

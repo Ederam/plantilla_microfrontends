@@ -13,6 +13,7 @@ export class Principal implements OnInit {
   constructor(private router: Router, private location: Location, private route: ActivatedRoute) { }
 
   ngOnInit() {
+    const guias = this.route.snapshot.queryParamMap.get('emp');
     this.router
       .navigate(
         [{
@@ -28,7 +29,11 @@ export class Principal implements OnInit {
           skipLocationChange: true
         }
       )
-      .then(() => this.location.replaceState('principal'));
+      .then(() => {
+          console.log(guias);
+          this.location.replaceState(`principal?emp=${guias}`);
+      });
+
   }
 }
 
