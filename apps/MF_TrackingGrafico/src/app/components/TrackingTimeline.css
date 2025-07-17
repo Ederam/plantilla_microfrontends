@@ -1,65 +1,44 @@
 .tracking-card {
-  width: 100%;
-  padding: 2rem 1rem;
-  box-sizing: border-box;
+  padding: 1rem;
 }
 
 .timeline-bar {
   position: relative;
+  height: 4px;
+  background-color: #dcdcdc;
+  margin: 3rem 0 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 60px; /* espacio para el carrito y los puntos */
-  border-bottom: 4px solid #d3d3d3; /* la línea base */
-  margin-bottom: 35px;
-  padding: 0 10px;
 }
 
-.timeline-point {
-  position: relative;
+.timeline-position {
   flex: 1;
   display: flex;
   justify-content: center;
-  align-items: center;
-}
-
-.circle {
-  width: 14px;
-  height: 14px;
-  background-color: #5f3dc4;
-  border-radius: 50%;
-  position: absolute;
-  bottom: -7px; /* justo sobre la línea base */
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1;
+  position: relative;
 }
 
 .carrito-svg {
   position: absolute;
-  bottom: 18px; /* posiciona el carrito encima de la línea */
-  transform: translateY(-100%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  top: -40px; /* Sube el carrito sobre la línea */
+  bottom: 100%; /* Coloca el carrito justo sobre la barra */
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(-10px);
   z-index: 2;
-  
 }
 
+/* Etiquetas debajo */
 .timeline-labels {
   display: flex;
   justify-content: space-between;
-  margin-top: 10px;
+  align-items: flex-start;
+  text-align: center;
+  font-size: 0.9rem;
 }
 
 .etapa-label {
-  text-align: center;
-  width: 100px;
-  font-size: 14px;
+  flex: 1;
+  padding: 0 5px;
 }
 
 .titulo {
@@ -67,17 +46,18 @@
 }
 
 .fecha {
-  font-size: 13px;
-  color: #555;
+  color: #333;
+  margin-top: 4px;
+  font-size: 0.8rem;
 }
 
 .ver-historial {
-  text-align: right;
   margin-top: 1rem;
+  text-align: right;
 }
 
 .ver-historial a {
   color: #5f3dc4;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: bold;
 }

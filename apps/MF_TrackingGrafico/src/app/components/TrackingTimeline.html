@@ -1,17 +1,10 @@
 <div class="tracking-card">
-  <!-- ❌ ya no necesitas este bloque fijo
-  <div class="tracking-header">
-    <svg ...> ... </svg>
-  </div>
-  -->
-
-  <!-- ✅ Carrito SVG se embebe sobre el punto correcto -->
+  <!-- Línea de la barra de progreso -->
   <div class="timeline-bar">
-    <div class="timeline-point" *ngFor="let etapa of etapas; let i = index" [class.last]="i === etapas.length - 1">
-      <div class="circle"></div>
-
+    <div class="timeline-position" *ngFor="let etapa of etapas; let i = index"
+      [class.active]="i === ultimaEtapaConFechaIndex">
+      <!-- Solo el carrito visible en la etapa activa -->
       <div *ngIf="i === ultimaEtapaConFechaIndex" class="carrito-svg">
-        <!-- 🛒 SVG EMBEBIDO DINÁMICO -->
         <svg width="53" height="77" viewBox="0 0 53 77" fill="none" xmlns="http://www.w3.org/2000/svg"
           xmlns:xlink="http://www.w3.org/1999/xlink">
           <rect width="53" height="77" rx="16" fill="url(#pattern0_7362_1947)" />
@@ -28,10 +21,11 @@
     </div>
   </div>
 
+  <!-- Etiquetas -->
   <div class="timeline-labels">
     <div class="etapa-label" *ngFor="let etapa of etapas">
       <div class="titulo">{{ etapa.titulo }}</div>
-      <div class="fecha">{{ etapa.fecha }}</div>
+      <div class="fecha">{{ etapa.fecha || 'Pendiente' }}</div>
     </div>
   </div>
 
