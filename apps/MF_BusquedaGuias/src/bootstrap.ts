@@ -1,5 +1,6 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
-import { ComunicacionEnvia } from './app/components/comunicacionEnvia';
+import { BuscarGuiasComponent } from './app/components/BuscarGuias/BuscarGuias';
 
-bootstrapApplication(ComunicacionEnvia, appConfig).catch((err) => console.error(err));
+
+bootstrapApplication(BuscarGuiasComponent, appConfig).catch((err) => console.error(err));
