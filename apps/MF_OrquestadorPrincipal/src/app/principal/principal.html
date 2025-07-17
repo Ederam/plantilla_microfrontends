@@ -5,11 +5,26 @@
     <div class="bg-chatbot absolute bg-contain top-1/2 right-0 z-30 w-[175px] h-[93px] opacity-80 pointer-events-none">
     </div>
 
-    <div class="absolute top-[40px] z-20 w-full px-6 flex gap-4 ">
 
-        <div class="flex-shrink-0 max-w-[432px] bg-white">
-            <router-outlet name="MF_ResultadosConsulta"></router-outlet>
+    <div class="absolute top-[40px] z-20 w-full px-6 flex gap-4">
+        @if(mostrarPanel){
+        <div class="flex-shrink-0 max-w-[432px] flex flex-col gap-4 relative">
+
+            <div class="w-[408px] h-[56px] rounded-t-2xl bg-white flex items-center px-4">
+                <input type="text" placeholder="Ingresa el número de guías"
+                    class="bg-transparent focus:outline-none text-sm border-solid" />
+            </div>
+
+            <div class="bg-white p-4 rounded-xl shadow-md">
+                <div class="absolute top-1/2 right-0 transform -translate-y-1/2 translate-x-5
+           bg-white w-6 h-12 rounded-r-xl flex items-center justify-center cursor-pointer border-none bg-chevronLeft bg-no-repeat bg-center bg-center"
+                    (click)="colapsarPanel()">
+                </div>
+                <router-outlet name="MF_ResultadosConsulta"></router-outlet>
+            </div>
         </div>
+        }
+
 
 
         <div class="flex-grow flex-1 w-full block border-hidden max-h-[232px] bg-white">

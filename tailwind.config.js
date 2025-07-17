@@ -2,6 +2,10 @@
 module.exports = {
   content: ['./apps/**/*.{html,ts}'],
   theme: {
+    borderRadius:{
+      'xl':'10px',
+      '2xl':'14px'
+    },
     extend: {
       colors:{
         'font-color-inter':'#212529'
@@ -14,6 +18,7 @@ module.exports = {
         mapaResponsive: 'url(/assets/imagenes/mapaResponsive.svg)',
         chatbot:'url(/assets/imagenes/chatbot.svg)',
         carrito: 'url(/assets/imagenes/Carrito.svg)',
+        chevronLeft:'url(/assets/imagenes/chevron-left.svg)'
       },
       fontFamily: {
         title: ['Titulos', 'sans-serif'],
