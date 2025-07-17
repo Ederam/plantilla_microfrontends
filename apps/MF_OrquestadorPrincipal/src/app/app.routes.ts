@@ -13,8 +13,14 @@ export const appRoutes: Route[] = [
           import('MF_BusquedaGuias/Routes').then((m) => m!.remoteRoutes),
       }
     ]
-  }
-  ,
+  },
+
+  {
+  path: 'buscar-guias',
+  outlet: 'MF_BusquedaGuias',
+  loadComponent: () =>
+    import('apps/MF_BusquedaGuias/src/app/components/BarraDeBusqueda/BarraBusqueda').then((m) => m.BarraBusquedaComponent)
+},
   {
     path: 'principal',
     loadComponent: () =>
