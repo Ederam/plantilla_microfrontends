@@ -1,35 +1,13 @@
-import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { of,Observable } from 'rxjs';
+import { Injectable, inject } from '@angular/core';
+import { Observable, of } from 'rxjs';
+import { environment } from "../../enviroments/environment.development";
+import { TrackingResponse } from '../interfaces/tracking.interfaces';
 
-export interface Etapa {
-  titulo: string;
-  fecha: string | null;
-}
-
-export interface TrackingResultado {
-  estado: string;
-  porIniciar: string | null;
-  recibimosTuEnvio: string | null;
-  bodegaOrigen: string | null;
-  viajando: string | null;
-  bodegaDestino: string | null;
-  primerIntento: string | null;
-  reclamarOficina: string | null;
-  entregado: string | null;
-}
-
-export interface TrackingResponse {
-  operacionExitosa: boolean;
-  mensaje: string | null;
-  errores: string[];
-  resultado: TrackingResultado;
-}
 
 @Injectable({ providedIn: 'root' })
-export class TrackingService {
-  //http://localhost:5245/serviciostracking/api/v1/EstadoTracking?numeroGuia=1001
-  private apiUrl = 'http://localhost:5245/serviciostracking/api/v1/EstadoTracking?numeroGuia'; // reemplaza con tu URL real
+export class TrackingService {  
+  private apiUrl = `${environment.UrlMicroServicioTracking}`; 
   private http = inject(HttpClient);
 
   obtenerTracking(numeroGuia: string): Observable<TrackingResponse> {
