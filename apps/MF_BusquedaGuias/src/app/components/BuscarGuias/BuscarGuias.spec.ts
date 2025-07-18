@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ComunicacionEnvia } from './comunicacionEnvia';
+import { BuscarGuiasComponent } from './BuscarGuias';
 
-describe('ComunicacionEnvia', () => {
-  let component: ComunicacionEnvia;
-  let fixture: ComponentFixture<ComunicacionEnvia>;
+describe('BuscarGuiasComponent', () => {
+  let component: BuscarGuiasComponent;
+  let fixture: ComponentFixture<BuscarGuiasComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ComunicacionEnvia],
+      imports: [BuscarGuiasComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(ComunicacionEnvia);
+    fixture = TestBed.createComponent(BuscarGuiasComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
