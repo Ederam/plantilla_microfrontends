@@ -1,31 +1,10 @@
 import { Component,Input, OnInit, inject, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TrackingService } from '../services/tracking.service';
+// import { Etapa } from '../interfaces/Etapa';
+//import { TrackingResultado } from '../interfaces/TrackingResultado';
+import { Etapa, TrackingResultado } from '../interfaces/tracking.interfaces';
 
-interface Etapa {
-  titulo: string;
-  fecha: string;
-  color: string;
-}
-
-export interface TrackingResultado {
-  estado: string;
-  porIniciar: string | null;
-  recibimosTuEnvio: string | null;
-  bodegaOrigen: string | null;
-  viajando: string | null;
-  bodegaDestino: string | null;
-  primerIntento: string | null;
-  reclamarOficina: string | null;
-  entregado: string | null;
-}
-
-export interface TrackingResponse {
-  operacionExitosa: boolean;
-  mensaje: string | null;
-  errores: string[];
-  resultado: TrackingResultado;
-}
 
 @Component({
   selector: 'app-tracking-timeline',
