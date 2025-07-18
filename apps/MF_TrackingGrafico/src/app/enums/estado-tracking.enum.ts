@@ -1,0 +1,6 @@
+export enum EstadoTracking {
+  EnvioExitoso = 'Envio-Exitoso',
+  PreGuia = 'Pre-Guia',
+  EntregaFallida = 'Entrega-Fallida',
+  EntregaOficina = 'Entrega-Oficina'
+}
