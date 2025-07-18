@@ -6,10 +6,10 @@
   position: relative;
   height: 4px;
   background-color: #dcdcdc;
-  margin: 3rem 0 2rem;
+  margin: 4rem 0 2rem; /* margen superior aumentado */
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start; /* importante para alinear el carrito correctamente */
 }
 
 .timeline-position {
@@ -19,13 +19,22 @@
   position: relative;
 }
 
+/* Carrito con base alineada a la línea */
 .carrito-svg {
   position: absolute;
-  bottom: 100%; /* Coloca el carrito justo sobre la barra */
-  left: 50%;
-  transform: translateX(-50%) translateY(-10px);
+  top: -40px; /* posiciona el carrito justo sobre la línea */
   z-index: 2;
+  height: 50px;
+  width: auto;
 }
+
+.carrito-svg img {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
+
 
 /* Etiquetas debajo */
 .timeline-labels {

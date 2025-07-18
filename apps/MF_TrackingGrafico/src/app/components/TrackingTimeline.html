@@ -1,24 +1,31 @@
 <div class="tracking-card">
+
   <!-- Línea de la barra de progreso -->
   <div class="timeline-bar">
-    <div class="timeline-position" *ngFor="let etapa of etapas; let i = index"
-      [class.active]="i === ultimaEtapaConFechaIndex">
-      <!-- Solo el carrito visible en la etapa activa -->
+    <!-- Punto por cada etapa -->
+    <div
+      class="timeline-position"
+      *ngFor="let etapa of etapas; let i = index"
+      [class.active]="i === ultimaEtapaConFechaIndex"
+    >
+      <!-- Carrito solo visible en la etapa activa -->
       <div *ngIf="i === ultimaEtapaConFechaIndex" class="carrito-svg">
         <img src="/assets/imagenes/Carrito.svg" alt="Carrito" />
-      </div>
+      </div>      
     </div>
   </div>
 
   <!-- Etiquetas -->
   <div class="timeline-labels">
-  <div class="etapa-label" *ngFor="let etapa of etapas; let i = index">
-    <div class="titulo">{{ etapa.titulo }}</div>
-    <div class="fecha">{{ etapa.fecha || 'Pendiente' }}</div>
+    <div class="etapa-label" *ngFor="let etapa of etapas; let i = index">
+      <div class="titulo">{{ etapa.titulo }}</div>
+      <div class="fecha">{{ etapa.fecha || 'Pendiente' }}</div>
 
-    <!-- Ver historial solo en la primera etapa -->
-    <div class="ver-historial" *ngIf="i === 0">
-      <a href="#">Ver historial</a>
+      <!-- Ver historial solo en la primera etapa -->
+      <div class="ver-historial" *ngIf="i === 0">
+        <a href="#">Ver historial</a>
+      </div>
     </div>
   </div>
+
 </div>
