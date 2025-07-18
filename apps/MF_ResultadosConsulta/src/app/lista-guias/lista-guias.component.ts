@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { GuiaCardComponent } from '../guia-card/guia-card.component';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
+import { MessageBusService } from '@sigue-tu-envio/event-bus';
+import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
 
 
 @Component({
@@ -11,10 +13,13 @@ import { RouterOutlet } from '@angular/router';
   styleUrls: ['./lista-guias.component.scss']
 })
 export class ListaGuiasComponent implements OnInit {
+  constructor(private bus: MessageBusService) { }
+  
   guias: any[] = [];
   seleccionada = '';
 
   ngOnInit(): void {
+    this.obtenerGUID();
     // Aquí va el fetch de guías desde MF_BusquedaGuias
     this.guias = [
       {
@@ -65,5 +70,17 @@ export class ListaGuiasComponent implements OnInit {
       this.guias.find(g => g.numero === numero)!,
       ...this.guias.filter(g => g.numero !== numero)
     ];
+  }
+  private async obtenerGUID(): Promise<void> {
+
+    const Guid = await this.bus.request<RespuestaDto>('MF_ResultadoConsulta:ready', []);
+    
+                    /*Favor quitar los console.log ya que son informativos*/
+    console.log("Guid desde MF: ", Guid);
+
+    /*Se debe procesar la informacion de la GUID y traer la guia a mostrar*/
+    const guiaMostrar = "700007002581"; // Aquí deberías asignar la guía que quieres mostrar basada en el GUID recibido
+
+    await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {'guia': guiaMostrar});
   }
 }
