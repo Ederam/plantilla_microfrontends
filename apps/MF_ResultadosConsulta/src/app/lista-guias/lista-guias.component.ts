@@ -20,37 +20,37 @@ export class ListaGuiasComponent implements OnInit {
       {
         numero: '7000052367001',
         estado: 'Recibimos tu envío',
-        estadoClass: 'badge-info',
-        origen: { fecha: '16/02/2024', ciudad: 'Bogotá', departamento: 'Cundinamarca' },
-        destino: { fecha: '17/02/2024', ciudad: 'Yopal', departamento: 'Casanare' }
+        estadoClass: 'bg-azulInicial text-[azulInformativo] badge py-[6px] px-[24px]',
+        origen: { fecha: '16/02/2024', ciudad: 'Bogotá', departamento: 'Cundinamarca', direccion: 'Av. El Dorado #69-76 Torre1', remitente: 'Camilo Andrés Romero'},
+        destino: { fecha: '17/02/2024', ciudad: 'Yopal', departamento: 'Casanare', direccion: 'Av. El Dorado #69-76 Torre1', destinatario: 'Katherine Andrea Mosquera' }
       },
       {
         numero: '7000052367002',
         estado: '2° intento de entrega',
-        estadoClass: 'badge-warning',
-        origen: { fecha: '16/02/2024', ciudad: 'Cali', departamento: 'Valle' },
-        destino: { fecha: '18/02/2024', ciudad: 'Medellín', departamento: 'Antioquia' }
+        estadoClass: 'bg-ambarInicial text-[ambar]',
+        origen: { fecha: '16/02/2024', ciudad: 'Cali', departamento: 'Valle', direccion: 'Av. El Dorado #69-76 Torre1', remitente: 'Andrea Medina Roldán' },
+        destino: { fecha: '18/02/2024', ciudad: 'Medellín', departamento: 'Antioquia', direccion: 'Av. El Dorado #69-76 Torre1', destinatario: 'Jorge Andrés Medina'}
       },
       {
         numero: '7000052367003',
         estado: '1° intento de entrega',
-        estadoClass: 'badge-warning',
-        origen: { fecha: '16/02/2024', ciudad: 'Bogotá', departamento: 'Cundinamarca' },
-        destino: { fecha: '18/02/2024', ciudad: 'Chiquinquirá', departamento: 'Boyacá' }
+        estadoClass: 'bg-ambarInicial text-[ambar]',
+        origen: { fecha: '16/02/2024', ciudad: 'Bogotá', departamento: 'Cundinamarca', direccion: 'Av. El Dorado #69-76 Torre1', remitente: 'Maynard James Keenan' },
+        destino: { fecha: '18/02/2024', ciudad: 'Chiquinquirá', departamento: 'Boyacá', direccion: 'Av. El Dorado #69-76 Torre1', destinatario: 'Zack Wilde'}
       },
       {
         numero: '7000052367004',
         estado: 'Recibido',
-        estadoClass: 'badge-warning',
-        origen: { fecha: '16/02/2024', ciudad: 'Bogotá', departamento: 'Cundinamarca' },
-        destino: { fecha: '18/02/2024', ciudad: 'Tunja', departamento: 'Boyacá' }
+        estadoClass: 'bg-ambarInicial text-[ambar]',
+        origen: { fecha: '16/02/2024', ciudad: 'Bogotá', departamento: 'Cundinamarca', direccion: 'Av. El Dorado #69-76 Torre1', remitente: 'Pablo Pérez Muñóz'},
+        destino: { fecha: '18/02/2024', ciudad: 'Tunja', departamento: 'Boyacá', direccion: 'Av. El Dorado #69-76 Torre1', destinatario: 'José López' }
       },
       {
         numero: '7000052367005',
         estado: '3° intento de entrega',
-        estadoClass: 'badge-warning',
-        origen: { fecha: '16/02/2024', ciudad: 'Cartagena', departamento: 'Bolivar' },
-        destino: { fecha: '18/02/2024', ciudad: 'Yarumal', departamento: 'Antioquia' }
+        estadoClass: 'bg-ambarInicial text-[ambar]',
+        origen: { fecha: '16/02/2024', ciudad: 'Cartagena', departamento: 'Bolivar', direccion: 'Av. El Dorado #69-76 Torre1', remitente: 'Diana Rodríguez'},
+        destino: { fecha: '18/02/2024', ciudad: 'Yarumal', departamento: 'Antioquia', direccion: 'Av. El Dorado #69-76 Torre1', destinatario: 'Henry Cavill'}
       },
       // Añade más hasta 5
     ];
