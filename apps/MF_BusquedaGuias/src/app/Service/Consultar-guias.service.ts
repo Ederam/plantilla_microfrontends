@@ -11,6 +11,6 @@ private baseUrl =`${environment.UrlMicroServicioConsultarGuias}`;
 
 
   ConsultarGuias(guias:string): Observable<any> {
-    return this.http.get<any>(`${this.baseUrl}${'Guias/ConsultarGuias?guiasCsv='}${guias}`);
+    return this.http.get<any>(`${this.baseUrl}${'ConsultarGuias?guias='}${guias}`);
   }
 }

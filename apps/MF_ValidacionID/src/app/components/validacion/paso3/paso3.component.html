@@ -1,0 +1,62 @@
+<div class="max-w-md mx-auto text-center p-8">
+
+    <!-- Título -->
+    <h2 class="text-2x1 font-semibold mb-6">Validación de identidad</h2>
+
+    <!-- Contenedor -->
+    <div class="relative flex justify-between items-center mb-12">
+
+        <!-- Línea -->
+        <div class="absolute top-1/2 left-0 right-0 h-px bg-gray-300 z-0 mx-3"></div>
+
+        <!-- Línea progreso -->
+        <div class="absolute top-1/2 left-0 right-0 h-px bg-black z-0 mx-3"></div>
+        <!-- Paso 1 -->
+        <div class="w-6 h-6 flex items-center justify-center rounded-full bg-black text-white text-sm z-10">1</div>
+        <!-- Paso 2 -->
+        <div class="w-6 h-6 flex items-center justify-center rounded-full bg-black text-white text-sm z-10">2</div>
+        <!-- Paso 3 -->
+        <div class="w-6 h-6 flex items-center justify-center rounded-full bg-black text-white text-sm z-10">3</div>
+    </div>
+
+    <!-- Subtítulo -->
+    <p class="text-gray-600 mb-4">Ingresa el código de seguridad que te enviamos</p>
+
+    <!-- Casillas -->
+    <div class="flex justify-center gap-4 mt-4">
+        @for (digito of digitos; track $index) {
+        <input
+            type="text"
+            maxlength="1"
+            class="w-16 h-16 border-2 border-blue-500 text-blue-500 text-center texct-3x1 rounded"
+            [(ngModel)]="digitos[$index]"
+            (keydown)="onKeyDown($event, $index)"
+        />
+        }
+    </div>
+        
+    <div class="flex justify-center mt-6">
+        <button
+            class="bg-black text-white px-6 py-3 rounded-md"
+            [disabled]="!codigoCompleto"
+            (click)="enviarCodigo()"
+        >
+            Enviar
+        </button>
+
+    <!-- Contador -->
+    <p *ngIf="!mostrarReenviar" class="mt-4 text-center">
+        Podrás pedir un nuevo código en
+        <span class="text-orange-600 font-bold">{{ contador }} segundos</span>
+    </p>
+
+    <p *ngIf="mostrarReenviar">
+        ¿No has recibido tu código de verificación?
+        <button
+            (click)="reenviarCodigo()"
+            class="text-blue-600 underline font-bold"
+        >
+            Reenviar
+        </button>
+    </p>
+</div>

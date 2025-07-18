@@ -1,5 +1,6 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
-import { RemoteEntry } from './app/remote-entry/entry';
+import { BuscarGuiasComponent } from './app/components/BuscarGuias/BuscarGuias';
 
-bootstrapApplication(RemoteEntry, appConfig).catch((err) => console.error(err));
+
+bootstrapApplication(BuscarGuiasComponent, appConfig).catch((err) => console.error(err));
