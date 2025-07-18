@@ -30,7 +30,8 @@ module.exports = {
         carrito: 'url(/assets/imagenes/Carrito.svg)',
         chevronLeft:'url(/assets/imagenes/chevron-left.svg)',
         chevronRight:'url(/assets/imagenes/chevron-right.svg)',
-        ubicacionCaja:'url(/assets/imagenes/ubicacionCaja.svg)'
+        ubicacionCaja:'url(/assets/imagenes/ubicacionCaja.svg)',
+        circuloInformativo:'url(/assets/imagenes/circulo-informativo.svg)'
       },
       fontFamily: {
         title: ['Titulos', 'sans-serif'],

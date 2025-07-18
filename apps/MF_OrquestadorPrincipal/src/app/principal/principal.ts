@@ -11,7 +11,8 @@ import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 export class Principal implements OnInit {
 
   constructor(private router: Router, private location: Location, private route: ActivatedRoute) { }
-  mostrarPanel:boolean = false;
+  mostrarPanel:boolean = true;
+  esPreenvio:boolean = true;
 
   ngOnInit() {
     const guias = this.route.snapshot.queryParamMap.get('emp');
