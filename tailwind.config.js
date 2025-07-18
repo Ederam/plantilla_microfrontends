@@ -3,8 +3,14 @@ module.exports = {
   content: ['./apps/**/*.{html,ts}'],
   theme: {
     extend: {
-      colors:{
-        'font-color-inter':'#212529'
+      colors: {
+        colorInter: '#212529',
+        azulInformativo: '#035487',
+        azulInicial: '#EDF4F8',
+        ambar: '#B37700',
+        ambarInicial: '#F7F1E5',
+        rojo: '#A010303',
+        rojoInicial: '#F9EEE',
       },
       fontFamily: {
         // Fuentes personalizadas
@@ -37,6 +43,6 @@ module.exports = {
   plugins: [require('daisyui')],
 
   daisyui: {
-    themes: ["light"]
+    themes: ['light'],
   },
 };
