@@ -3,6 +3,7 @@ module.exports = {
   content: ['./apps/**/*.{html,ts}'],
   theme: {
     borderRadius:{
+      'md': '0.375rem',
       'xl':'10px',
       '2xl':'14px'
     },
@@ -27,7 +28,9 @@ module.exports = {
         mapaResponsive: 'url(/assets/imagenes/mapaResponsive.svg)',
         chatbot:'url(/assets/imagenes/chatbot.svg)',
         carrito: 'url(/assets/imagenes/Carrito.svg)',
-        chevronLeft:'url(/assets/imagenes/chevron-left.svg)'
+        chevronLeft:'url(/assets/imagenes/chevron-left.svg)',
+        chevronRight:'url(/assets/imagenes/chevron-right.svg)',
+        ubicacionCaja:'url(/assets/imagenes/ubicacionCaja.svg)'
       },
       fontFamily: {
         title: ['Titulos', 'sans-serif'],

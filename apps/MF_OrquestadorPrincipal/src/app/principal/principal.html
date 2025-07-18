@@ -6,7 +6,7 @@
     </div>
 
 
-    <div class="absolute top-[40px] z-20 w-full px-6 flex gap-4">
+    <div class="absolute top-4 z-20 w-full px-6 flex gap-4">
         @if(mostrarPanel){
         <div class="flex-shrink-0 max-w-[432px] flex flex-col gap-4 relative">
 
@@ -15,7 +15,7 @@
                     class="bg-transparent focus:outline-none text-sm border-solid" />
             </div>
 
-            <div class="bg-white p-4 rounded-xl shadow-md">
+            <div class="bg-white p-4 rounded-b-xl shadow-md">
                 <div class="absolute top-1/2 right-0 transform -translate-y-1/2 translate-x-5
            bg-white w-6 h-12 rounded-r-xl flex items-center justify-center cursor-pointer border-none bg-chevronLeft bg-no-repeat bg-center bg-center"
                     (click)="colapsarPanel()">
@@ -25,14 +25,30 @@
         </div>
         }
 
+        @if(!mostrarPanel) {
+        <div class="flex-shrink-0 max-w-[93px] flex flex-col gap-4 relative h-screen">
+            <div class="w-[93px] h-[65px] rounded-t-2xl bg-white flex items-center px-4">
 
+            </div>
+            <div class="bg-white p-4 rounded-b-xl shadow-md min-h-[calc(100vh-16vh)] relative">
+                <div class="bg-white rounded-xl shadow-md flex items-center justify-center border h-20">
+                        <div class="bg-ubicacionCaja w-6 h-12 bg-no-repeat bg-center"></div>
+                        <span class="text-lg font-semibold">1</span>
+                    </div>
+                <div class="absolute top-1/2 right-0 transform -translate-y-1/2 translate-x-5
+           bg-white w-6 h-12 rounded-r-xl flex items-center justify-center cursor-pointer border-none bg-chevronRight bg-no-repeat bg-center bg-center"
+                    (click)="colapsarPanel()">                    
+                </div>
+            </div>
+        </div>
+        }
 
-        <div class="flex-grow flex-1 w-full block border-hidden max-h-[232px] bg-white">
+        <div class="flex-grow flex-1 w-full block border-hidden max-h-[232px] bg-white rounded-2xl">
             <router-outlet class="w-full" name="MF_TrackingGrafico"></router-outlet>
         </div>
 
 
-        <div class="flex-shrink-0 max-w-[250px] max-h-[232px] bg-white">
+        <div class="flex-shrink-0 max-w-[250px] max-h-[232px] bg-white rounded-2xl">
             <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
         </div>
     </div>
