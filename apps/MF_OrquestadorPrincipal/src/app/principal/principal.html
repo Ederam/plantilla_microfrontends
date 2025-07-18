@@ -50,8 +50,21 @@
 
             @if(esPreenvio){
             <div class="bg-white text-center text-sm rounded-xl shadow px-4 py-2">
-                <div class="px-px-[8vw] py-px-[24vw] mensaje-informativo bg-circuloInformativo bg-no-repeat rounded-2xl text-lg">
-                    <span>Recibimos tu envío en horario adicional, la fecha estimada de entrega es</span><span>18/02/2024.</span>
+                <div class="flex items-center gap-2  px-px-[8vw] py-px-[24vw] mensaje-informativo rounded-2xl text-lg">
+                    <div
+                        class="w-5 h-5 bg-circuloInformativo bg-no-repeat bg-center bg-contain mt-[1vh] ml-[1vw] mb-[1vh]">
+                    </div>
+                    <p class="text-sm text-left">
+                        Recibimos tu envío en horario adicional, la fecha estimada de entrega es
+                        <strong>18/02/2024.</strong>
+                </div>
+            </div>
+            }
+
+            @if(esHistorico){
+            <div class="bg-white text-center text-sm rounded-xl shadow px-4 py-2 w-4/5">
+                <div class="flex items-center gap-2">
+
                 </div>
             </div>
             }

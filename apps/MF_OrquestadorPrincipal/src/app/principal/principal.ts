@@ -12,7 +12,8 @@ export class Principal implements OnInit {
 
   constructor(private router: Router, private location: Location, private route: ActivatedRoute) { }
   mostrarPanel:boolean = true;
-  esPreenvio:boolean = true;
+  esPreenvio:boolean = false;
+  esHistorico:boolean = true;
 
   ngOnInit() {
     const guias = this.route.snapshot.queryParamMap.get('emp');
