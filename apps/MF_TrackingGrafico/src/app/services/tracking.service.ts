@@ -2,8 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { environment } from "../../enviroments/environment.development";
-import { Etapa, TrackingResponse, TrackingResultado } from '../interfaces/tracking.interfaces';
 import { EstadoTracking } from '../enums/estado-tracking.enum';
+import { Etapa, TrackingResponse, TrackingResultado } from '../interfaces/tracking.interfaces';
 
 
 @Injectable({ providedIn: 'root' })

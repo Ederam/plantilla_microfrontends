@@ -14,7 +14,7 @@ import { EstadoTracking } from '../enums/estado-tracking.enum';
   styleUrl: './TrackingTimeline.css',
 })
 export class TrackingTimeline implements OnInit {
-  @Input() numeroGuia = '1003'; // configurable desde el padre
+  @Input() numeroGuia = '1004'; // configurable desde el padre
   etapas: Etapa[] = [];
   ultimaEtapaConFechaIndex = 0;
 
