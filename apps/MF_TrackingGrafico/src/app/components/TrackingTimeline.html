@@ -1,22 +1,21 @@
 <div class="p-4">
 
   <!-- Línea de la barra de progreso -->
-<div class="relative h-1 bg-gray-300 my-12 flex justify-between items-center">
-  <div
-    class="flex-1 flex justify-center relative"
-    *ngFor="let etapa of etapas; let i = index"
-    [ngClass]="{ 'relative': true, 'z-10': i === ultimaEtapaConFechaIndex }"
-  >
-    <!-- Punto blanco en cada etapa -->
-    <div class="w-4 h-4 bg-white border-2 border-gray-400 rounded-full absolute -top-1"></div>
+  <div class="relative h-1 bg-gray-300 my-12 flex justify-between items-center">
+    <div
+      class="flex-1 flex justify-center relative"
+      *ngFor="let etapa of etapas; let i = index"
+      [ngClass]="{ 'relative': true, 'z-10': i === ultimaEtapaConFechaIndex }"
+    >
+      <!-- Punto más pequeño -->
+      <div class="w-2 h-2 bg-white border border-gray-400 rounded-full absolute -top-0.5"></div>
 
-    <!-- Carrito sobre el punto activo -->
-    <div *ngIf="i === ultimaEtapaConFechaIndex" class="absolute -top-6">
-      <img src="/assets/imagenes/Carrito.svg" alt="Carrito" class="h-6 w-auto block" />
+      <!-- Carrito más grande -->
+      <div *ngIf="i === ultimaEtapaConFechaIndex" class="absolute -top-6">
+        <img src="/assets/imagenes/Carrito.svg" alt="Carrito" class="w-6 h-6 block" />
+      </div>
     </div>
   </div>
-</div>
-
 
   <!-- Etiquetas debajo -->
   <div class="flex justify-between items-start text-center text-sm">
@@ -30,4 +29,5 @@
       </div>
     </div>
   </div>
+
 </div>
