@@ -25,10 +25,16 @@
       </div>
       <div *ngIf="!etapa.fecha" class="text-gray-500 text-[13px] italic text-center">Pendiente</div>
 
-      <div *ngIf="i === 0" class="mt-2">
+      <!-- Si es la primera etapa -->
+      <div *ngIf="i === 0" class="flex flex-col items-center text-center">
         <a href="#" class="text-indigo-600 hover:text-indigo-800 text-[13px] font-medium underline underline-offset-4">
           Ver historial
         </a>
+      </div>
+
+      <!-- Para las demás etapas -->
+      <div *ngIf="i !== 0" class="font-semibold text-[15px] leading-[1.2] text-center">
+        {{ etapa.titulo }}
       </div>
 
     </div>
