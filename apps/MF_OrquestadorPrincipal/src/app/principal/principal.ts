@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
+import { MessageBusService } from '@sigue-tu-envio/event-bus';
+
 
 @Component({
   selector: 'mi-org-principal',
@@ -10,13 +12,13 @@ import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 })
 export class Principal implements OnInit {
 
-  constructor(private router: Router, private location: Location, private route: ActivatedRoute) { }
+  constructor(private router: Router, private location: Location, private route: ActivatedRoute,private bus: MessageBusService) { }
   mostrarPanel:boolean = true;
   esPreenvio:boolean = false;
   esHistorico:boolean = true;
 
   ngOnInit() {
-    const guias = this.route.snapshot.queryParamMap.get('emp');
+    const guidUrl = this.route.snapshot.queryParamMap.get('emp');
     this.router
       .navigate(
         [{
@@ -32,11 +34,16 @@ export class Principal implements OnInit {
           skipLocationChange: true
         }
       )
-      .then(() => {
-          console.log(guias);
-          this.location.replaceState(`principal?emp=${guias}`);
+      .then(async () => {
+          await this.location.replaceState(`principal?emp=${guidUrl}`);
       });
 
+      this.bus.handle('MF_ResultadoConsulta:ready', async (payload) => {
+      return {
+        GUID: guidUrl,
+      };
+
+    });
   }
 
   colapsarPanel(){

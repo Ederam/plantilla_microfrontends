@@ -3,20 +3,16 @@
 @tailwind components;
 @tailwind utilities;
 
-/* @font-face {
-  font-family: 'Example';
-  src: url('assets/fonts/Roboto/Roboto-Regular.woff2') format('woff2'),
-       url('assets/fonts/Roboto/Roboto-Regular.woff') format('woff');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-} */
-
 @font-face {
   font-family: 'PPMori-Semibold';
-  src: url('/apps/MF_ResultadosConsulta/public/fonts/PPMori-SemiBold.otf') format('otf'),
-       url('/apps/MF_ResultadosConsulta/public/fonts/PPMori-SemiBold.otf') format('otf');
-  font-weight: normal;
+  src: url('/fonts/PPMori-SemiBold.otf') format('opentype');
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PPMori-Regular';
+  src: url('/fonts/PPMori-Regular.otf') format('opentype');
   font-style: normal;
   font-display: swap;
 }
