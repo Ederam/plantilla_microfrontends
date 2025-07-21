@@ -1,31 +1,31 @@
-<div class="tracking-card">
+<div class="p-4">
 
   <!-- Línea de la barra de progreso -->
-  <div class="timeline-bar">
+  <div class="relative h-1 bg-gray-300 my-12 flex justify-between items-center">
+
     <!-- Punto por cada etapa -->
     <div
-      class="timeline-position"
+      class="flex-1 flex justify-center relative"
       *ngFor="let etapa of etapas; let i = index"
-      [class.active]="i === ultimaEtapaConFechaIndex"
+      [ngClass]="{ 'relative': true, 'z-10': i === ultimaEtapaConFechaIndex }"
     >
-      <!-- Carrito solo visible en la etapa activa -->
-      <div *ngIf="i === ultimaEtapaConFechaIndex" class="carrito-svg">
-        <img src="/assets/imagenes/Carrito.svg" alt="Carrito" />
-      </div>      
-    </div>
-  </div>
-
-  <!-- Etiquetas -->
-  <div class="timeline-labels">
-    <div class="etapa-label" *ngFor="let etapa of etapas; let i = index">
-      <div class="titulo">{{ etapa.titulo }}</div>
-      <div class="fecha">{{ etapa.fecha || 'Pendiente' }}</div>
-
-      <!-- Ver historial solo en la primera etapa -->
-      <div class="ver-historial" *ngIf="i === 0">
-        <a href="#">Ver historial</a>
+      <!-- Carrito visible solo en la etapa activa -->
+      <div *ngIf="i === ultimaEtapaConFechaIndex" class="absolute bottom-0 translate-y-1/2 h-12">
+        <img src="/assets/imagenes/Carrito.svg" alt="Carrito" class="h-full w-auto block" />
       </div>
     </div>
   </div>
 
+  <!-- Etiquetas debajo -->
+  <div class="flex justify-between items-start text-center text-sm">
+    <div class="flex-1 px-1 flex flex-col items-center" *ngFor="let etapa of etapas; let i = index">
+      <div class="font-bold">{{ etapa.titulo }}</div>
+      <div class="text-gray-800 text-xs mt-1">{{ etapa.fecha || 'Pendiente' }}</div>
+
+      <!-- Ver historial solo en la primera etapa -->
+      <div *ngIf="i === 0" class="mt-1 text-indigo-700 font-semibold text-xs">
+        <a href="#" class="hover:underline">Ver historial</a>
+      </div>
+    </div>
+  </div>
 </div>
