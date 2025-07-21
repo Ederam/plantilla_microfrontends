@@ -25,8 +25,10 @@ export class MessageBusService {
     );
   }
 
-  request<TReq, TRes>(type: string, data: TReq): Promise<TRes> {
-    const requestId = `${Date.now()}-${Math.random().toString(36).substring(2)}`;
+  request<TRes>(type: string, data: object | object[]): Promise<TRes> {
+    const requestId = `${Date.now()}-${Math.random()
+      .toString(36)
+      .substring(2)}`;
 
     return new Promise<TRes>((resolve) => {
       this.on<any>(
@@ -39,16 +41,16 @@ export class MessageBusService {
       this.emit(type, {
         ...data,
         requestId,
-        __isRequest: true
+        __isRequest: true,
       });
     });
   }
 
-  handle<TReq = any, TRes = any>(
+  handle<TRes = any>(
     type: string,
-    handler: (req: TReq) => TRes | Promise<TRes>
+    handler: (req: object | object[]) => TRes | Promise<TRes>
   ): void {
-    this.on<TReq & { requestId: string }>(
+    this.on<{ requestId: string } & any>(
       type,
       (payload) => (payload as any).__isRequest === true
     ).subscribe(async (payload) => {
@@ -57,7 +59,7 @@ export class MessageBusService {
       this.emit(type, {
         requestId: payload.requestId,
         __isResponse: true,
-        data: responseData
+        data: responseData,
       });
     });
   }

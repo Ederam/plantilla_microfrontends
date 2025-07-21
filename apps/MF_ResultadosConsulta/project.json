@@ -8,12 +8,16 @@
   "targets": {
     "build": {
       "executor": "@nx/angular:webpack-browser",
-      "outputs": ["{options.outputPath}"],
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
         "outputPath": "dist/apps/MF_ResultadosConsulta",
         "index": "apps/MF_ResultadosConsulta/src/index.html",
         "main": "apps/MF_ResultadosConsulta/src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": [
+          "zone.js"
+        ],
         "tsConfig": "apps/MF_ResultadosConsulta/tsconfig.app.json",
         "assets": [
           {
@@ -21,7 +25,9 @@
             "input": "apps/MF_ResultadosConsulta/public"
           }
         ],
-        "styles": ["apps/MF_ResultadosConsulta/src/styles.css"],
+        "styles": [
+          "apps/MF_ResultadosConsulta/src/styles.css"
+        ],
         "customWebpackConfig": {
           "path": "apps/MF_ResultadosConsulta/webpack.config.ts"
         }
@@ -51,7 +57,13 @@
           "vendorChunk": true,
           "extractLicenses": false,
           "sourceMap": true,
-          "namedChunks": true
+          "namedChunks": true,
+          "fileReplacements": [
+            {
+              "replace": "apps/MF_ResultadosConsulta/src/environments/environment.ts",
+              "with": "apps/MF_ResultadosConsulta/src/environments/environment.development.ts"
+            }
+          ]
         }
       },
       "defaultConfiguration": "production"
@@ -84,7 +96,9 @@
     },
     "test": {
       "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}"
+      ],
       "options": {
         "jestConfig": "apps/MF_ResultadosConsulta/jest.config.ts"
       }
