@@ -26,7 +26,8 @@ export class Principal implements OnInit {
             MF_Mapa: ['MF_Mapa'],
             MF_EvidenciasNovedades:['MF_EvidenciasNovedades'],
             MF_TrackingGrafico:['MF_TrackingGrafico'],
-            MF_ResultadosConsulta:['MF_ResultadosConsulta']
+            MF_ResultadosConsulta:['MF_ResultadosConsulta'],
+            MF_HistorialDetallado:['MF_HistorialDetallado']
           }
         }],
         {
