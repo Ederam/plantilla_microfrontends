@@ -1,24 +1,97 @@
-<div class="relative h-screen w-screen overflow-hidden">
-    <router-outlet name="MF_Mapa" class="absolute inset-0 z-0"></router-outlet>
+<div class="relative h-[100vh] w-[100vw] overflow-hidden">
+  <router-outlet name="MF_Mapa" class="absolute inset-0 z-0"></router-outlet>
+
+  <div
+    class="bg-chatbot bg-no-repeat absolute bg-contain top-1/2 right-0 z-30 w-[7.11vw] h-[8.6vh] opacity-80 pointer-events-none">
+  </div>
 
 
-    <div class="bg-chatbot absolute bg-contain top-1/2 right-0 z-30 w-[175px] h-[93px] opacity-80 pointer-events-none">
+  <div class="absolute top-[3.7vh] z-20 w-full px-6 flex gap-x-[1.48vw]">
+    @if(mostrarPanel){
+    <div class="flex-shrink-0 w-[21.25vw] h-[91.8vh] flex flex-col gap-x-[1.48vw] relative">
+
+      <div class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-4">
+        <input type="text" placeholder="Ingresa el número de guías"
+          class="bg-transparent focus:outline-none text-sm border-solid" />
+      </div>
+
+      <div class="bg-white p-4 rounded-b-xl shadow-md overflow-y-auto scroll-thin scroll-with-end">
+        <div
+          class="absolute top-1/2 right-0 transform -translate-y-1/2 translate-x-5
+           bg-white w-6 h-12 rounded-r-xl flex items-center justify-center cursor-pointer border-none bg-chevronLeft bg-no-repeat bg-center bg-center"
+          (click)="colapsarPanel()">
+        </div>
+        <router-outlet name="MF_ResultadosConsulta"></router-outlet>
+      </div>
     </div>
+    }
 
-    <div class="absolute top-[40px] z-20 w-full px-6 flex gap-4 ">
+    @if(!mostrarPanel) {
+    <div class="flex-shrink-0 w-[4.84vw] h-[91.8vh] flex flex-col gap-x-[1.48vw] relative h-screen">
+      <div class="h-[6.04vh] rounded-t-2xl bg-white flex items-center px-4">
 
-        <div class="flex-shrink-0 max-w-[432px] bg-white">
-            <router-outlet name="MF_ResultadosConsulta"></router-outlet>
+      </div>
+      <div class="bg-white p-4 rounded-b-xl shadow-md h-[85.4vh] relative">
+        <div class="bg-white rounded-xl shadow-md flex items-center justify-center border h-20">
+          <div class="bg-ubicacionCaja w-6 h-12 bg-no-repeat bg-center"></div>
+          <span class="text-lg font-semibold">1</span>
         </div>
-
-
-        <div class="flex-grow flex-1 w-full block border-hidden max-h-[232px] bg-white">
-            <router-outlet class="w-full" name="MF_TrackingGrafico"></router-outlet>
+        <div
+          class="absolute top-1/2 right-0 transform -translate-y-1/2 translate-x-5
+           bg-white w-6 h-12 rounded-r-xl flex items-center justify-center cursor-pointer border-none bg-chevronRight bg-no-repeat bg-center"
+          (click)="colapsarPanel()">
         </div>
-
-
-        <div class="flex-shrink-0 max-w-[250px] max-h-[232px] bg-white">
-            <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
-        </div>
+      </div>
     </div>
+    }
+
+    <div class="flex flex-col flex-grow w-full max-w-[57.7vw]  ml-4">
+      <div class="bg-white rounded-2xl h-[21.4vh] ">
+        <router-outlet name="MF_TrackingGrafico"></router-outlet>
+      </div>
+
+      <!--@if(esPreenvio){
+      <div class="bg-white text-center text-sm rounded-xl shadow px-[2.5vw] py-[2.22vh] mt-[0.64vh]">
+        <div class="flex items-center gap-2  px-px-[8vw] py-px-[24vw] mensaje-informativo rounded-2xl text-lg">
+          <div class="w-5 h-5 bg-circuloInformativo bg-no-repeat bg-center bg-contain mt-[1vh] ml-[1vw] mb-[1vh]">
+          </div>
+          <p class="text-sm text-left">
+            Recibimos tu envío en horario adicional, la fecha estimada de entrega es
+            <strong>18/02/2024.</strong>
+        </div>
+      </div>
+      }-->
+    @if(MF_Mostrar != ""){
+      <div class="bg-white text-center text-sm rounded-xl px-4 mt-[1.48vh] w-4/5 overflow-y-auto w-[72vw] h-[68.8vh]">
+        <div class="flex items-center gap-2 ">
+          <router-outlet [name]="MF_Mostrar"></router-outlet>
+        </div>
+      </div>
+      }
+    </div>
+    
+
+    <!-- <div class="flex flex-col flex-grow w-full max-w-[calc(100%-682px)]">
+       <div class="bg-white rounded-2xl mb-2">
+        <router-outlet name="MF_TrackingGrafico"></router-outlet>
+      </div>  -->
+
+   
+        <!-- <div class="flex items-start gap-2 border border-[#035487] bg-[#EDF4F8] rounded-xl p-4 text-sm text-black max-w-3xl cursor-pointer">
+            <div class="flex-shrink-0 mt-0.5">
+                <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 16.5V12.5M12 8.5H12.01M22 12.5C22 18.0228 17.5228 22.5 12 22.5C6.47715 22.5 2 18.0228 2 12.5C2 6.97715 6.47715 2.5 12 2.5C17.5228 2.5 22 6.97715 22 12.5Z"
+                        stroke="#035487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <p class="font-ppMoriSemibold">
+                La guía que generaste está pendiente de validación, iniciaremos el proceso cuando el envío sea admitido por nuestro sistema.
+            </p>
+        </div> 
+    </div>
+    -->
+    <div class="flex flex-col flex-shrink-0 w-[12.5vw] h-[21.4vh] bg-white rounded-2xl">
+      <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
+    </div>
+  </div>
 </div>

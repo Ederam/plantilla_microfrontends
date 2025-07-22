@@ -7,6 +7,11 @@ module.exports = {
     './src/**/*.{html,ts}',          // <- opción más amplia si tu código está en src/
   ],
   theme: {
+    borderRadius:{
+      'md': '0.375rem',
+      'xl':'10px',
+      '2xl':'14px'
+    },
     extend: {
       colors: {
         colorInter: '#212529',

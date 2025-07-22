@@ -6,6 +6,7 @@ import { TrackingEtapasService } from '../services/tracking-etapas.service';
 import { TrackingService } from '../services/tracking.service';
 
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
+import { RespuestaDto } from '../modelos/modelosTracking';
 
 @Component({
   selector: 'app-tracking-timeline',
@@ -33,18 +34,34 @@ export class TrackingTimeline implements OnInit {
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
       next: (response) => {
         if (!response.operacionExitosa || !response.resultado) {
-          console.error('Error en la respuesta:', response.mensaje || response.errores);
+          console.error(
+            'Error en la respuesta:',
+            response.mensaje || response.errores
+          );
           return;
         }
         const resultado: TrackingResultado = response.resultado;
         const estado = resultado.estado as EstadoTracking;
 
         this.etapas = this.etapasService.construirEtapas(estado, resultado);
-        this.ultimaEtapaConFechaIndex = this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+        this.ultimaEtapaConFechaIndex =
+          this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
       },
-      error: (err) => console.error('Error HTTP:', err)
+      error: (err) => console.error('Error HTTP:', err),
     });
   }
+  async verHistorial(): Promise<void> {
+    const confi: { MF_Mostrar: string, accion: string } = {
+        MF_Mostrar: "MF_HistorialDetallado",
+        accion: "MF_HistorialDetallado:BuscarHistorial"
+      };
 
+      const objEnviar: { guia: string } = {
+        guia: this.guiaRecibida,
+      };
+
+      await this.bus.request<RespuestaDto>(
+      'MF_OrquestadorPrincipal:accionadorMF',
+      { config: confi, data: objEnviar });
+  }
 }
-

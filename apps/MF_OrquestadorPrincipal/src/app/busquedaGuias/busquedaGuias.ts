@@ -10,8 +10,7 @@ import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 })
 export class BusquedaGuias implements OnInit{
    constructor(private router: Router, private location: Location, private route: ActivatedRoute) {}
-  ngOnInit() {
-    console.log('entro al app');
+  ngOnInit() {    
     this.router
       .navigate(
         [{ outlets: { MF_BusquedaGuias: ['MF_BusquedaGuias']} }],
@@ -19,4 +18,5 @@ export class BusquedaGuias implements OnInit{
       )
       .then(() => this.location.replaceState(''));
   }
+  
 }

@@ -11,7 +11,7 @@ import { RecaptchaModule, RecaptchaFormsModule } from 'ng-recaptcha-2';
   templateUrl: './BarraBusqueda.html',
   styleUrl: './BarraBusqueda.css',
   standalone: true,
-  imports: [CommonModule,ReactiveFormsModule,DigitsCommaDirective,FormsModule,RecaptchaModule, RecaptchaFormsModule ]
+  imports: [CommonModule,ReactiveFormsModule,FormsModule,RecaptchaModule, RecaptchaFormsModule ]
 })
 
 export class BarraBusquedaComponent {
