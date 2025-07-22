@@ -54,7 +54,6 @@ export class Principal implements OnInit {
 
     /*Muesta el MF que necesita y ejecuta una acción*/
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
-      console.log("entra");
       this.MF_Mostrar = (payload as any).config.MF_Mostrar;
       if ((payload as any)?.config?.accion) {
         setTimeout(async () => {

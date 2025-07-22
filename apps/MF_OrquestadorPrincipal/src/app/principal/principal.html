@@ -64,34 +64,36 @@
         </div>
       </div>
       }-->
-
-      <!--@if(esHistorico){
+    @if(MF_Mostrar != ""){
       <div class="bg-white text-center text-sm rounded-xl px-4 mt-[1.48vh] w-4/5 overflow-y-auto w-[72vw] h-[68.8vh]">
-        <div class="flex items-center gap-2">
-          <router-outlet name="MF_HistorialDetallado"></router-outlet>
-        </div>
-      </div>
-      }-->
-
-    </div>
-    <div class="flex flex-col flex-shrink-0 w-[12.5vw] h-[21.4vh] bg-white rounded-2xl">
-      <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
-    </div>
-
-    <div class="flex flex-col flex-grow w-full max-w-[calc(100%-682px)]">
-      <div class="bg-white rounded-2xl mb-2">
-        <router-outlet name="MF_TrackingGrafico"></router-outlet>
-      </div>
-
-      @if(MF_Mostrar != ""){
-      <div class="bg-white text-center text-sm rounded-xl shadow px-[2.5vw] py-[2.22vh] mt-[0.64vh]">
-        <div class="flex items-center gap-2  px-px-[8vw] py-px-[24vw] mensaje-informativo rounded-2xl text-lg">
+        <div class="flex items-center gap-2 ">
           <router-outlet [name]="MF_Mostrar"></router-outlet>
         </div>
       </div>
       }
     </div>
-    <div class="flex-shrink-0 max-w-[250px] max-h-[232px] bg-white rounded-2xl">
+    
+
+    <!-- <div class="flex flex-col flex-grow w-full max-w-[calc(100%-682px)]">
+       <div class="bg-white rounded-2xl mb-2">
+        <router-outlet name="MF_TrackingGrafico"></router-outlet>
+      </div>  -->
+
+   
+        <!-- <div class="flex items-start gap-2 border border-[#035487] bg-[#EDF4F8] rounded-xl p-4 text-sm text-black max-w-3xl cursor-pointer">
+            <div class="flex-shrink-0 mt-0.5">
+                <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 16.5V12.5M12 8.5H12.01M22 12.5C22 18.0228 17.5228 22.5 12 22.5C6.47715 22.5 2 18.0228 2 12.5C2 6.97715 6.47715 2.5 12 2.5C17.5228 2.5 22 6.97715 22 12.5Z"
+                        stroke="#035487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <p class="font-ppMoriSemibold">
+                La guía que generaste está pendiente de validación, iniciaremos el proceso cuando el envío sea admitido por nuestro sistema.
+            </p>
+        </div> 
+    </div>
+    -->
+    <div class="flex flex-col flex-shrink-0 w-[12.5vw] h-[21.4vh] bg-white rounded-2xl">
       <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
     </div>
   </div>
