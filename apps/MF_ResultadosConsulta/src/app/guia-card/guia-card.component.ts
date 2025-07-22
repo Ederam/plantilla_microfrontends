@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
+import { inject } from '@angular/core';
 
 @Component({
   selector: 'app-guia-card',
@@ -10,7 +11,7 @@ import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
   styleUrls: ['./guia-card.component.scss']
 })
 export class GuiaCardComponent {
-  constructor(private bus: MessageBusService) {}
+  private bus = inject(MessageBusService); 
   @Input() guia: any;
   @Input() expandida = false;
 
