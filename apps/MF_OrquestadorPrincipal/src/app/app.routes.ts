@@ -16,11 +16,11 @@ export const appRoutes: Route[] = [
   },
 
   {
-  path: 'buscar-guias',
-  outlet: 'MF_BusquedaGuias',
-  loadComponent: () =>
-    import('apps/MF_BusquedaGuias/src/app/components/BarraDeBusqueda/BarraBusqueda').then((m) => m.BarraBusquedaComponent)
-},
+    path: 'buscar-guias',
+    outlet: 'MF_BusquedaGuias',
+    loadComponent: () =>
+      import('apps/MF_BusquedaGuias/src/app/components/BarraDeBusqueda/BarraBusqueda').then((m) => m.BarraBusquedaComponent)
+  },
   {
     path: 'principal',
     loadComponent: () =>
@@ -67,6 +67,54 @@ export const appRoutes: Route[] = [
         loadChildren: () =>
           import('MF_ResultadosConsulta/Routes').then((m) => m!.remoteRoutes),
       },
+    ]
+  },
+  {
+    path: 'principal-pequeno',
+    loadComponent: () =>
+      import('./principal_pequeno/principalPequeno').then(m => m.PrincipalPequeno),
+    children: [
+      {
+        path: 'MF_Mapa',
+        outlet: 'MF_Mapa',
+        loadChildren: () => import('MF_Mapa/Routes').then((m) => m!.remoteRoutes),
+      },
+      {
+        path: 'MF_EvidenciasNovedades',
+        outlet: 'MF_EvidenciasNovedades',
+        loadChildren: () =>
+          import('MF_EvidenciasNovedades/Routes').then((m) => m!.remoteRoutes),
+      },
+      {
+        path: 'MF_ValidacionID',
+        outlet: 'MF_ValidacionID',
+        loadChildren: () =>
+          import('MF_ValidacionID/Routes').then((m) => m!.remoteRoutes),
+      },
+      {
+        path: 'MF_GestionCambios',
+        outlet: 'MF_GestionCambios',
+        loadChildren: () =>
+          import('MF_GestionCambios/Routes').then((m) => m!.remoteRoutes),
+      },
+      {
+        path: 'MF_HistorialDetallado',
+        outlet: 'MF_HistorialDetallado',
+        loadChildren: () =>
+          import('MF_HistorialDetallado/Routes').then((m) => m!.remoteRoutes),
+      },
+      {
+        path: 'MF_TrackingGrafico',
+        outlet: 'MF_TrackingGrafico',
+        loadChildren: () =>
+          import('MF_TrackingGrafico/Routes').then((m) => m!.remoteRoutes),
+      },
+      {
+        path: 'MF_ResultadosConsulta',
+        outlet: 'MF_ResultadosConsulta',
+        loadChildren: () =>
+          import('MF_ResultadosConsulta/Routes').then((m) => m!.remoteRoutes),
+      }
     ]
   }
 ];

@@ -19,6 +19,7 @@ export class Principal implements OnInit {
   ) {}
   mostrarPanel: boolean = true;
   MF_Mostrar: string = '';
+  selectedTab = 'guia';
 
   ngOnInit() {
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
