@@ -1,0 +1,27 @@
+<!-- Subtítulo -->
+<div class="absolute w-[9%] h-[5%] left-[45%] top-[45%] font-ppmori text-[16px] font-normal text-[#575757] mb-4">Selecciona</div>
+
+<!-- Botones -->
+<div class="flex gap-4">
+  <button 
+    (click)="seleccionar(1)"
+    class="
+      absolute inline-flex items-center justify-center
+      px-[20px] py-2
+      w-[20%]
+      h-[8%]
+      left-[24%]
+      top-[62%]
+      border border-[#212529]
+      rounded-[8px]
+      text-[#212529]
+      font-ppmori font-semibold text-[16px]
+      bg-[#FEFEFE]
+      "
+  >
+    Remitente
+  </button>
+  <button
+  (click)="seleccionar(2)"
+  class="absolute font-ppmori px-[20px] border border-[#212529] w-[20%] h-[8%] left-[55%] top-[62%] rounded-[8px] text-[#212529] bg-[#FEFEFE] text-[16px] font-semibold leading-[17px]">Destinatario</button>
+</div>
