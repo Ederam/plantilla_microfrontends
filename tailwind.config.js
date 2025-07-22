@@ -5,7 +5,8 @@ module.exports = {
     borderRadius:{
       'md': '0.375rem',
       'xl':'10px',
-      '2xl':'14px'
+      '2xl':'14px',
+      'full': '9999px'
     },
     extend: {
       colors: {

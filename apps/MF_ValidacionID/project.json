@@ -11,20 +11,19 @@
       "outputs": ["{options.outputPath}"],
       "options": {
         "outputPath": "dist/apps/MF_ValidacionID",
-        "index": "./src/index.html",
-        "main": "./src/main.ts",
+        "index": "apps/MF_ValidacionID/src/index.html",
+        "main": "apps/MF_ValidacionID/src/main.ts",
         "polyfills": ["zone.js"],
-        "tsConfig": "./tsconfig.json",
+        "tsConfig": "apps/MF_ValidacionID/tsconfig.app.json",
         "assets": [
           {
             "glob": "**/*",
-            "input": "/shared/src/lib/assets/imagenes",
-            "output": "assets/imagenes"
+            "input": "apps/MF_ValidacionID/public"
           }
         ],
-        "styles": ["./src/styles.css"],
+        "styles": ["apps/MF_ValidacionID/src/styles.css"],
         "customWebpackConfig": {
-          "path": "./webpack.config.ts"
+          "path": "apps/MF_ValidacionID/webpack.config.ts"
         }
       },
       "configurations": {
@@ -43,7 +42,7 @@
           ],
           "outputHashing": "all",
           "customWebpackConfig": {
-            "path": "./webpack.prod.config.ts"
+            "path": "apps/MF_ValidacionID/webpack.prod.config.ts"
           }
         },
         "development": {
