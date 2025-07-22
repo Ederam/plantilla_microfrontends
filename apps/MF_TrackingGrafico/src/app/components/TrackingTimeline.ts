@@ -21,17 +21,14 @@ export class TrackingTimeline implements OnInit {
 
   private trackingService = inject(TrackingService);
   private etapasService = inject(TrackingEtapasService);
-  private guiaRecibida: string = '1001';
+  private guiaRecibida = "1001";
 
-  constructor(private bus: MessageBusService) {}
+  private bus = inject(MessageBusService);
 
   ngOnInit(): void {
-    /*Obtiene la gua que viene del tracking */
-
-    this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
-      this.guiaRecibida = (payload as any).guia;
-      /*Favor quitar los console.log ya que son informativos*/
-      console.log('this.guiaRecibida: ', this.guiaRecibida);
+     /*Obtiene la gua que viene del tracking */
+      this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
+      this.guiaRecibida =  (payload as any).guia;      
     });
 
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
