@@ -33,24 +33,7 @@ export class ComunicacionRecibe {
   constructor(private bus: MessageBusService) {}
 
   ngOnInit(): void {
-
-    this.bus.emit('mostrar-toast', {
-      message: 'Prueba de comunicación',
-      type: 'success',
-    });
-
-    this.bus.handle<ConsultarEstadoDto, RespuestaDto>(
-      'consultar-estado',
-      async (req) => {
-        console.log('Petición recibida:', req);
-
-        return new RespuestaDto(
-          true,
-          `La guía ${req.guia} fue procesada por ${req.usuario}`,
-          [],
-          { guia: req.guia, usuario: req.usuario, canalOrigen: req.canalOrigen }
-        );
-      }
-    );
+   
+    
   }
 }

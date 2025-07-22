@@ -64,3 +64,12 @@
     {{ uiMessage().text }}
   </p>
 </div>
+
+<div class="flex justify-end w-full">
+  <re-captcha
+    class="ml-auto"
+    siteKey="6Lfz85scAAAAABY5UyEQzyJRMKL_lnYFuoUj9hxk"
+    (resolved)="onSolved($event)"
+  >
+  </re-captcha>
+</div>

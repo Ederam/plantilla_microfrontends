@@ -17,14 +17,14 @@ export class Alertas {
   private hideTimeout!: ReturnType<typeof setTimeout>;
    constructor(private bus: MessageBusService) {}
 
-  ngOnInit() {
-    this.bus.handle<{ message: string; type: ToastType }, void>(
-      'mostrar-toast',
-      async ({ message, type }) => {
-        this.showToast(message, type);
-      }
-    );
-  }
+  // ngOnInit() {
+  //   this.bus.handle<{ message: string; type: ToastType }, void>(
+  //     'mostrar-toast',
+  //     async ({ message, type }) => {
+  //       this.showToast(message, type);
+  //     }
+  //   );
+  // }
 
   /**
    * @param text  Texto a mostrar

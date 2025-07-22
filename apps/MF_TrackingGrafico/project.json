@@ -20,6 +20,11 @@
             "glob": "**/*",
             "input": "apps/MF_TrackingGrafico/public",
             "output": "apps/MF_TrackingGrafico/src/assets"
+          },
+          {
+            "glob": "**/*",
+            "input": "shared/src/lib/assets/imagenes",
+            "output": "assets/imagenes"
           }
         ],
         "styles": ["apps/MF_TrackingGrafico/src/styles.css"],
