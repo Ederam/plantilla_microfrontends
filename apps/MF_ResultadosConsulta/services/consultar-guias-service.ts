@@ -13,6 +13,7 @@ export class ConsultarGuiasService {
   private baseUrl = `${environment.baseUrlConsultaGuias}`;
 
   getGuias(idConsulta: string): Observable<ResponseGuias> {
+    console.log(this.baseUrl)
     console.log(idConsulta)
   const url = `${this.baseUrl}/ResultadoConsulta/ConsultarGuias`;
   return this.http.post<ResponseGuias>(url, { idConsulta });

@@ -29,34 +29,33 @@ export class ListaGuiasComponent implements OnInit {
       []
     );
 
-    console.log('Guid desde MF:', guidData);
+    console.log('Guid desde MF:', guidData.GUID);
 
-    const idConsulta = guidData?.idConsulta ?? 'guid-de-prueba'; 
-    console.log(idConsulta);
-    // Simula o llama real según el backend esté vivo o no
-    const response = await this.servicio.getGuias(idConsulta);
-    console.log(response);
-    /*this.guias = response. .guias.map((g: Guia) => ({
-      numero: g.numeroGuia.toString(),
-      estado: g.estadoGuia,
-      estadoClass: this.mapearEstadoAGuardilla(g.estadoGuia),
-      origen: {
-        fecha: this.formatoFecha(g.fechaCreacion),
-        ciudad: g.ciudadOrigen,
-        departamento: this.extraerDepartamento(g.ciudadOrigen),
-        direccion: g.direccionRemitenteEnm,
-        remitente: g.emailRemitenteEnm,
-      },
-      destino: {
-        fecha: this.formatoFecha(g.fechaEstimadaEntrega),
-        ciudad: g.ciudadDestino,
-        departamento: this.extraerDepartamento(g.ciudadDestino),
-        direccion: g.direccionDestinatarioEnm,
-        destinatario: g.emailDestinatarioEnm,
-      },
-    }));*/
+   this.servicio.getGuias(guidData.GUID).subscribe({
+      next: (resp) => {
 
-    this.seleccionada = this.guias[0]?.numero ?? '';
+        console.log(resp)
+        this.guias = resp.resultado.guias.map((g) => ({
+          numero: g.numeroGuia,
+          estado: g.estadoGuia,
+          estadoClass: 'badge-info', // aquí podrías mapear dinámicamente
+          origen: {
+            fecha: g.fechaCreacion,
+            ciudad: g.ciudadOrigen,
+            direccion: g.direccionRemitenteEnm,
+            remitente: g.emailRemitenteEnm,
+          },
+          destino: {
+            fecha: g.fechaEstimadaEntrega,
+            ciudad: g.ciudadDestino,
+            direccion: g.direccionDestinatarioEnm,
+            destinatario: g.emailDestinatarioEnm,
+          }
+        }));
+        this.seleccionada = this.guias[0]?.numero;
+      },
+      error: (err) => console.error('Error cargando guías:', err)
+    });
 
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
       guia: this.seleccionada,
@@ -69,28 +68,5 @@ export class ListaGuiasComponent implements OnInit {
       this.guias.find((g) => g.numero === numero)!,
       ...this.guias.filter((g) => g.numero !== numero),
     ];
-  }
-
-  private formatoFecha(fecha: string): string {
-    const date = new Date(fecha);
-    return date.toLocaleDateString('es-CO');
-  }
-
-  private extraerDepartamento(ciudadCompuesta: string): string {
-    const partes = ciudadCompuesta.split('\\');
-    return partes.length > 1 ? partes[1] : '';
-  }
-
-  private mapearEstadoAGuardilla(estado: string): string {
-    switch (estado.toLowerCase()) {
-      case 'archivada':
-        return 'bg-verde text-white';
-      case '1° intento de entrega':
-      case '2° intento de entrega':
-      case '3° intento de entrega':
-        return 'bg-ambarInicial text-[ambar]';
-      default:
-        return 'bg-azulInicial text-[azulInformativo]';
-    }
   }
 }

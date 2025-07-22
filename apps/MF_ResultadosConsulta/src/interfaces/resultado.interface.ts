@@ -1,6 +1,6 @@
 import { Guia } from "./guia.interface";
 
 export interface Resultado {
-  idConsulta: string;
+  GUID: string;
   guias: Guia[];
 }
