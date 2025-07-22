@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
-
+import { RespuestaDto } from '../modelos/modelosOrquestador';
 
 @Component({
   selector: 'mi-org-principal',
@@ -11,45 +11,63 @@ import { MessageBusService } from '@sigue-tu-envio/event-bus';
   styleUrl: './principal.css',
 })
 export class Principal implements OnInit {
-
-  constructor(private router: Router, private location: Location, private route: ActivatedRoute,private bus: MessageBusService) { }
-  mostrarPanel:boolean = true;
-  esPreenvio:boolean = false;
-  esHistorico:boolean = true;
+  constructor(
+    private router: Router,
+    private location: Location,
+    private route: ActivatedRoute,
+    private bus: MessageBusService
+  ) {}
+  mostrarPanel: boolean = true;
+  MF_Mostrar: string = '';
 
   ngOnInit() {
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
     this.router
       .navigate(
-        [{
-          outlets: {
-            MF_Mapa: ['MF_Mapa'],
-            MF_EvidenciasNovedades:['MF_EvidenciasNovedades'],
-            MF_TrackingGrafico:['MF_TrackingGrafico'],
-            MF_ResultadosConsulta:['MF_ResultadosConsulta'],
-            MF_HistorialDetallado:['MF_HistorialDetallado']
-          }
-        }],
+        [
+          {
+            outlets: {
+              MF_Mapa: ['MF_Mapa'],
+              MF_EvidenciasNovedades: ['MF_EvidenciasNovedades'],
+              MF_TrackingGrafico: ['MF_TrackingGrafico'],
+              MF_ResultadosConsulta: ['MF_ResultadosConsulta'],
+              MF_HistorialDetallado: ['MF_HistorialDetallado'],
+              MF_ValidacionID: ['MF_ValidacionID'],
+            },
+          },
+        ],
         {
           relativeTo: this.route,
-          skipLocationChange: true
+          skipLocationChange: true,
         }
       )
       .then(async () => {
-          await this.location.replaceState(`principal?emp=${guidUrl}`);
+        await this.location.replaceState(`principal?emp=${guidUrl}`);
       });
 
-      this.bus.handle('MF_ResultadoConsulta:ready', async (payload) => {
+    /*Escucha que el componente este activo y le devuelve el GUID*/
+    this.bus.handle('MF_ResultadoConsulta:ready', async (payload) => {
       return {
         GUID: guidUrl,
       };
+    });
 
+    /*Muesta el MF que necesita y ejecuta una acción*/
+    this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
+      console.log("entra");
+      this.MF_Mostrar = (payload as any).config.MF_Mostrar;
+      if ((payload as any)?.config?.accion) {
+        setTimeout(async () => {
+          await this.bus.request<RespuestaDto>(
+            (payload as any).config.accion,
+            { data: (payload as any).data}
+          );
+        }, 0);
+      }
     });
   }
 
-  colapsarPanel(){
+  colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
   }
 }
-
-
