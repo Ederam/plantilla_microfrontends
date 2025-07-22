@@ -14,29 +14,22 @@
   </div>
 
   <!-- Etiquetas debajo -->
-  <div class="flex justify-between items-start text-center text-sm">
+  <div class="flex justify-between items-start text-center text-sm relative">
     <div class="flex-1 px-1 flex flex-col items-center" *ngFor="let etapa of etapas; let i = index">
       <div class="font-semibold text-[15px] leading-[1.2] text-center">{{ etapa.titulo }}</div>
-
 
       <div *ngIf="etapa.fecha" class="text-gray-800 text-[13px] leading-[1.2] text-center">
         <div>{{ etapa.fecha | date:'dd/MM/yyyy' }}</div>
         <div class="mt-[1px]">{{ etapa.fecha | date:'h:mm a' }}</div>
       </div>
       <div *ngIf="!etapa.fecha" class="text-gray-500 text-[13px] italic text-center">Pendiente</div>
+    </div>
 
-      <!-- Si es la primera etapa -->
-      <div *ngIf="i === 0" class="flex flex-col items-center text-center">
-        <a href="#" class="text-indigo-600 hover:text-indigo-800 text-[13px] font-medium underline underline-offset-4">
-          Ver historial
-        </a>
-      </div>
-
-      <!-- Para las demás etapas -->
-      <div *ngIf="i !== 0" class="font-semibold text-[15px] leading-[1.2] text-center">
-        {{ etapa.titulo }}
-      </div>
-
+    <!-- Ver historial debajo de la primera columna -->
+    <div class="absolute left-0 top-full mt-2 w-1/5 pl-1">
+      <a href="#" class="text-indigo-600 hover:text-indigo-800 text-[13px] font-medium no-underline">
+        Ver historial
+      </a>
     </div>
   </div>
 </div>
