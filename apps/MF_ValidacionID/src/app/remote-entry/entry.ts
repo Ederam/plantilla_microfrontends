@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NxWelcome } from './nx-welcome';
+import { ShellComponent} from '../components/shell/shell.component'
 
 @Component({
-  imports: [CommonModule, NxWelcome],
+  imports: [CommonModule,ShellComponent],
   selector: 'app-mf-validacionid-entry',
-  template: `<app-nx-welcome></app-nx-welcome>`,
+  template: `<app-shell></app-shell>`,
 })
 export class RemoteEntry {}

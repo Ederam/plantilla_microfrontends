@@ -9,14 +9,14 @@ import {
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-paso3',
+  selector: 'app-ingreso-otp',
   standalone: true,
   imports: [CommonModule, FormsModule],
-  templateUrl: './paso3.component.html',
-  styleUrl: './paso3.component.scss',
+  templateUrl: './ingresoOtp.component.html',
+  styleUrl: './ingresoOtp.component.scss',
 })
 
-export class Paso3Component implements OnInit{
+export class IngresoOtpComponent implements OnInit{
     @Input() length = 6;
     @Output() otpVerified = new EventEmitter<string>();
     contador = 60;
