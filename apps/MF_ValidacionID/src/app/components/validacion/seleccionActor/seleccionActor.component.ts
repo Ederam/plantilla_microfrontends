@@ -1,18 +1,24 @@
-import { Component, inject } from '@angular/core';
+import { inject, Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ValidacionService } from '../validacion.service';
 
 @Component({
-  selector: 'app-paso1',
-  templateUrl: './paso1.component.html',
-  styleUrl: './paso1.component.scss',
+  selector: 'app-seleccion-actor',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './seleccionActor.component.html',
+  styleUrl: './seleccionActor.component.scss',
 })
-export class Paso1Component {
-  private router = inject(Router);
-  private validacionService = inject(ValidacionService);
+export class SeleccionActorComponent {
+    @Input() pasos!: { numero: number; ruta: string }[];
+    @Input() pasoActual!: number;
+    private router = inject(Router);
+    private validacionService = inject(ValidacionService);
 
-  seleccionar(tipo: 1 | 2) {
-    this.validacionService.setTipo(tipo);
-    this.router.navigate(['/validacion/paso2']);
-  }
+    seleccionar(opcion: number) {
+        this.validacionService.setTipo(opcion);
+        this.router.navigate(['/validacion/seleccionMedio']);
+    }
+
 }

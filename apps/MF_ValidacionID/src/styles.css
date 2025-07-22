@@ -1,3 +1,4 @@
+/* You can add global styles to this file, and also import other style files */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -32,7 +33,7 @@
 
 @font-face {
   font-family: 'PPMori';
-  src: url(/shared/src/lib/assets/Fuentes/Mori/PPMori-SemiBold.otf) format(opentype);
+  src: url('/shared/src/lib/assets/Fuentes/Mori/PPMori-SemiBold.otf') format('opentype');
   font-weight: 600;
   font-style: normal;
   font-display: swap;

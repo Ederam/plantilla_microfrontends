@@ -1,47 +1,61 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { ValidacionService } from '../validacion.service';
+import { ConsultarMediosService } from '../../services/consultar-medios';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
-  standalone: true,
-  selector: 'app-paso2',
-  templateUrl: './paso2.component.html',
-  styleUrl: './paso2.component.scss',
+  selector: 'app-seleccion-medio',
+  templateUrl: './seleccionMedio.component.html',
+  styleUrl: './seleccionMedio.component.scss',
 })
-export class Paso2Component implements OnInit {
+export class SeleccionMedioComponent implements OnInit {
     private router = inject(Router);
     private validacionService = inject(ValidacionService);
+    private http = inject(HttpClient);
+    private consultarMediosService = inject(ConsultarMediosService);
     
     correo: string | undefined;
     celular: string | undefined;
 
 
     ngOnInit() {
-        const tipo = this.validacionService.tipoSeleccionado;
-        if (!tipo) {
-        this.router.navigate(['/validacion/paso1']);
+      const actor = this.validacionService.actorSeleccionado;
+      const numeroGuia = this.validacionService.numeroGuia;
+      const guid = this.validacionService.guid;
+
+      if (!actor || !numeroGuia || !guid) {
+        //Faltan datos básicos
+        this.router.navigate(['/validacion/seleccionActor']);
         return;
-        }
+      }
+      console.log('Guid:',guid);
+      console.log('Número Guia:',numeroGuia);
+      console.log('Actor:',actor);
 
-        // Aquí iría tu llamada real al back
-        // Simulamos respuesta:
-        if (tipo === 1) {
-        this.correo = 'os*****@gmail.com';
-        this.celular = '3********2';
-        } else {
-        this.correo = 'dest*****@gmail.com';
-        this.celular = '3********4';
-        }
 
-        this.validacionService.setDatosContacto({
-        correo: this.correo,
-        celular: this.celular,
-        });
+      this.consultarMediosService.ConsultarMedios(guid, numeroGuia, actor).subscribe({
+        next: (resp: any) => {
+          this.correo = resp.resultado.correoEnmascarado || 'Sin correo';
+          this.celular = resp.resultado.celularEnmascarado || 'Sin celular';
+
+          this.validacionService.setDatosContacto({
+            correo: this.correo,
+            celular: this.celular
+          });
+        },
+        error: (err) => {
+          console.error('Error al consultar datos de contacto', err)
+          this.correo = 'Sin correo';
+          this.celular = 'Sin celular';
+        }
+      });
     }
 
 
   seleccionar(tipo: 1 | 2) {
     this.validacionService.setTipo(tipo);
-    this.router.navigate(['/validacion/paso3']);
+    this.validacionService.setPaso(3);
+    this.router.navigate(['/validacion/ingresoOtp']);
   }
 }
