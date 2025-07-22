@@ -1,6 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./apps/**/*.{html,ts}'],
+  content: [
+    './apps/**/*.{html,ts}',
+    './libs/**/*.{html,ts}',         // <- incluye componentes en librerías compartidas
+    './projects/**/*.{html,ts}',     // <- incluye otros microfrontends si los tienes
+    './src/**/*.{html,ts}',          // <- opción más amplia si tu código está en src/
+  ],
   theme: {
     borderRadius:{
       'md': '0.375rem',
@@ -18,13 +23,10 @@ module.exports = {
         rojoInicial: '#F9EEE',
       },
       fontFamily: {
-        // Fuentes personalizadas
         'pp-mori': ['PPMori'],
         ppMoriSemibold: ['PPMori-Semibold', 'sans-serif'],
         ppMoriRegular: ['PPMori-Regular', 'sans-serif'],
         ppMoriExtralight: ['PPMori-Extralight', 'sans-serif'],
-
-        // Fuentes de uso general
         title: ['Titulos', 'sans-serif'],
         regular: ['Regular', 'sans-serif'],
         body: ['Roboto', 'sans-serif'],
@@ -34,19 +36,7 @@ module.exports = {
         mapaResponsive: 'url(/assets/imagenes/mapaResponsive.svg)',
         chatbot:'url(/assets/imagenes/chatbot.svg)',
         carrito: 'url(/assets/imagenes/Carrito.svg)',
-        chevronLeft:'url(/assets/imagenes/chevron-left.svg)',
-        chevronRight:'url(/assets/imagenes/chevron-right.svg)',
-        ubicacionCaja:'url(/assets/imagenes/ubicacionCaja.svg)',
-        circuloInformativo:'url(/assets/imagenes/circulo-informativo.svg)'
-      },
-      fontFamily: {
-        title: ['Titulos', 'sans-serif'],
-        regular: ['Regular', 'sans-serif'],
-        body: ['Roboto', 'sans-serif'],        
-      },
-      fontFamily: {
-        ppMoriSemibold: ['PPMori-Semibold','sans-serif']
-      },
+      },            
     },
   },
   plugins: [require('daisyui')],
