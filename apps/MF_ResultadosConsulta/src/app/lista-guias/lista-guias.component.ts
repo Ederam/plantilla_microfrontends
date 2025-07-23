@@ -1,13 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { GuiaCardComponent } from '../guia-card/guia-card.component';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { GuiaCardComponent } from '../guia-card/guia-card.component';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
 import { ConsultarGuiasService } from '../../../services/consultar-guias-service';
-import { ResponseGuias } from '../../interfaces/response-guias.interface';
-import { Guia } from '../../interfaces/guia.interface';
 import { Resultado } from '../../interfaces/resultado.interface';
-import { inject } from '@angular/core';
+import { Guia } from '../../interfaces/guia.interface';
+
 @Component({
   selector: 'app-lista-guias',
   standalone: true,
@@ -15,7 +14,6 @@ import { inject } from '@angular/core';
   templateUrl: './lista-guias.component.html',
   styleUrls: ['./lista-guias.component.scss'],
 })
-
 export class ListaGuiasComponent implements OnInit {
   guias: any[] = [];
   seleccionada = '';
@@ -31,30 +29,33 @@ export class ListaGuiasComponent implements OnInit {
 
     console.log('Guid desde MF:', guidData.GUID);
 
-   this.servicio.getGuias(guidData.GUID).subscribe({
+    this.servicio.getGuias(guidData.GUID).subscribe({
       next: (resp) => {
+        console.log(resp);
 
-        console.log(resp)
         this.guias = resp.resultado.guias.map((g) => ({
-          numero: g.numeroGuia,
+          numero: g.numeroGuia.toString(),
           estado: g.estadoGuia,
-          estadoClass: 'badge-info', // aquí podrías mapear dinámicamente
+          estadoClass: this.mapearEstadoAGuardilla(g.estadoGuia),
           origen: {
-            fecha: g.fechaCreacion,
+            fecha: this.formatoFecha(g.fechaCreacion),
             ciudad: g.ciudadOrigen,
+            departamento: this.extraerDepartamento(g.ciudadOrigen),
             direccion: g.direccionRemitenteEnm,
             remitente: g.emailRemitenteEnm,
           },
           destino: {
-            fecha: g.fechaEstimadaEntrega,
+            fecha: this.formatoFecha(g.fechaEstimadaEntrega),
             ciudad: g.ciudadDestino,
+            departamento: this.extraerDepartamento(g.ciudadDestino),
             direccion: g.direccionDestinatarioEnm,
             destinatario: g.emailDestinatarioEnm,
-          }
+          },
         }));
-        this.seleccionada = this.guias[0]?.numero;
+
+        this.seleccionada = this.guias[0]?.numero ?? '';
       },
-      error: (err) => console.error('Error cargando guías:', err)
+      error: (err) => console.error('Error cargando guías:', err),
     });
 
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
@@ -69,4 +70,50 @@ export class ListaGuiasComponent implements OnInit {
       ...this.guias.filter((g) => g.numero !== numero),
     ];
   }
+
+  formatoFecha(fecha: string): string {
+    if (!fecha) return '';
+    const date = new Date(fecha);
+    return date.toLocaleDateString('es-CO', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
+  }
+
+  extraerDepartamento(ciudad: string): string {
+    if (!ciudad) return '';
+    const partes = ciudad.split('\\');
+    return partes.length >= 2 ? partes[1] : '';
+  }
+
+  mapearEstadoAGuardilla(estado: string): string {
+  switch (estado.toLowerCase()) {
+    case 'recibimos tu envío':
+      return 'bg-azulInicial text-azulInformativo';
+    case '1º intento de entrega':
+      return 'bg-ambarInicial text-ambar';
+    case '2º intento de entrega':
+      return 'bg-ambarInicial text-ambar';
+    case '3º intento de entrega':
+      return 'bg-ambarInicial text-ambar';
+    case 'devuelto a remitente':
+      return 'bg-rojoInicial text-rojo';
+    case 'reparto':
+      return 'bg-azulInicial text-azulInformativo';
+    case 'archivada':
+      return 'bg-azulInicial text-azulInformativo';
+    case 'viajando':
+      return 'bg-azulInicial text-azulInformativo';
+    case 'bodega de destino':
+      return 'bg-azulInicial text-azulInformativo';
+    case 'entregado':
+      return 'bg-verdeInicial text-verde';
+    case 'entrega fallida':
+      return 'bg-rojoInicial text-rojo';
+    default:
+      return 'bg-gray-200 text-gray-700';
+  }
+}
+
 }
