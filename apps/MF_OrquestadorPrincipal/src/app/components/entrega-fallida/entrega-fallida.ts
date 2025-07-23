@@ -9,6 +9,6 @@ import { CommonModule } from '@angular/common';
   styleUrl: './entrega-fallida.css',
 })
 export class EntregaFallida {
-  @Input() guia = '';
-  @Input() fechaIntento = '';
+  @Input() guia = 'guia de prueba';
+  @Input() fechaIntento = ' fecha de prueba';
 }
