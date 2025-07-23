@@ -19,8 +19,8 @@ export class Principal implements OnInit {
     private bus: MessageBusService
   ) {}
   mostrarPanel: boolean = true;
-  esContenedorGuias: boolean = false;
-  esModificarEnvio: boolean = true;
+  esContenedorGuias:boolean = false;
+  esModificarEnvio:boolean = false;
   MF_Mostrar: string = '';
   selectedTab = 'guia';
   estadoActual = '';
@@ -74,6 +74,7 @@ export class Principal implements OnInit {
       console.log('🚀 Payload recibido:', payload); // 👈 Este log es clave
       //uso de entrega de fallida
       console.log('🔁 Redirigiendo a Entrega Fallida');
+      /*
       const estado = (payload as any)?.data?.estado;
       //this.estadoActual = (payload as any)?.data?.estado;
       console.log('Estado actual:', this.estadoActual);
@@ -82,6 +83,7 @@ export class Principal implements OnInit {
         await this.router.navigate(['/entrega-fallida']);
         return;
       }
+      */
 
       this.MF_Mostrar = (payload as any).accion.split(':')[0];
       setTimeout(async () => {
@@ -89,7 +91,10 @@ export class Principal implements OnInit {
           data: (payload as any).data,
         });
       }, 0);
+      this.esContenedorGuias = !this.MF_Mostrar;
+      this.esModificarEnvio = !this.MF_Mostrar;
     });
+    
   }
 
   colapsarPanel() {

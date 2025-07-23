@@ -1,29 +1,37 @@
-<!-- Subtítulo -->
-<div class="absolute w-[331px] h-[24px] left-[297px] top-[205px] font-ppmori text-[16px] font-normal text-[#575757] leading-[24px]">¿A dónde enviamos el código de seguridad?</div>
+<div class="absolute h-[5%] left-[32%] top-[45%] font-ppmori text-[16px] font-normal text-[#575757] mb-4">
+    ¿A dónde enviamos el código de seguridad?
+</div>
 
 <!-- Botones -->
-<div class="flex gap-4">
+<div class="absolute flex gap-28 left-[23%] top-[62%]">
     <button 
         (click)="seleccionar(1)" 
         class="
-            absolute inline-flex items-center justify-center
+            inline-flex items-center justify-center
             px-[20px] py-2
-            w-[189px]
-            h-[40px]
-            left-[221px]
-            top-[297px]
+            w-[189px] h-[40px]
             border border-[#212529]
             rounded-[8px]
-            text-[#212529]
             font-ppmori font-semibold text-[16px]
+            text-[#212529]
             bg-[#FEFEFE]
             "
     >
         {{correo}}
     </button>
     <button
-        (click)="seleccionar(1)" 
-        class="absolute font-ppmori px-[20px] border border-[#212529] w-[189px] h-[40px] left-[513px] top-[297px] rounded-[8px] text-[#212529] bg-[#FEFEFE] text-[16px] font-semibold leading-[17px]"
+        (click)="seleccionar(2)" 
+        class="
+            inline-flex items-center justify-center
+            px-[20px] py-2
+            w-[189px] h-[40px]
+            border border-[#212529]
+            rounded-[8px]
+            text-[#212529]
+            font-ppmori font-semibold text-[16px]
+            bg-[#FEFEFE]
+            text-center
+        "
     >
         {{celular}}
     </button>
