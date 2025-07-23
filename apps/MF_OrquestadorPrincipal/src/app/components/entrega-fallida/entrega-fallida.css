@@ -1,21 +1,58 @@
 .entrega-fallida-container {
-  padding: 24px;
-  background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  font-family: 'Arial', sans-serif;
+  max-width: 1344px;
+  margin: 64px auto 0 auto; /* espacio amplio respecto al timeline */
+  padding: 20px 37px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Inter', sans-serif;
+  color: #111827;
 }
 
 .detalle-intento {
   display: flex;
   flex-direction: row;
-  gap: 32px;
-  margin-top: 16px;
+  gap: 48px;
+  margin-top: 24px;
   align-items: flex-start;
 }
 
 .info {
   flex: 1;
+  font-size: 14px;
+}
+
+.info h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.destino {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fallido {
+  color: #f57c00;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.motivo {
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 520px;
+}
+
+.hora-fecha {
+  display: flex;
+  gap: 40px;
+  font-size: 14px;
+  color: #444;
 }
 
 .foto {
@@ -24,29 +61,18 @@
 }
 
 .foto img {
-  width: 250px;
+  width: 280px;
+  height: auto;
   border-radius: 8px;
-  margin-bottom: 8px;
+  object-fit: cover;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
 }
 
 .foto-label {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 13px;
   color: #666;
-}
-
-.fallido {
-  color: #f57c00;
-  font-weight: bold;
-  margin-left: 8px;
-}
-
-.hora-fecha {
-  margin-top: 12px;
-  display: flex;
-  gap: 24px;
-  font-size: 14px;
-  color: #444;
+  margin-top: 8px;
 }
