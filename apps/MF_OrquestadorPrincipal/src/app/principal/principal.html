@@ -51,12 +51,10 @@
       </div>
 
       <!-- Mostrar Entrega Fallida solo si aplica -->
-      <mi-org-entrega-fallida *ngIf="estadoActual === 'Entrega-Fallida'" [guia]="guia" [fechaIntento]="fechaIntento">
-      </mi-org-entrega-fallida>
-
-      <!-- Mostrar tracking normal si NO es entrega fallida -->
-      <!-- <router-outlet *ngIf="estadoActual !== 'Entrega-Fallida'" name="MF_TrackingGrafico">
-      </router-outlet> -->
+      <div class="overlay-panel">
+        <mi-org-entrega-fallida *ngIf="estadoActual === 'Entrega-Fallida'" [guia]="guia" [fechaIntento]="fechaIntento">
+        </mi-org-entrega-fallida>
+      </div>
 
       <!--@if(esPreenvio){
       <div class="bg-white text-center text-sm rounded-xl shadow px-[2.5vw] py-[2.22vh] mt-[0.64vh]">

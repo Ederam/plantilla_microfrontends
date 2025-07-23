@@ -1,0 +1,34 @@
+.entrega-fallida-container {
+  background-color: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  margin: auto;
+  z-index: 999;
+  position: relative;
+}
+
+h2 {
+  color: #d9534f;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.foto-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.foto-container img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.hora-fecha {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #555;
+}

@@ -1,12 +1,15 @@
-<!-- <div class="p-4 text-red-600 text-xl font-bold">
-  📦 Esta es la vista de Entrega Fallida
-</div> -->
+<div class="entrega-fallida-container">
+  <h2>1º intento de entrega fallido</h2>
 
-<div class="p-4 border rounded-lg shadow bg-red-50">
-  <h2 class="text-lg font-bold text-red-700 mb-2">Entrega fallida</h2>
   <p><strong>Guía:</strong> {{ guia }}</p>
-  <p><strong>Fecha del primer intento:</strong> {{ fechaIntento || 'No disponible' }}</p>
-  <p class="mt-2 text-sm text-gray-700">
-    Por favor revisa la dirección y comunícate con el centro de envíos si necesitas reprogramar la entrega.
-  </p>
+  <p><strong>Fecha de intento:</strong> {{ fechaIntento }}</p>
+  <p><strong>Motivo:</strong> {{ motivo }}</p>
+
+  <div class="foto-container">
+    <img [src]="evidenciaUrl" alt="Foto del intento de entrega" />
+    <div class="hora-fecha">
+      <p><strong>Hora:</strong> {{ hora }}</p>
+      <p><strong>Fecha:</strong> {{ fecha }}</p>
+    </div>
+  </div>
 </div>
