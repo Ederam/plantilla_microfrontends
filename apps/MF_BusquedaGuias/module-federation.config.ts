@@ -4,7 +4,7 @@ const config: ModuleFederationConfig = {
   name: 'MF_BusquedaGuias',
   exposes: {
     './Routes': 'apps/MF_BusquedaGuias/src/app/remote-entry/entry.routes.ts',
-   './BarraBusqueda': 'apps/MF_BusquedaGuias/src/app/components/BarraDeBusqueda/BarraBusqueda.ts', // nuevo
+   './BarraBusqueda': 'apps/MF_BusquedaGuias/src/app/components/BarraDeBusqueda/BarraBusqueda.routes.ts', // nuevo
 
   },
 };
