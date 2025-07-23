@@ -122,5 +122,10 @@ export const appRoutes: Route[] = [
           import('MF_ResultadosConsulta/Routes').then((m) => m!.remoteRoutes),
       }
     ]
-  }
+  },
+  // {
+  //   path: 'entrega-fallida',
+  //   loadComponent: () =>
+  //     import('./components/entrega-fallida/entrega-fallida').then((m) => m.EntregaFallida),
+  // }
 ];
