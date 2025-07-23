@@ -24,12 +24,18 @@ export class Principal implements OnInit {
   MF_Mostrar: string = '';
   selectedTab = 'guia';
   estadoActual = '';
+  guia = '';
+  fechaIntento = '';
 
 
   ngOnInit() {
     //para validar el caso de entraga fallida
     console.log('🔁 OnInit del princiapl');
-    this.estadoActual = 'Entrega-Fallida';
+    //this.estadoActual = 'Entrega-Fallida';
+    this.estadoActual = 'Entrega-Fallida'; // cámbialo a probar otros estados
+    //this.estadoActual = 'Envio-Exitoso'; // para ver el tracking
+    this.guia = 'ABC123456789';
+    this.fechaIntento = '2025-07-20 09:35 a.m.';
     
 
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
