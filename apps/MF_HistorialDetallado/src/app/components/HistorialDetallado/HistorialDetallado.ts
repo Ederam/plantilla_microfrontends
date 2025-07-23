@@ -12,9 +12,8 @@ import { MessageBusService } from '@sigue-tu-envio/event-bus';
 export class HistorialDetallado {
   constructor(private bus: MessageBusService) {}
   ngOnInit(): void {
-    
     this.bus.handle('MF_HistorialDetallado:BuscarHistorial', async (payload) => {
-      console.log("payload: ", payload);
+      console.log("payload buscar historial: ", payload);
     });
 
   }

@@ -57,19 +57,15 @@ export class Principal implements OnInit {
 
     /*Muesta el MF que necesita y ejecuta una acción*/
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
-      this.MF_Mostrar = (payload as any).config.MF_Mostrar;
-      if ((payload as any)?.config?.accion) {
-        setTimeout(async () => {
-          await this.bus.request<RespuestaDto>(
-            (payload as any).config.accion,
-            { data: (payload as any).data}
-          );
-        }, 0);
-      }
-      this.esContenedorGuias = !this.MF_Mostrar;
-      this.esModificarEnvio = !this.MF_Mostrar;
-    }    
-  );
+      
+      this.MF_Mostrar = (payload as any).accion.split(':')[0];
+      setTimeout(async () => {
+        await this.bus.request<RespuestaDto>(
+          (payload as any).accion,
+          { data: (payload as any).data}
+        );
+      }, 0);
+    });
   }
 
   colapsarPanel() {
