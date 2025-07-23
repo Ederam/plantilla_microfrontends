@@ -1,15 +1,33 @@
 <div class="entrega-fallida-container">
-  <h2>1º intento de entrega fallido</h2>
+  <div class="timeline">
+    <!-- Aquí va tu componente de tracking, si aplica -->
+    <ng-content select="[timeline]"></ng-content>
+  </div>
 
-  <p><strong>Guía:</strong> {{ guia }}</p>
-  <p><strong>Fecha de intento:</strong> {{ fechaIntento }}</p>
-  <p><strong>Motivo:</strong> {{ motivo }}</p>
+  <div class="detalle-intento">
+    <div class="info">
+      <h3>Detalles del intento</h3>
+      <div class="destino">
+        <span><strong>Destino:</strong> Medellín, Antioquia</span>
+        <span class="fallido">1° intento de entrega fallido</span>
+      </div>
 
-  <div class="foto-container">
-    <img [src]="evidenciaUrl" alt="Foto del intento de entrega" />
-    <div class="hora-fecha">
-      <p><strong>Hora:</strong> {{ hora }}</p>
-      <p><strong>Fecha:</strong> {{ fecha }}</p>
+      <div class="motivo">
+        <strong>Motivo:</strong> Intentamos entregar pero en esa dirección no conocen al destinatario.
+      </div>
+
+      <div class="hora-fecha">
+        <div><strong>Hora:</strong> {{ hora }}</div>
+        <div><strong>Fecha:</strong> {{ fecha }}</div>
+      </div>
+    </div>
+
+    <div class="foto">
+      <img [src]="evidenciaUrl" alt="Foto del intento de entrega" />
+      <div class="foto-label">
+        <span class="icon">📷</span>
+        <span>Foto: Sitio de entrega</span>
+      </div>
     </div>
   </div>
 </div>

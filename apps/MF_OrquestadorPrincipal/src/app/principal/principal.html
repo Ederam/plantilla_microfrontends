@@ -51,10 +51,14 @@
       </div>
 
       <!-- Mostrar Entrega Fallida solo si aplica -->
-      <div class="overlay-panel">
+      <!-- <div class="overlay-panel">
         <mi-org-entrega-fallida *ngIf="estadoActual === 'Entrega-Fallida'" [guia]="guia" [fechaIntento]="fechaIntento">
         </mi-org-entrega-fallida>
-      </div>
+      </div> -->
+      <ng-container *ngIf="estadoActual === 'Entrega-Fallida'">
+        <mi-org-entrega-fallida [guia]="guia" [fechaIntento]="fechaIntento">
+        </mi-org-entrega-fallida>
+      </ng-container>
 
       <!--@if(esPreenvio){
       <div class="bg-white text-center text-sm rounded-xl shadow px-[2.5vw] py-[2.22vh] mt-[0.64vh]">
@@ -68,9 +72,9 @@
       </div>
       }-->
       @if(esContenedorGuias){
-        <div class="bg-white w-[48.3vw] h-[68.8vh] overflow-y-auto mt-[1.48vh] text-center"> 
-          <router-outlet name="MF_ValidacionID"></router-outlet>
-        </div>
+      <div class="bg-white w-[48.3vw] h-[68.8vh] overflow-y-auto mt-[1.48vh] text-center">
+        <router-outlet name="MF_ValidacionID"></router-outlet>
+      </div>
       }
 
       @if(esModificarEnvio){
