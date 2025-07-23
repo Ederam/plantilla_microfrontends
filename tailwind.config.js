@@ -32,11 +32,15 @@ module.exports = {
         regular: ['Regular', 'sans-serif'],
         body: ['Roboto', 'sans-serif'],
       },
+      borderWidth: {
+        3: '3px',
+      },
       backgroundImage: {
         mapa: 'url(/assets/imagenes/mapaInicial.svg)',
         mapaResponsive: 'url(/assets/imagenes/mapaResponsive.svg)',
         chatbot:'url(/assets/imagenes/chatbot.svg)',
         carrito: 'url(/assets/imagenes/Carrito.svg)',
+        cerrar: 'url(/close.svg)',
       },            
     },
   },
