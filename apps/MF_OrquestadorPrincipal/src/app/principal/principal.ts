@@ -20,6 +20,7 @@ export class Principal implements OnInit {
   mostrarPanel: boolean = true;
   esContenedorGuias:boolean = false;
   esModificarEnvio:boolean = false;
+  esOtp = false;
   MF_Mostrar: string = '';
   selectedTab = 'guia';
 
@@ -63,6 +64,8 @@ export class Principal implements OnInit {
           data: (payload as any).data,
         });
       }, 0);
+      console.log(this.MF_Mostrar);
+      
       this.esContenedorGuias = !this.MF_Mostrar;
       this.esModificarEnvio = !this.MF_Mostrar;
     });
@@ -72,4 +75,10 @@ export class Principal implements OnInit {
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
   }
+
+  mfeSizeMap:Record<string,{width:string, height:string}>={
+    'MF_EvidenciasNovedades': {width:'w-[48.3vw]',height:'h-[68.8vh]'},
+    'MF_GestionCambios':{width:'w-[48.3vw]',height:'h-[47.4vh]'}
+  }
+
 }

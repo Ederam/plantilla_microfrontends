@@ -1,39 +1,42 @@
-<div class="flex flex-col items-center justify-center relative w-full h-full">
-    <!-- Subtítulo -->
-    <p class="mb-6 text-[16px] leading-[24px] font-ppmori text-[#575757] text-center">Ingresa el código de seguridad que te enviamos</p>
+<!-- Subtítulo -->
+<p class="absolute w-[9%] h-[5%] left-[45%] top-[45%] font-ppmori text-[16px] leading-[24px] font-ppmori text-[#575757] text-center">
+  Ingresa el código de seguridad que te enviamos
+</p>
 
-    <!-- Casillas -->
-    <div class="flex justify-between gap-2">
-        @for (digito of digitos; track $index) {
-        <input
-            type="text"
-            maxlength="1"
-            class="w-[67px] h-[69px] border rounded-[10px] text-[60px] text-center leading-[69px] py-[15px] text-[#2569B3] font-ppmori transition-colors duration-200"
-            [class.border-[#2569B3]]="codigoCompleto"
-            [class.border-[#929292]]="!codigoCompleto"
-            [(ngModel)]="digitos[$index]"
-            (keydown)="onKeyDown($event, $index)"
-        />
-        }
-    </div>
-    
-    <!-- Contador -->
-    <div class="mt-6 text-center">
-        <p *ngIf="!mostrarReenviar" class="text-[14px] font-ppmori text-[#B37700]">
-            Podrás pedir un nuevo código en
-            <span class="font-semibold">{{ contador }} segundos</span>
-        </p>
+<!-- Casillas -->
+<div class="flex justify-between gap-2">
+  @for (digito of digitos; track $index) {
+  <input
+    type="text"
+    maxlength="1"
+    class="w-[5.27vw] h-[10.8vh] border rounded-[10px] text-[clamp(20px,5vw,60px)] text-center leading-normal py-[1.48vh] text-[#2569B3] font-ppmori transition-colors duration-200"
+    [class.border-[#2569B3]]="codigoCompleto"
+    [class.border-[#929292]]="!codigoCompleto"
+    [(ngModel)]="digitos[$index]"
+    (keydown)="onKeyDown($event, $index)"
+  />
+  }
+</div>
 
-        <div *ngIf="mostrarReenviar">
-            <p class="text-[14px] text-black mb-2">
-                ¿No has recibido tu código de verificación?
-            </p>
-            <button 
-                (click)="reenviarCodigo()"
-                class="text-[14px] font-semibold text-[#2569B3] font-ppmori"
-            >
-                Reenviar
-            </button>
-        </div>
-    </div>
+<!-- Contador -->
+<div class="text-center">
+  <p
+    *ngIf="!mostrarReenviar"
+    class="text-[clamp(10px,0.8vw,14px)] font-ppmori text-[#B37700]"
+  >
+    Podrás pedir un nuevo código en
+    <span class="font-semibold">{{ contador }} segundos</span>
+  </p>
+
+  <div *ngIf="mostrarReenviar">
+    <p class="text-[clamp(10px,0.8vw,14px)] text-black">
+      ¿No has recibido tu código de verificación?
+    </p>
+    <button
+      (click)="reenviarCodigo()"
+      class="text-[clamp(10px,0.8vw,14px)] font-semibold text-[#2569B3] font-ppmori"
+    >
+      Reenviar
+    </button>
+  </div>
 </div>
