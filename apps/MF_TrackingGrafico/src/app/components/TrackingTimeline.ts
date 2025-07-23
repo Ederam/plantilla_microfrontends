@@ -43,9 +43,19 @@ export class TrackingTimeline implements OnInit {
         const resultado: TrackingResultado = response.resultado;
         const estado = resultado.estado as EstadoTracking;
 
+        // ajuste de data para probar caso de entrega fallida
+        resultado.viajando = '';
+        resultado.bodegaDestino = '';
+        resultado.primerIntento = '';
+        console.log('Estado del tracking:', estado, 'Resultado:', resultado);
+        
+
         this.etapas = this.etapasService.construirEtapas(estado, resultado);
         this.ultimaEtapaConFechaIndex =
           this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+          console.log('Etapas generadas:', this.etapas);
+          console.log('Última etapa con fecha:', this.ultimaEtapaConFechaIndex);
+
       },
       error: (err) => console.error('Error HTTP:', err),
     });
