@@ -1,28 +1,74 @@
-<div class="carousel w-full">
-  <div id="item1" class="carousel-item w-full">
-    <img
-      src="https://img.daisyui.com/images/stock/photo-1625726411847-8cbb60cc71e6.webp"
-      class="w-full" />
+<div class="relative w-full h-full overflow-hidden bg-white rounded-2xl flex flex-col items-center justify-between py-2">
+  <!-- Slides -->
+  <div
+    class="flex w-full flex-grow transition-transform duration-500"
+    [style.transform]="'translateX(-' + current * 100 + '%)'"
+  >
+    <div *ngFor="let slide of slides"
+      class="min-w-full flex flex-col items-center justify-center px-3 text-center space-y-1">
+      <h2 class="text-sm PP-Mori text-black leading-tight">
+        {{ slide.title }}
+      </h2>
+      <p class="text-xs text-gray-700 Semibold leading-snug break-words">
+        {{ slide.content }}
+      </p>
+    </div>
   </div>
-  <div id="item2" class="carousel-item w-full">
-    <img
-      src="https://img.daisyui.com/images/stock/photo-1609621838510-5ad474b7d25d.webp"
-      class="w-full" />
+
+  <!-- Indicadores -->
+  <div class="flex gap-2 mt-2">
+    <div
+      *ngFor="let slide of slides; let i = index"
+      class="w-2.5 h-2.5 rounded-full transition-colors duration-300"
+      [ngClass]="current === i ? 'bg-gray-900' : 'bg-gray-300'"
+    ></div>
   </div>
-  <div id="item3" class="carousel-item w-full">
-    <img
-      src="https://img.daisyui.com/images/stock/photo-1414694762283-acccc27bca85.webp"
-      class="w-full" />
-  </div>
-  <div id="item4" class="carousel-item w-full">
-    <img
-      src="https://img.daisyui.com/images/stock/photo-1665553365602-b2fb8e5d1707.webp"
-      class="w-full" />
-  </div>
+
+  <!-- Enlace "Hacer cambios" -->
+  <a *ngIf="slides[current]?.linkText" href="#"
+    class="text-xs text-blue-600 font-semibold hover:underline mt-2">
+    {{ slides[current]?.linkText }}
+  </a>
 </div>
-<div class="flex w-full justify-center gap-2 py-2">
-  <a href="#item1" class="btn btn-xs">1</a>
-  <a href="#item2" class="btn btn-xs">2</a>
-  <a href="#item3" class="btn btn-xs">3</a>
-  <a href="#item4" class="btn btn-xs">4</a>
+
+
+<!-- <div class="flex items-start justify-center w-full gap-4 count-down-main">
+<div class="timer w-16">
+<div>
+<h3
+  class="countdown-element days font-manrope font-semibold text-2xl text-indigo-600 text-center"
+  >
+</h3>
 </div>
+<p class="text-sm font-normal text-gray-900 mt-1 text-center w-full">{{days}}</p>
+</div>
+<h3 class="font-manrope font-semibold text-2xl text-gray-900">:</h3>
+<div class="timer w-16">
+<div>
+<h3
+  class="countdown-element hours font-manrope font-semibold text-2xl text-indigo-600 text-center">
+</h3>
+</div>
+<p class="text-sm font-normal text-gray-900 mt-1 text-center w-full">{{hours}}</p>
+</div>
+<h3 class="font-manrope font-semibold text-2xl text-gray-900">:</h3>
+<div class="timer w-16">
+<div>
+<h3
+  class="countdown-element minutes font-manrope font-semibold text-2xl text-indigo-600 text-center"
+  >
+</h3>
+</div>
+<p class="text-sm font-normal text-gray-900 mt-1 text-center w-full">{{minutes}}</p>
+</div>
+<h3 class="font-manrope font-semibold text-2xl text-gray-900">:</h3>
+<div class="timer w-16">
+<div>
+<h3
+  class="countdown-element seconds font-manrope font-semibold text-2xl text-indigo-600 text-center"
+  >
+</h3>
+</div>
+<p class="text-sm font-normal text-gray-900 mt-1 text-center w-full">{{seconds}}</p>
+</div>
+</div> -->
