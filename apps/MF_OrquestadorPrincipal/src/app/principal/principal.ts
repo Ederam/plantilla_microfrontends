@@ -21,6 +21,7 @@ export class Principal implements OnInit {
   esContenedorGuias:boolean = false;
   esModificarEnvio:boolean = true;
   MF_Mostrar: string = '';
+  selectedTab = 'guia';
 
   ngOnInit() {
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
