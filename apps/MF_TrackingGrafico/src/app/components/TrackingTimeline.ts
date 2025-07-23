@@ -21,14 +21,14 @@ export class TrackingTimeline implements OnInit {
 
   private trackingService = inject(TrackingService);
   private etapasService = inject(TrackingEtapasService);
-  private guiaRecibida = "1001";
+  private guiaRecibida = '1001';
 
   private bus = inject(MessageBusService);
 
   ngOnInit(): void {
-     /*Obtiene la gua que viene del tracking */
-      this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
-      this.guiaRecibida =  (payload as any).guia;      
+    /*Obtiene la gua que viene del tracking */
+    this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
+      this.guiaRecibida = (payload as any).guia;
     });
 
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
@@ -43,25 +43,34 @@ export class TrackingTimeline implements OnInit {
         const resultado: TrackingResultado = response.resultado;
         const estado = resultado.estado as EstadoTracking;
 
+        // ajuste de data para probar caso de entrega fallida
+        resultado.viajando = '';
+        resultado.bodegaDestino = '';
+        resultado.primerIntento = '';
+        console.log('Estado del tracking:', estado, 'Resultado:', resultado);
+        
+
         this.etapas = this.etapasService.construirEtapas(estado, resultado);
         this.ultimaEtapaConFechaIndex =
           this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+          console.log('Etapas generadas:', this.etapas);
+          console.log('Última etapa con fecha:', this.ultimaEtapaConFechaIndex);
+
       },
       error: (err) => console.error('Error HTTP:', err),
     });
   }
+  ngOnDestroy() {
+    alert('Destruyendo componente TrackingTimeline');
+  }
   async verHistorial(): Promise<void> {
-    const confi: { MF_Mostrar: string, accion: string } = {
-        MF_Mostrar: "MF_HistorialDetallado",
-        accion: "MF_HistorialDetallado:BuscarHistorial"
-      };
+    const objEnviar: { guia: string } = {
+      guia: this.guiaRecibida,
+    };
 
-      const objEnviar: { guia: string } = {
-        guia: this.guiaRecibida,
-      };
-
-      await this.bus.request<RespuestaDto>(
+    await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
-      { config: confi, data: objEnviar });
+      { accion: 'MF_HistorialDetallado:BuscarHistorial', data: objEnviar }
+    );
   }
 }
