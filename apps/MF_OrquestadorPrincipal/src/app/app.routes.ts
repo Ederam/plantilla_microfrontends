@@ -1,36 +1,42 @@
 import { App } from './app';
 import { Route } from '@angular/router';
+import { loadRemote } from '@module-federation/enhanced/runtime';
 
 export const appRoutes: Route[] = [
   {
     path: '',
-    loadComponent: () => import('./busquedaGuias/busquedaGuias').then(m => m!.BusquedaGuias),
+    loadComponent: () =>
+      import('./busquedaGuias/busquedaGuias').then((m) => m!.BusquedaGuias),
     children: [
       {
         path: 'MF_BusquedaGuias',
         outlet: 'MF_BusquedaGuias',
         loadChildren: () =>
           import('MF_BusquedaGuias/Routes').then((m) => m!.remoteRoutes),
-      }
-    ]
+      },
+    ],
   },
 
   {
-  path: 'buscar-guias',
-  outlet: 'MF_BusquedaGuias',
-  loadComponent: () =>
-    import('apps/MF_BusquedaGuias/src/app/components/BarraDeBusqueda/BarraBusqueda').then((m) => m.BarraBusquedaComponent)
-},
-  {
     path: 'principal',
     loadComponent: () =>
-      import('./principal/principal').then(m => m.Principal),
+      import('./principal/principal').then((m) => m.Principal),
     children: [
       {
         path: 'MF_Mapa',
         outlet: 'MF_Mapa',
-        loadChildren: () => import('MF_Mapa/Routes').then((m) => m!.remoteRoutes),
+        loadChildren: () =>
+          import('MF_Mapa/Routes').then((m) => m!.remoteRoutes),
       },
+      /*{
+        path: 'MF_BusquedaGuias',
+        outlet: 'MF_BusquedaGuias',
+        loadChildren: () =>
+          loadRemote({
+            remoteName: 'MF_BusquedaGuias',
+            exposedModule: './BarraBusqueda',
+          }).then((m) => m.remoteRoutes),
+      },*/
       {
         path: 'MF_EvidenciasNovedades',
         outlet: 'MF_EvidenciasNovedades',
@@ -67,6 +73,6 @@ export const appRoutes: Route[] = [
         loadChildren: () =>
           import('MF_ResultadosConsulta/Routes').then((m) => m!.remoteRoutes),
       },
-    ]
-  }
+    ],
+  },
 ];

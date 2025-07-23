@@ -18,6 +18,8 @@ export class Principal implements OnInit {
     private bus: MessageBusService
   ) {}
   mostrarPanel: boolean = true;
+  esContenedorGuias:boolean = false;
+  esModificarEnvio:boolean = true;
   MF_Mostrar: string = '';
 
   ngOnInit() {
@@ -63,7 +65,10 @@ export class Principal implements OnInit {
           );
         }, 0);
       }
-    });
+      this.esContenedorGuias = !this.MF_Mostrar;
+      this.esModificarEnvio = !this.MF_Mostrar;
+    }    
+  );
   }
 
   colapsarPanel() {
