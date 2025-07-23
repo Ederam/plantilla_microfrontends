@@ -65,7 +65,10 @@ export class Principal implements OnInit {
           { data: (payload as any).data}
         );
       }, 0);
+      this.esContenedorGuias = !this.MF_Mostrar;
+      this.esModificarEnvio = !this.MF_Mostrar;
     });
+    
   }
 
   colapsarPanel() {

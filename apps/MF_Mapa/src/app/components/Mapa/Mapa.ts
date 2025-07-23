@@ -2,6 +2,7 @@
 
 import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 import { Loader } from '@googlemaps/js-api-loader';
+import { environment } from 'apps/MF_Mapa/src/enviroments/environment.development';
 
 @Component({
   selector: 'app-mapa',
@@ -13,7 +14,7 @@ export class Mapa implements AfterViewInit {
 
   ngAfterViewInit(): void {
     const loader = new Loader({
-      apiKey: 'AIzaSyAELiYV9rUFxN14LtRQ8RieBEfEu7-eN9k',
+      apiKey: environment.ApiKeyGoogle,
       version: 'weekly',
       libraries: ['places'],
     });
