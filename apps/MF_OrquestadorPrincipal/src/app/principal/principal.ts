@@ -17,9 +17,9 @@ export class Principal implements OnInit {
     private route: ActivatedRoute,
     private bus: MessageBusService
   ) {}
-  mostrarPanel = true;
-  esContenedorGuias: boolean = false;
-  esModificarEnvio: boolean = true;
+  mostrarPanel: boolean = true;
+  esContenedorGuias:boolean = false;
+  esModificarEnvio:boolean = false;
   MF_Mostrar: string = '';
   selectedTab = 'guia';
 
