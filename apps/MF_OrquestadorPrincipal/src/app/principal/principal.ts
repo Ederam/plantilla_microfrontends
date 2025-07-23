@@ -19,7 +19,7 @@ export class Principal implements OnInit {
   ) {}
   mostrarPanel: boolean = true;
   esContenedorGuias:boolean = false;
-  esModificarEnvio:boolean = true;
+  esModificarEnvio:boolean = false;
   MF_Mostrar: string = '';
   selectedTab = 'guia';
 
