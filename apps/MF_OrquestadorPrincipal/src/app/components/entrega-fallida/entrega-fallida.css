@@ -1,7 +1,7 @@
 .entrega-fallida-container {
   max-width: 1344px;
-  margin: 64px auto 0 auto; /* espacio amplio respecto al timeline */
-  padding: 20px 37px;
+  margin: 32px auto 0 auto; /* más cercano al timeline */
+  padding: 24px 32px;
   background-color: #ffffff;
   border-radius: 14px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
@@ -11,28 +11,29 @@
 
 .detalle-intento {
   display: flex;
-  flex-direction: row;
-  gap: 48px;
-  margin-top: 24px;
+  justify-content: space-between;
   align-items: flex-start;
+  gap: 32px;
 }
 
 .info {
   flex: 1;
   font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .info h3 {
   font-size: 18px;
   font-weight: 600;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
 .destino {
   display: flex;
-  align-items: baseline;
   gap: 8px;
-  margin-bottom: 12px;
+  flex-wrap: wrap;
 }
 
 .fallido {
@@ -42,38 +43,39 @@
 }
 
 .motivo {
-  margin-bottom: 20px;
-  font-size: 14px;
-  line-height: 1.5;
   max-width: 520px;
+  line-height: 1.5;
 }
 
 .hora-fecha {
   display: flex;
+  justify-content: flex-start;
   gap: 40px;
   font-size: 14px;
   color: #444;
 }
 
 .foto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   flex-shrink: 0;
-  text-align: center;
+  margin-top: 12px;
 }
 
 .foto img {
-  width: 280px;
+  width: 344px;
   height: auto;
-  border-radius: 8px;
+  border-radius: 14px;
   object-fit: cover;
   box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
 }
 
-
 .foto-label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 13px;
-  color: #666;
+  color: #444;
   margin-top: 8px;
 }
