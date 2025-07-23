@@ -29,7 +29,10 @@ export class TrackingEtapasService {
 
     return orden.map((clave, index) => ({
       titulo: this.etiquetas[clave] || clave,
-      fecha: resultado[clave] ?? 'Pendiente',
+      // fecha: resultado[clave] ?? 'Pendiente',
+      fecha: resultado[clave] && resultado[clave].trim() !== '' ? resultado[clave] : 'Pendiente',
+      // fecha: resultado[clave] && resultado[clave].trim() !== '' ? new Date(resultado[clave]) : 'Pendiente',
+
       color: this.colores[index % this.colores.length]
     }));
   }

@@ -1,5 +1,4 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { Router } from '@angular/router';
 import { ValidacionService } from '../validacion.service';
 import { ConsultarMediosService } from '../../services/consultar-medios';
 import { HttpClient } from '@angular/common/http';
@@ -10,14 +9,12 @@ import { HttpClient } from '@angular/common/http';
   styleUrl: './seleccionMedio.component.scss',
 })
 export class SeleccionMedioComponent implements OnInit {
-    private router = inject(Router);
     private validacionService = inject(ValidacionService);
     private http = inject(HttpClient);
     private consultarMediosService = inject(ConsultarMediosService);
     
     correo: string | undefined;
     celular: string | undefined;
-
 
     ngOnInit() {
       const actor = this.validacionService.actorSeleccionado;
@@ -26,13 +23,9 @@ export class SeleccionMedioComponent implements OnInit {
 
       if (!actor || !numeroGuia || !guid) {
         //Faltan datos básicos
-        this.router.navigate(['/validacion/seleccionActor']);
+        this.validacionService.setPaso(1);
         return;
       }
-      console.log('Guid:',guid);
-      console.log('Número Guia:',numeroGuia);
-      console.log('Actor:',actor);
-
 
       this.consultarMediosService.ConsultarMedios(guid, numeroGuia, actor).subscribe({
         next: (resp: any) => {
@@ -56,6 +49,5 @@ export class SeleccionMedioComponent implements OnInit {
   seleccionar(tipo: 1 | 2) {
     this.validacionService.setTipo(tipo);
     this.validacionService.setPaso(3);
-    this.router.navigate(['/validacion/ingresoOtp']);
   }
 }
