@@ -1,6 +1,6 @@
 
 .scroll-thin::-webkit-scrollbar {
-  width: 4px;
+  width: 1px;
 }
 
 .scroll-thin::-webkit-scrollbar-track {
@@ -9,11 +9,17 @@
 
 .scroll-thin::-webkit-scrollbar-thumb {
   background-color: rgba(0, 0, 0, 0.1); /* casi invisible */
-  border-radius: 9999px;
+  border-radius: 9999px
 }
 
 .mensaje-informativo{
     background-color: #EDF4F8;
     border-color: #035487;
     border:1px solid;    
+}
+
+.scroll-with-end::after {
+  content: '';
+  display: relative;
+  height: 1.5rem; 
 }

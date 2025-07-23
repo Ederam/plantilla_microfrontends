@@ -9,6 +9,8 @@ interface MessageEvent<T = any> {
 
 @Injectable({ providedIn: 'root' })
 export class MessageBusService {
+  private registeredHandlers = new Set<string>();
+
   private channel$ = new Subject<MessageEvent>();
 
   emit<T = any>(type: string, payload: T): void {
@@ -46,10 +48,31 @@ export class MessageBusService {
     });
   }
 
+  // handle<TRes = any>(
+  //   type: string,
+  //   handler: (req: object | object[]) => TRes | Promise<TRes>
+  // ): void {
+  //   this.on<{ requestId: string } & any>(
+  //     type,
+  //     (payload) => (payload as any).__isRequest === true
+  //   ).subscribe(async (payload) => {
+  //     const responseData = await handler(payload);
+
+  //     this.emit(type, {
+  //       requestId: payload.requestId,
+  //       __isResponse: true,
+  //       data: responseData,
+  //     });
+  //   });
+  // }
   handle<TRes = any>(
     type: string,
     handler: (req: object | object[]) => TRes | Promise<TRes>
   ): void {
+    if (this.registeredHandlers.has(type)) return;
+
+    this.registeredHandlers.add(type);
+
     this.on<{ requestId: string } & any>(
       type,
       (payload) => (payload as any).__isRequest === true
