@@ -1,7 +1,7 @@
 <div
   class="relative h-[100vh] w-[100vw] overflow-hidden pointer-events-auto bg-black"
 >
-  <!--<router-outlet name="MF_Mapa" class="absolute inset-0 z-0"></router-outlet>-->
+  <router-outlet name="MF_Mapa" class="absolute inset-0 z-0"></router-outlet>
 
   <div
     class="bg-chatbot bg-no-repeat absolute bg-contain top-1/2 right-0 z-30 w-[7.11vw] h-[8.6vh] opacity-80 pointer-events-none pointer-events-auto"
@@ -61,26 +61,6 @@
         <router-outlet name="MF_TrackingGrafico"></router-outlet>
       </div>
 
-      <!--@if(esPreenvio){
-      <div class="bg-white text-center text-sm rounded-xl shadow px-[2.5vw] py-[2.22vh] mt-[0.64vh]">
-        <div class="flex items-center gap-2  px-px-[8vw] py-px-[24vw] mensaje-informativo rounded-2xl text-lg">
-          <div class="w-5 h-5 bg-circuloInformativo bg-no-repeat bg-center bg-contain mt-[1vh] ml-[1vw] mb-[1vh]">
-          </div>
-          <p class="text-sm text-left">
-            Recibimos tu envío en horario adicional, la fecha estimada de entrega es
-            <strong>18/02/2024.</strong>
-        </div>
-      </div>
-      }
-      @if(esContenedorGuias){
-      <div
-        class="bg-white w-[48.3vw] h-[68.8vh] overflow-y-auto mt-[1.48vh] text-center"
-      ></div>
-      } @if(esModificarEnvio){
-      <div
-        class="bg-white w-[48.3vw] h-[47.4vh] overflow-y-auto mt-[1.48vh] text-center rounded-2xl"
-      ></div>
-      }-->
       @if(MF_Mostrar !== ""){ @if(MF_Mostrar === 'MF_ValidacionID'){
       <div
         class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center"
@@ -106,24 +86,6 @@
       } }
     </div>
 
-    <!-- <div class="flex flex-col flex-grow w-full max-w-[calc(100%-682px)]">
-       <div class="bg-white rounded-2xl mb-2">
-        <router-outlet name="MF_TrackingGrafico"></router-outlet>
-      </div>  -->
-
-    <!-- <div class="flex items-start gap-2 border border-[#035487] bg-[#EDF4F8] rounded-xl p-4 text-sm text-black max-w-3xl cursor-pointer">
-            <div class="flex-shrink-0 mt-0.5">
-                <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 16.5V12.5M12 8.5H12.01M22 12.5C22 18.0228 17.5228 22.5 12 22.5C6.47715 22.5 2 18.0228 2 12.5C2 6.97715 6.47715 2.5 12 2.5C17.5228 2.5 22 6.97715 22 12.5Z"
-                        stroke="#035487" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </div>
-            <p class="font-ppMoriSemibold">
-                La guía que generaste está pendiente de validación, iniciaremos el proceso cuando el envío sea admitido por nuestro sistema.
-            </p>
-        </div> 
-    </div>
-    -->
     <div
       class="flex flex-col flex-shrink-0 w-[12.5vw] h-[21.4vh] bg-white rounded-2xl pointer-events-auto"
     >
