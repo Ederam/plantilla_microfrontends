@@ -29,6 +29,8 @@ export class TrackingTimeline implements OnInit {
     /*Obtiene la gua que viene del tracking */
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
       this.guiaRecibida = (payload as any).guia;
+      console.log('🔁 Guia recibida en TrackingTimeline:', this.guiaRecibida);
+      
       this.obtenerTracking();
     });
   }
