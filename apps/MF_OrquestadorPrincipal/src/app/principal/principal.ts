@@ -19,15 +19,14 @@ export class Principal implements OnInit {
     private bus: MessageBusService
   ) {}
   mostrarPanel: boolean = true;
-  esContenedorGuias:boolean = false;
-  esModificarEnvio:boolean = false;
+  esContenedorGuias: boolean = false;
+  esModificarEnvio: boolean = false;
   esOtp = false;
   MF_Mostrar: string = '';
   selectedTab = 'guia';
   estadoActual = '';
   guia = '';
   fechaIntento = '';
-
 
   ngOnInit() {
     //para validar el caso de entraga fallida
@@ -54,6 +53,7 @@ export class Principal implements OnInit {
               MF_ResultadosConsulta: ['MF_ResultadosConsulta'],
               MF_HistorialDetallado: ['MF_HistorialDetallado'],
               MF_ValidacionID: ['MF_ValidacionID'],
+              buscar_guias:['buscar_guias']
             },
           },
         ],
@@ -76,27 +76,26 @@ export class Principal implements OnInit {
     //Muesta el MF que necesita y ejecuta una acción/
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
       this.MF_Mostrar = (payload as any).accion.split(':')[0];
-      // if (this.MF_Mostrar === 'Entrega-Fallida') {
-      //   console.log("🔁 Mostrando componente de entrega fallida");
-      //   await this.router.navigate(['/entrega-fallida']);
-      //   return;
-      // }
       setTimeout(async () => {
         await this.bus.request<RespuestaDto>((payload as any).accion, {
           data: (payload as any).data,
         });
-      }, 0);      
+      }, 0);
     });
-    
   }
 
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
   }
-
-  mfeSizeMap:Record<string,{width:string, height:string}| undefined>={
-    'MF_EvidenciasNovedades': {width:'w-[48.3vw]',height:'h-[68.8vh]'},
-    'MF_GestionCambios':{width:'w-[48.3vw]',height:'h-[47.4vh]'}
+  async simularSegundoInt() {
+    await this.bus.request<RespuestaDto>(
+      'MF_EvidenciasNovedades:recibirSegundoIntento',
+      {banderilla: true}
+    );
   }
 
+  mfeSizeMap: Record<string, { width: string; height: string } | undefined> = {
+    MF_EvidenciasNovedades: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
+    MF_GestionCambios: { width: 'w-[48.3vw]', height: 'h-[47.4vh]' },
+  };
 }
