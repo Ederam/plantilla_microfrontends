@@ -39,6 +39,7 @@ export class Principal implements OnInit {
     //this.guia = 'ABC123456789';
     //console.log('🔁 Guia en principal:', this.guia);
     //this.fechaIntento = '2025-07-20 09:35 a.m.';
+    
 
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
     this.router
