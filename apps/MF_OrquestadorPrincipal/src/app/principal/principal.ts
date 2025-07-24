@@ -64,14 +64,14 @@ export class Principal implements OnInit {
         await this.location.replaceState(`principal?emp=${guidUrl}`);
       });
 
-    /*Escucha que el componente este activo y le devuelve el GUID*/
+    //Escucha que el componente este activo y le devuelve el GUID/
     this.bus.handle('MF_ResultadoConsulta:ready', async (payload) => {
       return {
         GUID: guidUrl,
       };
     });
 
-    /*Muesta el MF que necesita y ejecuta una acción*/
+    //Muesta el MF que necesita y ejecuta una acción/
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
       this.MF_Mostrar = (payload as any).accion.split(':')[0];
       if (this.MF_Mostrar === 'Entrega-Fallida') {
