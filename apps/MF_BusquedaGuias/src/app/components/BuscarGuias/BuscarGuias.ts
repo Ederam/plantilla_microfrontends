@@ -17,7 +17,7 @@ import { environment } from 'apps/MF_BusquedaGuias/src/enviroments/environment.d
 export class BuscarGuiasComponent {
   private readonly _ConsultarGuias        = inject(ConsultarGuiasService);
   protected readonly uiMessage       = inject(MensajeServicio).message; // signal
-  private readonly messageService = inject(MensajeServicio); 
+  public readonly messageService = inject(MensajeServicio); 
   guiasConsulta:string=''; 
   isValidCaptcha = false;
   siteKey = '6Lfz85scAAAAABY5UyEQzyJRMKL_lnYFuoUj9hxk';
@@ -42,35 +42,33 @@ export class BuscarGuiasComponent {
   }
   private rutaInicio =`${environment.rutaInicio}`;
 
-  buscarGuia(): void {    
-    if(this.guiasConsulta===""){
-         this.messageService.set(
-            TipoMensaje.Error,
-            'Para continuar debe al menos ingresar un número de guia',
-          );
-          return;
-    }
-    this._ConsultarGuias.ConsultarGuias(this.guiasConsulta).subscribe({
-      next: resp => {
-        if (!resp.operacionExitosa) {
+  buscarGuia(): void {
+  const guia = this.guiasConsulta?.trim();
 
-          this.messageService.set(
-            TipoMensaje.Error,
-            resp.mensaje,
-          );
-          return;
-        }
-        this.messageService.set(TipoMensaje.Success, '');
-        window.location.assign(`${this.rutaInicio}?emp=${resp.resultado.guid}`);
-      },
-      error: () => {
-                     this.messageService.set(
-          TipoMensaje.Error,
-          'Error de red: vuelve a intentarlo.'
-        );
-      },
-    });
+  if (!guia) {
+    this.mostrarMensajeError('Para continuar debe al menos ingresar un número de guia');
+    return;
   }
+
+  this._ConsultarGuias.ConsultarGuias(guia).subscribe({
+    next: (resp) => this.procesarRespuesta(resp),
+    error: () => this.mostrarMensajeError('Error de red: vuelve a intentarlo.'),
+  });
+}
+
+private procesarRespuesta(resp: any): void {
+  if (!resp?.operacionExitosa) {
+    this.mostrarMensajeError(resp?.mensaje || 'Ocurrió un error desconocido');
+    return;
+  }
+
+  this.messageService.set(TipoMensaje.Success, '');
+  window.location.assign(`${this.rutaInicio}?emp=${resp.resultado.guid}`);
+}
+
+private mostrarMensajeError(mensaje: string): void {
+  this.messageService.set(TipoMensaje.Error, mensaje);
+}
 
   onInputChange(value: string) {
     if (!value.trim()) {
