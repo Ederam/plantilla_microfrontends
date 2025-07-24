@@ -79,7 +79,7 @@ minutes!: string;
 seconds!: string;
 
 mostrarhoras() {
-  debugger
+  
   const dest = new Date("dec 25, 2025 10:00:00").getTime();
 
   const x = setInterval(() => {
