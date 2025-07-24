@@ -27,6 +27,7 @@ export class IngresoOtpComponent implements OnInit{
     contador = 60;
     intervalId: ReturnType<typeof setInterval> | null = null;
     mostrarReenviar = false;
+    codigoInvalido = false;
     digitos: string[] = [];
 
     intentos = 0;
@@ -115,13 +116,12 @@ export class IngresoOtpComponent implements OnInit{
         if (esValido) {
             this.otpVerified.emit(codigo);
         } else {
+            this.codigoInvalido = true;
             this.intentos++;
             if (this.intentos >= this.maxIntentos) 
              {
                 console.warn('Máximo de intentos alcanzado');
                 this.validacionService.bloquear();
-            } else {
-                console.warn(`Intento fallido. Intentos usados: $(this.intentos)`);
             }
         }
     }
@@ -134,5 +134,6 @@ export class IngresoOtpComponent implements OnInit{
     get codigoCompleto(): boolean {
         return this.digitos.every(d => d!== '');
     }
+
 
 }
