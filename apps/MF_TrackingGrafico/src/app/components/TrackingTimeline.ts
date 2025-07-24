@@ -21,7 +21,7 @@ export class TrackingTimeline implements OnInit {
 
   private trackingService = inject(TrackingService);
   private etapasService = inject(TrackingEtapasService);
-  private guiaRecibida = '1003';
+  private guiaRecibida = '700012466960 ';
 
   private bus = inject(MessageBusService);
 
