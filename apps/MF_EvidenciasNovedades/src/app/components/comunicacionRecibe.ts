@@ -39,7 +39,7 @@ export class ComunicacionRecibe {
     this.intervalId = setInterval(() => {
       this.current = (this.current + 1) % this.slides.length;
     }, 6000); // se cambia el slide cada 6 segundos
-    this.mostrarhoras();
+    this.ValidarActivarContador();
   }
 slides = [
   {
@@ -77,13 +77,25 @@ days!: string;
 hours!: string;
 minutes!: string;
 seconds!: string;
+esSegundoIntentoEntrega: boolean = false;
+accionInicioFecha!: Date;
 
-mostrarhoras() {
-  const dest = new Date("dec 25, 2025 10:00:00").getTime();
+ValidarActivarContador() {
+  this.accionInicioFecha = new Date('dec 25, 2025 10:00:00') //simulacion fecha tiempo
+  let tiempoFechaActual = this.accionInicioFecha.getTime();
+  this.esSegundoIntentoEntrega = true; // simulacion segundo intento de entrega
+  if(!this.accionInicioFecha != null || this.accionInicioFecha != undefined && (this.esSegundoIntentoEntrega)) {
+
+    this.ActivarContador(tiempoFechaActual);
+
+  }
+}
+
+ActivarContador(tiempoFechaActual: number) {
 
   const x = setInterval(() => {
     const now = new Date().getTime();
-    const diff = dest - now;
+    const diff = tiempoFechaActual - now;
 
     if (diff <= 0) {
       clearInterval(x);
