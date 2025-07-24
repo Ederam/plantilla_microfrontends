@@ -78,18 +78,16 @@
                    mfeSizeMap[MF_Mostrar]?.height || 'h-[68.8vh]' ]"
       >
         <div class="flex items-center gap-2 pointer-events-auto">
-          <!-- <router-outlet [name]="MF_Mostrar"></router-outlet> -->
-          <mi-org-entrega-fallida [guia]="guia" [fechaIntento]="fechaIntento">
-        </mi-org-entrega-fallida>
+          @if(MF_Mostrar !== 'Entrega-Fallida'){
+                <router-outlet [name]="MF_Mostrar"></router-outlet>
+          }
+          @if(MF_Mostrar === 'Entrega-Fallida'){
+            <mi-org-entrega-fallida [guia]="guia" [fechaIntento]="fechaIntento">
+            </mi-org-entrega-fallida>
+              }
         </div>
       </div>
       } 
-      <!-- @if(estadoActual === 'Entrega-Fallida'){
-      <ng-container>
-        <mi-org-entrega-fallida [guia]="guia" [fechaIntento]="fechaIntento">
-        </mi-org-entrega-fallida>
-      </ng-container>
-      }  -->
     }
     </div>
 
