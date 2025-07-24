@@ -19,15 +19,14 @@ export class Principal implements OnInit {
     private bus: MessageBusService
   ) {}
   mostrarPanel: boolean = true;
-  esContenedorGuias:boolean = false;
-  esModificarEnvio:boolean = false;
+  esContenedorGuias: boolean = false;
+  esModificarEnvio: boolean = false;
   esOtp = false;
   MF_Mostrar: string = '';
   selectedTab = 'guia';
   estadoActual = '';
   guia = '';
   fechaIntento = '';
-
 
   ngOnInit() {
     //para validar el caso de entraga fallida
@@ -40,7 +39,6 @@ export class Principal implements OnInit {
     //this.guia = 'ABC123456789';
     //console.log('🔁 Guia en principal:', this.guia);
     //this.fechaIntento = '2025-07-20 09:35 a.m.';
-    
 
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
     this.router
@@ -80,18 +78,22 @@ export class Principal implements OnInit {
         await this.bus.request<RespuestaDto>((payload as any).accion, {
           data: (payload as any).data,
         });
-      }, 0);      
+      }, 0);
     });
-    
   }
 
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
   }
-
-  mfeSizeMap:Record<string,{width:string, height:string}| undefined>={
-    'MF_EvidenciasNovedades': {width:'w-[48.3vw]',height:'h-[68.8vh]'},
-    'MF_GestionCambios':{width:'w-[48.3vw]',height:'h-[47.4vh]'}
+  async simularSegundoInt() {
+    await this.bus.request<RespuestaDto>(
+      'MF_EvidenciasNovedades:recibirSegundoIntento',
+      {banderilla: true}
+    );
   }
 
+  mfeSizeMap: Record<string, { width: string; height: string } | undefined> = {
+    MF_EvidenciasNovedades: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
+    MF_GestionCambios: { width: 'w-[48.3vw]', height: 'h-[47.4vh]' },
+  };
 }
