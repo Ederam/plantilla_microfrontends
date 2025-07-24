@@ -3,10 +3,11 @@ import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosOrquestador';
+import { EntregaFallida } from '../components/entrega-fallida/entrega-fallida';
 
 @Component({
   selector: 'mi-org-principal',
-  imports: [CommonModule, RouterOutlet],
+  imports: [CommonModule, RouterOutlet, EntregaFallida],
   templateUrl: './principal.html',
   styleUrl: './principal.css',
 })
@@ -19,11 +20,25 @@ export class Principal implements OnInit {
   ) {}
   mostrarPanel: boolean = true;
   esContenedorGuias:boolean = false;
-  esModificarEnvio:boolean = true;
+  esModificarEnvio:boolean = false;
+  esOtp = false;
   MF_Mostrar: string = '';
   selectedTab = 'guia';
+  estadoActual = '';
+  guia = '';
+  fechaIntento = '';
+
 
   ngOnInit() {
+    //para validar el caso de entraga fallida
+    console.log('🔁 OnInit del princiapl');
+    //this.estadoActual = 'Entrega-Fallida';
+    this.estadoActual = ''; // cámbialo a probar otros estados
+    //this.estadoActual = 'Envio-Exitoso'; // para ver el tracking
+    this.guia = 'ABC123456789';
+    this.fechaIntento = '2025-07-20 09:35 a.m.';
+    
+
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
     this.router
       .navigate(
@@ -57,16 +72,26 @@ export class Principal implements OnInit {
 
     /*Muesta el MF que necesita y ejecuta una acción*/
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
+      console.log('🚀 Payload recibido:', payload); // 👈 Este log es clave
+      //uso de entrega de fallida
+      console.log('🔁 Redirigiendo a Entrega Fallida');
+      /*
+      const estado = (payload as any)?.data?.estado;
+      //this.estadoActual = (payload as any)?.data?.estado;
+      console.log('Estado actual:', this.estadoActual);
       
+      if (estado === 'Entrega-Fallida') {
+        await this.router.navigate(['/entrega-fallida']);
+        return;
+      }
+      */
+
       this.MF_Mostrar = (payload as any).accion.split(':')[0];
       setTimeout(async () => {
-        await this.bus.request<RespuestaDto>(
-          (payload as any).accion,
-          { data: (payload as any).data}
-        );
-      }, 0);
-      this.esContenedorGuias = !this.MF_Mostrar;
-      this.esModificarEnvio = !this.MF_Mostrar;
+        await this.bus.request<RespuestaDto>((payload as any).accion, {
+          data: (payload as any).data,
+        });
+      }, 0);      
     });
     
   }
@@ -74,4 +99,10 @@ export class Principal implements OnInit {
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
   }
+
+  mfeSizeMap:Record<string,{width:string, height:string}| undefined>={
+    'MF_EvidenciasNovedades': {width:'w-[48.3vw]',height:'h-[68.8vh]'},
+    'MF_GestionCambios':{width:'w-[48.3vw]',height:'h-[47.4vh]'}
+  }
+
 }

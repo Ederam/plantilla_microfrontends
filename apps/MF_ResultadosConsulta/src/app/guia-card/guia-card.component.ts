@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
+import { inject } from '@angular/core';
 
 @Component({
   selector: 'app-guia-card',
@@ -10,21 +11,20 @@ import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
   styleUrls: ['./guia-card.component.scss'],
 })
 export class GuiaCardComponent {
-  constructor(private bus: MessageBusService) {}
+  private bus = inject(MessageBusService);
   @Input() guia: any;
   @Input() expandida = false;
 
-  async accionGuia(
-    accion: number,
-    numGuia: string,
-    estado: string
-  ): Promise<void> {
+  async accionGuia(accion: number, numGuia: string): Promise<void> {
     /*NOTA*/
     /*Se debe validar si ya tiene el token activo para esta guia y en caso dado que no llamamos el OTP */
 
-    const objEnviar: { guia: string; estado: string } = {
+    const params = new URLSearchParams(window.location.search);
+    const guidURL = params.get('emp') || '';
+    
+    const objEnviar: { guia: string; guid: string } = {
       guia: numGuia,
-      estado: estado,
+      guid: guidURL,
     };
 
     await this.bus.request<RespuestaDto>(

@@ -1,86 +1,116 @@
-import { Component, OnInit } from '@angular/core';
-import { GuiaCardComponent } from '../guia-card/guia-card.component';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
+import { GuiaCardComponent } from '../guia-card/guia-card.component';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
-
+import { ConsultarGuiasService } from '../../../services/consultar-guias-service';
+import { Resultado } from '../../interfaces/resultado.interface';
+import { Guia } from '../../interfaces/guia.interface';
 
 @Component({
   selector: 'app-lista-guias',
+  standalone: true,
   imports: [CommonModule, GuiaCardComponent],
   templateUrl: './lista-guias.component.html',
-  styleUrls: ['./lista-guias.component.scss']
+  styleUrls: ['./lista-guias.component.scss'],
 })
 export class ListaGuiasComponent implements OnInit {
-  constructor(private bus: MessageBusService) { }
-  
   guias: any[] = [];
   seleccionada = '';
+  guidData: Resultado | undefined;
+  private bus = inject(MessageBusService);
+  private servicio = inject(ConsultarGuiasService);
 
-  ngOnInit(): void {
-    this.obtenerGUID();
-    // Aquí va el fetch de guías desde MF_BusquedaGuias
-    this.guias = [
-      {
-        numero: '7000052367001',
-        estado: 'Recibimos tu envío',
-        estadoClass: 'bg-azulInicial text-[azulInformativo] badge py-[6px] px-[24px]',
-        origen: { fecha: '16/02/2024', ciudad: 'Bogotá', departamento: 'Cundinamarca', direccion: 'Av. El Dorado #69-76 Torre1', remitente: 'Camilo Andrés Romero'},
-        destino: { fecha: '17/02/2024', ciudad: 'Yopal', departamento: 'Casanare', direccion: 'Av. El Dorado #69-76 Torre1', destinatario: 'Katherine Andrea Mosquera' }
-      },
-      {
-        numero: '7000052367002',
-        estado: '2° intento de entrega',
-        estadoClass: 'bg-ambarInicial text-[ambar]',
-        origen: { fecha: '16/02/2024', ciudad: 'Cali', departamento: 'Valle', direccion: 'Av. El Dorado #69-76 Torre1', remitente: 'Andrea Medina Roldán' },
-        destino: { fecha: '18/02/2024', ciudad: 'Medellín', departamento: 'Antioquia', direccion: 'Av. El Dorado #69-76 Torre1', destinatario: 'Jorge Andrés Medina'}
-      },
-      {
-        numero: '7000052367003',
-        estado: '1° intento de entrega',
-        estadoClass: 'bg-ambarInicial text-[ambar]',
-        origen: { fecha: '16/02/2024', ciudad: 'Bogotá', departamento: 'Cundinamarca', direccion: 'Av. El Dorado #69-76 Torre1', remitente: 'Maynard James Keenan' },
-        destino: { fecha: '18/02/2024', ciudad: 'Chiquinquirá', departamento: 'Boyacá', direccion: 'Av. El Dorado #69-76 Torre1', destinatario: 'Zack Wilde'}
-      },
-      {
-        numero: '7000052367004',
-        estado: 'Recibido',
-        estadoClass: 'bg-ambarInicial text-[ambar]',
-        origen: { fecha: '16/02/2024', ciudad: 'Bogotá', departamento: 'Cundinamarca', direccion: 'Av. El Dorado #69-76 Torre1', remitente: 'Pablo Pérez Muñóz'},
-        destino: { fecha: '18/02/2024', ciudad: 'Tunja', departamento: 'Boyacá', direccion: 'Av. El Dorado #69-76 Torre1', destinatario: 'José López' }
-      },
-      {
-        numero: '7000052367005',
-        estado: '3° intento de entrega',
-        estadoClass: 'bg-ambarInicial text-[ambar]',
-        origen: { fecha: '16/02/2024', ciudad: 'Cartagena', departamento: 'Bolivar', direccion: 'Av. El Dorado #69-76 Torre1', remitente: 'Diana Rodríguez'},
-        destino: { fecha: '18/02/2024', ciudad: 'Yarumal', departamento: 'Antioquia', direccion: 'Av. El Dorado #69-76 Torre1', destinatario: 'Henry Cavill'}
-      },
-      // Añade más hasta 5
-    ];
+  async ngOnInit(): Promise<void> {
+    this.guidData = await this.bus.request<Resultado>(
+      'MF_ResultadoConsulta:ready',
+      []
+    );
 
-    this.seleccionada = this.guias[0]?.numero;
+
+    this.servicio.getGuias(this.guidData.GUID).subscribe({
+      next: (resp) => {
+        this.guias = resp.resultado.guias.map((g) => ({
+          numero: g.numeroGuia.toString(),
+          estado: g.estadoGuia,
+          estadoClass: this.mapearEstadoAGuardilla(g.estadoGuia),
+          origen: {
+            fecha: this.formatoFecha(g.fechaCreacion),
+            ciudad: g.ciudadOrigen,
+            departamento: this.extraerDepartamento(g.ciudadOrigen),
+            direccion: g.direccionRemitenteEnm,
+            remitente: g.emailRemitenteEnm,
+          },
+          destino: {
+            fecha: this.formatoFecha(g.fechaEstimadaEntrega),
+            ciudad: g.ciudadDestino,
+            departamento: this.extraerDepartamento(g.ciudadDestino),
+            direccion: g.direccionDestinatarioEnm,
+            destinatario: g.emailDestinatarioEnm,
+          },
+        }));
+
+        this.seleccionada = this.guias[0]?.numero ?? '';
+      },
+      error: (err) => console.error('Error cargando guías:', err),
+    });
+
+    await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
+      guia: this.seleccionada,
+    });
   }
 
   seleccionarGuia(numero: string) {
     this.seleccionada = numero;
-    // Reordenar
     this.guias = [
-      this.guias.find(g => g.numero === numero)!,
-      ...this.guias.filter(g => g.numero !== numero)
+      this.guias.find((g) => g.numero === numero)!,
+      ...this.guias.filter((g) => g.numero !== numero),
     ];
   }
-  private async obtenerGUID(): Promise<void> {
 
-    const Guid = await this.bus.request<RespuestaDto>('MF_ResultadoConsulta:ready', []);
-    
-                    /*Favor quitar los console.log ya que son informativos*/
-    console.log("Guid desde MF: ", Guid);
-
-    /*Se debe procesar la informacion de la GUID y traer la guia a mostrar*/
-    const guiaMostrar = "700007002581"; // Aquí deberías asignar la guía que quieres mostrar basada en el GUID recibido
-
-    await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {'guia': guiaMostrar});
+  formatoFecha(fecha: string): string {
+    if (!fecha) return '';
+    const date = new Date(fecha);
+    return date.toLocaleDateString('es-CO', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
   }
+
+  extraerDepartamento(ciudad: string): string {
+    if (!ciudad) return '';
+    const partes = ciudad.split('\\');
+    return partes.length >= 2 ? partes[1] : '';
+  }
+
+  mapearEstadoAGuardilla(estado: string): string {
+  switch (estado.toLowerCase()) {
+    case 'recibimos tu envío':
+      return 'bg-azulInicial text-azulInformativo';
+    case '1º intento de entrega':
+      return 'bg-ambarInicial text-ambar';
+    case '2º intento de entrega':
+      return 'bg-ambarInicial text-ambar';
+    case '3º intento de entrega':
+      return 'bg-ambarInicial text-ambar';
+    case 'devuelto a remitente':
+      return 'bg-rojoInicial text-rojo';
+    case 'reparto':
+      return 'bg-azulInicial text-azulInformativo';
+    case 'archivada':
+      return 'bg-azulInicial text-azulInformativo';
+    case 'viajando':
+      return 'bg-azulInicial text-azulInformativo';
+    case 'bodega de destino':
+      return 'bg-azulInicial text-azulInformativo';
+    case 'entregado':
+      return 'bg-verdeInicial text-verde';
+    case 'entrega fallida':
+      return 'bg-rojoInicial text-rojo';
+    default:
+      return 'bg-gray-200 text-gray-700';
+  }
+}
+
 }

@@ -5,8 +5,9 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root',
 })
 export class ValidacionService {
-  numeroGuia = '3000000008172';
-  guid = '5931623e-dfc0-4915-b6af-a97dd43eeaa8';
+
+  numeroGuia = '';
+  guid  = '';
 
   private pasoActual$ = new BehaviorSubject<number>(1);
   actorSeleccionado?: number;
@@ -15,6 +16,11 @@ export class ValidacionService {
 
   bloqueado = false;
   desbloqueoEn: Date | null = null;
+  
+  setNumeroGuia(numero: string, guid: string) {
+    this.numeroGuia = numero;
+    this.guid = guid;
+  }
 
   setActor(actor: number) {
     this.actorSeleccionado = actor;
