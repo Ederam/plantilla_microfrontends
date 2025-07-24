@@ -51,17 +51,21 @@ export class ListaGuiasComponent implements OnInit {
         }));
 
         this.seleccionada = this.guias[0]?.numero ?? '';
+        this.emitirGuiaTracking(this.seleccionada);
       },
       error: (err) => console.error('Error cargando guías:', err),
     });
 
+  }
+  async emitirGuiaTracking(guia: string) {
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
-      guia: this.seleccionada,
+      guia: guia,
     });
   }
 
   seleccionarGuia(numero: string) {
     this.seleccionada = numero;
+    this.emitirGuiaTracking(this.seleccionada);
     this.guias = [
       this.guias.find((g) => g.numero === numero)!,
       ...this.guias.filter((g) => g.numero !== numero),

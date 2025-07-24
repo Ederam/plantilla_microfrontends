@@ -60,7 +60,6 @@ export class IngresoOtpComponent implements OnInit{
     onKeyDown(event: KeyboardEvent, index: number) {
 
         if (this.validacionService.esBloqueado()) {
-            console.warn('Intentos bloqueados. Espera a que pase el tiempo.');
             return;
         }
 
@@ -108,7 +107,6 @@ export class IngresoOtpComponent implements OnInit{
 
     enviarCodigo() {
         const codigo = this.digitos.join('');
-        console.log('Código ingresado:', codigo);
         
         //Llamada al back
         const esValido = false;
@@ -120,14 +118,12 @@ export class IngresoOtpComponent implements OnInit{
             this.intentos++;
             if (this.intentos >= this.maxIntentos) 
              {
-                console.warn('Máximo de intentos alcanzado');
                 this.validacionService.bloquear();
             }
         }
     }
 
     reenviarCodigo() {
-        console.log('Reenviando código...');
         this.iniciarContador();
     }
 

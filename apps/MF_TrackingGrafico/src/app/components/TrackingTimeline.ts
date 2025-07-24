@@ -29,8 +29,10 @@ export class TrackingTimeline implements OnInit {
     /*Obtiene la gua que viene del tracking */
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
       this.guiaRecibida = (payload as any).guia;
+      this.obtenerTracking();
     });
-
+  }
+  obtenerTracking(): void {
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
       next: (response) => {
         if (!response.operacionExitosa || !response.resultado) {
@@ -47,7 +49,6 @@ export class TrackingTimeline implements OnInit {
         resultado.viajando = '';
         resultado.bodegaDestino = '';
         resultado.primerIntento = '';
-        
 
         this.etapas = this.etapasService.construirEtapas(estado, resultado);
         this.ultimaEtapaConFechaIndex =
@@ -56,6 +57,7 @@ export class TrackingTimeline implements OnInit {
       error: (err) => console.error('Error HTTP:', err),
     });
   }
+
   ngOnDestroy() {
     alert('Destruyendo componente TrackingTimeline');
   }
