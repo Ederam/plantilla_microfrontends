@@ -1,24 +1,102 @@
-<div class="relative h-screen w-screen overflow-hidden">
-    <router-outlet name="MF_Mapa" class="absolute inset-0 z-0"></router-outlet>
+<div class="relative h-[100vh] w-[100vw] overflow-hidden pointer-events-auto">
+  <router-outlet name="MF_Mapa" class="absolute inset-0 z-0"></router-outlet>
 
+  <div
+    class="bg-chatbot bg-no-repeat absolute bg-contain top-1/2 right-0 z-30 w-[7.11vw] h-[8.6vh] opacity-80 pointer-events-none pointer-events-auto"
+  ></div>
 
-    <div class="bg-chatbot absolute bg-contain top-1/2 right-0 z-30 w-[175px] h-[93px] opacity-80 pointer-events-none">
+  <div
+    class="absolute top-[3.7vh] z-10 w-full px-6 flex gap-x-[1.48vw] pointer-events-none"
+  >
+    @if(mostrarPanel){
+    <div
+      class="flex-shrink-0 w-[21.25vw] h-[91.8vh] flex flex-col gap-y-[1.48vh] relative pointer-events-auto"
+    >
+      <div class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-4">
+        <input
+          type="text"
+          placeholder="Ingresa el número de guías"
+          class="bg-transparent focus:outline-none text-sm border-solid"
+        />
+      </div>
+
+      <div
+        class="bg-white p-4 rounded-b-xl shadow-md overflow-y-auto scroll-thin scroll-with-end pointer-events-auto"
+      >
+        <div
+          class="absolute top-1/2 right-0 transform -translate-y-1/2 translate-x-5 bg-white w-6 h-12 rounded-r-xl flex items-center justify-center cursor-pointer border-none bg-chevronLeft bg-no-repeat bg-center bg-center"
+          (click)="colapsarPanel()"
+        ></div>
+        <router-outlet name="MF_ResultadosConsulta"></router-outlet>
+      </div>
+    </div>
+    } @if(!mostrarPanel) {
+    <div
+      class="flex-shrink-0 w-[4.84vw] h-[91.8vh] flex flex-col gap-y-[1.48vh] relative h-screen"
+    >
+      <div class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-4">
+        <p>lupa</p>
+      </div>
+      <div
+        class="bg-white p-4 rounded-b-xl shadow-md h-[85.4vh] relative pointer-events-auto"
+      >
+        <div
+          class="bg-white rounded-xl shadow-md flex items-center justify-center border h-20"
+        >
+          <div class="bg-ubicacionCaja w-6 h-12 bg-no-repeat bg-center"></div>
+          <span class="text-lg font-semibold">1</span>
+        </div>
+        <div
+          class="absolute top-1/2 right-0 transform -translate-y-1/2 translate-x-5 bg-white w-6 h-12 rounded-r-xl flex items-center justify-center cursor-pointer border-none bg-chevronRight bg-no-repeat bg-center pointer-events-auto"
+          (click)="colapsarPanel()"
+        ></div>
+      </div>
+    </div>
+    }
+
+    <div class="flex flex-col flex-grow w-full max-w-[57.7vw] ml-4">
+      <div class="bg-white rounded-2xl h-[21.4vh] pointer-events-auto">
+        <router-outlet name="MF_TrackingGrafico"></router-outlet>
+      </div>
+
+      @if(MF_Mostrar !== ""){ @if(MF_Mostrar === 'MF_ValidacionID'){
+      <div
+        class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center"
+      >
+        <div
+          class="w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-2xl h-[40vh] bg-white rounded-2xl shadow-2xl overflow-hidden"
+        >
+          <div class="w-full h-full scale-[0.95] origin-top transform">
+            <router-outlet name="MF_ValidacionID"></router-outlet>
+          </div>
+        </div>
+      </div>
+      } @if(MF_Mostrar !== 'MF_ValidacionID'){
+      <div
+        class="bg-white text-center text-sm rounded-xl px-4 mt-[1.48vh] overflow-y-auto"
+        [ngClass]="[mfeSizeMap[MF_Mostrar]?.width || 'w-[72vw]',
+                   mfeSizeMap[MF_Mostrar]?.height || 'h-[68.8vh]' ]"
+      >
+        <div class="flex items-center gap-2 pointer-events-auto">
+          <!-- <router-outlet [name]="MF_Mostrar"></router-outlet> -->
+          <mi-org-entrega-fallida [guia]="guia" [fechaIntento]="fechaIntento">
+        </mi-org-entrega-fallida>
+        </div>
+      </div>
+      } 
+      <!-- @if(estadoActual === 'Entrega-Fallida'){
+      <ng-container>
+        <mi-org-entrega-fallida [guia]="guia" [fechaIntento]="fechaIntento">
+        </mi-org-entrega-fallida>
+      </ng-container>
+      }  -->
+    }
     </div>
 
-    <div class="absolute top-[40px] z-20 w-full px-6 flex gap-4 ">
-
-        <div class="flex-shrink-0 max-w-[432px] bg-white">
-            <router-outlet name="MF_ResultadosConsulta"></router-outlet>
-        </div>
-
-
-        <div class="flex-grow flex-1 w-full block border-hidden max-h-[232px] bg-white">
-            <router-outlet class="w-full" name="MF_TrackingGrafico"></router-outlet>
-        </div>
-
-
-        <div class="flex-shrink-0 max-w-[250px] max-h-[232px] bg-white">
-            <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
-        </div>
+    <div class="bg-white rounded-2xl h-[21.4vh] w-[12.5vw] flex-shrink-0 pointer-events-auto overflow-hidden">
+      <div class="w-full h-full">
+        <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
+      </div>
     </div>
+  </div>
 </div>

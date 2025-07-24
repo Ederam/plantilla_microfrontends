@@ -1,5 +1,8 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
-import { ValidacionComponent } from './app/components/validacion/validacion.component';
+import { RemoteEntry } from './app/remote-entry/entry';
 
-bootstrapApplication(ValidacionComponent, appConfig).catch((err) => console.error(err));
+
+
+
+bootstrapApplication(RemoteEntry, appConfig).catch((err) => console.error(err));

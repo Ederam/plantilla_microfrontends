@@ -7,11 +7,11 @@ import { MensajeServicio } from '../../Service/MensajeServicio';
 import { TipoMensaje } from '../../Modelos/ModelosGuia';
 import { RecaptchaModule, RecaptchaFormsModule } from 'ng-recaptcha-2';
 @Component({
-  selector: 'app-BarraBusqueda',
+  selector: 'app-barrabusqueda',
   templateUrl: './BarraBusqueda.html',
   styleUrl: './BarraBusqueda.css',
   standalone: true,
-  imports: [CommonModule,ReactiveFormsModule,DigitsCommaDirective,FormsModule,RecaptchaModule, RecaptchaFormsModule ]
+  imports: [CommonModule,ReactiveFormsModule,FormsModule,RecaptchaModule, RecaptchaFormsModule ]
 })
 
 export class BarraBusquedaComponent {

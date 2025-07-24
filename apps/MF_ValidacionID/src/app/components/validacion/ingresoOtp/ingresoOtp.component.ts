@@ -4,25 +4,34 @@ import {
     Output, 
     OnInit,
     EventEmitter, 
-    Component 
+    Component, 
+    inject
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ValidacionService } from '../validacion.service';
 
 @Component({
-  selector: 'app-paso3',
+  selector: 'app-ingreso-otp',
   standalone: true,
   imports: [CommonModule, FormsModule],
-  templateUrl: './paso3.component.html',
-  styleUrl: './paso3.component.scss',
+  templateUrl: './ingresoOtp.component.html',
+  styleUrl: './ingresoOtp.component.scss',
 })
 
-export class Paso3Component implements OnInit{
+export class IngresoOtpComponent implements OnInit{
     @Input() length = 6;
     @Output() otpVerified = new EventEmitter<string>();
+
+    private validacionService = inject(ValidacionService);
+
     contador = 60;
     intervalId: ReturnType<typeof setInterval> | null = null;
     mostrarReenviar = false;
+    codigoInvalido = false;
     digitos: string[] = [];
+
+    intentos = 0;
+    maxIntentos = 3;
 
     constructor() {
         this.digitos = new Array(this.length).fill('');
@@ -49,53 +58,78 @@ export class Paso3Component implements OnInit{
     }
 
     onKeyDown(event: KeyboardEvent, index: number) {
+
+        if (this.validacionService.esBloqueado()) {
+            return;
+        }
+
         const input = event.target as HTMLInputElement;
         const key = event.key;
 
         if (/[0-9]/.test(key)) {
             this.digitos[index] = key;
+            
             if (index < this.length - 1) {
                 const proximaEntrada = input.nextElementSibling as HTMLInputElement;
-                if (proximaEntrada) {
-                    proximaEntrada.focus();
-                }
+                if (proximaEntrada) proximaEntrada.focus();
             }
             event.preventDefault();
-        } else if (key ==='Backspace') {
-            this.digitos[index] = '';
+        }
+        else if (key ==='Backspace') {
+            if (this.digitos[index] !== '') {
+                this.digitos[index] = '';
+            } else if (index > 0) {
+                const entradaAnterior = input.previousElementSibling as HTMLInputElement;
+                if (entradaAnterior) entradaAnterior.focus();
+            }
+            event.preventDefault();
+        }
+        else if (key === 'ArrowRight') {
+            if (index < this.length - 1) {
+                const proximaEntrada = input.nextElementSibling as HTMLInputElement;
+                if (proximaEntrada) proximaEntrada.focus();
+            }
+        }
+        else if (key === 'ArrowLeft') {
             if (index > 0) {
                 const entradaAnterior = input.previousElementSibling as HTMLInputElement;
-                if (entradaAnterior) {
-                    entradaAnterior.focus();
-                }
+                if (entradaAnterior) entradaAnterior.focus();
             }
+        }
+        else {
             event.preventDefault();
-        } else if (key === 'ArrowRight') {
-            if (index < this.length - 1) {
-                const proximaEntrada = input.nextElementSibling as HTMLInputElement;
-                if (proximaEntrada) {
-                    proximaEntrada.focus();
-                }
-            }
-            event.preventDefault();
-        } else {
-            event.preventDefault();
+        }
+
+        if (this.codigoCompleto) {
+            this.enviarCodigo();
         }
     }
 
     enviarCodigo() {
         const codigo = this.digitos.join('');
-        console.log('Código ingresado:', codigo);
-        // Aquí ira POST final
+        
+        //Llamada al back
+        const esValido = false;
+
+        if (esValido) {
+            this.otpVerified.emit(codigo);
+        } else {
+            this.codigoInvalido = true;
+            this.intentos++;
+            if (this.intentos >= this.maxIntentos) 
+             {
+                this.validacionService.bloquear();
+            }
+        }
     }
 
     reenviarCodigo() {
-        console.log('Reenviando código...');
         this.iniciarContador();
     }
 
     get codigoCompleto(): boolean {
         return this.digitos.every(d => d!== '');
     }
+
 
 }

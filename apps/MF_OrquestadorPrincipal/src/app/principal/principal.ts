@@ -1,40 +1,111 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
+import { MessageBusService } from '@sigue-tu-envio/event-bus';
+import { RespuestaDto } from '../modelos/modelosOrquestador';
+import { EntregaFallida } from '../components/entrega-fallida/entrega-fallida';
 
 @Component({
   selector: 'mi-org-principal',
-  imports: [CommonModule, RouterOutlet],
+  imports: [CommonModule, RouterOutlet, EntregaFallida],
   templateUrl: './principal.html',
   styleUrl: './principal.css',
 })
 export class Principal implements OnInit {
+  constructor(
+    private router: Router,
+    private location: Location,
+    private route: ActivatedRoute,
+    private bus: MessageBusService
+  ) {}
+  mostrarPanel: boolean = true;
+  esContenedorGuias:boolean = false;
+  esModificarEnvio:boolean = false;
+  esOtp = false;
+  MF_Mostrar: string = '';
+  selectedTab = 'guia';
+  estadoActual = '';
+  guia = '';
+  fechaIntento = '';
 
-  constructor(private router: Router, private location: Location, private route: ActivatedRoute) { }
 
   ngOnInit() {
-    const guias = this.route.snapshot.queryParamMap.get('emp');
+    //para validar el caso de entraga fallida
+    console.log('🔁 OnInit del princiapl');
+    //this.estadoActual = 'Entrega-Fallida';
+    this.estadoActual = ''; // cámbialo a probar otros estados
+    this.MF_Mostrar = "entrega-fallida"; // Forzar a mostrar el componente de entrega fallida      ;
+    console.log('🔁 MF_Mostrar:', this.MF_Mostrar)
+    //this.estadoActual = 'Envio-Exitoso'; // para ver el tracking
+    this.guia = 'ABC123456789';
+    this.fechaIntento = '2025-07-20 09:35 a.m.';
+    
+
+    const guidUrl = this.route.snapshot.queryParamMap.get('emp');
     this.router
       .navigate(
-        [{
-          outlets: {
-            MF_Mapa: ['MF_Mapa'],
-            MF_EvidenciasNovedades:['MF_EvidenciasNovedades'],
-            MF_TrackingGrafico:['MF_TrackingGrafico'],
-            MF_ResultadosConsulta:['MF_ResultadosConsulta']
-          }
-        }],
+        [
+          {
+            outlets: {
+              MF_Mapa: ['MF_Mapa'],
+              MF_EvidenciasNovedades: ['MF_EvidenciasNovedades'],
+              MF_TrackingGrafico: ['MF_TrackingGrafico'],
+              MF_ResultadosConsulta: ['MF_ResultadosConsulta'],
+              MF_HistorialDetallado: ['MF_HistorialDetallado'],
+              MF_ValidacionID: ['MF_ValidacionID'],
+            },
+          },
+        ],
         {
           relativeTo: this.route,
-          skipLocationChange: true
+          skipLocationChange: true,
         }
       )
-      .then(() => {
-          console.log(guias);
-          this.location.replaceState(`principal?emp=${guias}`);
+      .then(async () => {
+        await this.location.replaceState(`principal?emp=${guidUrl}`);
       });
 
+    /*Escucha que el componente este activo y le devuelve el GUID*/
+    this.bus.handle('MF_ResultadoConsulta:ready', async (payload) => {
+      return {
+        GUID: guidUrl,
+      };
+    });
+
+    /*Muesta el MF que necesita y ejecuta una acción*/
+    this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
+      console.log('🚀 Payload recibido:', payload); // 👈 Este log es clave
+      //uso de entrega de fallida
+      console.log('🔁 Redirigiendo a Entrega Fallida');
+      /*
+      const estado = (payload as any)?.data?.estado;
+      //this.estadoActual = (payload as any)?.data?.estado;
+      console.log('Estado actual:', this.estadoActual);
+      
+      if (estado === 'Entrega-Fallida') {
+        await this.router.navigate(['/entrega-fallida']);
+        return;
+      }
+      */
+
+      // this.MF_Mostrar = (payload as any).accion.split(':')[0];
+      // setTimeout(async () => {
+      //   await this.bus.request<RespuestaDto>((payload as any).accion, {
+      //     data: (payload as any).data,
+      //   });
+      // }, 0);      
+      
+    });
+    
   }
+
+  colapsarPanel() {
+    this.mostrarPanel = !this.mostrarPanel;
+  }
+
+  mfeSizeMap:Record<string,{width:string, height:string}| undefined>={
+    'MF_EvidenciasNovedades': {width:'w-[48.3vw]',height:'h-[68.8vh]'},
+    'MF_GestionCambios':{width:'w-[48.3vw]',height:'h-[47.4vh]'}
+  }
+
 }
-
-

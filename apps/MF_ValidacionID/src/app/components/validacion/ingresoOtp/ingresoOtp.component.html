@@ -1,0 +1,65 @@
+<!-- Subtítulo -->
+<div class="absolute h-[5%] left-[32%] top-[40%] font-ppmori text-[16px] font-normal text-[#575757] mb-4">
+    <p>Ingresa el código de seguridad que te enviamos</p>
+</div>
+
+
+<!-- Casillas -->
+<div class="absolute flex justify-between gap-[1%] w-[75%] mx-auto top-[53%] left-[13%]">
+    @for (digito of digitos; track $index) {
+    <input
+        type="text"
+        maxlength="1"
+        class="
+        w-[10%]
+        h-[10%]
+        aspect-square
+        border
+        rounded-[10px]
+        text-[4vw]
+        text-center
+        leading-none
+        py-[2%]
+        text-[#2569B3]
+        font-ppmori
+        transition-colors
+        duration-200
+    "
+    [ngClass]="{
+        'border-[#A10303] text-[#212529]': codigoInvalido,
+        'border-[#2569B3] text-[#2569B3]': !codigoInvalido && codigoCompleto,
+        'border-[#929292] text-[#2569B3]': !codigoInvalido && !codigoCompleto
+    }"
+    [(ngModel)]="digitos[$index]"
+    (keydown)="onKeyDown($event, $index)"
+    />
+    }
+</div>
+
+<p *ngIf="codigoInvalido" class="absolute bg-invalido top-[72%] left-1/2 transform -translate-x-1/2 mt-2 flex items-center gap-2 font-pp-mori text-[#A10303] text-[14px]">
+    <svg class="w-4 h-4 bg-invalido" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-line-cap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+    El código ingresado no es válido
+</p>
+
+<!-- Contador -->
+<div class="absolute top-[73%] text-center left-[35%]">
+    <p *ngIf="!mostrarReenviar" class="text-[14px] font-ppmori text-[#B37700]">
+        Podrás pedir un nuevo código en
+        <span class="font-semibold">{{ contador }} segundos</span>
+    </p>
+
+    <div *ngIf="mostrarReenviar">
+        <p class="text-[14px] text-black mb-2">
+            ¿No has recibido tu código de verificación?
+        </p>
+        <button 
+            (click)="reenviarCodigo()"
+            class="text-[14px] font-semibold text-[#2569B3] font-ppmori"
+        >
+            Reenviar
+        </button>
+    </div>
+</div>
+

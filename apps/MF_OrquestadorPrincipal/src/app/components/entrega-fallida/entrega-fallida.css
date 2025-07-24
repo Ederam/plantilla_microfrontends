@@ -1,0 +1,81 @@
+.entrega-fallida-container {
+  max-width: 1344px;
+  margin: 32px auto 0 auto; /* más cercano al timeline */
+  padding: 24px 32px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Inter', sans-serif;
+  color: #111827;
+}
+
+.detalle-intento {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.info {
+  flex: 1;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.destino {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fallido {
+  color: #f57c00;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.motivo {
+  max-width: 520px;
+  line-height: 1.5;
+}
+
+.hora-fecha {
+  display: flex;
+  justify-content: flex-start;
+  gap: 40px;
+  font-size: 14px;
+  color: #444;
+}
+
+.foto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  margin-top: 12px;
+}
+
+.foto img {
+  width: 344px;
+  height: auto;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+}
+
+.foto-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #444;
+  margin-top: 8px;
+}
