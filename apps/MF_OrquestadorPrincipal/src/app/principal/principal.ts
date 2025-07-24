@@ -76,11 +76,6 @@ export class Principal implements OnInit {
     //Muesta el MF que necesita y ejecuta una acción/
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
       this.MF_Mostrar = (payload as any).accion.split(':')[0];
-      // if (this.MF_Mostrar === 'Entrega-Fallida') {
-      //   console.log("🔁 Mostrando componente de entrega fallida");
-      //   await this.router.navigate(['/entrega-fallida']);
-      //   return;
-      // }
       setTimeout(async () => {
         await this.bus.request<RespuestaDto>((payload as any).accion, {
           data: (payload as any).data,

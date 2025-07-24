@@ -62,20 +62,27 @@ export class ListaGuiasComponent implements OnInit {
       guia: guia,
     });
   }
-  async verEntrgaFallida(guia: string) {
+  async verEntregaFallida(guia: string) {
     const objEnviar: { guia: string } = {
       guia: guia
     };
-
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
       { accion: 'Entrega-Fallida', data: objEnviar }
     );
   }
+  async cerrarModal() {
+    await this.bus.request<RespuestaDto>(
+      'MF_OrquestadorPrincipal:accionadorMF',
+      { accion: '', data: []}
+    );
+  }
   seleccionarGuia(numero: string, estado: string): void {
     this.seleccionada = numero;
     if(estado.toLowerCase() == 'intento de entrega') {
-      this.verEntrgaFallida(numero);
+      this.verEntregaFallida(numero);
+    }else{
+      this.cerrarModal();
     }
     this.emitirGuiaTracking(this.seleccionada);
     this.guias = [
