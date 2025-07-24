@@ -31,14 +31,16 @@ export class Principal implements OnInit {
 
   ngOnInit() {
     //para validar el caso de entraga fallida
-    // console.log('🔁 OnInit del princiapl');
+    //console.log('🔁 OnInit del princiapl');
     //this.estadoActual = 'Entrega-Fallida';
-    // this.estadoActual = ''; // cámbialo a probar otros estados
-    // this.MF_Mostrar = "entrega-fallida"; // Forzar a mostrar el componente de entrega fallida      ;
-    // console.log('🔁 MF_Mostrar:', this.MF_Mostrar)
+    this.estadoActual = ''; // cámbialo a probar otros estados
+    //this.MF_Mostrar = "entrega-fallida"; // Forzar a mostrar el componente de entrega fallida      ;
+    //console.log('🔁 MF_Mostrar:', this.MF_Mostrar)
     //this.estadoActual = 'Envio-Exitoso'; // para ver el tracking
-    // this.guia = 'ABC123456789';
-    // this.fechaIntento = '2025-07-20 09:35 a.m.';
+    //this.guia = 'ABC123456789';
+    //console.log('🔁 Guia en principal:', this.guia);
+    //this.fechaIntento = '2025-07-20 09:35 a.m.';
+    
 
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
     this.router
