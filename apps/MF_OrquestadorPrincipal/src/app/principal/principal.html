@@ -13,7 +13,11 @@
       class="flex-shrink-0 w-[21.25vw] h-[91.8vh] flex flex-col gap-y-[1.48vh] relative pointer-events-auto"
     >
       <div class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-4">
-          <router-outlet name="buscar-guias"></router-outlet>
+        <input
+          type="text"
+          placeholder="Ingresa el número de guías"
+          class="bg-transparent focus:outline-none text-sm border-solid"
+        />
       </div>
 
       <div
@@ -60,9 +64,9 @@
         class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center"
       >
         <div
-          class="w-[42.8vw] h-[49vh] bg-white rounded-2xl shadow-2xl overflow-hidden"
+          class="w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-2xl h-[40vh] bg-white rounded-2xl shadow-2xl overflow-hidden"
         >
-          <div class="w-full h-full scale-[0.95] origin-top transform pointer-events-auto">
+          <div class="w-full h-full scale-[0.95] origin-top transform">
             <router-outlet name="MF_ValidacionID"></router-outlet>
           </div>
         </div>
@@ -73,16 +77,16 @@
         [ngClass]="[mfeSizeMap[MF_Mostrar]?.width || 'w-[72vw]',
                    mfeSizeMap[MF_Mostrar]?.height || 'h-[68.8vh]' ]"
       >
-        <div class="flex items-center gap-2 pointer-events-auto ">
-          <router-outlet [name]="MF_Mostrar"></router-outlet>
+        <div class="flex items-center gap-2 pointer-events-auto">
+          @if(MF_Mostrar !== 'Entrega-Fallida'){
+                <router-outlet [name]="MF_Mostrar"></router-outlet>
+          }
+          @if(MF_Mostrar === 'Entrega-Fallida'){
+            <mi-org-entrega-fallida [guia]="guia" [fechaIntento]="fechaIntento">
+            </mi-org-entrega-fallida>
+              }
         </div>
       </div>
-      } 
-      @if(estadoActual === 'Entrega-Fallida'){
-      <ng-container>
-        <mi-org-entrega-fallida [guia]="guia" [fechaIntento]="fechaIntento">
-        </mi-org-entrega-fallida>
-      </ng-container>
       } 
     }
     </div>

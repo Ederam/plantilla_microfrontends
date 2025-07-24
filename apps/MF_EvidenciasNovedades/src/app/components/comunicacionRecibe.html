@@ -26,7 +26,7 @@
   </div>
 
   <!-- Enlace "Hacer cambios" -->
-  <a *ngIf="slides[current]?.linkText" href="#"
+  <a (click)="HacerCambios()" *ngIf="slides[current]?.linkText"
     class="text-xs text-blue-600 font-semibold hover:underline mt-2">
     Hacer cambios
   </a>

@@ -21,7 +21,7 @@ export class TrackingTimeline implements OnInit {
 
   private trackingService = inject(TrackingService);
   private etapasService = inject(TrackingEtapasService);
-  private guiaRecibida = '1003';
+  private guiaRecibida = '700012466960 ';
 
   private bus = inject(MessageBusService);
 
@@ -29,8 +29,10 @@ export class TrackingTimeline implements OnInit {
     /*Obtiene la gua que viene del tracking */
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
       this.guiaRecibida = (payload as any).guia;
+      this.obtenerTracking();
     });
-
+  }
+  obtenerTracking(): void {
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
       next: (response) => {
         if (!response.operacionExitosa || !response.resultado) {
@@ -47,7 +49,6 @@ export class TrackingTimeline implements OnInit {
         resultado.viajando = '';
         resultado.bodegaDestino = '';
         resultado.primerIntento = '';
-        
 
         this.etapas = this.etapasService.construirEtapas(estado, resultado);
         this.ultimaEtapaConFechaIndex =
@@ -56,6 +57,7 @@ export class TrackingTimeline implements OnInit {
       error: (err) => console.error('Error HTTP:', err),
     });
   }
+
   ngOnDestroy() {
     alert('Destruyendo componente TrackingTimeline');
   }

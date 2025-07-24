@@ -34,6 +34,8 @@ export class Principal implements OnInit {
     console.log('🔁 OnInit del princiapl');
     //this.estadoActual = 'Entrega-Fallida';
     this.estadoActual = ''; // cámbialo a probar otros estados
+    this.MF_Mostrar = "entrega-fallida"; // Forzar a mostrar el componente de entrega fallida      ;
+    console.log('🔁 MF_Mostrar:', this.MF_Mostrar)
     //this.estadoActual = 'Envio-Exitoso'; // para ver el tracking
     this.guia = 'ABC123456789';
     this.fechaIntento = '2025-07-20 09:35 a.m.';
@@ -86,12 +88,13 @@ export class Principal implements OnInit {
       }
       */
 
-      this.MF_Mostrar = (payload as any).accion.split(':')[0];
-      setTimeout(async () => {
-        await this.bus.request<RespuestaDto>((payload as any).accion, {
-          data: (payload as any).data,
-        });
-      }, 0);      
+      // this.MF_Mostrar = (payload as any).accion.split(':')[0];
+      // setTimeout(async () => {
+      //   await this.bus.request<RespuestaDto>((payload as any).accion, {
+      //     data: (payload as any).data,
+      //   });
+      // }, 0);      
+      
     });
     
   }
