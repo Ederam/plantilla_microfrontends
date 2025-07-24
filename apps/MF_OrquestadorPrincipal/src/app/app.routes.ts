@@ -73,17 +73,20 @@ export const appRoutes: Route[] = [
         loadChildren: () =>
           import('MF_ResultadosConsulta/Routes').then((m) => m!.remoteRoutes),
       },
-    ]
+    ],
   },
   {
     path: 'principal-pequeno',
     loadComponent: () =>
-      import('./principal_pequeno/principalPequeno').then(m => m.PrincipalPequeno),
+      import('./principal_pequeno/principalPequeno').then(
+        (m) => m.PrincipalPequeno
+      ),
     children: [
       {
         path: 'MF_Mapa',
         outlet: 'MF_Mapa',
-        loadChildren: () => import('MF_Mapa/Routes').then((m) => m!.remoteRoutes),
+        loadChildren: () =>
+          import('MF_Mapa/Routes').then((m) => m!.remoteRoutes),
       },
       {
         path: 'MF_EvidenciasNovedades',
@@ -120,12 +123,14 @@ export const appRoutes: Route[] = [
         outlet: 'MF_ResultadosConsulta',
         loadChildren: () =>
           import('MF_ResultadosConsulta/Routes').then((m) => m!.remoteRoutes),
-      }
-    ]
+      },
+    ],
   },
-  // {
-  //   path: 'entrega-fallida',
-  //   loadComponent: () =>
-  //     import('./components/entrega-fallida/entrega-fallida').then((m) => m.EntregaFallida),
-  // }
+  {
+    path: 'entrega-fallida',
+    loadComponent: () =>
+      import('./components/entrega-fallida/entrega-fallida').then(
+        (m) => m.EntregaFallida
+      ),
+  },
 ];

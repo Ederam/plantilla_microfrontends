@@ -1,5 +1,5 @@
 <div class="relative h-[100vh] w-[100vw] overflow-hidden pointer-events-auto">
-  
+
   <router-outlet name="MF_Mapa" class="absolute inset-0 z-0"></router-outlet>
 
   <div
@@ -16,7 +16,8 @@
       </div>
 
       <div class="bg-white p-4 rounded-b-xl shadow-md overflow-y-auto scroll-thin scroll-with-end pointer-events-auto">
-        <div class="absolute top-1/2 right-0 transform -translate-y-1/2 translate-x-5
+        <div
+          class="absolute top-1/2 right-0 transform -translate-y-1/2 translate-x-5
            bg-white w-6 h-12 rounded-r-xl flex items-center justify-center cursor-pointer border-none bg-chevronLeft bg-no-repeat bg-center bg-center"
           (click)="colapsarPanel()">
         </div>
@@ -49,9 +50,15 @@
         <router-outlet name="MF_TrackingGrafico"></router-outlet>
       </div>
 
-      <!-- uso de entrega fallida -->
-       <router-outlet></router-outlet>
-
+      <!-- Mostrar Entrega Fallida solo si aplica -->
+      <!-- <div class="overlay-panel">
+        <mi-org-entrega-fallida *ngIf="estadoActual === 'Entrega-Fallida'" [guia]="guia" [fechaIntento]="fechaIntento">
+        </mi-org-entrega-fallida>
+      </div> -->
+      <ng-container *ngIf="estadoActual === 'Entrega-Fallida'">
+        <mi-org-entrega-fallida [guia]="guia" [fechaIntento]="fechaIntento">
+        </mi-org-entrega-fallida>
+      </ng-container>
 
       <!--@if(esPreenvio){
       <div class="bg-white text-center text-sm rounded-xl shadow px-[2.5vw] py-[2.22vh] mt-[0.64vh]">
@@ -65,18 +72,18 @@
       </div>
       }-->
       @if(esContenedorGuias){
-        <div class="bg-white w-[48.3vw] h-[68.8vh] overflow-y-auto mt-[1.48vh] text-center"> 
-          <router-outlet name="MF_ValidacionID"></router-outlet>
-        </div>
+      <div class="bg-white w-[48.3vw] h-[68.8vh] overflow-y-auto mt-[1.48vh] text-center">
+        <router-outlet name="MF_ValidacionID"></router-outlet>
+      </div>
       }
 
       @if(esModificarEnvio){
-        <div class="bg-white w-[48.3vw] h-[47.4vh] overflow-y-auto mt-[1.48vh] text-center rounded-2xl"> 
+      <div class="bg-white w-[48.3vw] h-[47.4vh] overflow-y-auto mt-[1.48vh] text-center rounded-2xl">
 
-        </div>
+      </div>
       }
 
-    @if(MF_Mostrar !== ""){
+      @if(MF_Mostrar !== ""){
       <div class="bg-white text-center text-sm rounded-xl px-4 mt-[1.48vh] overflow-y-auto w-[72vw] h-[68.8vh] ">
         <div class="flex items-center gap-2 pointer-events-auto">
           <router-outlet [name]="MF_Mostrar"></router-outlet>
