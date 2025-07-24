@@ -52,6 +52,7 @@ export class Principal implements OnInit {
               MF_ResultadosConsulta: ['MF_ResultadosConsulta'],
               MF_HistorialDetallado: ['MF_HistorialDetallado'],
               MF_ValidacionID: ['MF_ValidacionID'],
+              buscar_guias:['buscar_guias']
             },
           },
         ],
