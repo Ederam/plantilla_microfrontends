@@ -26,6 +26,12 @@
             "output": "assets/imagenes"
           },
           {
+            "input": "libs/shared/src/lib/assets/imagenes",
+            "glob": "**/*",
+            "output": "assets/imagenes"
+          },
+
+          {
             "glob": "**/*",
             "input": "shared/src/lib/assets/Fuentes",
             "output": "assets/Fuentes"

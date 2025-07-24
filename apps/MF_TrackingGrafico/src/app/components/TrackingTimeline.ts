@@ -21,7 +21,7 @@ export class TrackingTimeline implements OnInit {
 
   private trackingService = inject(TrackingService);
   private etapasService = inject(TrackingEtapasService);
-  private guiaRecibida = '1001';
+  private guiaRecibida = '1003';
 
   private bus = inject(MessageBusService);
 
@@ -47,15 +47,11 @@ export class TrackingTimeline implements OnInit {
         resultado.viajando = '';
         resultado.bodegaDestino = '';
         resultado.primerIntento = '';
-        console.log('Estado del tracking:', estado, 'Resultado:', resultado);
         
 
         this.etapas = this.etapasService.construirEtapas(estado, resultado);
         this.ultimaEtapaConFechaIndex =
           this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
-          console.log('Etapas generadas:', this.etapas);
-          console.log('Última etapa con fecha:', this.ultimaEtapaConFechaIndex);
-
       },
       error: (err) => console.error('Error HTTP:', err),
     });

@@ -1,6 +1,4 @@
-<div
-  class="relative h-[100vh] w-[100vw] overflow-hidden pointer-events-auto bg-black"
->
+<div class="relative h-[100vh] w-[100vw] overflow-hidden pointer-events-auto">
   <router-outlet name="MF_Mapa" class="absolute inset-0 z-0"></router-outlet>
 
   <div
@@ -77,19 +75,26 @@
       <div
         class="bg-white text-center text-sm rounded-xl px-4 mt-[1.48vh] overflow-y-auto"
         [ngClass]="[mfeSizeMap[MF_Mostrar]?.width || 'w-[72vw]',
-                   mfeSizeMap[MF_Mostrar]?.height || 'h-[68.8vh]']"
+                   mfeSizeMap[MF_Mostrar]?.height || 'h-[68.8vh]' ]"
       >
         <div class="flex items-center gap-2 pointer-events-auto">
           <router-outlet [name]="MF_Mostrar"></router-outlet>
         </div>
       </div>
-      } }
+      } 
+      @if(estadoActual === 'Entrega-Fallida'){
+      <ng-container>
+        <mi-org-entrega-fallida [guia]="guia" [fechaIntento]="fechaIntento">
+        </mi-org-entrega-fallida>
+      </ng-container>
+      } 
+    }
     </div>
 
-    <div
-      class="flex flex-col flex-shrink-0 w-[12.5vw] h-[21.4vh] bg-white rounded-2xl pointer-events-auto"
-    >
-      <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
+    <div class="bg-white rounded-2xl h-[21.4vh] w-[12.5vw] flex-shrink-0 pointer-events-auto overflow-hidden">
+      <div class="w-full h-full">
+        <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
+      </div>
     </div>
   </div>
 </div>
