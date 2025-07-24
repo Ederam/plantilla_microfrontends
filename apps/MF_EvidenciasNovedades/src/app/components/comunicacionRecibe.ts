@@ -1,24 +1,8 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
-
-// DTOs locales
-class ConsultarEstadoDto {
-  constructor(
-    public guia: string,
-    public usuario: string,
-    public canalOrigen: string
-  ) {}
-}
-
-export class RespuestaDto<T = any> {
-  constructor(
-    public operacionExitosa: boolean,
-    public mensaje: string,
-    public errores: string[] = [],
-    public resultado: T | null = null
-  ) {}
-}
+import { RespuestaDto } from '../modelos/modelosEvidenciasNovedades';
+// import { RespuestaDto } from '../modelos/modelosEvidenciasNovedades';
 
 @Component({
   selector: 'app-comunicacion-recibe',
@@ -31,8 +15,6 @@ export class ComunicacionRecibe {
   @Input() guia: string = '';
   intervalId!: any;
 
-
-
   constructor(private bus: MessageBusService) {}
 
   ngOnInit(): void {
@@ -41,37 +23,37 @@ export class ComunicacionRecibe {
     }, 6000); // se cambia el slide cada 6 segundos
     this.ValidarActivarContador();
   }
-slides = [
-  {
-    title: 'Sabías que…',
-    content:
-      'Con nosotros puedes realizar distintos cambios según el estado del envío',
-    linkText: 'Hacer cambios',
-  },
-  {
-    title: 'Información útil',
-    content:
-      'Puedes rastrear tu paquete en tiempo real desde nuestra plataforma',
-    linkText: 'Hacer cambios',
-  },
-  {
-    title: 'Ayuda disponible',
-    content:
-      'Nuestro equipo de soporte está disponible las 24 horas para ayudarte',
-    linkText: 'Hacer cambios',
-  },
-];
+  slides = [
+    {
+      title: 'Sabías que…',
+      content:
+        'Con nosotros puedes realizar distintos cambios según el estado del envío',
+      linkText: 'Hacer cambios',
+    },
+    {
+      title: 'Información útil',
+      content:
+        'Puedes rastrear tu paquete en tiempo real desde nuestra plataforma',
+      linkText: 'Hacer cambios',
+    },
+    {
+      title: 'Ayuda disponible',
+      content:
+        'Nuestro equipo de soporte está disponible las 24 horas para ayudarte',
+      linkText: 'Hacer cambios',
+    },
+  ];
 
-current = 0;
+  current = 0;
 
+  next() {
+    this.current = (this.current + 1) % this.slides.length;
+  }
 
-next() {
-  this.current = (this.current + 1) % this.slides.length;
-}
+  prev() {
+    this.current = (this.current - 1 + this.slides.length) % this.slides.length;
+  }
 
-prev() {
-  this.current = (this.current - 1 + this.slides.length) % this.slides.length;
-}
 
 days!: string;
 hours!: string;
@@ -130,9 +112,13 @@ ActivarContador(tiempoFechaActual: number) {
           countdownElements[i].innerHTML = seconds;
           break;
       }
-    }
-  }, 1000);
-}
-
-
+     }
+    }, 1000);
+  }
+  async HacerCambios(): Promise<void> {
+    await this.bus.request<RespuestaDto>(
+      'MF_OrquestadorPrincipal:accionadorMF',
+      { accion: 'MF_ValidacionID:hacerCambios', data: [] }
+    );
+  }
 }

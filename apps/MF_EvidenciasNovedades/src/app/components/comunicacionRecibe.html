@@ -26,11 +26,11 @@
   </div> -->
 
   <!-- Enlace "Hacer cambios" -->
-  <!-- <a *ngIf="slides[current]?.linkText" href="#"
-    class="text-xs text-blue-600 font-semibold hover:underline mt-2">
+  <a (click)="HacerCambios()" *ngIf="slides[current]?.linkText"
+    class="text-xs text-blue-600 font-semibold hover:underline mt-2 cursor-pointer">
     Hacer cambios
   </a>
-</div> -->
+</div>
 
 <div class="w-full bg-white rounded-xl h-[21.4vh] shadow-md text-center px-4 pt-3 pb-1">
 

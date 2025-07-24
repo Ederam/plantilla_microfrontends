@@ -1,6 +1,5 @@
 import { App } from './app';
 import { Route } from '@angular/router';
-import { loadRemote } from '@module-federation/enhanced/runtime';
 
 export const appRoutes: Route[] = [
   {
@@ -16,6 +15,15 @@ export const appRoutes: Route[] = [
       },
     ],
   },
+  {
+        path: 'buscar_guias',
+        outlet: 'buscar_guias',
+        loadComponent: () =>
+          // eslint-disable-next-line @nx/enforce-module-boundaries
+          import(
+            'apps/MF_BusquedaGuias/src/app/components/BarraDeBusqueda/BarraBusqueda'
+          ).then((m) => m.BarraBusquedaComponent),
+      },
 
   {
     path: 'principal',
@@ -28,15 +36,7 @@ export const appRoutes: Route[] = [
         loadChildren: () =>
           import('MF_Mapa/Routes').then((m) => m!.remoteRoutes),
       },
-      /*{
-        path: 'MF_BusquedaGuias',
-        outlet: 'MF_BusquedaGuias',
-        loadChildren: () =>
-          loadRemote({
-            remoteName: 'MF_BusquedaGuias',
-            exposedModule: './BarraBusqueda',
-          }).then((m) => m.remoteRoutes),
-      },*/
+
       {
         path: 'MF_EvidenciasNovedades',
         outlet: 'MF_EvidenciasNovedades',
@@ -48,7 +48,7 @@ export const appRoutes: Route[] = [
         outlet: 'MF_ValidacionID',
         loadChildren: () =>
           import('MF_ValidacionID/Routes').then((m) => m!.remoteRoutes),
-      },
+      },      
       {
         path: 'MF_GestionCambios',
         outlet: 'MF_GestionCambios',

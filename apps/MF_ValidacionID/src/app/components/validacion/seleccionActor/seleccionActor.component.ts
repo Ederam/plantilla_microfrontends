@@ -13,9 +13,8 @@ export class SeleccionActorComponent {
     private validacionService = inject(ValidacionService);
 
     seleccionar(opcion: number) {
-        this.validacionService.setTipo(opcion);
+        this.validacionService.setActor(opcion);
         const pasoActual = this.validacionService.getPaso();
-        console.log('Paso actual: ', pasoActual);
         this.validacionService.setPaso(pasoActual + 1);
     }
 }

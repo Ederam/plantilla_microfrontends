@@ -21,6 +21,7 @@ export class Principal implements OnInit {
   mostrarPanel: boolean = true;
   esContenedorGuias:boolean = false;
   esModificarEnvio:boolean = false;
+  esOtp = false;
   MF_Mostrar: string = '';
   selectedTab = 'guia';
   estadoActual = '';
@@ -30,12 +31,15 @@ export class Principal implements OnInit {
 
   ngOnInit() {
     //para validar el caso de entraga fallida
-    console.log('🔁 OnInit del princiapl');
+    //console.log('🔁 OnInit del princiapl');
     //this.estadoActual = 'Entrega-Fallida';
-    this.estadoActual = 'Entrega-Fallida'; // cámbialo a probar otros estados
+    this.estadoActual = ''; // cámbialo a probar otros estados
+    //this.MF_Mostrar = "entrega-fallida"; // Forzar a mostrar el componente de entrega fallida      ;
+    //console.log('🔁 MF_Mostrar:', this.MF_Mostrar)
     //this.estadoActual = 'Envio-Exitoso'; // para ver el tracking
-    this.guia = 'ABC123456789';
-    this.fechaIntento = '2025-07-20 09:35 a.m.';
+    //this.guia = 'ABC123456789';
+    //console.log('🔁 Guia en principal:', this.guia);
+    //this.fechaIntento = '2025-07-20 09:35 a.m.';
     
 
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
@@ -62,37 +66,26 @@ export class Principal implements OnInit {
         await this.location.replaceState(`principal?emp=${guidUrl}`);
       });
 
-    /*Escucha que el componente este activo y le devuelve el GUID*/
+    //Escucha que el componente este activo y le devuelve el GUID/
     this.bus.handle('MF_ResultadoConsulta:ready', async (payload) => {
       return {
         GUID: guidUrl,
       };
     });
 
-    /*Muesta el MF que necesita y ejecuta una acción*/
+    //Muesta el MF que necesita y ejecuta una acción/
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
-      console.log('🚀 Payload recibido:', payload); // 👈 Este log es clave
-      //uso de entrega de fallida
-      console.log('🔁 Redirigiendo a Entrega Fallida');
-      /*
-      const estado = (payload as any)?.data?.estado;
-      //this.estadoActual = (payload as any)?.data?.estado;
-      console.log('Estado actual:', this.estadoActual);
-      
-      if (estado === 'Entrega-Fallida') {
-        await this.router.navigate(['/entrega-fallida']);
-        return;
-      }
-      */
-
       this.MF_Mostrar = (payload as any).accion.split(':')[0];
+      // if (this.MF_Mostrar === 'Entrega-Fallida') {
+      //   console.log("🔁 Mostrando componente de entrega fallida");
+      //   await this.router.navigate(['/entrega-fallida']);
+      //   return;
+      // }
       setTimeout(async () => {
         await this.bus.request<RespuestaDto>((payload as any).accion, {
           data: (payload as any).data,
         });
-      }, 0);
-      // this.esContenedorGuias = !this.MF_Mostrar;
-      // this.esModificarEnvio = !this.MF_Mostrar;
+      }, 0);      
     });
     
   }
@@ -100,4 +93,10 @@ export class Principal implements OnInit {
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
   }
+
+  mfeSizeMap:Record<string,{width:string, height:string}| undefined>={
+    'MF_EvidenciasNovedades': {width:'w-[48.3vw]',height:'h-[68.8vh]'},
+    'MF_GestionCambios':{width:'w-[48.3vw]',height:'h-[47.4vh]'}
+  }
+
 }

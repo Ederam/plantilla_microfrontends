@@ -41,6 +41,7 @@ module.exports = {
         chatbot: 'url(/assets/imagenes/chatbot.svg)',
         carrito: 'url(/assets/imagenes/Carrito.svg)',
         cerrar: 'url(/close.svg)',
+        invalido: 'url(/vector.svg)',
         chevronLeft: 'url(/assets/imagenes/chevron-left.svg)',
         chevronRight: 'url(/assets/imagenes/chevron-right.svg)',
         ubicacionCaja: 'url(/assets/imagenes/ubicacionCaja.svg)',

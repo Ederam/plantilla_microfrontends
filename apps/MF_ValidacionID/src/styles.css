@@ -38,3 +38,8 @@
   font-style: normal;
   font-display: swap;
 }
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

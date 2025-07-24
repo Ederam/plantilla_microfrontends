@@ -1,23 +1,23 @@
 <div class="relative w-full h-full flex flex-col items-center">
-  <button class="absolute top-4 right-2 w-6 h-6 bg-cerrar bg-no-repeat"> </button>
+  <button class="absolute top-4 right-2 w-6 h-6 bg-cerrar bg-no-repeat">X</button>
 
   <div class="relative w-full">
     <h2 class="mt-[5%] text-center font-ppmori text-[22px] font-semibold text-[#212529]">
         Validación de identidad
     </h2>
 
-    <div class="relative w-[70%] mx-auto mt-[6%]">
+    <div class="relative w-[70%] mx-auto mt-[3%]">
         <!-- Línea -->
         <div
-        class="absolute top-1/2 left-0 right-0 h-[4px] bg-[#E0E0E0] -translate-y-1/2"
+        class="absolute top-[1vh] left-0 right-0 h-[4px] bg-[#E0E0E0] -translate-y-1/2"
         ></div>
 
         <div
-        class="absolute top-1/2 left-0 h-[4px] bg-black rounded-full -translate-y-1/2"
+        class="absolute top-[1vh] left-0 h-[4px] bg-black rounded-full -translate-y-1/2"
         [style.width.%]="progresoPx"
         ></div>
 
-        <div class="relative flex justify-between items-center w-full">
+        <div class="relative flex justify-between items-center w-full top-[-1vh]">
         <ng-container *ngFor="let paso of pasos; let i = index">
             <button
             (click)="irAPaso(paso)"
@@ -44,7 +44,7 @@
 
 
 </div>
-<div class="w-full flex flex-col flex-grow items-center mt-12">
+<div class="w-full flex flex-col flex-grow items-center mt-1">
     <!-- CONTENIDO según paso -->
     <app-seleccion-actor *ngIf="pasoActual === 1"></app-seleccion-actor>
     <app-seleccion-medio *ngIf="pasoActual === 2"></app-seleccion-medio>

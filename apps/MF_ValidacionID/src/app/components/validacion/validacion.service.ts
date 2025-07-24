@@ -5,11 +5,13 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root',
 })
 export class ValidacionService {
-  numeroGuia : string = '';
-  guid : string = '';
+
+  numeroGuia = '';
+  guid  = '';
 
   private pasoActual$ = new BehaviorSubject<number>(1);
   actorSeleccionado?: number;
+  medioSeleccionado?: number;
   datosContacto!: { correo?: string; celular?: string };
 
   bloqueado = false;
@@ -18,10 +20,14 @@ export class ValidacionService {
   setNumeroGuia(numero: string, guid: string) {
     this.numeroGuia = numero;
     this.guid = guid;
-
   }
-  setTipo(actor: number) {
+
+  setActor(actor: number) {
     this.actorSeleccionado = actor;
+  }
+  
+  setMedio(medio: number) {
+    this.medioSeleccionado = medio;
   }
 
   setPaso(paso: number) {
