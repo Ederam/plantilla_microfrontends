@@ -17,22 +17,19 @@ import { Guia } from '../../interfaces/guia.interface';
 export class ListaGuiasComponent implements OnInit {
   guias: any[] = [];
   seleccionada = '';
-
+  guidData: Resultado | undefined;
   private bus = inject(MessageBusService);
   private servicio = inject(ConsultarGuiasService);
 
   async ngOnInit(): Promise<void> {
-    const guidData = await this.bus.request<Resultado>(
+    this.guidData = await this.bus.request<Resultado>(
       'MF_ResultadoConsulta:ready',
       []
     );
 
-    console.log('Guid desde MF:', guidData.GUID);
 
-    this.servicio.getGuias(guidData.GUID).subscribe({
+    this.servicio.getGuias(this.guidData.GUID).subscribe({
       next: (resp) => {
-        console.log(resp);
-
         this.guias = resp.resultado.guias.map((g) => ({
           numero: g.numeroGuia.toString(),
           estado: g.estadoGuia,

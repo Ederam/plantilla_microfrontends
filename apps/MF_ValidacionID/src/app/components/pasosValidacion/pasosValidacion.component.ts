@@ -5,6 +5,8 @@ import { SeleccionActorComponent } from "../validacion/seleccionActor/seleccionA
 import { SeleccionMedioComponent } from "../validacion/seleccionMedio/seleccionMedio.component";
 import { IngresoOtpComponent } from "../validacion/ingresoOtp/ingresoOtp.component";
 import { Subscription } from "rxjs";
+import { MessageBusService } from '@sigue-tu-envio/event-bus';
+
 
 @Component({
     selector: 'app-pasos-validacion',
@@ -18,6 +20,7 @@ import { Subscription } from "rxjs";
         IngresoOtpComponent],
 })
 export class PasosValidacionComponent implements OnInit{
+    constructor(private bus: MessageBusService) {}
     pasos = [1, 2, 3];
     pasoActual = 1;
     progressMap = [0, 50, 100];
@@ -27,12 +30,15 @@ export class PasosValidacionComponent implements OnInit{
     bloqueado = false;
 
     ngOnInit() {
+        this.bus.handle('MF_ValidacionID:validEstGuia', async (payload) => {
+            this.validacionService.setNumeroGuia((payload as any).data.guia,(payload as any).data.guid)
+        });
+
         this.sub = this.validacionService.pasoActualObs().subscribe(paso => {
             this.pasoActual = paso;
         });
         this.checkBloqueado();
     }
-
     checkBloqueado() {
         this.bloqueado = this.validacionService.esBloqueado();
     }
