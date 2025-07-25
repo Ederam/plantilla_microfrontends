@@ -21,7 +21,7 @@ export class EntregaFallida implements OnInit {
   ngOnInit(): void {
     // You can perform any initialization logic here if needed.
     // For now, we'll just log the input values for debugging.
-    console.log('Guía: en entrega fallida', this.guia);
+    console.log('Guía: en entrega reclamo oficina', this.guia);
     console.log('Fecha de intento:', this.fechaIntento);
   }
 

@@ -133,4 +133,11 @@ export const appRoutes: Route[] = [
         (m) => m.EntregaFallida
       ),
   },
+  {
+    path: 'reclamo-oficina',
+    loadComponent: () =>
+      import('./components/reclamo-oficina/reclamo-oficina').then(
+        (m) => m.ReclamoOficina
+      ),
+  },
 ];
