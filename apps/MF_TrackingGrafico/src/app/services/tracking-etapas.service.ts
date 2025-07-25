@@ -7,20 +7,21 @@ export class TrackingEtapasService {
   private readonly colores = ['#0d6efd', '#6f42c1', '#ffc107', '#20c997', '#198754', '#dc3545'];
 
   private readonly estadoEtapasOrden: Record<EstadoTracking, (keyof TrackingResultado)[]> = {
-    [EstadoTracking.EnvioExitoso]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'entregado'],
-    [EstadoTracking.PreGuia]: ['porIniciar', 'recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'entregado'],
-    [EstadoTracking.EntregaFallida]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'primerIntento'],
-    [EstadoTracking.EntregaOficina]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'reclamarOficina']
+    [EstadoTracking.EnvioExitoso]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'viajando2', 'entregado'],
+    [EstadoTracking.PreGuia]: ['porIniciar', 'recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'viajando2', 'entregado'],
+    [EstadoTracking.EntregaFallida]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'viajando2', 'primerIntento'],
+    [EstadoTracking.EntregaOficina]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'viajando2', 'reclamarOficina']
   };
 
   private readonly etiquetas: Record<string, string> = {
     porIniciar: 'Por iniciar',
     recibimosTuEnvio: 'Recibimos tu envío',
     bodegaOrigen: 'Bodega de origen',
-    viajando: 'En tránsito',
+    viajando: 'Viajando',//En tránsito
     bodegaDestino: 'Bodega de destino',
+    viajando2: 'Viajando',//'En camino hacia ti'
     entregado: 'Entregado',
-    primerIntento: 'Primer intento de entrega',
+    primerIntento: '1° intento de entrega',
     reclamarOficina: 'Disponible para recoger'
   };
 
