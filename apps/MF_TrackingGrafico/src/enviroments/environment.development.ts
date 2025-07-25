@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  UrlMicroServicioTracking: "https://localhost:7114/serviciostracking/api/v1/EstadoTracking?numeroGuia", 
+  UrlMicroServicioTracking: "http://localhost:5246/serviciostracking/api/v1/EstadoTracking?numeroGuia", 
 };

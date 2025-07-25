@@ -39,6 +39,7 @@ export class Mapa implements AfterViewInit {
         const directionsService = new google.maps.DirectionsService();
         const directionsRenderer = new google.maps.DirectionsRenderer({
           suppressMarkers: true,
+          suppressPolylines: false,
           map,
           polylineOptions: {
             strokeColor: '#6b38b7',
@@ -55,7 +56,32 @@ export class Mapa implements AfterViewInit {
             destination: destino,
             travelMode: google.maps.TravelMode.DRIVING,
           })
-          .then((res) => directionsRenderer.setDirections(res))
+          .then((res) => {
+            directionsRenderer.setDirections(res);
+
+            // Obtener la ruta general
+            const route = res.routes[0];
+            const path = route.overview_path;
+
+            // Calcular el punto medio
+            if (path.length > 0) {
+              const midIndex = Math.floor(path.length / 2);
+              const puntoMedio = path[midIndex];
+
+              // Agregar marcador de carro en el punto medio
+              const markerCarro = new google.maps.Marker({
+                position: puntoMedio,
+                map,
+                icon: {
+                  url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`${constantesMapa.SvgCarro}`),
+                  scaledSize: new google.maps.Size(120, 120),
+                  anchor: new google.maps.Point(59, 40)
+
+                },
+                title: 'Carro de Inter Rapidisimo 🚗',
+              });
+            }
+          })
           .catch((err) => console.error('Error al trazar ruta:', err));
 
         // Marcador A (Bogotá)
@@ -64,7 +90,8 @@ export class Mapa implements AfterViewInit {
           map,
           icon: {
             url:
-              'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`${constantesMapa.SvgPuntoA}`),
+              'data:image/svg+xml;charset=UTF-8,' +
+              encodeURIComponent(`${constantesMapa.SvgPuntoA}`),
             scaledSize: new google.maps.Size(40, 50),
           },
           title: 'Bogotá, Cundinamarca',
@@ -78,10 +105,11 @@ export class Mapa implements AfterViewInit {
         // Marcador B (Medellín)
         const markerB = new google.maps.Marker({
           position: destino,
-          map,          
+          map,
           icon: {
             url:
-              'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`${constantesMapa.SvgPuntoB}`),
+              'data:image/svg+xml;charset=UTF-8,' +
+              encodeURIComponent(`${constantesMapa.SvgPuntoB}`),
             scaledSize: new google.maps.Size(40, 50),
           },
           title: 'Medellín, Antioquia',
@@ -93,16 +121,16 @@ export class Mapa implements AfterViewInit {
 
         google.maps.event.addListenerOnce(infoB, 'domready', () => {
           setTimeout(() => {
-            const allCloseBtns = document.querySelectorAll('.gm-ui-hover-effect') as NodeListOf<HTMLElement>;
-            
+            const allCloseBtns = document.querySelectorAll(
+              '.gm-ui-hover-effect'
+            ) as NodeListOf<HTMLElement>;
+
             // Normalmente, solo hay uno visible, el último InfoWindow abierto
-            allCloseBtns.forEach(btn => {
+            allCloseBtns.forEach((btn) => {
               btn.style.display = 'none';
             });
           }, 0);
         });
-
-
       })
       .catch((err) => {
         console.error('Error cargando Google Maps:', err);

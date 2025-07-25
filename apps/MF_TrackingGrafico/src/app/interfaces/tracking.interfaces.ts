@@ -11,6 +11,7 @@ export interface TrackingResultado {
   bodegaOrigen: string | null;
   viajando: string | null;
   bodegaDestino: string | null;
+  viajando2: string | null;
   primerIntento: string | null;
   reclamarOficina: string | null;
   entregado: string | null;

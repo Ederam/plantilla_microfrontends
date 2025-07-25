@@ -31,7 +31,7 @@ export class SeleccionMedioComponent implements OnInit {
 
       this.consultarMediosService.ConsultarMedios(guid, numeroGuia, actor).subscribe({
         next: (resp: any) => {
-          this.correo = resp.resultado.correoEnmascarado || 'Sin correo';
+          this.correo = this.recortarTexto(resp.resultado.correoEnmascarado) || 'Sin correo';
           this.celular = resp.resultado.celularEnmascarado || 'Sin celular';
 
           this.validacionService.setDatosContacto({
@@ -46,6 +46,18 @@ export class SeleccionMedioComponent implements OnInit {
         }
       });
     }
+
+
+  recortarTexto(textoInicial:string): string {
+  const tamañoMaximo = 10;
+  const inicio = textoInicial[0];
+  const final = textoInicial[textoInicial.length -1]  
+
+  const tamañoMedio = Math.min(tamañoMaximo - 2, textoInicial.length - 2);
+  const medio = '*'.repeat(tamañoMedio);
+
+  return `${inicio}${medio}${final}`;
+}
 
 
   seleccionar(medio: 1 | 2) {
