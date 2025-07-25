@@ -73,13 +73,13 @@
     <!-- Botones -->
     <div class="flex gap-4 justify-center">
       <button
-        (click)="accionGuia(1, guia.numero)"
+        (click)="accionGuia(1, guia.numero); $event.stopPropagation()"
         class="h-[40px] rounded-[8px] bg-white text-colorInter font-ppMoriSemibold border-[1.95px] px-5 border-colorInter"
       >
         Ver más
       </button>
       <button
-        (click)="accionGuia(2, guia.numero)" 
+        (click)="accionGuia(2, guia.numero);$event.stopPropagation()" 
         class="h-[40px] rounded-[8px] bg-colorInter text-white font-ppMoriSemibold px-5"
       >
         Modificar

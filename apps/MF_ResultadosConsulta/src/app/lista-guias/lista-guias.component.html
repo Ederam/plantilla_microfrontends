@@ -4,7 +4,7 @@
   <app-guia-card
     [guia]="guia"
     [expandida]="guia.numero === seleccionada"
-    (click)="seleccionarGuia(guia.numero)"
+    (click)="seleccionarGuia(guia.numero, guia.estado)"
     [ngClass]="$last ? 'mb-6' : ''"
   ></app-guia-card>
 }
