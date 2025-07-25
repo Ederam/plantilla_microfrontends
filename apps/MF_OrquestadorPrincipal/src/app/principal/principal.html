@@ -79,7 +79,7 @@
           @if(MF_Mostrar !== 'Entrega-Fallida'){
           <router-outlet [name]="MF_Mostrar"></router-outlet>
           } @if(MF_Mostrar === 'Entrega-Fallida'){
-          <mi-org-entrega-fallida [guia]="guia" [fechaIntento]="fechaIntento">
+          <mi-org-entrega-fallida class="relative flex-[2] top-[1.82vh]" [guia]="guia" [fechaIntento]="fechaIntento">
           </mi-org-entrega-fallida>
           }
         </div>
