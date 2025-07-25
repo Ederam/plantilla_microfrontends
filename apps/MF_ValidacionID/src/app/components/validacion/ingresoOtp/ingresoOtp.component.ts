@@ -9,6 +9,8 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ValidacionService } from '../validacion.service';
+import { ValidarOtpService } from '../../services/validar-otp';
+import { ValidarOtpResponse } from '../../modelos/validar-otp-response.model';
 
 @Component({
   selector: 'app-ingreso-otp',
@@ -23,6 +25,8 @@ export class IngresoOtpComponent implements OnInit{
     @Output() otpVerified = new EventEmitter<string>();
 
     private validacionService = inject(ValidacionService);
+    private validarOtpService = inject(ValidarOtpService);
+    
 
     contador = 60;
     intervalId: ReturnType<typeof setInterval> | null = null;
@@ -30,13 +34,18 @@ export class IngresoOtpComponent implements OnInit{
     codigoInvalido = false;
     digitos: string[] = [];
 
-    intentos = 0;
+    intentosFallidos = 0;
     maxIntentos = 3;
 
     constructor() {
         this.digitos = new Array(this.length).fill('');
     }
 
+    verificarIntentos() {
+        if (this.intentosFallidos >= this.maxIntentos) {
+            this.validacionService.bloquear();
+        }
+    }
 
     ngOnInit() {
         this.iniciarContador();
@@ -58,9 +67,9 @@ export class IngresoOtpComponent implements OnInit{
     }
 
     onKeyDown(event: KeyboardEvent, index: number) {
-
-        if (this.validacionService.esBloqueado()) {
-            return;
+        const allowed = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight'];
+        if (!/^\d$/.test(event.key) && !allowed.includes(event.key)) {
+            event.preventDefault();
         }
 
         const input = event.target as HTMLInputElement;
@@ -107,24 +116,55 @@ export class IngresoOtpComponent implements OnInit{
 
     enviarCodigo() {
         const codigo = this.digitos.join('');
-        
-        //Llamada al back
         const esValido = false;
 
-        if (esValido) {
-            this.otpVerified.emit(codigo);
-        } else {
-            this.codigoInvalido = true;
-            this.intentos++;
-            if (this.intentos >= this.maxIntentos) 
-             {
-                this.validacionService.bloquear();
-            }
+        const datos = {
+            guid: this.validacionService.guid,
+            numeroGuia: this.validacionService.numeroGuia,
+            actor: this.validacionService.actorSeleccionado,
+            medio: this.validacionService.medioSeleccionado,
+        }
+
+        if (datos.actor === undefined){
+        throw new Error('Actor no definido');
+        }
+
+        if (datos.medio === undefined){
+        throw new Error('Medio no definido');
+        }
+
+        if (datos.guid && datos.numeroGuia && datos.actor && datos.medio) {
+
+            //Llamada al back
+            this.validarOtpService.ValidarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio, codigo).subscribe({
+                next: (resp: ValidarOtpResponse) => {
+                    if (resp.resultado?.validacionExitosa) {
+                        console.log('OTP válido: ', resp.resultado.mensaje);
+                        this.codigoInvalido = false;
+                        this.irAlPasoSiguiente();
+                    } else {
+                        console.warn('OTP inválido:', resp.resultado.mensaje);
+                        this.codigoInvalido = true;
+                        this.intentosFallidos++;
+                        this.verificarIntentos();
+                    }
+                },
+                error: (err) => {
+                console.error('Error validando OTP', err)
+                this.codigoInvalido = true;
+                this.intentosFallidos++;
+                this.verificarIntentos();
+                },
+            });
         }
     }
 
     reenviarCodigo() {
         this.iniciarContador();
+    }
+
+    irAlPasoSiguiente() {
+        console.log('Ver mas');
     }
 
     get codigoCompleto(): boolean {

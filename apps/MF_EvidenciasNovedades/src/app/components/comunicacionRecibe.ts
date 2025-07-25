@@ -2,7 +2,6 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosEvidenciasNovedades';
-// import { RespuestaDto } from '../modelos/modelosEvidenciasNovedades';
 
 @Component({
   selector: 'app-comunicacion-recibe',
@@ -46,7 +45,7 @@ export class ComunicacionRecibe {
     {
       title: 'Ayuda disponible',
       content:
-        'Nuestro equipo de soporte está disponible las 24 horas para ayudarte',
+        'Nuestro equipo de soporte está disponible para ayudarte',
       linkText: 'Hacer cambios',
     },
   ];
@@ -71,7 +70,7 @@ export class ComunicacionRecibe {
   ValidarActivarContador() {
     this.accionInicioFecha = new Date('dec 25, 2025 10:00:00'); //simulacion fecha tiempo
     let tiempoFechaActual = this.accionInicioFecha.getTime();
-    this.esSegundoIntentoEntrega = true; // simulacion segundo intento de entrega
+    this.esSegundoIntentoEntrega = this.esSegundiIntento; // simulacion segundo intento de entrega
     if (
       !this.accionInicioFecha != null ||
       (this.accionInicioFecha != undefined && this.esSegundoIntentoEntrega)
