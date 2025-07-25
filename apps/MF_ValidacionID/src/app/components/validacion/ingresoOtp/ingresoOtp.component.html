@@ -1,18 +1,18 @@
 <!-- Subtítulo -->
-<p class="text-center font-ppMoriRegular text-[100%] font-normal text-[#575757] mb-[2rem] mt-[1.6rem]">
+<p class="text-center font-ppMoriRegular text-[1.9vh] text-[#575757] mb-[1.7vh] mt-[0.5vh]">
     Ingresa el código de seguridad que te enviamos
 </p>
 
 
 <!-- Casillas -->
-<div class="flex justify-start gap-[1.9rem] w-full mb-2 left">
+<div class="flex justify-start gap-[2vw] w-full mb-2 left mt-[2vh]">
 @for (digito of digitos; track $index) {
 <input
     type="text"
     maxlength="1"
     class="
-    w-[11.9%]
-    max-w-[50px]
+    w-[4vw]
+    h-[8vh]    
     aspect-square
     border
     rounded-[10px]
@@ -36,26 +36,26 @@
 }
 </div>
 <p *ngIf="codigoInvalido"
-    class="flex items-center gap-2 font-ppMoriRegular text-[#A10303] text-[80%] mt-2">
-    <span class="inline-block w-4 h-4 bg-invalido bg-no-repeat bg-center bg-contain"></span>
+    class="w-full items-center text-center gap-2 font-ppMoriRegular text-[#A10303] text-[1.9vh] mt-2 mt-1.5vh">
+    <span class="inline-block w-4 h-4 bg-invalido bg-no-repeat bg-center bg-contain "></span>
     El código ingresado no es válido
 </p>
 
 <!-- Contador -->
 <p *ngIf="!mostrarReenviar"
-    class="mt-1 text-[80%] font-ppMoriRegular text-[#B37700]">
+    class="w-full text-center text-[1.9vh] font-ppMoriRegular text-[#B37700]">
     Podrás pedir un nuevo código en
     <span class="font-semibold">{{ contador }} segundos</span>
 </p>
 
 <p *ngIf="mostrarReenviar"
-    class="mt-1 text-[80%] text-black font-ppMoriRegular">
+    class="w-full text-center text-[1.9vh] text-black font-ppMoriRegular">
     ¿No has recibido tu código de verificación?
 </p>
 
 <button *ngIf="mostrarReenviar"
     (click)="reenviarCodigo()"
-    class="mt-1 text-[80%] font-semibold text-[#2569B3] font-ppMoriSemibold"
+    class="w-full text-center text-[1.9vh] font-semibold text-[#2569B3] font-ppMoriSemibold"
 >
     Reenviar
 </button>

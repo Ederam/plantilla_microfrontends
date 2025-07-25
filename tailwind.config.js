@@ -24,7 +24,7 @@ module.exports = {
         rojoInicial: '#F9EEE',
       },
       fontFamily: {
-        'pp-mori': ['PPMori'],
+        'ppmori': ['PPMori'],
         ppMoriSemibold: ['PPMori-Semibold', 'sans-serif'],
         ppMoriRegular: ['PPMori-Regular', 'sans-serif'],
         ppMoriExtralight: ['PPMori-Extralight', 'sans-serif'],
