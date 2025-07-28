@@ -49,6 +49,7 @@ export class ListaGuiasComponent implements OnInit {
             destinatario: g.emailDestinatarioEnm,
           },
         }));
+        console.log('Care chimba', resp)
 
         this.seleccionada = this.guias[0]?.numero ?? '';
         this.emitirGuiaTracking(this.seleccionada);

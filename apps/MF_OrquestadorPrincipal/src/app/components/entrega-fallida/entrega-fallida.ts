@@ -21,7 +21,6 @@ export class EntregaFallida implements OnInit {
   ngOnInit(): void {
     // You can perform any initialization logic here if needed.
     // For now, we'll just log the input values for debugging.
-
   }
 
   // Remove empty ngOnInit since no initialization is required
