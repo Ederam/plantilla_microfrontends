@@ -78,7 +78,7 @@ export class Mapa implements AfterViewInit {
                   anchor: new google.maps.Point(59, 40)
 
                 },
-                title: 'Carro en ruta',
+                title: 'Carro de Inter Rapidisimo 🚗',
               });
             }
           })
