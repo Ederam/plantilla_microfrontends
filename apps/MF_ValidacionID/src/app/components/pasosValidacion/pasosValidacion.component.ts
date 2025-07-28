@@ -66,6 +66,8 @@ export class PasosValidacionComponent implements OnInit {
   }
   async cerrar() {
     console.log('🔁 Cerrar validación ID');
+    this.pasoActual = 1;
+    this.validacionService.setPaso(this.pasoActual);
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
       { accion: '' /*Se deja en blanco para cerrarlo*/, data: {} }
