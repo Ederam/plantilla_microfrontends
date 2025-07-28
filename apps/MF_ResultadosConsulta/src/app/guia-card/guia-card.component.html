@@ -16,7 +16,7 @@
         <path d="M6.16406 3.05176L15.4537 7.10796C15.5676 7.15775 15.6643 7.2389 15.7322 7.34157C15.8001 7.44425 15.8363 7.56406 15.8363 7.68651V11.4978" stroke="#929292" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </span>
-    <span class="font-ppMoriRegular text-colorInter text-[18px]">Guía</span>
+    <span class="font-ppMoriRegular  text-colorInter text-[18px]">Guía</span>
   </div>
 
   <!-- Número de guía -->
@@ -47,8 +47,8 @@
         <span class="font-ppMoriSemibold text-colorInter text-[16px]">Origen</span>
       </div>
       <div class="ml-[17.8px]">
-        <p class="text-[14px] font-ppMoriSemibold">Creación: {{ guia.origen.fecha }}</p>
-        <p class="text-[14px] font-ppMoriRegular text-gray-500 mb-1 leading-[1.6]">
+        <p class="text-[14px] font-ppMoriSemibold text-grisOscuro">Creación: {{ guia.origen.fecha }}</p>
+        <p class="text-[14px] font-ppMoriRegular text-colorInter mb-1 leading-[1.6]">
           {{ guia.origen.ciudad }}, {{ guia.origen.departamento }}
         </p>
       </div>
@@ -61,8 +61,8 @@
         <span class="font-ppMoriSemibold text-colorInter text-[16px]">Destino</span>
       </div>
       <div class="ml-[17.8px]">
-        <p class="text-[14px] font-ppMoriSemibold mb-1">Entrega estimada: {{ guia.destino.fecha }}</p>
-        <p class="text-[14px] font-ppMoriRegular text-gray-600 mb-1 leading-[1.6]">
+        <p class="text-[14px] font-ppMoriSemibold mb-1 text-grisOscuro">Entrega estimada: {{ guia.destino.fecha }}</p>
+        <p class="text-[14px] font-ppMoriRegular text-colorInter mb-1 leading-[1.6]">
           {{ guia.destino.ciudad }}, {{ guia.destino.departamento }}
         </p>
       </div>
