@@ -1,6 +1,5 @@
 import { App } from './app';
 import { Route } from '@angular/router';
-import { loadRemote } from '@module-federation/enhanced/runtime';
 
 export const appRoutes: Route[] = [
   {
@@ -15,7 +14,7 @@ export const appRoutes: Route[] = [
           import('MF_BusquedaGuias/Routes').then((m) => m!.remoteRoutes),
       },
     ],
-  },
+  },  
 
   {
     path: 'principal',
@@ -23,20 +22,21 @@ export const appRoutes: Route[] = [
       import('./principal/principal').then((m) => m.Principal),
     children: [
       {
+        path: 'buscar_guias',
+        outlet: 'buscar_guias',
+        loadComponent: () =>
+          // eslint-disable-next-line @nx/enforce-module-boundaries
+          import(
+            'apps/MF_BusquedaGuias/src/app/components/BarraDeBusqueda/BarraBusqueda'
+          ).then((m) => m.BarraBusquedaComponent),
+      },
+      {
         path: 'MF_Mapa',
         outlet: 'MF_Mapa',
         loadChildren: () =>
           import('MF_Mapa/Routes').then((m) => m!.remoteRoutes),
       },
-      /*{
-        path: 'MF_BusquedaGuias',
-        outlet: 'MF_BusquedaGuias',
-        loadChildren: () =>
-          loadRemote({
-            remoteName: 'MF_BusquedaGuias',
-            exposedModule: './BarraBusqueda',
-          }).then((m) => m.remoteRoutes),
-      },*/
+
       {
         path: 'MF_EvidenciasNovedades',
         outlet: 'MF_EvidenciasNovedades',
@@ -48,7 +48,7 @@ export const appRoutes: Route[] = [
         outlet: 'MF_ValidacionID',
         loadChildren: () =>
           import('MF_ValidacionID/Routes').then((m) => m!.remoteRoutes),
-      },
+      },      
       {
         path: 'MF_GestionCambios',
         outlet: 'MF_GestionCambios',
@@ -131,6 +131,13 @@ export const appRoutes: Route[] = [
     loadComponent: () =>
       import('./components/entrega-fallida/entrega-fallida').then(
         (m) => m.EntregaFallida
+      ),
+  },
+  {
+    path: 'reclamo-oficina',
+    loadComponent: () =>
+      import('./components/reclamo-oficina/reclamo-oficina').then(
+        (m) => m.ReclamoOficina
       ),
   },
 ];

@@ -62,4 +62,9 @@ export class ValidacionService {
     this.desbloquearSiCorresponde();
     return this.bloqueado;
   }
+
+  cerrarBloqueoModal() {
+    this.bloqueado = false;
+    this.desbloqueoEn = null;
+  }
 }
