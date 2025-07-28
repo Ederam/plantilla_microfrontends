@@ -71,15 +71,15 @@
       </div>
       } @if(MF_Mostrar !== 'MF_ValidacionID'){
       <div
-        class="bg-white text-center text-sm rounded-xl px-4 mt-[1.48vh] overflow-y-auto"
+        class="flex bg-white text-center text-sm rounded-xl px-4 mt-[1.48vh] overflow-y-auto"
         [ngClass]="[mfeSizeMap[MF_Mostrar]?.width || 'w-[72vw]',
                    mfeSizeMap[MF_Mostrar]?.height || 'h-[68.8vh]' ]"
       >
-        <div class="flex items-center gap-2 pointer-events-auto">
+        <div class=" items-center gap-2 pointer-events-auto flex-[2]">
           @if(MF_Mostrar !== 'Entrega-Fallida'){
           <router-outlet [name]="MF_Mostrar"></router-outlet>
           } @if(MF_Mostrar === 'Entrega-Fallida'){
-          <mi-org-entrega-fallida class="relative flex-[2] top-[1.82vh]" [guia]="guia" [fechaIntento]="fechaIntento">
+          <mi-org-entrega-fallida class="relative flex-[2]" [guia]="guia" [fechaIntento]="fechaIntento">
           </mi-org-entrega-fallida>
           }
         </div>
