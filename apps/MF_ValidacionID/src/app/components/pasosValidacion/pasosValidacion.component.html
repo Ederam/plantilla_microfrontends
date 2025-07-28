@@ -56,12 +56,13 @@
 <div *ngIf="bloqueado"
      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
   <div class="bg-white rounded-lg p-8 w-[400px] text-center shadow-lg">
-    <h2 class="text-xl font-bold mb-4">¡Intentos agotados!</h2>
+    <span class="inline-block w-12 h-12 bg-invalido bg-no-repeat bg-center bg-contain"></span>    <h2 class="text-xl font-bold mb-4">Haz completado los intentos</h2>
     <p class="mb-4">
-      Has alcanzado el máximo de intentos para ingresar el código de seguridad.<br>
-      Intenta nuevamente en 10 minutos.
+      Realizaste la solitud de identificación más de<br>
+      3 veces puedes volver a intentarlo en 10<br>
+      minutos.
     </p>
-    <button class="px-4 py-2 bg-blue-600 text-white rounded" (click)="cerrarBloqueoModal()">
+    <button class="px-4 py-2 w-[80%] bg-black text-white rounded" (click)="cerrarBloqueoModal()">
       Aceptar
     </button>
   </div>
