@@ -2,12 +2,12 @@
   class="transition-all duration-300 rounded-2xl shadow-[8px_8px_10px_rgba(0,0,0,0.14)] cursor-pointer"
   [ngClass]="
     expandida
-      ? 'border-gray-400 border-[2px] bg-white p-[32px]'
+      ? 'border-gray-400 border-[2px] bg-white p-[2.5vh]'
       : 'bg-gray-50 p-4 opacity-90'
   "
 >
   <!-- Header Guía -->
-  <div class="flex gap-2 items-center text-gray-500 mb-[16px]">
+  <div class="flex gap-2 items-center text-gray-500 mb-[1.481vh]">
     <span class="text-xl">
       <!-- Ícono -->
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -16,23 +16,23 @@
         <path d="M6.16406 3.05176L15.4537 7.10796C15.5676 7.15775 15.6643 7.2389 15.7322 7.34157C15.8001 7.44425 15.8363 7.56406 15.8363 7.68651V11.4978" stroke="#929292" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </span>
-    <span class="font-ppMoriRegular text-colorInter text-[18px]">Guía</span>
+    <span class="font-ppMoriRegular text-colorInter text-[1.481vh]">Guía</span>
   </div>
 
   <!-- Número de guía -->
-  <div class="text-colorInter font-ppMoriSemibold text-[20px] mb-[8px]">
+  <div class="text-colorInter font-ppMoriSemibold text-[1.852vh] mb-[0.37vh]">
     {{ guia.numero }}
   </div>
 
   <!-- Destino -->
-  <div class="text-colorInter font-ppMoriSemibold text-[18px] mb-[16px]">
+  <div class="text-colorInter font-ppMoriSemibold text-[1.667vh] mb-[1.389vh]">
     Destino:
-    <span class="font-ppMoriRegular text-[18px]">{{ guia.destino.ciudad }}</span>
+    <span class="font-ppMoriRegular text-[1.667vh]">{{ guia.destino.ciudad }}</span>
   </div>
 
   <!-- Badge Estado -->
-  <div class="mb-[21px]">
-    <span class="text-sm font-ppMoriSemibold py-[6px] px-[12px] rounded-full"
+  <div class="mb-[1.481vh]">
+    <span class="text-[1.019vh] font-ppMoriSemibold py-[0.556vh] px-[0.625vw] rounded-full"
       [ngClass]="guia.estadoClass">
       {{ guia.estado }}
     </span>
@@ -41,46 +41,46 @@
   <!-- Contenido expandido -->
   <div *ngIf="expandida">
     <!-- Origen -->
-    <div class="mb-6">
+    <div class="mb-[2.963vh]">
       <div class="flex items-center gap-2 mb-1">
         <span class="h-2 w-2 bg-black rounded-full"></span>
-        <span class="font-ppMoriSemibold text-colorInter text-[16px]">Origen</span>
+        <span class="font-ppMoriSemibold text-colorInter text-[1.481vh]">Origen</span>
       </div>
-      <div class="ml-[17.8px]">
-        <p class="text-[14px] font-ppMoriSemibold">Creación: {{ guia.origen.fecha }}</p>
-        <p class="text-[14px] font-ppMoriRegular text-gray-500 mb-1 leading-[1.6]">
+      <div class="ml-[1.648vh]">
+        <p class="text-[1.296vh] font-ppMoriSemibold">Creación: {{ guia.origen.fecha }}</p>
+        <p class="text-[1.296vh] font-ppMoriRegular text-gray-500 mb-1 leading-[1.6]">
           {{ guia.origen.ciudad }}, {{ guia.origen.departamento }}
         </p>
       </div>
     </div>
 
     <!-- Destino -->
-    <div class="mb-6">
+    <div class="mb-[4.352vh]">
       <div class="flex items-center gap-2 mb-1">
         <span class="h-2 w-2 bg-black rounded-full"></span>
-        <span class="font-ppMoriSemibold text-colorInter text-[16px]">Destino</span>
+        <span class="font-ppMoriSemibold text-colorInter text-[1.481vh]">Destino</span>
       </div>
       <div class="ml-[17.8px]">
-        <p class="text-[14px] font-ppMoriSemibold mb-1">Entrega estimada: {{ guia.destino.fecha }}</p>
-        <p class="text-[14px] font-ppMoriRegular text-gray-600 mb-1 leading-[1.6]">
+        <p class="text-[1.296vh] font-ppMoriSemibold mb-1">Entrega estimada: {{ guia.destino.fecha }}</p>
+        <p class="text-[1.296vh] font-ppMoriRegular text-gray-600 mb-1 leading-[1.6]">
           {{ guia.destino.ciudad }}, {{ guia.destino.departamento }}
         </p>
       </div>
     </div>
 
-    <div class="border-t border-gray-200 my-6"></div>
+    <div class="border-t border-gray-200 mb-[2.222vh]"></div>
 
     <!-- Botones -->
-    <div class="flex gap-4 justify-center">
+    <div class="flex gap-4 justify-center text-[1.481vh]">
       <button
         (click)="accionGuia(1, guia.numero); $event.stopPropagation()"
-        class="h-[40px] rounded-[8px] bg-white text-colorInter font-ppMoriSemibold border-[1.95px] px-5 border-colorInter"
+        class="h-[3.704vh] rounded-[8px] bg-white text-colorInter font-ppMoriSemibold border-[1.95px] px-5 border-colorInter"
       >
         Ver más
       </button>
       <button
         (click)="accionGuia(2, guia.numero);$event.stopPropagation()" 
-        class="h-[40px] rounded-[8px] bg-colorInter text-white font-ppMoriSemibold px-5"
+        class="h-[3.704vh] rounded-[8px] bg-colorInter text-white font-ppMoriSemibold px-5"
       >
         Modificar
       </button>
