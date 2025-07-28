@@ -21,14 +21,13 @@ import { RespuestaDto } from '../../modelos/modelosValidacionID';
   ],
 })
 export class PasosValidacionComponent implements OnInit {
-  constructor(private bus: MessageBusService) {}
+  private bus = inject(MessageBusService);
   pasos = [1, 2, 3];
   pasoActual = 1;
   progressMap = [0, 50, 100];
 
   private validacionService = inject(ValidacionService);
   private sub!: Subscription;
-  bloqueado = false;
 
   ngOnInit() {
     this.bus.handle('MF_ValidacionID:validEstGuia', async (payload) => {
@@ -41,14 +40,11 @@ export class PasosValidacionComponent implements OnInit {
     this.sub = this.validacionService.pasoActualObs().subscribe((paso) => {
       this.pasoActual = paso;
     });
-    this.checkBloqueado();
+    
   }
-  checkBloqueado() {
-    this.bloqueado = this.validacionService.esBloqueado();
-  }
-
+  
   cerrarBloqueoModal() {
-    this.bloqueado = false;
+    this.validacionService.cerrarBloqueoModal();
   }
 
   get progresoPx(): number {
@@ -74,5 +70,9 @@ export class PasosValidacionComponent implements OnInit {
       'MF_OrquestadorPrincipal:accionadorMF',
       { accion: '' /*Se deja en blanco para cerrarlo*/, data: {} }
     );
+  }
+
+  get bloqueado() :boolean {
+    return this.validacionService.esBloqueado();
   }
 }

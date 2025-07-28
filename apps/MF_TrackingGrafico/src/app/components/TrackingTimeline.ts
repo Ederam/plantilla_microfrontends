@@ -21,7 +21,7 @@ export class TrackingTimeline implements OnInit {
 
   private trackingService = inject(TrackingService);
   private etapasService = inject(TrackingEtapasService);
-  private guiaRecibida = '700012466960 ';
+  private guiaRecibida = '';
 
   private bus = inject(MessageBusService);
 
@@ -29,8 +29,6 @@ export class TrackingTimeline implements OnInit {
     /*Obtiene la gua que viene del tracking */
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
       this.guiaRecibida = (payload as any).guia;
-      console.log('🔁 Guia recibida en TrackingTimeline:', this.guiaRecibida);
-      
       this.obtenerTracking();
     });
   }
@@ -47,10 +45,15 @@ export class TrackingTimeline implements OnInit {
         const resultado: TrackingResultado = response.resultado;
         const estado = resultado.estado as EstadoTracking;
 
+        /*
         // ajuste de data para probar caso de entrega fallida
         resultado.viajando = '';
         resultado.bodegaDestino = '';
         resultado.primerIntento = '';
+        */
+
+        // se asigna valor de bodega origen por ahora para el segundo caso de viajando "en camino hacia ti", luego se debe traer el valor del servicio
+        resultado.viajando2 = resultado.bodegaOrigen;
 
         this.etapas = this.etapasService.construirEtapas(estado, resultado);
         this.ultimaEtapaConFechaIndex =
