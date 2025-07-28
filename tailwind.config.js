@@ -8,10 +8,12 @@ module.exports = {
   ],
   theme: {
     borderRadius: {
+       DEFAULT: '4px',
       md: '0.375rem',
       xl: '10px',
       '2xl': '14px',
       full: '9999px',
+      lg: '8px'
     },
     extend: {
       colors: {

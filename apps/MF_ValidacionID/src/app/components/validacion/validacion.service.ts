@@ -1,10 +1,13 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { GenerarOtpService } from '../services/generar-otp';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ValidacionService {
+
+  private generarOtpService = inject(GenerarOtpService);
 
   numeroGuia = '';
   guid  = '';
@@ -67,4 +70,35 @@ export class ValidacionService {
     this.bloqueado = false;
     this.desbloqueoEn = null;
   }
+
+  generarYEnviarOtp() {
+    const datos = {
+      guid: this.guid,
+      numeroGuia: this.numeroGuia,
+      actor: this.actorSeleccionado,
+      medio: this.medioSeleccionado,
+    }
+    if (datos.actor === undefined){
+      throw new Error('Actor no definido');
+    }
+
+    if (datos.medio === undefined){
+      throw new Error('Medio no definido');
+    }
+
+    if (datos.guid && datos.numeroGuia && datos.actor && datos.medio) {
+
+      this.generarOtpService.GenerarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio).subscribe({
+        next: () => {
+          console.log('Next called');
+        },
+        error: (err) => {
+          console.error('Error generando OTP:', err);
+        },
+      });
+    } else {
+      console.error("Faltan datos para generar OTP");
+    }
+  }
+
 }

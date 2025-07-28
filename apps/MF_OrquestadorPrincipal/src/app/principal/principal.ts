@@ -82,6 +82,7 @@ export class Principal implements OnInit {
         });
       }, 0);
     });
+    this.simularSegundoInt();
   }
 
   colapsarPanel() {
