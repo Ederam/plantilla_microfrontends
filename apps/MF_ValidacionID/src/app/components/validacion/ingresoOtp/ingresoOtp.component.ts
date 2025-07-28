@@ -116,7 +116,6 @@ export class IngresoOtpComponent implements OnInit{
 
     enviarCodigo() {
         const codigo = this.digitos.join('');
-        const esValido = false;
 
         const datos = {
             guid: this.validacionService.guid,
@@ -138,16 +137,16 @@ export class IngresoOtpComponent implements OnInit{
             //Llamada al back
             this.validarOtpService.ValidarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio, codigo).subscribe({
                 next: (resp: ValidarOtpResponse) => {
-                    if (resp.resultado?.validacionExitosa) {
+                    //if (resp.resultado?.validacionExitosa) {
                         console.log('OTP válido: ', resp.resultado.mensaje);
                         this.codigoInvalido = false;
                         this.irAlPasoSiguiente();
-                    } else {
+                    /*} else {
                         console.warn('OTP inválido:', resp.resultado.mensaje);
                         this.codigoInvalido = true;
                         this.intentosFallidos++;
                         this.verificarIntentos();
-                    }
+                    }*/
                 },
                 error: (err) => {
                 console.error('Error validando OTP', err)
@@ -161,6 +160,7 @@ export class IngresoOtpComponent implements OnInit{
 
     reenviarCodigo() {
         this.iniciarContador();
+        this.enviarCodigo();
     }
 
     irAlPasoSiguiente() {

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ValidacionService } from '../validacion/validacion.service';
 import { SeleccionActorComponent } from '../validacion/seleccionActor/seleccionActor.component';
 import { SeleccionMedioComponent } from '../validacion/seleccionMedio/seleccionMedio.component';
@@ -20,11 +20,12 @@ import { RespuestaDto } from '../../modelos/modelosValidacionID';
     IngresoOtpComponent,
   ],
 })
-export class PasosValidacionComponent implements OnInit {
+export class PasosValidacionComponent implements OnInit, OnDestroy {
   private bus = inject(MessageBusService);
   pasos = [1, 2, 3];
   pasoActual = 1;
   progressMap = [0, 50, 100];
+  intervaloTiempo: any;
 
   private validacionService = inject(ValidacionService);
   private sub!: Subscription;
@@ -40,7 +41,18 @@ export class PasosValidacionComponent implements OnInit {
     this.sub = this.validacionService.pasoActualObs().subscribe((paso) => {
       this.pasoActual = paso;
     });
-    
+
+    this.intervaloTiempo = setInterval(() => {
+      if (this.bloqueado && this.validacionService.desbloqueoEn) {
+        this.validacionService.desbloquearSiCorresponde();
+      }
+    },1000);
+  }
+
+  ngOnDestroy() {
+    if (this.intervaloTiempo) {
+      clearInterval(this.intervaloTiempo);
+    }
   }
   
   cerrarBloqueoModal() {
@@ -77,4 +89,19 @@ export class PasosValidacionComponent implements OnInit {
   get bloqueado() :boolean {
     return this.validacionService.esBloqueado();
   }
+
+get tiempoRestanteDesbloqueo(): string {
+    if (!this.validacionService.desbloqueoEn) return '';
+
+    const ahora = new Date().getTime();
+    const desbloqueo = new Date(this.validacionService.desbloqueoEn).getTime();
+    const diferencia = desbloqueo - ahora;
+
+    if (diferencia <= 0) return 'en breve';
+
+    const minutos = Math.floor(diferencia / 60000);
+    const segundos = Math.floor((diferencia % 60000) / 1000);
+
+    return `en ${minutos} minuto${minutos !== 1 ? 's' : ''} y ${segundos} segundo${segundos !== 1 ? 's' : ''}`;
+  }  
 }
