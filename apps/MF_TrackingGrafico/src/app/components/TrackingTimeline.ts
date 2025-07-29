@@ -64,7 +64,7 @@ export class TrackingTimeline implements OnInit {
   }
 
   ngOnDestroy() {
-    alert('Destruyendo componente TrackingTimeline');
+    // alert('Destruyendo componente TrackingTimeline');
   }
   async verHistorial(): Promise<void> {
     const objEnviar: { guia: string } = {

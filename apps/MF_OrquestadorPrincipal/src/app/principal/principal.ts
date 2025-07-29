@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
@@ -29,8 +29,10 @@ export class Principal implements OnInit {
   estadoActual = '';
   guia = '';
   fechaIntento = '';
+  isMobile = false;
 
   ngOnInit() {
+    this.checkScreenSize();
     //para validar el caso de entraga fallida
     //console.log('🔁 OnInit del princiapl');
     this.estadoActual = ''; // cámbialo a probar otros estados
@@ -95,6 +97,16 @@ export class Principal implements OnInit {
       'MF_EvidenciasNovedades:recibirSegundoIntento',
       {banderilla: true}
     );
+  }
+
+    @HostListener('window:resize', [])
+      onResize() {
+    this.checkScreenSize();
+  }
+
+  private checkScreenSize() {
+    // Tailwind md breakpoint = 768px
+    this.isMobile = window.innerWidth < 768;
   }
 
   mfeSizeMap: Record<string, { width: string; height: string } | undefined> = {
