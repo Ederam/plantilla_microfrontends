@@ -4,10 +4,11 @@ import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosOrquestador';
 import { EntregaFallida } from '../components/entrega-fallida/entrega-fallida';
+import { ReclamoOficina } from '../components/reclamo-oficina/reclamo-oficina';
 
 @Component({
   selector: 'mi-org-principal',
-  imports: [CommonModule, RouterOutlet, EntregaFallida],
+  imports: [CommonModule, RouterOutlet, EntregaFallida, ReclamoOficina],
   templateUrl: './principal.html',
   styleUrl: './principal.css',
 })
@@ -16,7 +17,7 @@ export class Principal implements OnInit {
     private router: Router,
     private location: Location,
     private route: ActivatedRoute,
-    private bus: MessageBusService
+    private bus: MessageBusService,
   ) {}
   mostrarPanel: boolean = true;
   esContenedorGuias: boolean = false;
@@ -31,9 +32,8 @@ export class Principal implements OnInit {
   ngOnInit() {
     //para validar el caso de entraga fallida
     //console.log('🔁 OnInit del princiapl');
-    //this.estadoActual = 'Entrega-Fallida';
     this.estadoActual = ''; // cámbialo a probar otros estados
-    // this.MF_Mostrar = "MF_GestionCambios"; // Forzar a mostrar el componente de entrega fallida      ;
+    // this.MF_Mostrar = "Reclamo-Oficina"; // Forzar a mostrar el componente de entrega fallida      ;
     //console.log('🔁 MF_Mostrar:', this.MF_Mostrar)
     //this.estadoActual = 'Envio-Exitoso'; // para ver el tracking
     //this.guia = 'ABC123456789';

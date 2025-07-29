@@ -11,7 +11,6 @@ import { MessageBusService } from '@sigue-tu-envio/event-bus';
 export class Principal {
   constructor(private bus: MessageBusService) {}
   ngOnInit() {
-    alert("entrando al MF_GestionCambios");
     this.bus.handle('MF_ValidacionID:validEstGuia', async (payload) => {
       const guia = (payload as any).data.guia;
       console.log("guia: ", guia);
