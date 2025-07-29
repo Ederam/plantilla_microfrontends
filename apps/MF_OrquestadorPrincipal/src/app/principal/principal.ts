@@ -5,10 +5,11 @@ import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosOrquestador';
 import { EntregaFallida } from '../components/entrega-fallida/entrega-fallida';
 import { ReclamoOficina } from '../components/reclamo-oficina/reclamo-oficina';
+import { ComprobanteEnvio } from '../components/comprobante-envio/comprobante-envio';
 
 @Component({
   selector: 'mi-org-principal',
-  imports: [CommonModule, RouterOutlet, EntregaFallida, ReclamoOficina],
+  imports: [CommonModule, RouterOutlet, EntregaFallida, ReclamoOficina,ComprobanteEnvio],
   templateUrl: './principal.html',
   styleUrl: './principal.css',
 })
@@ -33,7 +34,7 @@ export class Principal implements OnInit {
     //para validar el caso de entraga fallida
     //console.log('🔁 OnInit del princiapl');
     this.estadoActual = ''; // cámbialo a probar otros estados
-    // this.MF_Mostrar = "Reclamo-Oficina"; // Forzar a mostrar el componente de entrega fallida      ;
+    this.MF_Mostrar = "Comprobante-Envio"; // Forzar a mostrar el componente de entrega fallida      ;
     //console.log('🔁 MF_Mostrar:', this.MF_Mostrar)
     //this.estadoActual = 'Envio-Exitoso'; // para ver el tracking
     //this.guia = 'ABC123456789';
@@ -99,5 +100,6 @@ export class Principal implements OnInit {
   mfeSizeMap: Record<string, { width: string; height: string } | undefined> = {
     MF_EvidenciasNovedades: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
     MF_GestionCambios: { width: 'w-[48.3vw]', height: 'h-[47.4vh]' },
+    Comprobante_Envio: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' }
   };
 }
