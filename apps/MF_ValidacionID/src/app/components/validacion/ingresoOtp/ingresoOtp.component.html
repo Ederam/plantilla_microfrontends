@@ -1,61 +1,58 @@
 <!-- Subtítulo -->
-<p class="text-center font-ppMoriRegular text-[1.9vh] text-[#575757] mb-[1.7vh] mt-[0.5vh]">
-    Ingresa el código de seguridad que te enviamos
+<p
+  class="text-center font-ppMoriRegular text-[1.9vh] text-[#575757] mb-[1.7vh] mt-[0.5vh]"
+>
+  Ingresa el código de seguridad que te enviamos
 </p>
-
 
 <!-- Casillas -->
 <div class="flex justify-start gap-[2vw] w-full mb-2 left mt-[2vh]">
-@for (digito of digitos; track $index) {
-<input
+  @for (digito of digitos; track $index) {
+  <input
     type="text"
     maxlength="1"
-    class="
-    w-[4vw]
-    h-[8vh]    
-    aspect-square
-    border
-    rounded-[10px]
-    text-[260%]
-    text-center
-    leading-none
-    py-[2%]
-    text-[#2569B3]
-    ppMoriRegular
-    transition-colors
-    duration-200
-"
-[ngClass]="{
-    'border-[#A10303] text-[#212529]': codigoInvalido,
-    'border-[#2569B3] text-[#2569B3]': !codigoInvalido && codigoCompleto,
-    'border-[#929292] text-[#2569B3]': !codigoInvalido && !codigoCompleto
-}"
-[(ngModel)]="digitos[$index]"
-(keydown)="onKeyDown($event, $index)"
-/>
-}
+    class="w-[4vw] h-[8vh] aspect-square border rounded-[10px] text-[260%] text-center leading-none py-[2%] ppMoriRegular transition-colors duration-200 text-[#2569B3]"
+    [ngClass]="{
+      'border-[#929292] color-letra-azul': getEstadoDigito() === 'digitando',
+      'border-[#2569B3] color-letra-azul': getEstadoDigito() === 'valido',
+      'border-[#A10303] color-letra-negra': getEstadoDigito() === 'invalido'
+    }"
+    [(ngModel)]="digitos[$index]"
+    (keydown)="onKeyDown($event, $index)"
+  />
+  }
 </div>
-<p *ngIf="codigoInvalido"
-    class="w-full items-center text-center gap-2 font-ppMoriRegular text-[#A10303] text-[1.9vh] mt-2 mt-1.5vh">
-    <span class="inline-block w-4 h-4 bg-invalido bg-no-repeat bg-center bg-contain "></span>
-    El código ingresado no es válido
+
+<p
+  *ngIf="codigoInvalido"
+  class="w-full items-center text-center gap-2 font-ppMoriRegular text-[#A10303] text-[1.9vh] mt-2 mt-1.5vh"
+>
+  <span
+    class="inline-block w-4 h-4 bg-invalido bg-no-repeat bg-center bg-contain"
+  ></span>
+  El código ingresado no es válido
 </p>
 
 <!-- Contador -->
-<p *ngIf="!mostrarReenviar"
-    class="w-full text-center text-[1.9vh] font-ppMoriRegular text-[#B37700]">
-    Podrás pedir un nuevo código en
-    <span class="font-semibold">{{ contador }} segundos</span>
-</p>
-
-<p *ngIf="mostrarReenviar"
-    class="w-full text-center text-[1.9vh] text-black font-ppMoriRegular">
-    ¿No has recibido tu código de verificación?
-</p>
-
-<button *ngIf="mostrarReenviar"
-    (click)="reenviarCodigo()"
-    class="w-full text-center text-[1.9vh] font-semibold text-[#2569B3] font-ppMoriSemibold"
+<p
+  *ngIf="!mostrarReenviar"
+  class="w-full text-center text-[1.9vh] font-ppMoriRegular text-[#B37700]"
 >
-    Reenviar
+  Podrás pedir un nuevo código en
+  <span class="font-semibold">{{ contador }} segundos</span>
+</p>
+
+<p
+  *ngIf="mostrarReenviar"
+  class="w-full text-center text-[1.9vh] text-black font-ppMoriRegular"
+>
+  ¿No has recibido tu código de verificación?
+</p>
+
+<button
+  *ngIf="mostrarReenviar"
+  (click)="reenviarCodigo()"
+  class="w-full text-center text-[1.9vh] font-semibold text-[#2569B3] font-ppMoriSemibold"
+>
+  Reenviar
 </button>

@@ -10,11 +10,18 @@ import { ValidacionService } from '../validacion.service';
   styleUrl: './seleccionActor.component.scss',
 })
 export class SeleccionActorComponent {
-    private validacionService = inject(ValidacionService);
+  private validacionService = inject(ValidacionService);
 
-    seleccionar(opcion: number) {
-        this.validacionService.setActor(opcion);
-        const pasoActual = this.validacionService.getPaso();
-        this.validacionService.setPaso(pasoActual + 1);
+  seleccionar(actor: number) {
+    const estaBloqueado = this.validacionService.debeMostrarModalBloqueo(actor);
+
+    this.validacionService.setActor(actor);
+
+    if (estaBloqueado) {
+      this.validacionService.forzarMostrarModalBloqueo();
+      return;
     }
+
+    this.validacionService.setPaso(2);
+  }
 }

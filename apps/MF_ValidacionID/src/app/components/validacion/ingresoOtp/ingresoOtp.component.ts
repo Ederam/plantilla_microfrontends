@@ -43,7 +43,9 @@ export class IngresoOtpComponent implements OnInit{
 
     verificarIntentos() {
         if (this.intentosFallidos >= this.maxIntentos) {
-            this.validacionService.bloquear();
+            this.validacionService.bloquearIntento();
+            this.validacionService.forzarMostrarModalBloqueo();
+            this.validacionService.setPaso(1);
         }
     }
 
@@ -67,46 +69,47 @@ export class IngresoOtpComponent implements OnInit{
     }
 
     onKeyDown(event: KeyboardEvent, index: number) {
-        const allowed = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight'];
-        if (!/^\d$/.test(event.key) && !allowed.includes(event.key)) {
+        const tecla = event.key;
+        const input = event.target as HTMLInputElement;
+
+        const teclasPermitidas = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight'];
+        const esNumero = /^[0-9]$/.test(tecla);
+
+        if (!esNumero && !teclasPermitidas.includes(tecla)) {
             event.preventDefault();
+            return;
         }
 
-        const input = event.target as HTMLInputElement;
-        const key = event.key;
+        if (esNumero) {
+            this.digitos[index] = tecla;
 
-        if (/[0-9]/.test(key)) {
-            this.digitos[index] = key;
-            
             if (index < this.length - 1) {
                 const proximaEntrada = input.nextElementSibling as HTMLInputElement;
                 if (proximaEntrada) proximaEntrada.focus();
             }
+
             event.preventDefault();
         }
-        else if (key ==='Backspace') {
+
+        if (tecla === 'Backspace') {
             if (this.digitos[index] !== '') {
                 this.digitos[index] = '';
             } else if (index > 0) {
                 const entradaAnterior = input.previousElementSibling as HTMLInputElement;
                 if (entradaAnterior) entradaAnterior.focus();
             }
+
             event.preventDefault();
         }
-        else if (key === 'ArrowRight') {
-            if (index < this.length - 1) {
-                const proximaEntrada = input.nextElementSibling as HTMLInputElement;
-                if (proximaEntrada) proximaEntrada.focus();
-            }
+
+        if (tecla === 'ArrowRight' && index < this.length - 1) {
+            const proximaEntrada = input.nextElementSibling as HTMLInputElement;
+            if (proximaEntrada) proximaEntrada.focus();
         }
-        else if (key === 'ArrowLeft') {
-            if (index > 0) {
-                const entradaAnterior = input.previousElementSibling as HTMLInputElement;
-                if (entradaAnterior) entradaAnterior.focus();
-            }
-        }
-        else {
-            event.preventDefault();
+
+        if (tecla === 'ArrowLeft' && index > 0) {
+            const entradaAnterior = input.previousElementSibling as HTMLInputElement;
+            if (entradaAnterior) entradaAnterior.focus();
         }
 
         if (this.codigoCompleto) {
@@ -114,7 +117,7 @@ export class IngresoOtpComponent implements OnInit{
         }
     }
 
-    enviarCodigo() {
+    enviarCodigo() {        
         const codigo = this.digitos.join('');
 
         const datos = {
@@ -133,20 +136,20 @@ export class IngresoOtpComponent implements OnInit{
         }
 
         if (datos.guid && datos.numeroGuia && datos.actor && datos.medio) {
-
+            
             //Llamada al back
             this.validarOtpService.ValidarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio, codigo).subscribe({
                 next: (resp: ValidarOtpResponse) => {
-                    //if (resp.resultado?.validacionExitosa) {
+                    if (resp.resultado?.validacionExitosa) {
                         console.log('OTP válido: ', resp.resultado.mensaje);
                         this.codigoInvalido = false;
                         this.irAlPasoSiguiente();
-                    /*} else {
+                    } else {
                         console.warn('OTP inválido:', resp.resultado.mensaje);
                         this.codigoInvalido = true;
                         this.intentosFallidos++;
                         this.verificarIntentos();
-                    }*/
+                    }
                 },
                 error: (err) => {
                 console.error('Error validando OTP', err)
@@ -171,5 +174,14 @@ export class IngresoOtpComponent implements OnInit{
         return this.digitos.every(d => d!== '');
     }
 
+    getEstadoDigito(){
+        
+        if (this.codigoInvalido) {return 'invalido'};
+        if (this.codigoCompleto) {return 'valido'};
+        return 'digitando';
+    }
 
+    esDigitoLleno(index: number): boolean {
+        return !!this.digitos[index]?.trim();
+    }
 }
