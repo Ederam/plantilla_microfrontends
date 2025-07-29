@@ -1,16 +1,18 @@
 import { CommonModule } from '@angular/common';
-import { 
-    Input,
-    Output, 
-    OnInit,
-    EventEmitter, 
-    Component, 
-    inject
+import {
+  Input,
+  Output,
+  OnInit,
+  EventEmitter,
+  Component,
+  inject,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ValidacionService } from '../validacion.service';
 import { ValidarOtpService } from '../../services/validar-otp';
 import { ValidarOtpResponse } from '../../modelos/validar-otp-response.model';
+import { RespuestaDto } from '../../../modelos/modelosValidacionID';
+import { MessageBusService } from '@sigue-tu-envio/event-bus';
 
 @Component({
   selector: 'app-ingreso-otp',
@@ -19,26 +21,56 @@ import { ValidarOtpResponse } from '../../modelos/validar-otp-response.model';
   templateUrl: './ingresoOtp.component.html',
   styleUrl: './ingresoOtp.component.scss',
 })
+export class IngresoOtpComponent implements OnInit {
+  @Input() length = 6;
+  @Output() otpVerified = new EventEmitter<string>();
 
-export class IngresoOtpComponent implements OnInit{
-    @Input() length = 6;
-    @Output() otpVerified = new EventEmitter<string>();
+  private validacionService = inject(ValidacionService);
+  private validarOtpService = inject(ValidarOtpService);
+  private bus = inject(MessageBusService);
 
-    private validacionService = inject(ValidacionService);
-    private validarOtpService = inject(ValidarOtpService);
-    
+  contador = 60;
+  intervalId: ReturnType<typeof setInterval> | null = null;
+  mostrarReenviar = false;
+  codigoInvalido = false;
+  digitos: string[] = [];
 
-    contador = 60;
-    intervalId: ReturnType<typeof setInterval> | null = null;
-    mostrarReenviar = false;
-    codigoInvalido = false;
-    digitos: string[] = [];
+  intentosFallidos = 0;
+  maxIntentos = 3;
 
-    intentosFallidos = 0;
-    maxIntentos = 3;
+  constructor() {
+    this.digitos = new Array(this.length).fill('');
+  }
 
-    constructor() {
-        this.digitos = new Array(this.length).fill('');
+  verificarIntentos() {
+    if (this.intentosFallidos >= this.maxIntentos) {
+      this.validacionService.bloquear();
+    }
+  }
+
+  ngOnInit() {
+    this.iniciarContador();
+  }
+
+  iniciarContador() {
+    this.contador = 60;
+    this.mostrarReenviar = false;
+
+    this.intervalId = setInterval(() => {
+      this.contador--;
+      if (this.contador <= 0) {
+        this.mostrarReenviar = true;
+        if (this.intervalId) {
+          clearInterval(this.intervalId);
+        }
+      }
+    }, 1000);
+  }
+
+  onKeyDown(event: KeyboardEvent, index: number) {
+    const allowed = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight'];
+    if (!/^\d$/.test(event.key) && !allowed.includes(event.key)) {
+      event.preventDefault();
     }
 
     verificarIntentos() {
@@ -49,23 +81,28 @@ export class IngresoOtpComponent implements OnInit{
         }
     }
 
-    ngOnInit() {
-        this.iniciarContador();
+    if (this.codigoCompleto) {
+      this.enviarCodigo();
+    }
+  }
+
+  enviarCodigo() {
+    const codigo = this.digitos.join('');
+    const esValido = false;
+
+    const datos = {
+      guid: this.validacionService.guid,
+      numeroGuia: this.validacionService.numeroGuia,
+      actor: this.validacionService.actorSeleccionado,
+      medio: this.validacionService.medioSeleccionado,
+    };
+
+    if (datos.actor === undefined) {
+      throw new Error('Actor no definido');
     }
 
-    iniciarContador() {
-        this.contador = 60;
-        this.mostrarReenviar = false;
-
-        this.intervalId = setInterval(() => {
-            this.contador--;
-            if (this.contador <= 0) {
-                this.mostrarReenviar = true;
-                if (this.intervalId) {
-                    clearInterval(this.intervalId)
-                }
-            }
-        },1000);
+    if (datos.medio === undefined) {
+      throw new Error('Medio no definido');
     }
 
     onKeyDown(event: KeyboardEvent, index: number) {
@@ -161,18 +198,9 @@ export class IngresoOtpComponent implements OnInit{
         }
     }
 
-    reenviarCodigo() {
-        this.iniciarContador();
-        this.enviarCodigo();
-    }
-
-    irAlPasoSiguiente() {
-        console.log('Ver mas');
-    }
-
-    get codigoCompleto(): boolean {
-        return this.digitos.every(d => d!== '');
-    }
+  reenviarCodigo() {
+    this.iniciarContador();
+  }
 
     getEstadoDigito(){
         

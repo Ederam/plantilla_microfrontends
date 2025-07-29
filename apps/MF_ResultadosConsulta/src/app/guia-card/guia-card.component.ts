@@ -15,16 +15,17 @@ export class GuiaCardComponent {
   @Input() guia: any;
   @Input() expandida = false;
 
-  async accionGuia(accion: number, numGuia: string): Promise<void> {
+  async accionGuia(accionF: number, numGuia: string): Promise<void> {
     /*NOTA*/
     /*Se debe validar si ya tiene el token activo para esta guia y en caso dado que no llamamos el OTP */
 
     const params = new URLSearchParams(window.location.search);
     const guidURL = params.get('emp') || '';
     
-    const objEnviar: { guia: string; guid: string } = {
+    const objEnviar: { guia: string; guid: string; accion: string } = {
       guia: numGuia,
       guid: guidURL,
+      accion: accionF == 1 ? 'Comprobante_Envio' : accionF == 2 ? 'MF_GestionCambios' : '',
     };
 
     await this.bus.request<RespuestaDto>(

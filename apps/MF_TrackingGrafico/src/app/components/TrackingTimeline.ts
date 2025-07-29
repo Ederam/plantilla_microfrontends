@@ -35,11 +35,7 @@ export class TrackingTimeline implements OnInit {
   obtenerTracking(): void {
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
       next: (response) => {
-        if (!response.operacionExitosa || !response.resultado) {
-          console.error(
-            'Error en la respuesta:',
-            response.mensaje || response.errores
-          );
+        if (!response.operacionExitosa || !response.resultado) {         
           return;
         }
         const resultado: TrackingResultado = response.resultado;
@@ -64,7 +60,7 @@ export class TrackingTimeline implements OnInit {
   }
 
   ngOnDestroy() {
-    alert('Destruyendo componente TrackingTimeline');
+    // alert('Destruyendo componente TrackingTimeline');
   }
   async verHistorial(): Promise<void> {
     const objEnviar: { guia: string } = {

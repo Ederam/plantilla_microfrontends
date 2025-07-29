@@ -36,6 +36,7 @@ export class PasosValidacionComponent implements OnInit {
         (payload as any).data.guia,
         (payload as any).data.guid
       );
+      this.validacionService.accionSiguiente = (payload as any).data.accion;
     });
 
     this.sub = this.validacionService.pasoActualObs().subscribe((paso) => {
@@ -65,7 +66,6 @@ export class PasosValidacionComponent implements OnInit {
     }
   }
   async cerrar() {
-    console.log('🔁 Cerrar validación ID');
     this.pasoActual = 1;
     this.validacionService.setPaso(this.pasoActual);
     await this.bus.request<RespuestaDto>(
