@@ -24,15 +24,18 @@ module.exports = {
         ambarInicial: '#F7F1E5',
         rojo: '#A010303',
         rojoInicial: '#F9EEE',
+        grisOscuro: '#575757',
       },
       fontFamily: {
         'ppmori': ['PPMori'],
         ppMoriSemibold: ['PPMori-Semibold', 'sans-serif'],
         ppMoriRegular: ['PPMori-Regular', 'sans-serif'],
         ppMoriExtralight: ['PPMori-Extralight', 'sans-serif'],
-        title: ['Titulos', 'sans-serif'],
-        regular: ['Regular', 'sans-serif'],
-        body: ['Roboto', 'sans-serif'],
+      },
+      fontWeight: {
+        ppMoriSemibold: 600,
+        ppMoriRegular: 400,
+        ppMoriExtralight: 200,
       },
       borderWidth: {
         3: '3px',

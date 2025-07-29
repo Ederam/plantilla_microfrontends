@@ -78,6 +78,12 @@
           } @if(MF_Mostrar === 'Entrega-Fallida'){
           <mi-org-entrega-fallida class="relative flex-[2]" [guia]="guia" [fechaIntento]="fechaIntento">
           </mi-org-entrega-fallida>
+          } @if(MF_Mostrar === 'Reclamo-Oficina'){
+          <mi-org-reclamo-oficina class="relative flex-[2]">
+          </mi-org-reclamo-oficina>          
+          } @if(MF_Mostrar === 'Comprobante_Envio'){
+          <mi-org-comprobante-envio class="relative flex-[2]">
+          </mi-org-comprobante-envio>
           }
         </div>
       </div>
@@ -91,14 +97,6 @@
           <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
         </div>
       </div>
-
-      <!-- <button
-        (click)="simularSegundoInt()"
-        class="rounded-2xl pointer-events-auto"
-        style="background-color: red; color: white"
-      >
-        simular segundo intento
-      </button> -->
     </div>
 
     <!-- <div class="bg-white rounded-2xl h-[21.4vh] w-[12.5vw] flex-shrink-0 pointer-events-auto overflow-hidden">

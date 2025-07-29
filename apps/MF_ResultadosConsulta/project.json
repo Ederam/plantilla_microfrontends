@@ -22,7 +22,8 @@
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/MF_ResultadosConsulta/public"
+            "input": "shared/src/lib/assets/Fuentes/Mori",
+            "output": "assets/fonts"
           }
         ],
         "styles": [
