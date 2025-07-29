@@ -20,6 +20,6 @@ export class ValidarOtpService {
             medio: medio
         };
 
-        return this.http.post(`${this.baseUrl}${'Contacto/ValodarOtp'}`, body);
+        return this.http.post(`${this.baseUrl}${'Contacto/ValidarOtp'}`, body);
     }
 }
