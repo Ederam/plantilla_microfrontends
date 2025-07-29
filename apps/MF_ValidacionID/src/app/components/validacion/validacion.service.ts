@@ -19,6 +19,7 @@ export class ValidacionService {
 
   bloqueado = false;
   desbloqueoEn: Date | null = null;
+  accionSiguiente = '';
   
   setNumeroGuia(numero: string, guid: string) {
     this.numeroGuia = numero;

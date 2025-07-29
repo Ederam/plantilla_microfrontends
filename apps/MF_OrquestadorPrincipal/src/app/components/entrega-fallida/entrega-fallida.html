@@ -1,37 +1,48 @@
 <div class="w-full h-full overflow-y-auto hide-scrollbar">
   <div class="w-full max-w-none">
-    <!-- Título alineado a la izquierda -->
-    <h2 class="text-left font-semibold  pl-[1.927vw] text-[1.852vh] pt-[1.852vh]">Detalles del intento</h2>
 
-    <!-- Información en 3 columnas -->
+    <h2 class="text-left pl-[1.927vw] text-[1.852vh] pt-[1.852vh] PP-Mori font-bold">Detalles del intento</h2>
+
+
     <div class="grid grid-cols-1 sm:grid-cols-6 pl-[1.927vw] pr-[1.927vw] items-start text-[1.481vh] pt-[1.481vh] max-w-[66.146vw] max-h-[6.574vh]">
-      <!-- Columna 1 -->
+
       <div class="text-left col-span-2">
         <p><span class="font-bold">Destino:</span> Medellín, Antioquía</p>
       </div>
 
-      <!-- Columna 2 con línea izquierda -->
       <div class="col-span-3 text-left border-l border-gray-300 pl-2 text-[1.481vh]">
-        <p class="text-orange-500 font-medium">1° intento de entrega fallido</p>
-        <p><span class="font-bold">Motivo:</span> Intentamos entregar pero en esa dirección no conocen al destinatario.
+        <p class="font-bold PP-Mori" style="color: #B37700;">1° intento de entrega fallido</p>
+        <p><span class="font-bold PP-Mori">Motivo:</span> Intentamos entregar pero en esa dirección no conocen al destinatario.
         </p>
       </div>
 
-      <!-- Columna 3 con línea izquierda -->
+
       <div class="col-span-1 text-left border-l border-gray-300 pl-2 text-[1.481vh]">
         <p><span class="font-bold">Hora:</span> 08:04 a.m.</p>
         <p><span class="font-bold">Fecha:</span> 17/02/24</p>
       </div>
     </div>
 
-    <!-- Imagen centrada -->
-    <div class=" flex justify-center pt-[1.481vh]">
-      <img src="/assets/imagenes/entrega-fallida.png" alt="Foto de entrega" class="rounded-md shadow-md h-[50.278vh] w-[18.698vw]" />
-    </div>
+<div class="flex justify-center mt-[3vh]">
+  <img
+    src="/assets/imagenes/entrega-fallida.png"
+    alt="Foto de entrega"
+    class="rounded-md shadow-md object-cover
+           h-[45vh] w-[16vw]
+           sm:h-[40vh] sm:w-[14vw]
+           md:h-[35vh] md:w-[12vw]
+           lg:h-[50.278vh] lg:w-[18.698vw]" />
+</div>
 
-    <!-- Pie de foto -->
-    <p class="text-gray-600 pt-[1.481vh]  pl-[1.927vw] text-[1.296vh] text-left max-h-[2.777vh]">
-      📷 Foto: Sitio de entrega
-    </p>
+
+
+
+<div class="flex items-center pl-[1.927vw] pt-[1.481vh] text-[1.296vh] text-gray-600 max-h-[2.777vh]">
+  <svg class="w-[21px] h-[16.5px]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 15.75C13.6569 15.75 15 14.4069 15 12.75C15 11.0931 13.6569 9.75 12 9.75C10.3431 9.75 9 11.0931 9 12.75C9 14.4069 10.3431 15.75 12 15.75Z" fill="black"/>
+    <path d="M20.25 6.75H17.4844C17.3438 6.75 17.1694 6.65906 17.0334 6.51562L15.8175 4.59656C15.7983 4.5661 15.7768 4.53712 15.7533 4.50984C15.3333 4.02 14.7656 3.75 14.1562 3.75H9.84375C9.23438 3.75 8.66672 4.02 8.24672 4.50984C8.22319 4.53712 8.20173 4.5661 8.1825 4.59656L6.96656 6.51844C6.8625 6.63187 6.71625 6.75281 6.5625 6.75281V6.37781C6.5625 6.1789 6.48348 5.98813 6.34283 5.84748C6.20218 5.70683 6.01141 5.62781 5.8125 5.62781H4.6875C4.48859 5.62781 4.29782 5.70683 4.15717 5.84748C4.01652 5.98813 3.9375 6.1789 3.9375 6.37781V6.75281H3.75C3.15345 6.75343 2.58152 6.99069 2.1597 7.41251C1.73787 7.83433 1.50062 8.40627 1.5 9.00281V18C1.50062 18.5965 1.73787 19.1685 2.1597 19.5903C2.58152 20.0121 3.15345 20.2494 3.75 20.25H20.25C20.8465 20.2494 21.4185 20.0121 21.8403 19.5903C22.2621 19.1685 22.4994 18.5965 22.5 18V9C22.4994 8.40345 22.2621 7.83152 21.8403 7.40969C21.4185 6.98787 20.8465 6.75062 20.25 6.75ZM12 17.25C11.11 17.25 10.24 16.9861 9.49993 16.4916C8.75991 15.9971 8.18314 15.2943 7.84254 14.4721C7.50195 13.6498 7.41283 12.745 7.58647 11.8721C7.7601 10.9992 8.18868 10.1974 8.81802 9.56802C9.44736 8.93868 10.2492 8.5101 11.1221 8.33647C11.995 8.16283 12.8998 8.25195 13.7221 8.59254C14.5443 8.93314 15.2471 9.50991 15.7416 10.2499C16.2361 10.99 16.5 11.86 16.5 12.75C16.4986 13.9431 16.0241 15.0869 15.1805 15.9305C14.3369 16.7741 13.1931 17.2486 12 17.25Z" fill="black"/>
+  </svg>
+  <span class="ml-[0.5vw] Semi-Bold PP-Mori">Foto: Sitio de entrega</span>
+</div>
   </div>
 </div>
