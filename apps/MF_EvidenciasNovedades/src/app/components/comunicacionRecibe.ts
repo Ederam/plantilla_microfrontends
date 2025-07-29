@@ -26,7 +26,6 @@ export class ComunicacionRecibe {
   async recibirSegundoIntento() {
     this.bus.handle('MF_EvidenciasNovedades:recibirSegundoIntento', async (payload) => {
       this.esSegundiIntento = (payload as any).banderilla;
-      console.log("this.esSegundiIntento: ", this.esSegundiIntento);
     });
   }
   slides = [
