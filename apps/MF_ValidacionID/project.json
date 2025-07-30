@@ -21,7 +21,7 @@
             "input": "apps/MF_ValidacionID/public"
           }
         ],
-        "styles": ["apps/MF_ValidacionID/src/styles.css"],
+        "styles": ["apps/MF_ValidacionID/src/styles.css","shared/src/lib/assets/fonts.css"],
         "customWebpackConfig": {
           "path": "apps/MF_ValidacionID/webpack.config.ts"
         }

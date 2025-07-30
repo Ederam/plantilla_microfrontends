@@ -88,7 +88,6 @@
   </div>
 
   <button class="boton-foto" (click)="verImagen()">Ver foto de oficina</button>
-  <p>{{mostrarImanges}}</p>
 </div>
 
 @if(mostrarImanges){
@@ -96,13 +95,18 @@
   class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center"
 >
   <div
-    class="w-[47.6vw] h-[43.7vh] bg-white rounded-2xl shadow-2xl overflow-hidden"
+    class="w-[85.833vw] h-[46.25vh] bg-white rounded-2xl shadow-2xl overflow-hidden"
   >
+    <div class="relative w-full h-2 mt-[1vh]">
+      <i
+        class="flex absolute w-4 bg-cerrar bg-right-top bg-no-repeat bg-contain h-2 right-3"
+        (click)="verImagen()"
+      ></i>
+    </div>
     <div
       class="w-full h-full scale-[0.95] origin-top transform pointer-events-auto"
     >
-      <div class="imagen-responsive
-      ">
+      <div class="imagen-responsive mt-[6.5vh] mb-[3.75vh] mx-[9.028vw]">
         <div>
           <img
             src="assets/imagenes/oficina.png"
@@ -112,7 +116,7 @@
         </div>
       </div>
 
-      <div class="footer-responsive">
+      <div class="footer-responsive justify-center">
         <div>
           <svg
             width="25"
@@ -131,7 +135,7 @@
             />
           </svg>
         </div>
-        Foto: Sitio Oficina
+        &nbsp;Foto: Sitio Oficina
       </div>
     </div>
   </div>

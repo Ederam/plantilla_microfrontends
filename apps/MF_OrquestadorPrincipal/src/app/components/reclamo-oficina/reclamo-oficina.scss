@@ -12,19 +12,19 @@
     @apply grid grid-cols-2 gap-1 text-left mb-[2.5vh] text-sm w-full max-w-full overflow-x-hidden;
   }
   .items-header-izquierda-uno {
-    @apply border-r border-gray-300 whitespace-normal break-words;
+    @apply border-r border-gray-300 whitespace-normal break-words font-ppMoriRegular;
     @apply col-start-1 row-start-1 col-span-1;
   }
   .items-header-izquierda-dos {
-    @apply border-r border-gray-300 whitespace-normal break-words;
+    @apply border-r border-gray-300 whitespace-normal break-words font-ppMoriRegular;
     @apply col-start-1 row-start-2 col-span-1;
   }
   .items-header-derecha-uno {
-    @apply border-r border-gray-300 whitespace-normal break-words;
+    @apply border-r border-gray-300 whitespace-normal break-words font-ppMoriRegular;
     @apply col-start-2 row-start-1 col-span-1;
   }
   .items-header-derecha-dos {
-    @apply border-r border-gray-300 whitespace-normal break-words;
+    @apply border-r border-gray-300 whitespace-normal break-words font-ppMoriRegular;
     @apply col-start-2 row-start-2 col-span-1;
   }
 

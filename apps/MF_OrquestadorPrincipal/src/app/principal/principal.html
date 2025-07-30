@@ -121,7 +121,7 @@
       <router-outlet *ngIf="selectedTab === 'ver'" name="MF_Mostrar"></router-outlet>
       <router-outlet *ngIf="selectedTab === 'historicos'" name="MF_Historicos"></router-outlet>
       <router-outlet *ngIf="selectedTab === 'cambios'" name="MF_GestionCambios"></router-outlet>
-      <router-outlet *ngIf="selectedTab === 'EntregaOficina'" name="MF_GestionCambios"></router-outlet>
+      <mi-org-reclamo-oficina *ngIf="selectedTab === 'EntregaOficina'"></mi-org-reclamo-oficina>
       <router-outlet *ngIf="selectedTab === 'IntentosEntrega'" name="MF_GestionCambios"></router-outlet>
     </div>
   </div>
