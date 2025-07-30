@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { GenerarOtpService } from '../services/generar-otp';
+import * as CryptoJS from 'crypto-js';
 
 @Injectable({
   providedIn: 'root',
@@ -16,11 +17,9 @@ export class ValidacionService {
   actorSeleccionado?: number;
   medioSeleccionado?: number;
   datosContacto!: { correo?: string; celular?: string };
-
-  bloqueado = false;
-  desbloqueoEn: Date | null = null;
+  modalBloqueoCerrado = false;
   accionSiguiente = '';
-  
+
   setNumeroGuia(numero: string, guid: string) {
     this.numeroGuia = numero;
     this.guid = guid;
@@ -34,8 +33,38 @@ export class ValidacionService {
     this.medioSeleccionado = medio;
   }
 
+  cerrarBloqueoModal() {
+    this.modalBloqueoCerrado = true;
+  }
+
   setPaso(paso: number) {
     this.pasoActual$.next(paso);
+  }
+
+  debeMostrarModalBloqueo(actor: number): boolean {
+    const secreto = 'MF_ValidacionID';
+    const key = `bloqueo_${this.numeroGuia}_${this.guid}_${actor}`;
+    const stored = localStorage.getItem(key);
+    if (!stored) return false;
+
+    try {
+      const { encriptado, firma } = JSON.parse(stored);
+      const firmaEsperada = CryptoJS.SHA256(encriptado + secreto).toString();
+
+      if (firma !== firmaEsperada) {
+        console.warn('⚠️ ¡La firma fue manipulada!');
+        return false;
+      } 
+
+      const bytes = CryptoJS.AES.decrypt(encriptado, secreto);
+      const desbloqueoEnStr = bytes.toString(CryptoJS.enc.Utf8);
+      const desbloqueoEn = Number(desbloqueoEnStr);
+      console.log('Bloqueo activo ', Date.now() < Number(desbloqueoEn));
+      return Date.now() < Number(desbloqueoEn);
+    } catch (e) {
+      console.error('Error verificando modal bloqueo', e);
+      return false;
+    }
   }
 
   getPaso() {
@@ -50,26 +79,53 @@ export class ValidacionService {
     this.datosContacto = datos;
   }
 
-  bloquear() {
-    this.bloqueado = true;
-    this.desbloqueoEn = new Date(Date.now() + 10 * 60 * 1000);
+  bloquearIntento() : void {
+    const secreto = 'MF_ValidacionID';
+    const key = `bloqueo_${this.numeroGuia}_${this.guid}_${this.actorSeleccionado}`;
+    const desbloqueoEn = (Date.now() + 10 * 60 * 1000).toString();
+    const encriptado = CryptoJS.AES.encrypt(desbloqueoEn.toString(), secreto).toString();
+
+    const firma = CryptoJS.SHA256(encriptado + secreto).toString();
+    localStorage.setItem(key, JSON.stringify({ encriptado, firma}));
   }
 
-  desbloquearSiCorresponde() {
-    if (this.desbloqueoEn && new Date() >= this.desbloqueoEn) {
-      this.bloqueado = false;
-      this.desbloqueoEn = null;
+  estaBloqueado(): boolean {
+    const secreto = 'MF_ValidacionID';
+    const key = `bloqueo_${this.numeroGuia}_${this.guid}_${this.actorSeleccionado}`;
+    const desbloqueoStr = localStorage.getItem(key);
+    if (!desbloqueoStr) return false;
+
+    try {
+      const { encriptado, firma} = JSON.parse(desbloqueoStr);
+      const firmaEsperada = CryptoJS.SHA256(encriptado + secreto).toString();
+
+      if (firma !== firmaEsperada) return false
+      const bytes = CryptoJS.AES.decrypt(encriptado, secreto);
+      const desbloqueoEnStr = bytes.toString(CryptoJS.enc.Utf8);
+
+      const desbloqueoEn = Number(desbloqueoEnStr);
+      const ahora = Date.now();
+
+      if (ahora >= desbloqueoEn) {
+        localStorage.removeItem(key);
+        return false;
+      }
+    console.log('Encriptado:', encriptado);
+    console.log('Firma esperada:', firmaEsperada);
+    console.log('Firma recibida:', firma);
+    console.log('Desencriptado:', desbloqueoEnStr);
+    console.log('DesbloqueoEn:', desbloqueoEn);
+    console.log('Ahora:', ahora);
+    console.log('¿Está bloqueado?', ahora < desbloqueoEn);
+
+
+      return true;
+
+    } catch (e) {
+      console.error('Error al verificar bloqueo en', e);
+      return false;
     }
-  }
 
-  esBloqueado() {
-    this.desbloquearSiCorresponde();
-    return this.bloqueado;
-  }
-
-  cerrarBloqueoModal() {
-    this.bloqueado = false;
-    this.desbloqueoEn = null;
   }
 
   generarYEnviarOtp() {
@@ -101,5 +157,31 @@ export class ValidacionService {
       console.error("Faltan datos para generar OTP");
     }
   }
+
+  tiempoRestante(): number {
+    const secreto = 'MF_ValidacionID';
+    const key = `bloqueo_${this.numeroGuia}_${this.guid}_${this.actorSeleccionado}`;
+    const item = localStorage.getItem(key);
+    if (!item) return 0;
+
+    try {
+      const {encriptado, firma } = JSON.parse(item);
+      const firmaEsperada = CryptoJS.SHA256(encriptado + secreto).toString();
+      if (firma !== firmaEsperada) return 0;
+
+      const bytes = CryptoJS.AES.decrypt(encriptado, secreto);
+      const desbloqueoEnStr = bytes.toString(CryptoJS.enc.Utf8);
+
+      const msRestantes = Number(desbloqueoEnStr) - Date.now();
+      return Math.max(Math.ceil(msRestantes / 1000), 0); // en segundos
+    } catch {
+      return 0;
+    }
+  }  
+
+  forzarMostrarModalBloqueo() {
+    this.modalBloqueoCerrado = false;
+    console.log('modal cerdado: ', this.modalBloqueoCerrado);
+  }  
 
 }

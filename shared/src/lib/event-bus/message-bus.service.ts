@@ -14,6 +14,7 @@ export class MessageBusService {
   private channel$ = new Subject<MessageEvent>();
 
   emit<T = any>(type: string, payload: T): void {
+    console.log(`[MessageBus] Emitting: ${type}`, payload);
     this.channel$.next({ type, payload });
   }
 

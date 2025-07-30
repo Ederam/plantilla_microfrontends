@@ -25,7 +25,7 @@ export class GuiaCardComponent {
     const objEnviar: { guia: string; guid: string; accion: string } = {
       guia: numGuia,
       guid: guidURL,
-      accion: accionF == 1 ? 'Ver_Mas' : accionF == 2 ? 'MF_GestionCambios' : '',
+      accion: accionF == 1 ? 'Comprobante_Envio' : accionF == 2 ? 'MF_GestionCambios' : '',
     };
 
     await this.bus.request<RespuestaDto>(
