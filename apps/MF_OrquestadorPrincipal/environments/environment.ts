@@ -1,4 +1,5 @@
 export const environment = 
 {
-    baseUrlConsultaReclamoOficina: 'https://localhost:5246/api/v1',
+    baseUrlConsultaGuias: 'http://localhost:5245/ConsultaGuiasSTE/api/v1',
+    baseUrlConsultaReclamoOficina: 'http://localhost:5246/serviciostracking/api/v1',
 };
