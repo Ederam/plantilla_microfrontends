@@ -139,28 +139,35 @@
 
   <div class="bg-chatbot bg-no-repeat absolute bg-contain top-1/2 right-0 z-30 w-[7.11vw] h-[8.6vh] opacity-80 pointer-events-none pointer-events-auto"></div>
 
-  <div class="absolute top-[3.7vh] z-10 w-full h-full px-6 flex gap-x-[1.48vw] pointer-events-none sm:p-0">
+  <div
+    class="absolute top-[3.7vh] z-10 w-full h-full px-6 flex gap-x-[1.48vw] pointer-events-none sm:p-0"
+  >
     @if(mostrarPanel){
     <div class="flex sm:justify-start justify-center mx-auto">
-
-      <div class="flex-shrink-0 w-[21.25vw] h-[91.856vh] flex flex-col gap-y-[1.48vh] relative pointer-events-auto">
-        <div class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-[1.25vw] pt-[0.74vh] pb-[0.73vh]">
+      <div
+        class="flex-shrink-0 w-[21.25vw] h-[91.856vh] flex flex-col gap-y-[1.48vh] relative pointer-events-auto"
+      >
+        <div
+          class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-[1.25vw] pt-[0.74vh] pb-[0.73vh]"
+        >
           <router-outlet name="buscar_guias"></router-outlet>
         </div>
 
         <div
-          class="bg-white p-4 rounded-b-xl h-[85.926vh] shadow-md overflow-y-auto scroll-thin scroll-with-end pointer-events-auto">
+          class="bg-white p-4 rounded-b-xl h-[85.926vh] shadow-md overflow-y-auto scroll-thin scroll-with-end pointer-events-auto"
+        >
           <div
             class="absolute top-1/2 right-0 transform -translate-y-1/2 translate-x-5 bg-white w-6 h-12 rounded-r-xl flex items-center justify-center cursor-pointer border-none bg-chevronLeft bg-no-repeat bg-center"
-            (click)="colapsarPanel()"></div>
+            (click)="colapsarPanel()"
+          ></div>
           <router-outlet name="MF_ResultadosConsulta"></router-outlet>
         </div>
       </div>
     </div>
-    }
-
-    @if(!mostrarPanel){
-    <div class="flex-shrink-0 w-[4.84vw] h-[91.856vh]flex flex-col gap-y-[1.48vh] relative h-screen">
+    } @if(!mostrarPanel){
+    <div
+      class="flex-shrink-0 w-[4.84vw] h-[91.856vh]flex flex-col gap-y-[1.48vh] relative h-screen"
+    >
       <div class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-4">
         <p>lupa</p>
       </div>
@@ -187,19 +194,22 @@
       </div>
 
       @if(MF_Mostrar !== ""){ @if(MF_Mostrar === 'MF_ValidacionID'){
-
-            <router-outlet name="MF_ValidacionID"></router-outlet>
+        <router-outlet name="MF_ValidacionID"></router-outlet>
       } @if(MF_Mostrar !== 'MF_ValidacionID'){
       <div
-        class="flex bg-white text-center text-sm rounded-xl px-4 mt-[1.48vh] overflow-y-auto"
+        class="w-full max-w-6xl flex text-center text-sm rounded-xl px-4 mt-[1.48vh]"
         [ngClass]="[mfeSizeMap[MF_Mostrar]?.width || 'w-[72vw]',
                    mfeSizeMap[MF_Mostrar]?.height || 'h-[68.8vh]' ]"
       >
-        <div class=" items-center gap-2 pointer-events-auto flex-[2]">
+        <div class="items-center gap-2 pointer-events-auto flex-[2]">
           @if(MF_Mostrar !== 'Entrega-Fallida'){
           <router-outlet [name]="MF_Mostrar"></router-outlet>
           } @if(MF_Mostrar === 'Entrega-Fallida'){
-          <mi-org-entrega-fallida class="relative flex-[2]" [guia]="guia" [fechaIntento]="fechaIntento">
+          <mi-org-entrega-fallida
+            class="relative flex-[2]"
+            [guia]="guia"
+            [fechaIntento]="fechaIntento"
+          >
           </mi-org-entrega-fallida>
           } @if(MF_Mostrar === 'Reclamo-Oficina'){
           <mi-org-reclamo-oficina class="relative flex-[2]">
