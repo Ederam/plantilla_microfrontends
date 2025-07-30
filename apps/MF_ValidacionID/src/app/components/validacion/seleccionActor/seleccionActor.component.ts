@@ -1,7 +1,6 @@
 import { inject, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ValidacionService } from '../validacion.service';
-
 @Component({
   selector: 'app-seleccion-actor',
   standalone: true,
@@ -10,11 +9,11 @@ import { ValidacionService } from '../validacion.service';
   styleUrl: './seleccionActor.component.scss',
 })
 export class SeleccionActorComponent {
-    private validacionService = inject(ValidacionService);
+  private validacionService = inject(ValidacionService);
 
-    seleccionar(opcion: number) {
-        this.validacionService.setActor(opcion);
-        const pasoActual = this.validacionService.getPaso();
-        this.validacionService.setPaso(pasoActual + 1);
-    }
+  seleccionar(opcion: number) {
+    this.validacionService.setActor(opcion);
+    const pasoActual = this.validacionService.getPaso();
+    this.validacionService.setPaso(pasoActual + 1);
+  }
 }
