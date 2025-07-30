@@ -1,7 +1,6 @@
 import { inject, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ValidacionService } from '../validacion.service';
-
 @Component({
   selector: 'app-seleccion-actor',
   standalone: true,
@@ -11,6 +10,7 @@ import { ValidacionService } from '../validacion.service';
 })
 export class SeleccionActorComponent {
   private validacionService = inject(ValidacionService);
+
 
   seleccionar(actor: number) {
     const estaBloqueado = this.validacionService.debeMostrarModalBloqueo(actor);
@@ -23,5 +23,6 @@ export class SeleccionActorComponent {
     }
 
     this.validacionService.setPaso(2);
-  }
+
+}
 }
