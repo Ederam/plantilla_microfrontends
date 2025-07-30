@@ -1,9 +1,143 @@
-<div class="relative h-[100vh] w-[100vw] overflow-hidden pointer-events-auto">
+<!-- Responsive Mapa View -->
+<ng-container *ngIf="isMobile; else desktopView">
+  <!-- Versión Móvil -->
+  <div class="relative h-screen w-screen overflow-hidden">
+  <!-- Mapa al fondo -->
+  <div class="absolute inset-0 z-0">
+    <router-outlet name="MF_Mapa"></router-outlet>
+  </div>
+
+  <div class="relative z-10 flex flex-col justify-between h-full pointer-events-none">
+
+    <div class="flex flex-col items-center space-y-4 p-4 pointer-events-auto">
+
+<div class="bg-white p-3 rounded-xl shadow-md w-full max-w-lg">
+  <input
+    type="text"
+    placeholder="Ingresa el número de guías"
+    class="w-full border border-gray-300 rounded-md px-4 py-2 text-sm focus:outline-none"
+  />
+</div>
+
+      <div class="bg-white p-4 rounded-xl shadow-md w-full max-w-4xl overflow-x-auto">
+        <div class="inline-block min-w-max">
+            <router-outlet name="MF_TrackingGrafico"></router-outlet>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-grow"></div>
+
+    <!-- Tabs abajo -->
+<div class="flex flex-col items-center space-y-4 p-4 pointer-events-auto">
+  <div class="bg-white p-4 rounded-xl shadow-md w-full max-w-4xl">
+
+    <ul
+      class="flex space-x-4 overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100"
+      role="tablist"
+    >
+      <li>
+        <button
+          (click)="selectedTab='guia'"
+          [class.font-bold]="selectedTab==='guia'"
+          [class.bg-gray-200]="selectedTab==='guia'"
+          [class.rounded-full]="selectedTab==='guia'"
+          class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition"
+          role="tab"
+          [attr.aria-selected]="selectedTab==='guia'"
+        >
+          Guía
+        </button>
+      </li>
+      <li>
+        <button
+          (click)="selectedTab='ver'"
+          [class.font-bold]="selectedTab==='ver'"
+          [class.bg-gray-200]="selectedTab==='ver'"
+          [class.rounded-full]="selectedTab==='ver'"
+          class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition"
+          role="tab"
+          [attr.aria-selected]="selectedTab==='ver'"
+        >
+          Ver
+        </button>
+      </li>
+      <li>
+        <button
+          (click)="selectedTab='historicos'"
+          [class.font-bold]="selectedTab==='historicos'"
+          [class.bg-gray-200]="selectedTab==='historicos'"
+          [class.rounded-full]="selectedTab==='historicos'"
+          class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition"
+          role="tab"
+          [attr.aria-selected]="selectedTab==='historicos'"
+        >
+          Históricos
+        </button>
+      </li>
+      <li>
+        <button
+          (click)="selectedTab='cambios'"
+          [class.font-bold]="selectedTab==='cambios'"
+          [class.bg-gray-200]="selectedTab==='cambios'"
+          [class.rounded-full]="selectedTab==='cambios'"
+          class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition"
+          role="tab"
+          [attr.aria-selected]="selectedTab==='cambios'"
+        >
+          Cambios
+        </button>
+      </li>
+      <li>
+        <button
+          (click)="selectedTab='EntregaOficina'"
+          [class.font-bold]="selectedTab==='EntregaOficina'"
+          [class.bg-gray-200]="selectedTab==='EntregaOficina'"
+          [class.rounded-full]="selectedTab==='EntregaOficina'"
+          class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition"
+          role="tab"
+          [attr.aria-selected]="selectedTab==='EntregaOficina'"
+        >
+          Entrega en Oficina
+        </button>
+      </li>
+      <li>
+        <button
+          (click)="selectedTab='IntentosEntrega'"
+          [class.font-bold]="selectedTab==='IntentosEntrega'"
+          [class.bg-gray-200]="selectedTab==='IntentosEntrega'"
+          [class.rounded-full]="selectedTab==='IntentosEntrega'"
+          class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition"
+          role="tab"
+          [attr.aria-selected]="selectedTab==='IntentosEntrega'"
+        >
+          Intentos de Entrega
+        </button>
+      </li>
+    </ul>
+
+    <div class="mt-4">
+      <router-outlet *ngIf="selectedTab === 'guia'" name="MF_ResultadosConsulta"></router-outlet>
+      <router-outlet *ngIf="selectedTab === 'ver'" name="MF_Mostrar"></router-outlet>
+      <router-outlet *ngIf="selectedTab === 'historicos'" name="MF_Historicos"></router-outlet>
+      <router-outlet *ngIf="selectedTab === 'cambios'" name="MF_GestionCambios"></router-outlet>
+      <router-outlet *ngIf="selectedTab === 'EntregaOficina'" name="MF_GestionCambios"></router-outlet>
+      <router-outlet *ngIf="selectedTab === 'IntentosEntrega'" name="MF_GestionCambios"></router-outlet>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div>
+
+</ng-container>
+
+<ng-template #desktopView>
+  <!-- Versión Escritorio -->
+  <div class="relative h-[100vh] w-[100vw] overflow-hidden pointer-events-auto">
   <router-outlet name="MF_Mapa" class="absolute inset-0 z-0"></router-outlet>
 
-  <div
-    class="bg-chatbot bg-no-repeat absolute bg-contain top-1/2 right-0 z-30 w-[7.11vw] h-[8.6vh] opacity-80 pointer-events-none pointer-events-auto"
-  ></div>
+  <div class="bg-chatbot bg-no-repeat absolute bg-contain top-1/2 right-0 z-30 w-[7.11vw] h-[8.6vh] opacity-80 pointer-events-none pointer-events-auto"></div>
 
   <div
     class="absolute top-[3.7vh] z-10 w-full h-full px-6 flex gap-x-[1.48vw] pointer-events-none sm:p-0"
@@ -60,19 +194,7 @@
       </div>
 
       @if(MF_Mostrar !== ""){ @if(MF_Mostrar === 'MF_ValidacionID'){
-      <div
-        class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center"
-      >
-        <div
-          class="w-[47.6vw] h-[43.7vh] bg-white rounded-2xl shadow-2xl overflow-hidden"
-        >
-          <div
-            class="w-full h-full scale-[0.95] origin-top transform pointer-events-auto"
-          >
-            <router-outlet name="MF_ValidacionID"></router-outlet>
-          </div>
-        </div>
-      </div>
+        <router-outlet name="MF_ValidacionID"></router-outlet>
       } @if(MF_Mostrar !== 'MF_ValidacionID'){
       <div
         class="w-full max-w-6xl flex text-center text-sm rounded-xl px-4 mt-[1.48vh]"
@@ -89,6 +211,12 @@
             [fechaIntento]="fechaIntento"
           >
           </mi-org-entrega-fallida>
+          } @if(MF_Mostrar === 'Reclamo-Oficina'){
+          <mi-org-reclamo-oficina class="relative flex-[2]">
+          </mi-org-reclamo-oficina>          
+          } @if(MF_Mostrar === 'Comprobante_Envio'){
+          <mi-org-comprobante-envio class="relative flex-[2]">
+          </mi-org-comprobante-envio>
           }
         </div>
       </div>
@@ -96,27 +224,12 @@
     </div>
     <div class="flex flex-col space-y-4">
       <div
-        class="bg-white rounded-2xl h-[21.4vh] w-[12.5vw] flex-shrink-0 pointer-events-auto overflow-hidden"
-      >
+        class="bg-white rounded-2xl h-[21.4vh] w-[12.5vw] flex-shrink-0 pointer-events-auto overflow-hidden">
         <div class="w-full h-full">
           <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
         </div>
       </div>
-
-      <!-- <button
-        (click)="simularSegundoInt()"
-        class="rounded-2xl pointer-events-auto"
-        style="background-color: red; color: white"
-      >
-        simular segundo intento
-      </button> -->
     </div>
-
-    <!-- <div class="bg-white rounded-2xl h-[21.4vh] w-[12.5vw] flex-shrink-0 pointer-events-auto overflow-hidden">
-      <div class="w-full h-full">
-        <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
-      </div>
-    </div>
-    <button class="rounded-2xl" style="background-color: red; color: white;">simular segundo intento</button> -->
   </div>
-</div>
+  </div>
+</ng-template>

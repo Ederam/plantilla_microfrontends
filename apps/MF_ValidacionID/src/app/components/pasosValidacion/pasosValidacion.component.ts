@@ -20,7 +20,7 @@ import { RespuestaDto } from '../../modelos/modelosValidacionID';
     IngresoOtpComponent,
   ],
 })
-export class PasosValidacionComponent implements OnInit, OnDestroy {
+export class PasosValidacionComponent implements OnInit {
   private bus = inject(MessageBusService);
   pasos = [1, 2, 3];
   pasoActual = 1;
@@ -42,22 +42,11 @@ export class PasosValidacionComponent implements OnInit, OnDestroy {
     this.sub = this.validacionService.pasoActualObs().subscribe((paso) => {
       this.pasoActual = paso;
     });
-
-    this.intervaloTiempo = setInterval(() => {
-      if (this.bloqueado && this.validacionService.desbloqueoEn) {
-        this.validacionService.desbloquearSiCorresponde();
-      }
-    },1000);
   }
 
-  ngOnDestroy() {
-    if (this.intervaloTiempo) {
-      clearInterval(this.intervaloTiempo);
-    }
-  }
-  
   cerrarBloqueoModal() {
     this.validacionService.cerrarBloqueoModal();
+    this.cerrar();
   }
 
   get progresoPx(): number {
@@ -77,6 +66,7 @@ export class PasosValidacionComponent implements OnInit, OnDestroy {
       this.validacionService.setPaso(this.pasoActual);
     }
   }
+
   async cerrar() {
     this.pasoActual = 1;
     this.validacionService.setPaso(this.pasoActual);
@@ -86,22 +76,17 @@ export class PasosValidacionComponent implements OnInit, OnDestroy {
     );
   }
 
-  get bloqueado() :boolean {
-    return this.validacionService.esBloqueado();
+  get bloqueado(): boolean {
+    return this.validacionService.estaBloqueado() && !this.validacionService.modalBloqueoCerrado;
   }
 
-get tiempoRestanteDesbloqueo(): string {
-    if (!this.validacionService.desbloqueoEn) return '';
+  get tiempoRestanteDesbloqueo(): string {
+    const segundos = this.validacionService.tiempoRestante();
+    if (segundos <= 0) return 'en breve';
 
-    const ahora = new Date().getTime();
-    const desbloqueo = new Date(this.validacionService.desbloqueoEn).getTime();
-    const diferencia = desbloqueo - ahora;
+    const minutos = Math.floor(segundos / 60);
+    const restanteSegundos = segundos % 60;
 
-    if (diferencia <= 0) return 'en breve';
-
-    const minutos = Math.floor(diferencia / 60000);
-    const segundos = Math.floor((diferencia % 60000) / 1000);
-
-    return `en ${minutos} minuto${minutos !== 1 ? 's' : ''} y ${segundos} segundo${segundos !== 1 ? 's' : ''}`;
-  }  
+    return `en ${minutos} minuto${minutos !== 1 ? 's' : ''} y ${restanteSegundos} segundo${restanteSegundos !== 1 ? 's' : ''}`;
+  }
 }

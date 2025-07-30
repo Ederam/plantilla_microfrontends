@@ -127,7 +127,7 @@ export class ComunicacionRecibe {
   async HacerCambios(): Promise<void> {
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: 'MF_ValidacionID:hacerCambios', data: [] }
+      { accion: 'MF_ValidacionID:hacerCambios', data: [{accion: 'MF_GestionCambios'}] }
     );
   }
 }
