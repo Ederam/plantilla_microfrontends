@@ -141,11 +141,9 @@ export class IngresoOtpComponent implements OnInit {
             this.validarOtpService.ValidarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio, codigo).subscribe({
                 next: (resp: ValidarOtpResponse) => {
                     if (resp.resultado?.validacionExitosa) {
-                        console.log('OTP válido: ', resp.resultado.mensaje);
                         this.codigoInvalido = false;
                         this.irAlPasoSiguiente();
-                    } else {
-                        console.warn('OTP inválido:', resp.resultado.mensaje);
+                    } else {                        
                         this.codigoInvalido = true;
                         this.intentosFallidos++;
                         this.verificarIntentos();

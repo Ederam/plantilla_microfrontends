@@ -27,7 +27,6 @@ export class ListaGuiasComponent implements OnInit {
       []
     );
 
-
     this.servicio.getGuias(this.guidData.GUID).subscribe({
       next: (resp) => {
         this.guias = resp.resultado.guias.map((g) => ({
@@ -49,40 +48,49 @@ export class ListaGuiasComponent implements OnInit {
             destinatario: g.emailDestinatarioEnm,
           },
         }));
-        console.log('Care chimba', resp)
 
         this.seleccionada = this.guias[0]?.numero ?? '';
+        this.seleccionarGuia(this.seleccionada, this.guias[0]?.estado ?? '');
         this.emitirGuiaTracking(this.seleccionada);
       },
       error: (err) => console.error('Error cargando guías:', err),
     });
-
   }
   async emitirGuiaTracking(guia: string) {
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
       guia: guia,
     });
   }
-  async verEntregaFallida(guia: string) {
+  async verPantallaNueva(pantalla: number, guia: string) {
     const objEnviar: { guia: string } = {
-      guia: guia
+      guia: guia,
     };
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: 'Entrega-Fallida', data: objEnviar }
+      {
+        accion:
+          pantalla == 1
+            ? 'Entrega-Fallida'
+            : pantalla == 2
+            ? 'Reclamo-Oficina'
+            : '',
+        data: objEnviar,
+      }
     );
   }
   async cerrarModal() {
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: '', data: []}
+      { accion: '', data: [] }
     );
   }
   seleccionarGuia(numero: string, estado: string): void {
     this.seleccionada = numero;
-    if(estado.toLowerCase() == 'intento de entrega') {
-      this.verEntregaFallida(numero);
-    }else{
+    if (estado.toLowerCase() == 'intento de entrega') {
+      this.verPantallaNueva(1, numero);
+    } else if (estado.toLowerCase() == 'reclame en oficina') {
+      this.verPantallaNueva(2, numero);
+    } else {
       this.cerrarModal();
     }
     this.emitirGuiaTracking(this.seleccionada);
@@ -109,32 +117,31 @@ export class ListaGuiasComponent implements OnInit {
   }
 
   mapearEstadoAGuardilla(estado: string): string {
-  switch (estado.toLowerCase()) {
-    case 'recibimos tu envío':
-      return 'bg-azulInicial text-azulInformativo';
-    case '1º intento de entrega':
-      return 'bg-ambarInicial text-ambar';
-    case '2º intento de entrega':
-      return 'bg-ambarInicial text-ambar';
-    case '3º intento de entrega':
-      return 'bg-ambarInicial text-ambar';
-    case 'devuelto a remitente':
-      return 'bg-rojoInicial text-rojo';
-    case 'reparto':
-      return 'bg-azulInicial text-azulInformativo';
-    case 'archivada':
-      return 'bg-azulInicial text-azulInformativo';
-    case 'viajando':
-      return 'bg-azulInicial text-azulInformativo';
-    case 'bodega de destino':
-      return 'bg-azulInicial text-azulInformativo';
-    case 'entregado':
-      return 'bg-verdeInicial text-verde';
-    case 'entrega fallida':
-      return 'bg-rojoInicial text-rojo';
-    default:
-      return 'bg-gray-200 text-gray-700';
+    switch (estado.toLowerCase()) {
+      case 'recibimos tu envío':
+        return 'bg-azulInicial text-azulInformativo';
+      case '1º intento de entrega':
+        return 'bg-ambarInicial text-ambar';
+      case '2º intento de entrega':
+        return 'bg-ambarInicial text-ambar';
+      case '3º intento de entrega':
+        return 'bg-ambarInicial text-ambar';
+      case 'devuelto a remitente':
+        return 'bg-rojoInicial text-rojo';
+      case 'reparto':
+        return 'bg-azulInicial text-azulInformativo';
+      case 'archivada':
+        return 'bg-azulInicial text-azulInformativo';
+      case 'viajando':
+        return 'bg-azulInicial text-azulInformativo';
+      case 'bodega de destino':
+        return 'bg-azulInicial text-azulInformativo';
+      case 'entregado':
+        return 'bg-verdeInicial text-verde';
+      case 'entrega fallida':
+        return 'bg-rojoInicial text-rojo';
+      default:
+        return 'bg-gray-200 text-gray-700';
+    }
   }
-}
-
 }
