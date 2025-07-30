@@ -18,6 +18,7 @@ export class ValidacionService {
   medioSeleccionado?: number;
   datosContacto!: { correo?: string; celular?: string };
   modalBloqueoCerrado = false;
+  accionSiguiente = '';
 
   setNumeroGuia(numero: string, guid: string) {
     this.numeroGuia = numero;

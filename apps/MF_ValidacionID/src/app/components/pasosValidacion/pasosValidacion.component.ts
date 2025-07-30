@@ -46,6 +46,7 @@ export class PasosValidacionComponent implements OnInit {
 
   cerrarBloqueoModal() {
     this.validacionService.cerrarBloqueoModal();
+    this.cerrar();
   }
 
   get progresoPx(): number {
@@ -65,6 +66,7 @@ export class PasosValidacionComponent implements OnInit {
       this.validacionService.setPaso(this.pasoActual);
     }
   }
+
   async cerrar() {
     this.pasoActual = 1;
     this.validacionService.setPaso(this.pasoActual);
