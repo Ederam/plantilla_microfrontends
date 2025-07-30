@@ -1,76 +1,80 @@
 <div class="p-6 text-left">
-  <div class="flex justify-between items-center mb-8">
-    <h1 class="text-xl font-semibold text-gray-900">Histórico de envío</h1>
-    <button (click)="cerrar()" class="text-2xl text-gray-600 hover:text-gray-800">
-      ×
-    </button>
-  </div>
-
-  <div class="max-w-4xl font-ppMoriRegular mx-auto border-t border-gray-300 pt-4">
-    <p class="font-[600] text-black mb-4">Jueves 18/04/2024</p>
-    <div class="relative">
-      <div class="absolute left-[15px] top-0 bottom-0 w-px bg-black"></div>
-      <div class="flex items-center mb-6 relative">
-        <div class="w-[30px] flex flex-col items-center relative z-10">
-          <div class="w-3 h-3 border-[1.5px] border-black bg-white rounded-full"></div>
+  <div id="historialDetallado">
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-xl font-semibold text-gray-900 p-6">Histórico de envío</h1>
+      <button (click)="cerrar()" *ngIf="mostrar" class="text-2xl text-gray-600 hover:text-gray-800">
+        ×
+      </button>
+    </div>
+    <div class="max-w-4xl font-ppMoriRegular mx-auto border-t border-gray-300 pt-4 p-6">
+      <p class="font-[600] text-black mb-4">Jueves 18/04/2024</p>
+      <div class="relative">
+        <div class="absolute left-[15px] top-0 bottom-0 w-px bg-black"></div>
+        <div class="flex items-center mb-6 relative">
+          <div class="w-[30px] flex flex-col items-center relative z-10">
+            <div class="w-3 h-3 border-[1.5px] border-black bg-white rounded-full"></div>
+          </div>
+          <div class="w-[150px] text-sm text-[#575757]">
+            <p>09:46 a.m.</p>
+          </div>
+          <div class="flex-1 text-sm">
+            <p>
+              <span class="font-semibold">Fallido por:</span> El destinatario no
+              quiso recibir el paquete.
+            </p>
+            <span class="inline-block mt-1 bg-yellow-100 text-yellow-800 text-xs px-2 py-0.5 rounded-md">
+              2° intento de entrega
+            </span>
+          </div>
+          <div class="w-[220px] flex items-center text-sm text-gray-800">
+            <svg class="mt-1 mr-2" width="16" height="19" viewBox="0 0 16 19" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13.6571 2.30377C10.5331 -0.769227 5.46814 -0.769227 2.34414 2.30377C1.60242 3.02841 1.01305 3.894 0.610657 4.84968C0.208265 5.80536 0.000976563 6.83184 0.000976562 7.86877C0.000976562 8.90571 0.208265 9.93219 0.610657 10.8879C1.01305 11.8435 1.60242 12.7091 2.34414 13.4338L8.00014 18.9988L13.6571 13.4338C14.3989 12.7091 14.9882 11.8435 15.3906 10.8879C15.793 9.93219 16.0003 8.90571 16.0003 7.86877C16.0003 6.83184 15.793 5.80536 15.3906 4.84968C14.9882 3.894 14.3989 3.02841 13.6571 2.30377ZM8.00014 10.4988C7.33214 10.4988 6.70514 10.2388 6.23214 9.76677C5.76389 9.29752 5.50092 8.66168 5.50092 7.99877C5.50092 7.33586 5.76389 6.70002 6.23214 6.23077C6.70414 5.75877 7.33214 5.49877 8.00014 5.49877C8.66814 5.49877 9.29614 5.75877 9.76814 6.23077C10.2364 6.70002 10.4994 7.33586 10.4994 7.99877C10.4994 8.66168 10.2364 9.29752 9.76814 9.76677C9.29614 10.2388 8.66814 10.4988 8.00014 10.4988Z"
+                fill="black" />
+            </svg>
+            <p class="font-[600]">Medellín, Antioquia.</p>
+          </div>
         </div>
-        <div class="w-[150px] text-sm text-[#575757]">
-          <p>09:46 a.m.</p>
+        <div class="flex items-center mb-6 relative">
+          <div class="w-[30px] flex flex-col items-center">
+            <div class="w-3 h-3 border-[1.5px] border-black bg-white rounded-full"></div>
+          </div>
+          <div class="w-[150px] text-sm text-[#575757]">
+            <p>08:05 a.m.</p>
+          </div>
+          <div class="flex-1 text-sm">
+            <p>En camino al lugar de entrega.</p>
+          </div>
+          <div class="w-[220px] flex items-center text-sm text-gray-800">
+            <svg class="mt-1 mr-2" width="16" height="19" viewBox="0 0 16 19" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13.6571 2.30377C10.5331 -0.769227 5.46814 -0.769227 2.34414 2.30377C1.60242 3.02841 1.01305 3.894 0.610657 4.84968C0.208265 5.80536 0.000976563 6.83184 0.000976562 7.86877C0.000976562 8.90571 0.208265 9.93219 0.610657 10.8879C1.01305 11.8435 1.60242 12.7091 2.34414 13.4338L8.00014 18.9988L13.6571 13.4338C14.3989 12.7091 14.9882 11.8435 15.3906 10.8879C15.793 9.93219 16.0003 8.90571 16.0003 7.86877C16.0003 6.83184 15.793 5.80536 15.3906 4.84968C14.9882 3.894 14.3989 3.02841 13.6571 2.30377ZM8.00014 10.4988C7.33214 10.4988 6.70514 10.2388 6.23214 9.76677C5.76389 9.29752 5.50092 8.66168 5.50092 7.99877C5.50092 7.33586 5.76389 6.70002 6.23214 6.23077C6.70414 5.75877 7.33214 5.49877 8.00014 5.49877C8.66814 5.49877 9.29614 5.75877 9.76814 6.23077C10.2364 6.70002 10.4994 7.33586 10.4994 7.99877C10.4994 8.66168 10.2364 9.29752 9.76814 9.76677C9.29614 10.2388 8.66814 10.4988 8.00014 10.4988Z"
+                fill="black" />
+            </svg>
+            <p class="font-[600]">Medellín, Antioquia.</p>
+          </div>
         </div>
-        <div class="flex-1 text-sm">
-          <p>
-            <span class="font-semibold">Fallido por:</span> El destinatario no
-            quiso recibir el paquete.
-          </p>
-          <span class="inline-block mt-1 bg-yellow-100 text-yellow-800 text-xs px-2 py-0.5 rounded-md">
-            2° intento de entrega
-          </span>
-        </div>
-        <div class="w-[220px] flex items-center text-sm text-gray-800">
-          <svg class="mt-1 mr-2" width="16" height="19" viewBox="0 0 16 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M13.6571 2.30377C10.5331 -0.769227 5.46814 -0.769227 2.34414 2.30377C1.60242 3.02841 1.01305 3.894 0.610657 4.84968C0.208265 5.80536 0.000976563 6.83184 0.000976562 7.86877C0.000976562 8.90571 0.208265 9.93219 0.610657 10.8879C1.01305 11.8435 1.60242 12.7091 2.34414 13.4338L8.00014 18.9988L13.6571 13.4338C14.3989 12.7091 14.9882 11.8435 15.3906 10.8879C15.793 9.93219 16.0003 8.90571 16.0003 7.86877C16.0003 6.83184 15.793 5.80536 15.3906 4.84968C14.9882 3.894 14.3989 3.02841 13.6571 2.30377ZM8.00014 10.4988C7.33214 10.4988 6.70514 10.2388 6.23214 9.76677C5.76389 9.29752 5.50092 8.66168 5.50092 7.99877C5.50092 7.33586 5.76389 6.70002 6.23214 6.23077C6.70414 5.75877 7.33214 5.49877 8.00014 5.49877C8.66814 5.49877 9.29614 5.75877 9.76814 6.23077C10.2364 6.70002 10.4994 7.33586 10.4994 7.99877C10.4994 8.66168 10.2364 9.29752 9.76814 9.76677C9.29614 10.2388 8.66814 10.4988 8.00014 10.4988Z"
-              fill="black" />
-          </svg>
-          <p class="font-[600]">Medellín, Antioquia.</p>
-        </div>
-      </div>
-      <div class="flex items-center mb-6 relative">
-        <div class="w-[30px] flex flex-col items-center">
-          <div class="w-3 h-3 border-[1.5px] border-black bg-white rounded-full"></div>
-        </div>
-        <div class="w-[150px] text-sm text-[#575757]">
-          <p>08:05 a.m.</p>
-        </div>
-        <div class="flex-1 text-sm">
-          <p>En camino al lugar de entrega.</p>
-        </div>
-        <div class="w-[220px] flex items-center text-sm text-gray-800">
-          <svg class="mt-1 mr-2" width="16" height="19" viewBox="0 0 16 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M13.6571 2.30377C10.5331 -0.769227 5.46814 -0.769227 2.34414 2.30377C1.60242 3.02841 1.01305 3.894 0.610657 4.84968C0.208265 5.80536 0.000976563 6.83184 0.000976562 7.86877C0.000976562 8.90571 0.208265 9.93219 0.610657 10.8879C1.01305 11.8435 1.60242 12.7091 2.34414 13.4338L8.00014 18.9988L13.6571 13.4338C14.3989 12.7091 14.9882 11.8435 15.3906 10.8879C15.793 9.93219 16.0003 8.90571 16.0003 7.86877C16.0003 6.83184 15.793 5.80536 15.3906 4.84968C14.9882 3.894 14.3989 3.02841 13.6571 2.30377ZM8.00014 10.4988C7.33214 10.4988 6.70514 10.2388 6.23214 9.76677C5.76389 9.29752 5.50092 8.66168 5.50092 7.99877C5.50092 7.33586 5.76389 6.70002 6.23214 6.23077C6.70414 5.75877 7.33214 5.49877 8.00014 5.49877C8.66814 5.49877 9.29614 5.75877 9.76814 6.23077C10.2364 6.70002 10.4994 7.33586 10.4994 7.99877C10.4994 8.66168 10.2364 9.29752 9.76814 9.76677C9.29614 10.2388 8.66814 10.4988 8.00014 10.4988Z"
-              fill="black" />
-          </svg>
-          <p class="font-[600]">Medellín, Antioquia.</p>
-        </div>
-      </div>
-      <div class="flex items-center mb-6 relative">
-        <div class="w-[30px] flex flex-col items-center">
-          <div class="w-3 h-3 border-[1.5px] border-black bg-white rounded-full"></div>
-        </div>
-        <div class="w-[150px] text-sm text-[#575757]">
-          <p>08:05 a.m.</p>
-        </div>
-        <div class="flex-1 text-sm">
-          <p>En camino al lugar de entrega.</p>
-        </div>
-        <div class="w-[220px] flex items-center text-sm text-gray-800">
-          <svg class="mt-1 mr-2" width="16" height="19" viewBox="0 0 16 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M13.6571 2.30377C10.5331 -0.769227 5.46814 -0.769227 2.34414 2.30377C1.60242 3.02841 1.01305 3.894 0.610657 4.84968C0.208265 5.80536 0.000976563 6.83184 0.000976562 7.86877C0.000976562 8.90571 0.208265 9.93219 0.610657 10.8879C1.01305 11.8435 1.60242 12.7091 2.34414 13.4338L8.00014 18.9988L13.6571 13.4338C14.3989 12.7091 14.9882 11.8435 15.3906 10.8879C15.793 9.93219 16.0003 8.90571 16.0003 7.86877C16.0003 6.83184 15.793 5.80536 15.3906 4.84968C14.9882 3.894 14.3989 3.02841 13.6571 2.30377ZM8.00014 10.4988C7.33214 10.4988 6.70514 10.2388 6.23214 9.76677C5.76389 9.29752 5.50092 8.66168 5.50092 7.99877C5.50092 7.33586 5.76389 6.70002 6.23214 6.23077C6.70414 5.75877 7.33214 5.49877 8.00014 5.49877C8.66814 5.49877 9.29614 5.75877 9.76814 6.23077C10.2364 6.70002 10.4994 7.33586 10.4994 7.99877C10.4994 8.66168 10.2364 9.29752 9.76814 9.76677C9.29614 10.2388 8.66814 10.4988 8.00014 10.4988Z"
-              fill="black" />
-          </svg>
-          <p class="font-[600]">Medellín, Antioquia.</p>
+        <div class="flex items-center mb-6 relative">
+          <div class="w-[30px] flex flex-col items-center">
+            <div class="w-3 h-3 border-[1.5px] border-black bg-white rounded-full"></div>
+          </div>
+          <div class="w-[150px] text-sm text-[#575757]">
+            <p>08:05 a.m.</p>
+          </div>
+          <div class="flex-1 text-sm">
+            <p>En camino al lugar de entrega.</p>
+          </div>
+          <div class="w-[220px] flex items-center text-sm text-gray-800">
+            <svg class="mt-1 mr-2" width="16" height="19" viewBox="0 0 16 19" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M13.6571 2.30377C10.5331 -0.769227 5.46814 -0.769227 2.34414 2.30377C1.60242 3.02841 1.01305 3.894 0.610657 4.84968C0.208265 5.80536 0.000976563 6.83184 0.000976562 7.86877C0.000976562 8.90571 0.208265 9.93219 0.610657 10.8879C1.01305 11.8435 1.60242 12.7091 2.34414 13.4338L8.00014 18.9988L13.6571 13.4338C14.3989 12.7091 14.9882 11.8435 15.3906 10.8879C15.793 9.93219 16.0003 8.90571 16.0003 7.86877C16.0003 6.83184 15.793 5.80536 15.3906 4.84968C14.9882 3.894 14.3989 3.02841 13.6571 2.30377ZM8.00014 10.4988C7.33214 10.4988 6.70514 10.2388 6.23214 9.76677C5.76389 9.29752 5.50092 8.66168 5.50092 7.99877C5.50092 7.33586 5.76389 6.70002 6.23214 6.23077C6.70414 5.75877 7.33214 5.49877 8.00014 5.49877C8.66814 5.49877 9.29614 5.75877 9.76814 6.23077C10.2364 6.70002 10.4994 7.33586 10.4994 7.99877C10.4994 8.66168 10.2364 9.29752 9.76814 9.76677C9.29614 10.2388 8.66814 10.4988 8.00014 10.4988Z"
+                fill="black" />
+            </svg>
+            <p class="font-[600]">Medellín, Antioquia.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -79,7 +83,7 @@
     <button class="text-blue-600 hover:text-blue-800 font-medium">
       Compartir
     </button>
-    <button class="text-blue-600 hover:text-blue-800 font-medium">
+    <button (click)="descargar()" class="text-blue-600 hover:text-blue-800 font-medium">
       Descargar
     </button>
   </div>
