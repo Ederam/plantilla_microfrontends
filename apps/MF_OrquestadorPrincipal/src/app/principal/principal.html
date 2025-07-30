@@ -53,19 +53,8 @@
       </div>
 
       @if(MF_Mostrar !== ""){ @if(MF_Mostrar === 'MF_ValidacionID'){
-      <div
-        class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center"
-      >
-        <div
-          class="w-[47.6vw] h-[43.7vh] bg-white rounded-2xl shadow-2xl overflow-hidden"
-        >
-          <div
-            class="w-full h-full scale-[0.95] origin-top transform pointer-events-auto"
-          >
+
             <router-outlet name="MF_ValidacionID"></router-outlet>
-          </div>
-        </div>
-      </div>
       } @if(MF_Mostrar !== 'MF_ValidacionID'){
       <div
         class="flex bg-white text-center text-sm rounded-xl px-4 mt-[1.48vh] overflow-y-auto"

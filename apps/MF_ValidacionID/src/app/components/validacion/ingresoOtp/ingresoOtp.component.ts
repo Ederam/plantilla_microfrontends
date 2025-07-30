@@ -135,7 +135,7 @@ export class IngresoOtpComponent implements OnInit {
     if (datos.guid && datos.numeroGuia && datos.actor && datos.medio) {
       /*Se debe quitar ya que es solo para pruebas*/
 
-      this.irAlPasoSiguiente();
+      //this.irAlPasoSiguiente();
 
             //Llamada al back
             this.validarOtpService.ValidarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio, codigo).subscribe({

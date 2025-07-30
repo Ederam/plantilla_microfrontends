@@ -4,11 +4,13 @@ import { Component, Input, OnInit } from '@angular/core';
 @Component({
   selector: 'mi-org-reclamo-oficina',
   imports: [CommonModule],
-  templateUrl: './reclamo-oficina.html'
+  templateUrl: './reclamo-oficina.html',
+  styleUrl: './reclamo-oficina.scss'
 })
 export class ReclamoOficina implements OnInit {
   @Input() guia = 'guia de prueba';
   @Input() fechaReclamo = ' fecha de prueba';
+  mostrarImanges = false;
   
   evidenciaUrl = 'assets/img/foto-evidencia.png'; // Usa una imagen de prueba o real
   motivo = 'Intentamos entregar pero en esa dirección no conocen al destinatario.';
@@ -21,5 +23,10 @@ export class ReclamoOficina implements OnInit {
     console.log('Guía: en entrega fallida', this.guia);
     console.log('Fecha de intento:', this.fechaReclamo);
   }
+
+verImagen(){
+  this.mostrarImanges = !this.mostrarImanges;
+}
+
 
 }
