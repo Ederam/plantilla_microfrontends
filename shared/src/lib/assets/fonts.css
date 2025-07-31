@@ -1,5 +1,10 @@
 /* shared/src/lib/assets/fonts.css */
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
 @font-face {
   font-family: 'PPMori-Regular';
   src: url('./Fuentes/Mori/PPMori-Regular.otf') format('opentype');

@@ -13,6 +13,7 @@ import { ValidarOtpService } from '../../services/validar-otp';
 import { ValidarOtpResponse } from '../../modelos/validar-otp-response.model';
 import { RespuestaDto } from '../../../modelos/modelosValidacionID';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
+import { ActorTipo } from '../../modelos/EnumActores';
 
 @Component({
   selector: 'app-ingreso-otp',
@@ -121,6 +122,9 @@ export class IngresoOtpComponent implements OnInit{
     }
 
     enviarCodigo() {        
+      /**Se debe eliminar */
+      this.irAlPasoSiguiente();
+
         const codigo = this.digitos.join('');
 
         const datos = {
@@ -140,29 +144,37 @@ export class IngresoOtpComponent implements OnInit{
 
         if (datos.guid && datos.numeroGuia && datos.actor && datos.medio) {
             
-            //Llamada al back
-            this.validarOtpService.ValidarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio, codigo).subscribe({
-                next: (resp: ValidarOtpResponse) => {
-                    if (resp.resultado?.validacionExitosa) {
-                        console.log('OTP válido: ', resp.resultado.mensaje);
-                        this.codigoInvalido = false;
-                        this.irAlPasoSiguiente();
-                    } else {
-                        console.warn('OTP inválido:', resp.resultado.mensaje);
-                        this.codigoInvalido = true;
-                        this.intentosFallidos++;
-                        this.verificarIntentos();
-                    }
-                },
-                error: (err) => {
-                console.error('Error validando OTP', err)
-                this.codigoInvalido = true;
-                this.intentosFallidos++;
-                this.verificarIntentos();
-                },
-            });
-        }
+      //Llamada al back
+      this.validarOtpService
+        .ValidarOtp(
+          datos.guid,
+          datos.numeroGuia,
+          datos.actor,
+          datos.medio,
+          codigo
+        )
+        .subscribe({
+          next: (resp: ValidarOtpResponse) => {
+            if (resp.resultado?.validacionExitosa) {
+              console.log('OTP válido: ', resp.resultado.mensaje);
+              this.codigoInvalido = false;
+              this.irAlPasoSiguiente();
+            } else {
+              console.warn('OTP inválido:', resp.resultado.mensaje);
+              this.codigoInvalido = true;
+              this.intentosFallidos++;
+              this.verificarIntentos();
+            }
+          },
+          error: (err) => {
+            console.error('Error validando OTP', err);
+            this.codigoInvalido = true;
+            this.intentosFallidos++;
+            this.verificarIntentos();
+          },
+        });
     }
+  }
 
     reenviarCodigo() {
         this.iniciarContador();
@@ -176,7 +188,17 @@ export class IngresoOtpComponent implements OnInit{
         );
         await this.bus.request<RespuestaDto>(
             'MF_OrquestadorPrincipal:accionadorMF',
-            { accion: `${this.validacionService.accionSiguiente}:recibirGuia`, data: { guia: this.validacionService.numeroGuia } }
+      {
+        accion: `${this.validacionService.accionSiguiente}:recibirGuia`,
+        data: {
+          guia: this.validacionService.numeroGuia,
+          actor:
+            this.validacionService.actorSeleccionado === 1
+              ? ActorTipo.Remitente
+              : ActorTipo.Destinatario,
+        },
+      }
+
         );
     }
 

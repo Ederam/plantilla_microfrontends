@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ValidacionService } from '../validacion/validacion.service';
 import { SeleccionActorComponent } from '../validacion/seleccionActor/seleccionActor.component';
 import { SeleccionMedioComponent } from '../validacion/seleccionMedio/seleccionMedio.component';
