@@ -39,7 +39,7 @@ export class Principal implements OnInit {
     //para validar el caso de entraga fallida
     //console.log('🔁 OnInit del princiapl');
     this.estadoActual = ''; // cámbialo a probar otros estados
-    this.MF_Mostrar = "Comprobante-Envio"; // Forzar a mostrar el componente de entrega fallida      ;
+    // this.MF_Mostrar = "Comprobante-Envio"; // Forzar a mostrar el componente de entrega fallida      ;
     //console.log('🔁 MF_Mostrar:', this.MF_Mostrar)
     //this.estadoActual = 'Envio-Exitoso'; // para ver el tracking
     //this.guia = 'ABC123456789';

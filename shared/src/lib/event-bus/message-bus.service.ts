@@ -69,8 +69,11 @@ export class MessageBusService {
     type: string,
     handler: (req: object | object[]) => TRes | Promise<TRes>
   ): void {
-    if (this.registeredHandlers.has(type)) return;
-
+    if (
+      this.registeredHandlers.has(type) &&
+      type !== 'MF_TrackingGrafico:guiaConsultar'
+    )
+      return; /*Se pone el MF del tracking para que si pueda tener mas de una vez el evento ya que se necesita para el responsive*/
     this.registeredHandlers.add(type);
 
     this.on<{ requestId: string } & any>(

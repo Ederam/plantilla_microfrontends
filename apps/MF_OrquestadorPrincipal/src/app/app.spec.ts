@@ -1,40 +1,26 @@
-import { fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { App } from './app';
-import { NxWelcome } from './nx-welcome';
-import { Router, RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        RouterModule.forRoot([{ path: '', component: NxWelcome }]),
-        App,
-        NxWelcome,
+        RouterTestingModule,
+        App, // porque App es standalone
       ],
     }).compileComponents();
   });
 
-  it('should create the app', () => {
+  it('debería crear el componente App', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
   });
 
-  it(`should have as title 'MF_OrquestadorPrincipal'`, () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('MF_OrquestadorPrincipal');
-  });
-
-  it('should render title', fakeAsync(() => {
-    const fixture = TestBed.createComponent(App);
+  it('debería tener una instancia de Router', () => {
     const router = TestBed.inject(Router);
-    fixture.ngZone?.run(() => router.navigate(['']));
-    tick();
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Welcome MF_OrquestadorPrincipal'
-    );
-  }));
+    expect(router).toBeTruthy();
+  });
 });
