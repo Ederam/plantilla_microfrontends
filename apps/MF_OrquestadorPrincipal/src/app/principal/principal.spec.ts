@@ -122,6 +122,7 @@ describe('Principal Integration', () => {
       }
     });
     component.ngOnInit();
+    busMock.request.mockClear(); // Clear previous calls before test
     await accionadorHandler({ accion: 'Comprobante-Envio:accion', data: { foo: 'bar' } });
     expect(component.MF_Mostrar).toBe('Comprobante-Envio');
     expect(busMock.request).toHaveBeenCalledWith('Comprobante-Envio:accion', { data: { foo: 'bar' } });
