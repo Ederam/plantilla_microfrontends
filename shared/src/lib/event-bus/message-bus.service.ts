@@ -14,7 +14,6 @@ export class MessageBusService {
   private channel$ = new Subject<MessageEvent>();
 
   emit<T = any>(type: string, payload: T): void {
-    console.log(`[MessageBus] Emitting: ${type}`, payload);
     this.channel$.next({ type, payload });
   }
 
@@ -70,8 +69,11 @@ export class MessageBusService {
     type: string,
     handler: (req: object | object[]) => TRes | Promise<TRes>
   ): void {
-    if (this.registeredHandlers.has(type)) return;
-
+    if (
+      this.registeredHandlers.has(type) &&
+      type !== 'MF_TrackingGrafico:guiaConsultar'
+    )
+      return; /*Se pone el MF del tracking para que si pueda tener mas de una vez el evento ya que se necesita para el responsive*/
     this.registeredHandlers.add(type);
 
     this.on<{ requestId: string } & any>(

@@ -27,10 +27,9 @@ module.exports = {
         grisOscuro: '#575757',
       },
       fontFamily: {
-        'ppmori': ['PPMori'],
         ppMoriSemibold: ['PPMori-Semibold', 'sans-serif'],
-        ppMoriRegular: ['PPMori-Regular', 'sans-serif'],
         ppMoriExtralight: ['PPMori-Extralight', 'sans-serif'],
+        ppMoriRegular: ['PPMori-Regular', 'sans-serif']
       },
       fontWeight: {
         ppMoriSemibold: 600,
