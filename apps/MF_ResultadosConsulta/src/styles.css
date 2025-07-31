@@ -3,21 +3,3 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@layer utilities {
-  .font-ppMoriRegular {
-    font-family: 'PPMori-Regular', sans-serif !important;
-    font-weight: 400 !important;
-  }
-
-  .font-ppMoriSemibold {
-    font-family: 'PPMori-Semibold', sans-serif !important;
-    font-weight: 600 !important;
-  }
-}
-/* @layer components {
-  .font-ppMoriExtralight {
-    font-family: 'PPMori-Extralight', sans-serif !important;
-    font-weight: 200 !important;
-  }
-} */
