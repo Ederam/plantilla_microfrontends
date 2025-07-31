@@ -122,6 +122,9 @@ export class IngresoOtpComponent implements OnInit{
     }
 
     enviarCodigo() {        
+      /**Se debe eliminar */
+      this.irAlPasoSiguiente();
+
         const codigo = this.digitos.join('');
 
         const datos = {

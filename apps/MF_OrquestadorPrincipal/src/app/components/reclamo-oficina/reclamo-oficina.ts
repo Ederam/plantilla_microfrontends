@@ -11,11 +11,12 @@ import { Resultado } from 'shared/src/lib/interfaces/resultado.interface';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './reclamo-oficina.html',
+  styleUrl: './reclamo-oficina.scss'
 })
 export class ReclamoOficina implements OnInit {
   private reclamoService = inject(ReclamoOficinaService);
   private bus = inject(MessageBusService);
-
+  mostrarImanges = false;
   dataEntrega: ResultadoEntregaOficina | null = null;
   idConsulta!: string;
   guia!: string;
@@ -60,5 +61,9 @@ export class ReclamoOficina implements OnInit {
     const nota = this.dataEntrega?.nota ?? '';
     const match = nota.match(/(\d{2}\/\d{2}\/\d{4})/);
     return match ? match[0] : '';
+  }
+  
+  verImagen(){
+    this.mostrarImanges = !this.mostrarImanges;
   }
 }

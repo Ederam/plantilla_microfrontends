@@ -7,11 +7,12 @@
     <input
       type="text"
       placeholder="Ingresa el número de guías"
+      [(ngModel)]="guiasConsulta"
       class="flex-1 text-[1.9vh] text-gray-500 placeholder-gray-400 outline-none bg-transparent"
     />
 
     <!-- Ícono de búsqueda -->
-    <button class="ml-4 text-gray-600 hover:text-gray-800">
+    <button class="ml-4 text-gray-600 hover:text-gray-800" (click)="buscarGuia()">
       <!-- Heroicon: lupa -->
       <svg
         xmlns="http://www.w3.org/2000/svg"

@@ -37,7 +37,7 @@
             "output": "assets/Fuentes"
           }
         ],
-        "styles": ["apps/MF_OrquestadorPrincipal/src/styles.css"],
+        "styles": ["shared/src/lib/assets/fonts.css"],
         "customWebpackConfig": {
           "path": "apps/MF_OrquestadorPrincipal/webpack.config.ts"
         }
