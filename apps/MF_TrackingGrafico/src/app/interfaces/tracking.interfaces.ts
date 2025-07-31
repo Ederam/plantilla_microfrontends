@@ -1,6 +1,8 @@
+import { EtapaEstado } from '../enums/etapa.enum';
 export interface Etapa {
   titulo: string;
-  fecha: string;
+  fecha: string | null; // null cuando no hay fecha real
+  estado: EtapaEstado;  // usamos el enum en vez de un string suelto
   color: string;
 }
 
