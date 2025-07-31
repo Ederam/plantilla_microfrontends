@@ -27,58 +27,89 @@
     <div class="bg-white w-full">
       <!-- Tabs -->
       <ul
-        class="flex space-x-4 overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 px-4"
-        role="tablist"
-      >
-        <li>
-          <button (click)="selectedTab='guia'" [class.font-bold]="selectedTab==='guia'"
-            [class.bg-gray-200]="selectedTab==='guia'" [class.rounded-full]="selectedTab==='guia'"
-            class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
-            [attr.aria-selected]="selectedTab==='guia'">
-            Guía
-          </button>
-        </li>
-        <li>
-          <button (click)="selectedTab='ver'" [class.font-bold]="selectedTab==='ver'"
-            [class.bg-gray-200]="selectedTab==='ver'" [class.rounded-full]="selectedTab==='ver'"
-            class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
-            [attr.aria-selected]="selectedTab==='ver'">
-            Ver
-          </button>
-        </li>
-        <li>
-          <button (click)="selectedTab='historicos'" [class.font-bold]="selectedTab==='historicos'"
-            [class.bg-gray-200]="selectedTab==='historicos'" [class.rounded-full]="selectedTab==='historicos'"
-            class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
-            [attr.aria-selected]="selectedTab==='historicos'">
-            Históricos
-          </button>
-        </li>
-        <li>
-          <button (click)="selectedTab='cambios'" [class.font-bold]="selectedTab==='cambios'"
-            [class.bg-gray-200]="selectedTab==='cambios'" [class.rounded-full]="selectedTab==='cambios'"
-            class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
-            [attr.aria-selected]="selectedTab==='cambios'">
-            Cambios
-          </button>
-        </li>
-        <li>
-          <button (click)="selectedTab='EntregaOficina'" [class.font-bold]="selectedTab==='EntregaOficina'"
-            [class.bg-gray-200]="selectedTab==='EntregaOficina'" [class.rounded-full]="selectedTab==='EntregaOficina'"
-            class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
-            [attr.aria-selected]="selectedTab==='EntregaOficina'">
-            Entrega en Oficina
-          </button>
-        </li>
-        <li>
-          <button (click)="selectedTab='IntentosEntrega'" [class.font-bold]="selectedTab==='IntentosEntrega'"
-            [class.bg-gray-200]="selectedTab==='IntentosEntrega'" [class.rounded-full]="selectedTab==='IntentosEntrega'"
-            class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
-            [attr.aria-selected]="selectedTab==='IntentosEntrega'">
-            Intentos de Entrega
-          </button>
-        </li>
-      </ul>
+  class="flex space-x-2 bg-gray-100 rounded-full p-1 overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 px-4"
+  role="tablist"
+>
+  <li>
+    <button
+      (click)="selectedTab='guia'"
+      [ngClass]="{
+        'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'guia',
+        'text-gray-700': selectedTab !== 'guia'
+      }"
+      class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition"
+      role="tab"
+    >
+      Guía
+    </button>
+  </li>
+  <li>
+    <button
+      (click)="selectedTab='ver'"
+      [ngClass]="{
+        'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'ver',
+        'text-gray-700': selectedTab !== 'ver'
+      }"
+      class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition"
+      role="tab"
+    >
+      Ver
+    </button>
+  </li>
+  <li>
+    <button
+      (click)="selectedTab='historicos'"
+      [ngClass]="{
+        'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'historicos',
+        'text-gray-700': selectedTab !== 'historicos'
+      }"
+      class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition"
+      role="tab"
+    >
+      Históricos
+    </button>
+  </li>
+  <li>
+    <button
+      (click)="selectedTab='cambios'"
+      [ngClass]="{
+        'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'cambios',
+        'text-gray-700': selectedTab !== 'cambios'
+      }"
+      class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition"
+      role="tab"
+    >
+      Cambios
+    </button>
+  </li>
+  <li>
+    <button
+      (click)="selectedTab='EntregaOficina'"
+      [ngClass]="{
+        'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'EntregaOficina',
+        'text-gray-700': selectedTab !== 'EntregaOficina'
+      }"
+      class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition"
+      role="tab"
+    >
+      Entrega en Oficina
+    </button>
+  </li>
+  <li>
+    <button
+      (click)="selectedTab='IntentosEntrega'"
+      [ngClass]="{
+        'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'IntentosEntrega',
+        'text-gray-700': selectedTab !== 'IntentosEntrega'
+      }"
+      class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition"
+      role="tab"
+    >
+      Intentos de Entrega
+    </button>
+  </li>
+</ul>
+
 
       <!-- Contenido del tab con scroll vertical -->
       <div class="mt-4 px-4 max-h-[200px] overflow-y-auto">
