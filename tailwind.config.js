@@ -28,8 +28,8 @@ module.exports = {
       },
       fontFamily: {
         ppMoriSemibold: ['PPMori-Semibold', 'sans-serif'],
-        ppMoriRegular: ['PPMori-Regular', 'sans-serif'],
         ppMoriExtralight: ['PPMori-Extralight', 'sans-serif'],
+        ppMoriRegular: ['PPMori-Regular', 'sans-serif']
       },
       fontWeight: {
         ppMoriSemibold: 600,

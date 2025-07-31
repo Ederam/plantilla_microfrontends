@@ -22,24 +22,3 @@
 .line {
   @apply absolute top-1/2 left-0 right-0 h-px bg-gray-300 z-0 mx-3;
 }
-
-@font-face {
-  font-family: 'PPMori';
-  src: url('/shared/src/lib/assets/Fuentes/Mori/PPMori-Regular.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'PPMori';
-  src: url('/shared/src/lib/assets/Fuentes/Mori/PPMori-SemiBold.otf') format('opentype');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
