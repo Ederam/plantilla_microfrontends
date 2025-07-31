@@ -41,13 +41,6 @@ export class TrackingTimeline implements OnInit {
         const resultado: TrackingResultado = response.resultado;
         const estado = resultado.estado as EstadoTracking;
 
-        /*
-        // ajuste de data para probar caso de entrega fallida
-        resultado.viajando = '';
-        resultado.bodegaDestino = '';
-        resultado.primerIntento = '';
-        */
-
         // se asigna valor de bodega origen por ahora para el segundo caso de viajando "en camino hacia ti", luego se debe traer el valor del servicio
         resultado.viajando2 = resultado.bodegaOrigen;
 
