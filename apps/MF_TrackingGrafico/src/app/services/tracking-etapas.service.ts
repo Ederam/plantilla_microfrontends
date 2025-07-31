@@ -1,16 +1,12 @@
 import { Injectable } from '@angular/core';
 import { EstadoTracking } from '../enums/estado-tracking.enum';
+import { EtapaEstado } from '../enums/etapa.enum';
 import { Etapa, TrackingResultado } from '../interfaces/tracking.interfaces';
 
 @Injectable({ providedIn: 'root' })
 export class TrackingEtapasService {
   private readonly colores = [
-    '#0d6efd',
-    '#6f42c1',
-    '#ffc107',
-    '#20c997',
-    '#198754',
-    '#dc3545',
+    '#0d6efd', '#6f42c1', '#ffc107', '#20c997', '#198754', '#dc3545'
   ];
 
   private readonly estadoEtapasOrden: Record<
@@ -18,96 +14,56 @@ export class TrackingEtapasService {
     (keyof TrackingResultado)[]
   > = {
     [EstadoTracking.EnvioExitoso]: [
-      'recibimosTuEnvio',
-      'bodegaOrigen',
-      'viajando',
-      'bodegaDestino',
-      'viajando2',
-      'entregado',
+      'recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'entregado'
     ],
     [EstadoTracking.PreGuia]: [
-      'porIniciar',
-      'recibimosTuEnvio',
-      'bodegaOrigen',
-      'viajando',
-      'bodegaDestino',
-      'viajando2',
-      'entregado',
+      'porIniciar', 'recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'entregado'
     ],
     [EstadoTracking.EntregaFallida]: [
-      'recibimosTuEnvio',
-      'bodegaOrigen',
-      'viajando',
-      'bodegaDestino',
-      'viajando2',
-      'primerIntento',
+      'recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'primerIntento'
     ],
     [EstadoTracking.EntregaOficina]: [
-      'recibimosTuEnvio',
-      'bodegaOrigen',
-      'viajando',
-      'bodegaDestino',
-      'viajando2',
-      'reclamarOficina',
+      'recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'reclamarOficina'
     ],
     [EstadoTracking.PrimerIntento]: [
-      'recibimosTuEnvio',
-      'bodegaOrigen',
-      'viajando',
-      'bodegaDestino',
-      'viajando2',
-      'primerIntento',
-    ],
+      'recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'primerIntento'
+    ]
   };
 
   private readonly etiquetas: Record<string, string> = {
     porIniciar: 'Por iniciar',
     recibimosTuEnvio: 'Recibimos tu envío',
     bodegaOrigen: 'Bodega de origen',
-    viajando: 'Viajando', //En tránsito
+    viajando: 'En tránsito',
     bodegaDestino: 'Bodega de destino',
-    viajando2: 'Viajando', //'En camino hacia ti'
     entregado: 'Entregado',
-    primerIntento: '1° intento de entrega',
-    reclamarOficina: 'Disponible para recoger',
+    primerIntento: 'Primer intento de entrega',
+    reclamarOficina: 'Disponible para recoger'
   };
 
   construirEtapas(
     estado: EstadoTracking,
     resultado: TrackingResultado
   ): Etapa[] {
-    console.log('Estado recibido:', estado);
-    // Si necesitas hacer una conversión de estado, usa el enum EstadoTracking
-    // Por ejemplo, si quieres tratar "Primer-Intento" como "EntregaFallida":
-    // if (estado === EstadoTracking.PrimerIntento) {
-    //   estado = EstadoTracking.EntregaFallida;
-    // }
-    console.log('Orden encontrado:', this.estadoEtapasOrden[estado]);
-
     const orden = this.estadoEtapasOrden[estado] || [];
 
-    if (orden.length === 0) {
-      console.warn(
-        `No se encontró configuración de etapas para el estado: ${estado}`
-      );
-    }
+    return orden.map((clave, index) => {
+      const valor = resultado[clave];
+      const hayFecha = !!valor && String(valor).trim() !== '';
 
-    return orden.map((clave, index) => ({
-      titulo: this.etiquetas[clave] || clave,
-      // fecha: resultado[clave] ?? 'Pendiente',
-      fecha:
-        resultado[clave] && resultado[clave].trim() !== ''
-          ? resultado[clave]
-          : 'Pendiente',
-      
-
-      color: this.colores[index % this.colores.length],
-    }));
+      return {
+        titulo: this.etiquetas[clave] || clave,
+        fecha: hayFecha ? String(valor) : null,
+        estado: hayFecha ? EtapaEstado.Completada : EtapaEstado.Pendiente,
+        color: this.colores[index % this.colores.length]
+      };
+    });
   }
 
   obtenerIndiceUltimaEtapaConFecha(etapas: Etapa[]): number {
     return etapas.reduce(
-      (ultimo, etapa, index) => (etapa.fecha !== 'Pendiente' ? index : ultimo),
+      (ultimo, etapa, index) =>
+        etapa.estado !== EtapaEstado.Pendiente ? index : ultimo,
       0
     );
   }

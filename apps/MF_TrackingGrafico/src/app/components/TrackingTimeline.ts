@@ -4,65 +4,54 @@ import { EstadoTracking } from '../enums/estado-tracking.enum';
 import { Etapa, TrackingResultado } from '../interfaces/tracking.interfaces';
 import { TrackingEtapasService } from '../services/tracking-etapas.service';
 import { TrackingService } from '../services/tracking.service';
-
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosTracking';
+import { EtapaEstado } from '../enums/etapa.enum';
 
 @Component({
   selector: 'app-tracking-timeline',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './TrackingTimeline.html', // 👈 Usamos template externo
+  templateUrl: './TrackingTimeline.html',
   styleUrl: './TrackingTimeline.css',
 })
 export class TrackingTimeline implements OnInit {
   etapas: Etapa[] = [];
   ultimaEtapaConFechaIndex = 0;
+  etapaEstadoEnum = EtapaEstado; // para usarlo en el HTML
 
   private trackingService = inject(TrackingService);
   private etapasService = inject(TrackingEtapasService);
+  private bus = inject(MessageBusService);
   private guiaRecibida = '';
 
-  private bus = inject(MessageBusService);
-
   ngOnInit(): void {
-    /*Obtiene la gua que viene del tracking */
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
       this.guiaRecibida = (payload as any).guia;
       this.obtenerTracking();
     });
   }
-  obtenerTracking(): void {
+
+  private obtenerTracking(): void {
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
       next: (response) => {
-        if (!response.operacionExitosa || !response.resultado) {         
-          return;
-        }
+        if (!response.operacionExitosa || !response.resultado) return;
+
         const resultado: TrackingResultado = response.resultado;
         const estado = resultado.estado as EstadoTracking;
-
-        // se asigna valor de bodega origen por ahora para el segundo caso de viajando "en camino hacia ti", luego se debe traer el valor del servicio
-        resultado.viajando2 = resultado.bodegaOrigen;
 
         this.etapas = this.etapasService.construirEtapas(estado, resultado);
         this.ultimaEtapaConFechaIndex =
           this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
       },
-      error: (err) => console.error('Error HTTP:', err),
+      error: (err) => console.error('Error HTTP:', err)
     });
   }
 
-  ngOnDestroy() {
-    // alert('Destruyendo componente TrackingTimeline');
-  }
   async verHistorial(): Promise<void> {
-    const objEnviar: { guia: string } = {
-      guia: this.guiaRecibida,
-    };
-
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: 'MF_HistorialDetallado:BuscarHistorial', data: objEnviar }
+      { accion: 'MF_HistorialDetallado:BuscarHistorial', data: { guia: this.guiaRecibida } }
     );
   }
 }

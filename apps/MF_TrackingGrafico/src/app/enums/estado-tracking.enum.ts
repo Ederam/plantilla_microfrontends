@@ -3,5 +3,5 @@ export enum EstadoTracking {
   PreGuia = 'Pre-Guia',
   EntregaFallida = 'Entrega-Fallida',
   EntregaOficina = 'Entrega-Oficina',
-  PrimerIntento = 'Primer-Intento', // Este estado se usa para el primer intento de entrega
+  PrimerIntento = 'Primer-Intento'
 }
