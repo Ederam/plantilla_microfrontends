@@ -153,7 +153,8 @@ export class TrackingService {
     [EstadoTracking.EnvioExitoso]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'entregado'],
     [EstadoTracking.PreGuia]: ['porIniciar', 'recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'entregado'],
     [EstadoTracking.EntregaFallida]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'primerIntento'],
-    [EstadoTracking.EntregaOficina]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'reclamarOficina']
+    [EstadoTracking.EntregaOficina]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'reclamarOficina'],
+    [EstadoTracking.PrimerIntento]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'primerIntento'],
   };
 
   private readonly etiquetas: Record<string, string> = {
