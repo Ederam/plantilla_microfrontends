@@ -1,21 +1,18 @@
-<!-- Responsive Mapa View -->
+
 <ng-container *ngIf="isMobile; else desktopView">
   <!-- Versión Móvil -->
   <div class="relative h-screen w-screen overflow-hidden">
-    <!-- Mapa al fondo -->
     <div class="absolute inset-0 z-0">
       <router-outlet name="MF_Mapa"></router-outlet>
     </div>
     <div class="relative z-10 flex flex-col justify-between h-full pointer-events-none">
-        <!-- Contenedor vertical completo -->
+
         <div class="flex flex-col w-screen h-auto pointer-events-auto">
 
-        <!-- MFE Buscar Guías -->
         <div class="w-full bg-white px-4 pt-4 pb-2">
           <router-outlet name="buscar_guias"></router-outlet>
         </div>
 
-        <!-- MFE Tracking Timeline -->
         <div class="w-full bg-white px-4 pt-2 pb-4">
           <ng-container *ngIf="debeMostrarTrackingGrafico && isMobile">
             <router-outlet name="MF_TrackingGrafico"></router-outlet>
@@ -24,74 +21,78 @@
 </div>
 
       <div class="flex-grow"></div>
-      <!-- Tabs abajo -->
-      <div class="flex flex-col p-4 pointer-events-auto w-screen max-w-full">
-        <div class="bg-white p-4 rounded-md shadow-md w-full">
-          <ul
-            class="flex space-x-4 overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 w-full"
-              role="tablist">
-            <li>
-              <button (click)="selectedTab='guia'" [class.font-bold]="selectedTab==='guia'"
-                [class.bg-gray-200]="selectedTab==='guia'" [class.rounded-full]="selectedTab==='guia'"
-                class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
-                [attr.aria-selected]="selectedTab==='guia'">
-                Guía
-              </button>
-            </li>
-            <li>
-              <button (click)="selectedTab='ver'" [class.font-bold]="selectedTab==='ver'"
-                [class.bg-gray-200]="selectedTab==='ver'" [class.rounded-full]="selectedTab==='ver'"
-                class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
-                [attr.aria-selected]="selectedTab==='ver'">
-                Ver
-              </button>
-            </li>
-            <li>
-              <button (click)="selectedTab='historicos'" [class.font-bold]="selectedTab==='historicos'"
-                [class.bg-gray-200]="selectedTab==='historicos'" [class.rounded-full]="selectedTab==='historicos'"
-                class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
-                [attr.aria-selected]="selectedTab==='historicos'">
-                Históricos
-              </button>
-            </li>
-            <li>
-              <button (click)="selectedTab='cambios'" [class.font-bold]="selectedTab==='cambios'"
-                [class.bg-gray-200]="selectedTab==='cambios'" [class.rounded-full]="selectedTab==='cambios'"
-                class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
-                [attr.aria-selected]="selectedTab==='cambios'">
-                Cambios
-              </button>
-            </li>
-            <li>
-              <button (click)="selectedTab='EntregaOficina'" [class.font-bold]="selectedTab==='EntregaOficina'"
-                [class.bg-gray-200]="selectedTab==='EntregaOficina'"
-                [class.rounded-full]="selectedTab==='EntregaOficina'"
-                class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
-                [attr.aria-selected]="selectedTab==='EntregaOficina'">
-                Entrega en Oficina
-              </button>
-            </li>
-            <li>
-              <button (click)="selectedTab='IntentosEntrega'" [class.font-bold]="selectedTab==='IntentosEntrega'"
-                [class.bg-gray-200]="selectedTab==='IntentosEntrega'"
-                [class.rounded-full]="selectedTab==='IntentosEntrega'"
-                class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
-                [attr.aria-selected]="selectedTab==='IntentosEntrega'">
-                Intentos de Entrega
-              </button>
-            </li>
-          </ul>
 
-          <div class="mt-4">
-            <router-outlet *ngIf="selectedTab === 'guia'" name="MF_ResultadosConsulta"></router-outlet>
-            <router-outlet *ngIf="selectedTab === 'ver'" name="MF_Mostrar"></router-outlet>
-            <router-outlet *ngIf="selectedTab === 'historicos'" name="MF_Historicos"></router-outlet>
-            <router-outlet *ngIf="selectedTab === 'cambios'" name="MF_GestionCambios"></router-outlet>
-            <mi-org-reclamo-oficina *ngIf="selectedTab === 'EntregaOficina'"></mi-org-reclamo-oficina>
-            <router-outlet *ngIf="selectedTab === 'IntentosEntrega'" name="MF_GestionCambios"></router-outlet>
-          </div>
-        </div>
+      <!-- Tabs abajo -->
+        <div class="w-screen pointer-events-auto">
+    <div class="bg-white w-full">
+      <!-- Tabs -->
+      <ul
+        class="flex space-x-4 overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 px-4"
+        role="tablist"
+      >
+        <li>
+          <button (click)="selectedTab='guia'" [class.font-bold]="selectedTab==='guia'"
+            [class.bg-gray-200]="selectedTab==='guia'" [class.rounded-full]="selectedTab==='guia'"
+            class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
+            [attr.aria-selected]="selectedTab==='guia'">
+            Guía
+          </button>
+        </li>
+        <li>
+          <button (click)="selectedTab='ver'" [class.font-bold]="selectedTab==='ver'"
+            [class.bg-gray-200]="selectedTab==='ver'" [class.rounded-full]="selectedTab==='ver'"
+            class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
+            [attr.aria-selected]="selectedTab==='ver'">
+            Ver
+          </button>
+        </li>
+        <li>
+          <button (click)="selectedTab='historicos'" [class.font-bold]="selectedTab==='historicos'"
+            [class.bg-gray-200]="selectedTab==='historicos'" [class.rounded-full]="selectedTab==='historicos'"
+            class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
+            [attr.aria-selected]="selectedTab==='historicos'">
+            Históricos
+          </button>
+        </li>
+        <li>
+          <button (click)="selectedTab='cambios'" [class.font-bold]="selectedTab==='cambios'"
+            [class.bg-gray-200]="selectedTab==='cambios'" [class.rounded-full]="selectedTab==='cambios'"
+            class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
+            [attr.aria-selected]="selectedTab==='cambios'">
+            Cambios
+          </button>
+        </li>
+        <li>
+          <button (click)="selectedTab='EntregaOficina'" [class.font-bold]="selectedTab==='EntregaOficina'"
+            [class.bg-gray-200]="selectedTab==='EntregaOficina'" [class.rounded-full]="selectedTab==='EntregaOficina'"
+            class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
+            [attr.aria-selected]="selectedTab==='EntregaOficina'">
+            Entrega en Oficina
+          </button>
+        </li>
+        <li>
+          <button (click)="selectedTab='IntentosEntrega'" [class.font-bold]="selectedTab==='IntentosEntrega'"
+            [class.bg-gray-200]="selectedTab==='IntentosEntrega'" [class.rounded-full]="selectedTab==='IntentosEntrega'"
+            class="text-xl px-6 py-3 whitespace-nowrap hover:bg-gray-100 transition" role="tab"
+            [attr.aria-selected]="selectedTab==='IntentosEntrega'">
+            Intentos de Entrega
+          </button>
+        </li>
+      </ul>
+
+      <!-- Contenido del tab con scroll vertical -->
+      <div class="mt-4 px-4 max-h-[200px] overflow-y-auto">
+        <router-outlet *ngIf="selectedTab === 'guia'" name="MF_ResultadosConsulta"></router-outlet>
+        <router-outlet *ngIf="selectedTab === 'ver'" name="MF_Mostrar"></router-outlet>
+        <router-outlet *ngIf="selectedTab === 'historicos'" name="MF_Historicos"></router-outlet>
+        <router-outlet *ngIf="selectedTab === 'cambios'" name="MF_GestionCambios"></router-outlet>
+        <mi-org-reclamo-oficina *ngIf="selectedTab === 'EntregaOficina'"></mi-org-reclamo-oficina>
+        <router-outlet *ngIf="selectedTab === 'IntentosEntrega'" name="MF_GestionCambios"></router-outlet>
       </div>
+    </div>
+        </div>
+
+
 
     </div>
   </div>
