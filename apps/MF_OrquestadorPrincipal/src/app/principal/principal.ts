@@ -30,6 +30,9 @@ export class Principal implements OnInit {
   guia = '';
   fechaIntento = '';
   isMobile = false;
+  debeMostrarTrackingGrafico = false;
+  mostrarTrackingMobile = false;
+  mostrarTrackingDesktop = false;
 
   ngOnInit() {
     this.checkScreenSize();
@@ -99,14 +102,28 @@ export class Principal implements OnInit {
     );
   }
 
+    ngAfterViewInit() {
+    this.updateFlags();
+    }
+
     @HostListener('window:resize', [])
       onResize() {
     this.checkScreenSize();
+    this.updateFlags();
   }
 
   private checkScreenSize() {
     // Tailwind md breakpoint = 768px
-    this.isMobile = window.innerWidth < 768;
+    const width = window.innerWidth;
+    this.isMobile = width < 768;
+    this.mostrarTrackingMobile = this.isMobile;
+    this.mostrarTrackingDesktop = !this.isMobile;
+  }
+
+  updateFlags() {
+  const width = window.innerWidth;
+  this.isMobile = width <= 768;
+  this.debeMostrarTrackingGrafico = true;
   }
 
   mfeSizeMap: Record<string, { width: string; height: string } | undefined> = {
