@@ -1,4 +1,4 @@
 export const environment = 
 {
-    baseUrlConsultaGuias: 'https://localhost:7113/api',
+    baseUrlConsultaGuias: 'http://localhost:5245/ConsultaGuiasSTE/api',
 };
