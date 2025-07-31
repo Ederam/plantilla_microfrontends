@@ -7,25 +7,29 @@
       <router-outlet name="MF_Mapa"></router-outlet>
     </div>
     <div class="relative z-10 flex flex-col justify-between h-full pointer-events-none">
-      <div class="flex flex-col items-center space-y-4 p-4 pointer-events-auto">
-        <div class="bg-white p-3 rounded-xl shadow-md w-full max-w-lg">
+        <!-- Contenedor vertical completo -->
+        <div class="flex flex-col w-screen h-auto pointer-events-auto">
+
+        <!-- MFE Buscar Guías -->
+        <div class="w-full bg-white px-4 pt-4 pb-2">
           <router-outlet name="buscar_guias"></router-outlet>
         </div>
 
-        <div class="bg-white p-4 rounded-xl shadow-md w-full max-w-4xl overflow-x-auto">
-          <div class="inline-block min-w-max">
+        <!-- MFE Tracking Timeline -->
+        <div class="w-full bg-white px-4 pt-2 pb-4">
+          <ng-container *ngIf="debeMostrarTrackingGrafico && isMobile">
             <router-outlet name="MF_TrackingGrafico"></router-outlet>
-          </div>
+          </ng-container>
         </div>
-      </div>
+</div>
 
       <div class="flex-grow"></div>
       <!-- Tabs abajo -->
-      <div class="flex flex-col items-center space-y-4 p-4 pointer-events-auto">
-        <div class="bg-white p-4 rounded-xl shadow-md w-full max-w-4xl">
-
-          <ul class="flex space-x-4 overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100"
-            role="tablist">
+      <div class="flex flex-col p-4 pointer-events-auto w-screen max-w-full">
+        <div class="bg-white p-4 rounded-md shadow-md w-full">
+          <ul
+            class="flex space-x-4 overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 w-full"
+              role="tablist">
             <li>
               <button (click)="selectedTab='guia'" [class.font-bold]="selectedTab==='guia'"
                 [class.bg-gray-200]="selectedTab==='guia'" [class.rounded-full]="selectedTab==='guia'"
