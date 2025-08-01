@@ -1,35 +1,45 @@
 <div class="p-4 relative">
-  <!-- Línea de la barra de progreso -->
+  <!-- Línea de progreso -->
   <div class="relative h-[4px] bg-gray-300 mb-[1.85vh] mt-[5.37vh] flex justify-between items-center rounded-full">
     <div class="flex-1 flex justify-center relative" *ngFor="let etapa of etapas; let i = index"
       [ngClass]="{ 'relative': true, 'z-10': i === ultimaEtapaConFechaIndex }">
-      <!-- Punto blanco con borde gris -->
+      <!-- Punto -->
       <div class="w-1 h-1 bg-white border border-gray-400 rounded-full absolute -top-0.5"></div>
 
-      <!-- Carrito en la etapa activa -->
+      <!-- Carrito -->
       <div *ngIf="i === ultimaEtapaConFechaIndex" class="absolute -top-[6.55vh]">
         <img src="/assets/imagenes/Carrito.svg" alt="Carrito" class="w-[2.76vw] h-[7.12vh]" />
       </div>
     </div>
   </div>
 
-  <!-- Etiquetas debajo -->
+  <!-- Etiquetas -->
   <div class="flex justify-between items-start text-center text-sm h-auto relative">
-    <div class="flex-1 px-1 flex flex-col items-center" *ngFor="let etapa of etapas; let i = index">
-      <div class="font-semibold text-[clamp(10px,0.8vw,15px)] leading-[1.2] text-center font-ppMoriRegular">{{ etapa.titulo }}</div>
+    <div class="flex-1 px-1 flex flex-col items-center" *ngFor="let etapa of etapas">
+      <div class="font-semibold text-[clamp(10px,0.8vw,15px)] leading-[1.2] text-center font-ppMoriRegular">
+        {{ etapa.titulo }}
+      </div>
 
-      <div *ngIf="etapa.fecha !== 'Pendiente'; else pendienteTemplate" class="text-gray-800 text-[clamp(10px,0.8vw,14px)] leading-[1.2] text-center font-ppMoriRegular">
-        <div>{{ etapa.fecha | date:'dd/MM/yyyy' }}</div>
-        <div class="mt-[1px]">{{ etapa.fecha | date:'h:mm a' }}</div>
-      </div>
+      <!-- Fecha -->
+      <ng-container *ngIf="etapa.estado !== etapaEstadoEnum.Pendiente; else pendienteTemplate">
+        <div class="text-gray-800 text-[clamp(10px,0.8vw,14px)] leading-[1.2] text-center font-ppMoriRegular">
+          <div>{{ etapa.fecha | date:'dd/MM/yyyy' }}</div>
+          <div class="mt-[1px]">{{ etapa.fecha | date:'h:mm a' }}</div>
+        </div>
+      </ng-container>
+
+      <!-- Pendiente -->
       <ng-template #pendienteTemplate>
-      <div  class="text-gray-500 text-[clamp(10px,0.8vw,14px)] italic text-center font-ppMoriRegular">Pendiente</div>
+        <div class="text-gray-500 text-[clamp(10px,0.8vw,14px)] italic text-center font-ppMoriRegular">
+          Pendiente
+        </div>
       </ng-template>
-    </div>    
-     
+    </div>
   </div>
-  <!-- Ver historial solo en la primera etapa -->
-      <div class="absolute top-[17.4vh] left-[0.8vw]  w-1/5 pl-1 flex-1 px-1 flex flex-col items-center">
-        <a class="cursor-pointer text-[clamp(10px,0.8vw,16px)] font-ppMoriSemibold colorVerHistorial font-semibold hover:underline"  (click)="verHistorial()">Ver historial</a>
-      </div>
+
+  <!-- Ver historial -->
+  <div class="absolute top-[17.4vh] left-[0.8vw] w-1/5 pl-1 flex flex-col items-center">
+    <a class="cursor-pointer text-[clamp(10px,0.8vw,16px)] font-ppMoriSemibold colorVerHistorial hover:underline"
+      (click)="verHistorial()">Ver historial</a>
+  </div>
 </div>
