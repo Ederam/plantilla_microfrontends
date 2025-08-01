@@ -25,6 +25,12 @@ module.exports = {
         rojo: '#A10303',
         rojoInicial: '#F9EEE',
         grisOscuro: '#575757',
+        grisClaro: '#E0E0E0',
+        grisInter: '#E6E6E6',
+        grisMedio: '#929292',
+        grisMuyClaro: '#F9F9F9',
+        azulInter: '#2569B3',
+        blancoInter: '#FEFEFE',
         azulAcento: '#2569B3',
       },
       fontFamily: {
