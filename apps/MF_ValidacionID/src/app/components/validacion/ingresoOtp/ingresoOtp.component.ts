@@ -32,7 +32,7 @@ export class IngresoOtpComponent implements OnInit{
     private bus = inject(MessageBusService);
     
 
-    contador = 60;
+    contador = 120;
     intervalId: ReturnType<typeof setInterval> | null = null;
     mostrarReenviar = false;
     codigoInvalido = false;
@@ -58,7 +58,7 @@ export class IngresoOtpComponent implements OnInit{
     }
 
     iniciarContador() {
-        this.contador = 60;
+        this.contador = 5;
         this.mostrarReenviar = false;
 
         this.intervalId = setInterval(() => {
@@ -122,9 +122,6 @@ export class IngresoOtpComponent implements OnInit{
     }
 
     enviarCodigo() {        
-      /**Se debe eliminar */
-      this.irAlPasoSiguiente();
-
         const codigo = this.digitos.join('');
 
         const datos = {
