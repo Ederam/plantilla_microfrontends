@@ -22,9 +22,10 @@ module.exports = {
         azulInicial: '#EDF4F8',
         ambar: '#B37700',
         ambarInicial: '#F7F1E5',
-        rojo: '#A010303',
+        rojo: '#A10303',
         rojoInicial: '#F9EEE',
         grisOscuro: '#575757',
+        azulAcento: '#2569B3',
       },
       fontFamily: {
         ppMoriSemibold: ['PPMori-Semibold', 'sans-serif'],
