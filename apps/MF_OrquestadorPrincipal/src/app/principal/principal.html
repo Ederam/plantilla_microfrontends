@@ -155,8 +155,10 @@
             @if(MF_Mostrar !== 'Entrega-Fallida'){
             <router-outlet [name]="MF_Mostrar"></router-outlet>
             } @if(MF_Mostrar === 'Entrega-Fallida'){
-            <mi-org-entrega-fallida class="relative flex-[2]" [guia]="guia" [fechaIntento]="fechaIntento">
-            </mi-org-entrega-fallida>
+            <!-- <mi-org-entrega-fallida class="relative flex-[2]" [guia]="guia" [fechaIntento]="fechaIntento">
+            </mi-org-entrega-fallida> -->
+            <mi-org-entrega-fallida></mi-org-entrega-fallida>
+
             } @if(MF_Mostrar === 'Reclamo-Oficina'){
             <mi-org-reclamo-oficina class="relative flex-[2]">
             </mi-org-reclamo-oficina>

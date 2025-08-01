@@ -10,7 +10,7 @@ import { EtapaEstado } from '../enums/etapa.enum';
 
 /**
  * Componente que representa la línea de tiempo del tracking de un envío.
- * 
+ *
  * Escucha eventos de otros microfrontends para recibir un número de guía,
  * consulta la información del tracking y construye visualmente las etapas
  * en base al estado recibido.
@@ -30,12 +30,12 @@ export class TrackingTimeline implements OnInit {
   ultimaEtapaConFechaIndex = 0;
   etapaEstadoEnum = EtapaEstado; // para usarlo en el HTML
 
-   /** Servicio para obtener datos de tracking */
+  /** Servicio para obtener datos de tracking */
   private trackingService = inject(TrackingService);
   private etapasService = inject(TrackingEtapasService);
   /** Bus de mensajes para comunicación entre microfrontends */
   private bus = inject(MessageBusService);
-   /** Número de guía recibido desde otro microfrontend */
+  /** Número de guía recibido desde otro microfrontend */
   private guiaRecibida = '';
 
   /**
@@ -55,7 +55,7 @@ export class TrackingTimeline implements OnInit {
    */
   private obtenerTracking(): void {
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
-      next: (response) => {
+      next: async (response) => {
         if (!response.operacionExitosa || !response.resultado) return;
 
         const resultado: TrackingResultado = response.resultado;
@@ -64,8 +64,30 @@ export class TrackingTimeline implements OnInit {
         this.etapas = this.etapasService.construirEtapas(estado, resultado);
         this.ultimaEtapaConFechaIndex =
           this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+        // console.log('this.ultimaEtapaConFechaIndex:', this.ultimaEtapaConFechaIndex);
+        // console.log('Etapas construidas:', this.etapas);
+        // console.log('Etapa final con fecha:', this.etapas[this.ultimaEtapaConFechaIndex]);
+        // console.log('fecha de ultima etapa:', this.etapas[this.ultimaEtapaConFechaIndex].fecha);
+        
+        
+
+
+        // 👇 Enviar datos a otros microfrontends
+        // this.bus.request('MF_TrackingGrafico:trackingListo', {
+        //   guia: this.guiaRecibida,
+        //   estado,
+        //   etapas: this.etapas,
+        //   ultimaEtapaIndex: this.ultimaEtapaConFechaIndex,
+        // });
+
+        // //
+
+        await this.bus.request<RespuestaDto>(
+          'EntregaFallida:mostrarEntregaFallida',
+          { data: { guia: this.guiaRecibida, estado: estado ,fechaIntento: this.etapas[this.ultimaEtapaConFechaIndex].fecha} }
+        );
       },
-      error: (err) => console.error('Error HTTP:', err)
+      error: (err) => console.error('Error HTTP:', err),
     });
   }
 
@@ -75,7 +97,10 @@ export class TrackingTimeline implements OnInit {
   async verHistorial(): Promise<void> {
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: 'MF_HistorialDetallado:BuscarHistorial', data: { guia: this.guiaRecibida } }
+      {
+        accion: 'MF_HistorialDetallado:BuscarHistorial',
+        data: { guia: this.guiaRecibida },
+      }
     );
   }
 }
