@@ -1,5 +1,5 @@
 <div class="flex items-center justify-center">
-  <div *ngIf="esSegundiIntento">
+  <div *ngIf="!mostrarContador">
     <div
       class="w-[90%] max-w-xs mx-auto bg-white rounded-2xl px-[7%] pt-[7%] pb-[7%] flex flex-col items-center text-center"
     >
@@ -41,7 +41,7 @@
   </div>
 
   <!--Contador-->
-  <div *ngIf="!esSegundiIntento">
+  <div *ngIf="mostrarContador">
       <div
   class="w-[90%] max-w-xs mx-auto bg-white rounded-2xl px-[5%] pt-[4%] pb-[4%] flex flex-col items-center text-center"
 >
@@ -65,7 +65,7 @@
       >
         {{ hours }}
       </h3>
-      <p style="font-size: 0.75vw" class="text-gray-800 PP-Mori mt-[1px] leading-none">
+      <p style="font-size: 0.60vw" class="text-gray-800 PP-Mori mt-[1px] leading-none">
         Horas
       </p>
     </div>
@@ -84,7 +84,7 @@
       >
         {{ minutes }}
       </h3>
-      <p style="font-size: 0.75vw" class="text-gray-800 PP-Mori mt-[1px] leading-none">
+      <p style="font-size: 0.60vw" class="text-gray-800 PP-Mori mt-[1px] leading-none">
         Minutos
       </p>
     </div>
@@ -103,7 +103,7 @@
       >
         {{ seconds }}
       </h3>
-      <p style="font-size: 0.75vw" class="text-gray-800 PP-Mori mt-[1px] leading-none">
+      <p style="font-size: 0.60vw" class="text-gray-800 PP-Mori mt-[1px] leading-none">
         Segundos
       </p>
     </div>
@@ -114,8 +114,7 @@
     <a
       (click)="HacerCambios()"
       style="font-size: 1.0vw"
-      class="font-semibold text-blue-600 hover:underline cursor-pointer"
-    >
+      class="font-semibold text-blue-600 hover:underline cursor-pointer">
       Hacer cambios
     </a>
   </div>

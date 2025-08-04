@@ -1,43 +1,10 @@
 <!-- Subtítulo -->
-<div class="absolute w-full left-0 h-[5%] text-center top-[45%] font-ppMoriRegular text-[1.9vh] text-[#575757] mb-4">
+<div class="subtitulo-seleccion">
   Selecciona
 </div>
 
 <!-- Botones -->
-<div class="absolute top-[67%] w-full">
-  <button 
-    (click)="seleccionar(1)"
-    class="
-      absolute
-      left-[-28%]
-      w-[23%] h-[30px]
-      border border-[#212529]
-      rounded-[8px]
-      text-[#212529]
-      font-ppMoriRegular 
-      text-[1.9vh]
-      bg-[#FEFEFE]
-      overflow-hidden
-      text-ellipsis
-      "
-  >
-    Remitente
-  </button>
-  <button
-  (click)="seleccionar(2)"
-  class="
-    absolute
-    left-[6%]
-      w-[23%] h-[30px]
-      border border-[#212529]
-      rounded-[8px]
-      text-[#212529]
-      font-ppMoriRegular 
-      text-[1.9vh]
-      bg-[#FEFEFE]
-      overflow-hidden
-      text-ellipsis
-  ">
-    Destinatario
-  </button>
+<div class="contenedor-botones">
+  <button (click)="seleccionar(1)" class="boton-opcion">Remitente</button>
+  <button (click)="seleccionar(2)" class="boton-opcion segunda">Destinatario</button>
 </div>

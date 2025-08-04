@@ -13,21 +13,26 @@ import { RespuestaDto } from '../modelos/modelosEvidenciasNovedades';
 export class ComunicacionRecibe {
   @Input() guia: string = '';
   intervalId!: any;
+  mostrarContador: boolean = false;
 
   constructor(private bus: MessageBusService) {}
-  esSegundiIntento: boolean = false;
   ngOnInit(): void {
-    this.recibirSegundoIntento();
+    this.recibirObjActivarContador();
     this.intervalId = setInterval(() => {
       this.current = (this.current + 1) % this.slides.length;
     }, 6000); // se cambia el slide cada 6 segundos
-    this.ValidarActivarContador();
   }
-  async recibirSegundoIntento() {
-    this.bus.handle('MF_EvidenciasNovedades:recibirSegundoIntento', async (payload) => {
-      this.esSegundiIntento = (payload as any).banderilla;
+
+  async recibirObjActivarContador() {
+    this.bus.handle('MF_EvidenciasNovedades:activarContador', async (payload) => {
+      const data = (payload as any).data;
+      console.log('Recibido desde MF_EvidenciasNovedades:activarContador', data);
+      if (data.accionInicioFecha != undefined && data.accionInicioFecha !== null) {
+        this.ValidarActivarContador(data.accionInicioFecha, data.guia, data.entregado);
+      }
     });
   }
+
   slides = [
     {
       title: 'Sabías que…',
@@ -64,66 +69,74 @@ export class ComunicacionRecibe {
   minutes!: string;
   seconds!: string;
   esSegundoIntentoEntrega: boolean = false;
-  accionInicioFecha!: Date;
+  fechaConversion: Date = new Date();
 
-  ValidarActivarContador() {
-    this.accionInicioFecha = new Date('dec 25, 2025 10:00:00'); //simulacion fecha tiempo
-    let tiempoFechaActual = this.accionInicioFecha.getTime();
-    this.esSegundoIntentoEntrega = this.esSegundiIntento; // simulacion segundo intento de entrega
-    if (
-      !this.accionInicioFecha != null ||
-      (this.accionInicioFecha != undefined && this.esSegundoIntentoEntrega)
-    ) {
+  ValidarActivarContador(accionInicioFecha: string, guia: string, entregado: string) {
+
+    this.fechaConversion = new Date(accionInicioFecha);
+
+    let tiempoFechaActual = this.fechaConversion.getTime();
+    
+    if (!accionInicioFecha != null && !accionInicioFecha != undefined && (entregado === '' || entregado === 'false')) {
       this.ActivarContador(tiempoFechaActual);
     }
   }
 
-  ActivarContador(tiempoFechaActual: number) {
-    const x = setInterval(() => {
-      const now = new Date().getTime();
-      const diff = tiempoFechaActual - now;
+ActivarContador(tiempoFechaActual: number) {
 
-      if (diff <= 0) {
-        clearInterval(x);
-        return;
-      }
-      this.days = String(Math.floor(diff / (1000 * 60 * 60 * 24)));
-      this.hours = String(
-        Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
-      );
-      this.minutes = String(
-        Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
-      );
-      this.seconds = String(Math.floor((diff % (1000 * 60)) / 1000));
+  this.mostrarContador = true;
 
-      // Padding
-      const days = +this.days < 10 ? `0${this.days}` : this.days;
-      const hours = +this.hours < 10 ? `0${this.hours}` : this.hours;
-      const minutes = +this.minutes < 10 ? `0${this.minutes}` : this.minutes;
-      const seconds = +this.seconds < 10 ? `0${this.seconds}` : this.seconds;
+  const x = setInterval(() => {
+    const now = new Date().getTime();
+    let diff = tiempoFechaActual - now;
 
-      const countdownElements =
-        document.getElementsByClassName('countdown-element');
+    if (diff <= 0) {
+      clearInterval(x);
 
+      this.days = this.hours = this.minutes = this.seconds = '00';
+
+      const countdownElements = document.getElementsByClassName('countdown-element');
       for (let i = 0; i < countdownElements.length; i++) {
         const className = countdownElements[i].classList[1];
-        switch (className) {
-          case 'days':
-            countdownElements[i].innerHTML = days;
-            break;
-          case 'hours':
-            countdownElements[i].innerHTML = hours;
-            break;
-          case 'minutes':
-            countdownElements[i].innerHTML = minutes;
-            break;
-          case 'seconds':
-            countdownElements[i].innerHTML = seconds;
-            break;
-        }
+        countdownElements[i].innerHTML = '0';
       }
-    }, 1000);
-  }
+
+      return;
+    }
+
+    
+    this.days = String(Math.floor(diff / (1000 * 60 * 60 * 24)));
+    this.hours = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+    this.minutes = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
+    this.seconds = String(Math.floor((diff % (1000 * 60)) / 1000));
+
+    
+    const days = +this.days < 10 ? `0${this.days}` : this.days;
+    const hours = +this.hours < 10 ? `0${this.hours}` : this.hours;
+    const minutes = +this.minutes < 10 ? `0${this.minutes}` : this.minutes;
+    const seconds = +this.seconds < 10 ? `0${this.seconds}` : this.seconds;
+
+    const countdownElements = document.getElementsByClassName('countdown-element');
+    for (let i = 0; i < countdownElements.length; i++) {
+      const className = countdownElements[i].classList[1];
+      switch (className) {
+        case 'days':
+          countdownElements[i].innerHTML = days;
+          break;
+        case 'hours':
+          countdownElements[i].innerHTML = hours;
+          break;
+        case 'minutes':
+          countdownElements[i].innerHTML = minutes;
+          break;
+        case 'seconds':
+          countdownElements[i].innerHTML = seconds;
+          break;
+      }
+    }
+  }, 1000);
+}
+
   async HacerCambios(): Promise<void> {
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',

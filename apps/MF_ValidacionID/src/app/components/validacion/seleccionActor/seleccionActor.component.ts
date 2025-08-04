@@ -11,7 +11,7 @@ import { ValidacionService } from '../validacion.service';
 export class SeleccionActorComponent {
   private validacionService = inject(ValidacionService);
 
-
+  //Establece el siguiente paso (SeleccionMedio). Si es el mismo tipo de actor que se encuentra bloqueado muestra la modal de bloqueo
   seleccionar(actor: number) {
     const estaBloqueado = this.validacionService.debeMostrarModalBloqueo(actor);
 
@@ -23,6 +23,5 @@ export class SeleccionActorComponent {
     }
 
     this.validacionService.setPaso(2);
-
-}
+  }
 }

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ValidacionService } from '../validacion/validacion.service';
 import { SeleccionActorComponent } from '../validacion/seleccionActor/seleccionActor.component';
 import { SeleccionMedioComponent } from '../validacion/seleccionMedio/seleccionMedio.component';
@@ -39,20 +39,24 @@ export class PasosValidacionComponent implements OnInit {
       this.validacionService.accionSiguiente = (payload as any).data.accion;
     });
 
+    //Está pendiente del paso actual, para poder pintar la línea de avance
     this.sub = this.validacionService.pasoActualObs().subscribe((paso) => {
       this.pasoActual = paso;
     });
   }
 
+  //cierra la alerta de intentos fallidos y de paso cierra toda la modal de validación
   cerrarBloqueoModal() {
     this.validacionService.cerrarBloqueoModal();
     this.cerrar();
   }
 
+  //dependiendo de paso actual entrega cuanto porcentaje de linea debe pintar
   get progresoPx(): number {
     return this.progressMap[this.pasoActual - 1] || 0;
   }
 
+  //fuerza el cambio de paso hacia atras
   irAPaso(paso: number) {
     if (paso <= this.pasoActual) {
       this.pasoActual = paso;
@@ -60,6 +64,7 @@ export class PasosValidacionComponent implements OnInit {
     }
   }
 
+  //fuerza el cambio de paso hacia adelante
   avanzarPaso() {
     if (this.pasoActual < this.pasos.length) {
       this.pasoActual++;
@@ -67,6 +72,7 @@ export class PasosValidacionComponent implements OnInit {
     }
   }
 
+  //Cierra la modal de validación OTP y devuelve al orquestador
   async cerrar() {
     this.pasoActual = 1;
     this.validacionService.setPaso(this.pasoActual);
@@ -76,10 +82,12 @@ export class PasosValidacionComponent implements OnInit {
     );
   }
 
+  //Permite saber si debe mostrar la modal de bloqueo (si esta bloqueado y además no han cerrado la ventana)
   get bloqueado(): boolean {
     return this.validacionService.estaBloqueado() && !this.validacionService.modalBloqueoCerrado;
   }
 
+  //Calcula y muestra cuanto tiempo queda para desbloquearse
   get tiempoRestanteDesbloqueo(): string {
     const segundos = this.validacionService.tiempoRestante();
     if (segundos <= 0) return 'en breve';
