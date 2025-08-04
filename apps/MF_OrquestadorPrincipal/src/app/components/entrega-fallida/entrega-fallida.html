@@ -23,12 +23,18 @@
     </div>
 
     <div class="flex justify-center mt-[3vh]">
-      <img [src]="detalle.evidenciaUrl" alt="Foto de entrega"
+      <!-- <img [src]="detalle.evidenciaUrl" alt="Foto de entrega"
         class="rounded-md shadow-md object-cover
                h-[45vh] w-[16vw]
                sm:h-[40vh] sm:w-[14vw]
                md:h-[35vh] md:w-[12vw]
-               lg:h-[50.278vh] lg:w-[18.698vw]" />
+               lg:h-[50.278vh] lg:w-[18.698vw]" /> -->
+         <img *ngIf="imagenBlobUrl" [src]="imagenBlobUrl" alt="Foto de entrega"
+        class="rounded-md shadow-md object-cover
+               h-[45vh] w-[16vw]
+               sm:h-[40vh] sm:w-[14vw]
+               md:h-[35vh] md:w-[12vw]
+               lg:h-[50.278vh] lg:w-[18.698vw]" />      
     </div>
 
     <div class="flex items-center pl-[1.927vw] pt-[1.481vh] text-[1.296vh] text-gray-600 max-h-[2.777vh]">
