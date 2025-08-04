@@ -30,14 +30,14 @@ export class TrackingTimeline implements OnInit {
   ultimaEtapaConFechaIndex = 0;
   etapaEstadoEnum = EtapaEstado; // para usarlo en el HTML
 
-   /** Servicio para obtener datos de tracking */
+  /** Servicio para obtener datos de tracking */
   private trackingService = inject(TrackingService);
   private etapasService = inject(TrackingEtapasService);
   /** Bus de mensajes para comunicación entre microfrontends */
   private bus = inject(MessageBusService);
-   /** Número de guía recibido desde otro microfrontend */
+  /** Número de guía recibido desde otro microfrontend */
   private guiaRecibida = '';
-
+  resultadoRespuesta: TrackingResultado | undefined;
   /**
    * Suscribe a eventos del bus para recibir la guía
    * y dispara la obtención de datos de tracking.
@@ -58,12 +58,13 @@ export class TrackingTimeline implements OnInit {
       next: (response) => {
         if (!response.operacionExitosa || !response.resultado) return;
 
-        const resultado: TrackingResultado = response.resultado;
-        const estado = resultado.estado as EstadoTracking;
+        this.resultadoRespuesta = response.resultado;
+        const estado = this.resultadoRespuesta.estado as EstadoTracking;
 
-        this.etapas = this.etapasService.construirEtapas(estado, resultado);
+        this.etapas = this.etapasService.construirEtapas(estado, this.resultadoRespuesta);
         this.ultimaEtapaConFechaIndex =
-          this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+        this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+        this.ActivarContador();
       },
       error: (err) => console.error('Error HTTP:', err)
     });
@@ -76,6 +77,19 @@ export class TrackingTimeline implements OnInit {
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
       { accion: 'MF_HistorialDetallado:BuscarHistorial', data: { guia: this.guiaRecibida } }
+    );
+  }
+
+  async ActivarContador() {
+    const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string } =
+    {
+      guia: this.guiaRecibida,
+      accionInicioFecha: this.resultadoRespuesta?.primerIntento ?? undefined,
+      entregado: this.resultadoRespuesta?.entregado ?? 'false'
+    }
+    await this.bus.request<RespuestaDto>(
+      'MF_EvidenciasNovedades:activarContador',
+      { data: ActivarcontadorObj }
     );
   }
 }

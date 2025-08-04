@@ -30,7 +30,8 @@ module.exports = {
         grisMedio: '#929292',
         grisMuyClaro: '#F9F9F9',
         azulInter: '#2569B3',
-        blancoInter: '#FEFEFE'
+        blancoInter: '#FEFEFE',
+        azulAcento: '#2569B3',
       },
       fontFamily: {
         ppMoriSemibold: ['PPMori-Semibold', 'sans-serif'],

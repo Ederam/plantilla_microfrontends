@@ -6,10 +6,11 @@ import { RespuestaDto } from '../modelos/modelosOrquestador';
 import { EntregaFallida } from '../components/entrega-fallida/entrega-fallida';
 import { ReclamoOficina } from '../components/reclamo-oficina/reclamo-oficina';
 import { ComprobanteEnvio } from '../components/comprobante-envio/comprobante-envio';
+import { DevueltoRemitente } from '../components/devuelto-remitente/devuelto-remitente';
 
 @Component({
   selector: 'mi-org-principal',
-  imports: [CommonModule, RouterOutlet, EntregaFallida, ReclamoOficina,ComprobanteEnvio],
+  imports: [CommonModule, RouterOutlet, EntregaFallida, ReclamoOficina,ComprobanteEnvio, DevueltoRemitente],
   templateUrl: './principal.html',
   styleUrl: './principal.css',
 })
