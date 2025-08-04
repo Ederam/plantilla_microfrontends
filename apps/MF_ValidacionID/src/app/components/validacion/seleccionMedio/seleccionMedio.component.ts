@@ -1,4 +1,9 @@
-import { Component, OnInit} from '@angular/core';
+import { Component, OnInit, inject} from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { ValidacionService } from '../validacion.service';
+import { ConsultarMediosService } from '../../services/consultar-medios.service';
+import { GenerarOtpService } from '../../services/generar-otp.service';
+
 
 @Component({
   selector: 'app-seleccion-medio',
@@ -13,6 +18,7 @@ export class SeleccionMedioComponent implements OnInit {
   validacionService = inject(ValidacionService);
   consultarMediosService = inject(ConsultarMediosService);
   generarOtpService = inject(GenerarOtpService);
+  http = inject(HttpClient);
 
   ngOnInit() {
     //Inicializa las variables necesarias
@@ -42,7 +48,7 @@ export class SeleccionMedioComponent implements OnInit {
             celular: this.celular,
           });
         },
-        error: (err) => {
+        error: (err: any) => {
           console.error('Error al consultar datos de contacto', err);
           this.correo = 'Sin correo';
           this.celular = 'Sin celular';
@@ -98,10 +104,10 @@ export class SeleccionMedioComponent implements OnInit {
       this.generarOtpService
         .GenerarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio)
         .subscribe({
-          next: (resp) => {
+          next: (resp: any) => {
             console.log('Next called');
           },
-          error: (err) => {
+          error: (err: any) => {
             console.error('Error generando OTP:', err);
           },
         });
