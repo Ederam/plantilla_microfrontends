@@ -5,27 +5,25 @@ import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { of } from 'rxjs';
 import { RespuestaDto } from '../../modelos/modelosValidacionID';
 
-// Mocks simples
-class ValidacionServiceMock {
-  pasoActualObs = () => of(1);
-  setNumeroGuia = jasmine.createSpy();
-  setPaso = jasmine.createSpy();
-  estaBloqueado = () => false;
-  modalBloqueoCerrado = false;
-  cerrarBloqueoModal = jasmine.createSpy();
-  tiempoRestante = () => 0;
-}
+// Mocks en Jest
+const validacionServiceMock = {
+  pasoActualObs: jest.fn(() => of(1)),
+  setNumeroGuia: jest.fn(),
+  setPaso: jest.fn(),
+  estaBloqueado: jest.fn(() => false),
+  modalBloqueoCerrado: false,
+  cerrarBloqueoModal: jest.fn(),
+  tiempoRestante: jest.fn(() => 0),
+};
 
-class MessageBusServiceMock {
-    handle = jasmine.createSpy().and.callFake(
-        (_event: string, cb: (payload: { data: { guia: string; guid: string; accion: string } }) => void) => {
-            //Prueba
-        }
-    );
-  request = jasmine.createSpy().and.returnValue(Promise.resolve({} as RespuestaDto));
-}
+const messageBusServiceMock = {
+  handle: jest.fn((_event: string, cb: (payload: { data: { guia: string; guid: string; accion: string } }) => void) => {
+    // simula suscripción
+  }),
+  request: jest.fn(() => Promise.resolve({} as RespuestaDto)),
+};
 
-describe('PasosValidacionComponent', () => {
+describe('PasosValidacionComponent (Jest)', () => {
   let component: PasosValidacionComponent;
   let fixture: ComponentFixture<PasosValidacionComponent>;
 
@@ -33,8 +31,8 @@ describe('PasosValidacionComponent', () => {
     await TestBed.configureTestingModule({
       imports: [PasosValidacionComponent],
       providers: [
-        { provide: ValidacionService, useClass: ValidacionServiceMock },
-        { provide: MessageBusService, useClass: MessageBusServiceMock },
+        { provide: ValidacionService, useValue: validacionServiceMock },
+        { provide: MessageBusService, useValue: messageBusServiceMock },
       ],
     }).compileComponents();
 
@@ -69,14 +67,12 @@ describe('PasosValidacionComponent', () => {
   });
 
   it('debe retornar texto de tiempo restante cuando hay segundos', () => {
-    const mock = TestBed.inject(ValidacionService) as any;
-    mock.tiempoRestante = () => 65;
+    validacionServiceMock.tiempoRestante.mockReturnValue(65);
     expect(component.tiempoRestanteDesbloqueo).toContain('1 minuto');
   });
 
   it('debe retornar "en breve" si tiempo es cero o negativo', () => {
-    const mock = TestBed.inject(ValidacionService) as any;
-    mock.tiempoRestante = () => 0;
+    validacionServiceMock.tiempoRestante.mockReturnValue(0);
     expect(component.tiempoRestanteDesbloqueo).toBe('en breve');
   });
 });

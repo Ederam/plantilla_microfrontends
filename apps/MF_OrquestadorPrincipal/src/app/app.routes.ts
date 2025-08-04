@@ -5,7 +5,7 @@ export const appRoutes: Route[] = [
   {
     path: '',
     loadComponent: () =>
-      import('./busquedaGuias/busquedaGuias').then((m) => m!.BusquedaGuias),
+      import('./components/busquedaGuias/busquedaGuias').then((m) => m!.BusquedaGuias),
     children: [
       {
         path: 'MF_BusquedaGuias',
