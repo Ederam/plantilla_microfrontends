@@ -12,10 +12,8 @@
           <router-outlet name="buscar_guias"></router-outlet>
         </div>
 
-        <div class="w-full bg-white px-4 pt-2 pb-4">
-          <ng-container *ngIf="debeMostrarTrackingGrafico && isMobile">
-            <router-outlet name="MF_TrackingGrafico"></router-outlet>
-          </ng-container>
+        <div>
+          <router-outlet name="MF_TrackingGrafico"></router-outlet>
         </div>
       </div>
 
@@ -196,7 +194,7 @@
           mfeSizeMap[MF_Mostrar]?.width  || 'w-[72vw]',
           mfeSizeMap[MF_Mostrar]?.height || 'h-[68.8vh]'
         ]">
-              <div class="items-center gap-2 pointer-events-auto flex-[2]">
+              <div class="items-center gap-2 pointer-events-auto flex-[2] overflow-y-auto  scroll-thin scroll-with-end  hide-scrollbar">
                 <ng-container [ngSwitch]="MF_Mostrar">
                   <router-outlet *ngSwitchDefault [name]="MF_Mostrar">
                   </router-outlet>

@@ -1,5 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  inject,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { EstadoTracking } from '../enums/estado-tracking.enum';
 import { Etapa, TrackingResultado } from '../interfaces/tracking.interfaces';
 import { TrackingEtapasService } from '../services/tracking-etapas.service';
@@ -10,7 +16,7 @@ import { EtapaEstado } from '../enums/etapa.enum';
 
 /**
  * Componente que representa la línea de tiempo del tracking de un envío.
- * 
+ *
  * Escucha eventos de otros microfrontends para recibir un número de guía,
  * consulta la información del tracking y construye visualmente las etapas
  * en base al estado recibido.
@@ -20,9 +26,10 @@ import { EtapaEstado } from '../enums/etapa.enum';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './TrackingTimeline.html',
-  styleUrl: './TrackingTimeline.css',
+  styleUrl: './TrackingTimeline.scss',
 })
 export class TrackingTimeline implements OnInit {
+  @ViewChild('contenedor') contenedorRef!: ElementRef;
   /** Lista de etapas que conforman la línea de tiempo */
   etapas: Etapa[] = [];
 
@@ -37,6 +44,9 @@ export class TrackingTimeline implements OnInit {
   private bus = inject(MessageBusService);
   /** Número de guía recibido desde otro microfrontend */
   private guiaRecibida = '';
+  mostrarDesvanecerIzquierda = false;
+  mostrarDesvanecerDerecha = false;
+
   resultadoRespuesta: TrackingResultado | undefined;
   /**
    * Suscribe a eventos del bus para recibir la guía
@@ -49,6 +59,22 @@ export class TrackingTimeline implements OnInit {
     });
   }
 
+  ngAfterViewInit() {
+    this.alScroll(this.contenedorRef.nativeElement);
+  }
+
+  /**
+   * genera el blur en los bordes del tracking
+   * @param contenedor 
+   */
+  alScroll(contenedor: HTMLElement): void {
+    const scrollIzquierda = contenedor.scrollLeft;
+    const scrollAncho = contenedor.scrollWidth;
+    const clientAncho = contenedor.clientWidth;
+
+    this.mostrarDesvanecerIzquierda = scrollIzquierda > 0;
+    this.mostrarDesvanecerDerecha = scrollIzquierda + clientAncho < scrollAncho;
+  }
   /**
    * Obtiene la información de tracking de la guía actual
    * y construye la línea de tiempo.
@@ -66,8 +92,21 @@ export class TrackingTimeline implements OnInit {
         this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
         this.ActivarContador();
       },
-      error: (err) => console.error('Error HTTP:', err)
+      error: (err) => console.error('Error HTTP:', err),
     });
+  }
+
+  /**
+   * recibe el del tracking al que ingresa y retorna el porcentaje de avance
+   * @param paso
+   * @returns string
+   */
+  calcularAnchoProgreso(paso: number): string {
+    const totalEtapas = this.etapas.length;
+    if (totalEtapas <= 1) return '0%';
+
+    const stepWidthPercentage = 100 / (totalEtapas - 1);
+    return `${paso * stepWidthPercentage}%`;
   }
 
   /**
@@ -76,7 +115,10 @@ export class TrackingTimeline implements OnInit {
   async verHistorial(): Promise<void> {
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: 'MF_HistorialDetallado:BuscarHistorial', data: { guia: this.guiaRecibida } }
+      {
+        accion: 'MF_HistorialDetallado:BuscarHistorial',
+        data: { guia: this.guiaRecibida },
+      }
     );
   }
 
