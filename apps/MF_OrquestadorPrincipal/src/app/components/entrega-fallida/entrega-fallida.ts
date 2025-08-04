@@ -24,7 +24,7 @@ export class EntregaFallida implements OnInit {
   }
 
   private cargarDetalle(): void {
-    console.log('📦 Cargando detalle de entrega fallida para la guía:', this.guiaRecibida);
+    //console.log('📦 Cargando detalle de entrega fallida para la guía:', this.guiaRecibida);
     
     
     // this.entregaFallidaService.obtenerDetalle(this.guiaRecibida).subscribe({
@@ -44,9 +44,12 @@ export class EntregaFallida implements OnInit {
 
         // Solicitar el blob
         //this.entregaFallidaService.getImagen(nombreArchivo).subscribe({
+        //   este es el endpoint que funciona
+        // http://localhost:5250/Evidencias/api/v1/Imagenes/ObtenerImagen?numeroGuia=700012166938
+        // de tracking return this.http.get<TrackingResponse>(`${this.apiUrl}=${numeroGuia}`);
         this.entregaFallidaService.getImagen(nombreArchivo).subscribe({          
           next: (blob) => {
-            console.log('Ver si la imagen tien algun valor::: ',this.imagenBlobUrl);
+            //console.log('Ver si la imagen tien algun valor::: ',this.imagenBlobUrl);
             this.imagenBlobUrl = URL.createObjectURL(blob);
           },
           error: (err) => {

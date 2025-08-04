@@ -13,6 +13,7 @@ import {
 export class EntregaFallidaService {
   private http = inject(HttpClient);
   private baseUrl = environment.UrlMicroServicioEvidencias; // Configurado en environment.ts
+  private baseUrlImagenes = environment.UrlMicroServicioEvidenciasImagen; // Configurado en environment.ts
 
   /**
    * Obtiene el detalle de un intento fallido de entrega desde la API.
@@ -57,14 +58,18 @@ export class EntregaFallidaService {
   //este metodo consumiria el api, aunque falta ajustar
   //http://localhost:5250/Evidencias/api/v1/Imagenes/NoImagen.png
   //http://localhost:5250/Evidencias/api/v1/Imagenes/NoImagen.png
-  getImagen(nombreArchivo: string): Observable<Blob> {
+  getImagen(guia: string): Observable<Blob> {
     //nombreArchivo = '700079119360-1.Png';//'NoImagen.png';
-    nombreArchivo = 'NoImagen.png';
+    const url = `${this.baseUrlImagenes}/entrega-fallida/${guia}`;
+    //nombreArchivo = 'NoImagen.png';
     //let urlTest =`http://localhost:5250/Evidencias/api/v1/imagenes/${nombreArchivo}`
-    let urlTest =`http://localhost:5250/Evidencias/api/v1/imagenes/${nombreArchivo}`
-    console.log('URL de la imagen:', urlTest);
-    
-    return this.http.get(urlTest, {
+    //let urlTest =`http://localhost:5250/Evidencias/api/v1/imagenes/${nombreArchivo}`
+    console.log('URL de la imagen:', url);
+    // de tracking return this.http.get<TrackingResponse>(`${this.apiUrl}=${numeroGuia}`);
+    // environment de tracking UrlMicroServicioTracking: "http://localhost:5246/serviciostracking/api/v1/EstadoTracking?numeroGuia", 
+    // porajustar http://localhost:5250/Evidencias/api/v1/Imagenes/ObtenerImagen?numeroGuia=700012166938
+    // environment UrlMicroServicioEvidenciasImagen :"http://localhost:5250/Evidencias/api/v1/Imagenes/ObtenerImagen?numeroGuia"                                                 
+    return this.http.get(`${url}=${guia}`, {
       responseType: 'blob',
     });
   }
