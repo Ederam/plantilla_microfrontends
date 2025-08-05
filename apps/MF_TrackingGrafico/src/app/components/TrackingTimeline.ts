@@ -1,75 +1,137 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  inject,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { EstadoTracking } from '../enums/estado-tracking.enum';
 import { Etapa, TrackingResultado } from '../interfaces/tracking.interfaces';
 import { TrackingEtapasService } from '../services/tracking-etapas.service';
 import { TrackingService } from '../services/tracking.service';
-
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosTracking';
+import { EtapaEstado } from '../enums/etapa.enum';
 
+/**
+ * Componente que representa la línea de tiempo del tracking de un envío.
+ *
+ * Escucha eventos de otros microfrontends para recibir un número de guía,
+ * consulta la información del tracking y construye visualmente las etapas
+ * en base al estado recibido.
+ */
 @Component({
   selector: 'app-tracking-timeline',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './TrackingTimeline.html', // 👈 Usamos template externo
-  styleUrl: './TrackingTimeline.css',
+  templateUrl: './TrackingTimeline.html',
+  styleUrl: './TrackingTimeline.scss',
 })
 export class TrackingTimeline implements OnInit {
+  @ViewChild('contenedor') contenedorRef!: ElementRef;
+  /** Lista de etapas que conforman la línea de tiempo */
   etapas: Etapa[] = [];
-  ultimaEtapaConFechaIndex = 0;
 
+  /** Índice de la última etapa que tiene fecha asignada */
+  ultimaEtapaConFechaIndex = 0;
+  etapaEstadoEnum = EtapaEstado; // para usarlo en el HTML
+
+  /** Servicio para obtener datos de tracking */
   private trackingService = inject(TrackingService);
   private etapasService = inject(TrackingEtapasService);
-  private guiaRecibida = '';
-
+  /** Bus de mensajes para comunicación entre microfrontends */
   private bus = inject(MessageBusService);
+  /** Número de guía recibido desde otro microfrontend */
+  private guiaRecibida = '';
+  mostrarDesvanecerIzquierda = false;
+  mostrarDesvanecerDerecha = false;
 
+  resultadoRespuesta: TrackingResultado | undefined;
+  /**
+   * Suscribe a eventos del bus para recibir la guía
+   * y dispara la obtención de datos de tracking.
+   */
   ngOnInit(): void {
-    /*Obtiene la gua que viene del tracking */
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
       this.guiaRecibida = (payload as any).guia;
       this.obtenerTracking();
     });
   }
-  obtenerTracking(): void {
+
+  ngAfterViewInit() {
+    this.alScroll(this.contenedorRef.nativeElement);
+  }
+
+  /**
+   * genera el blur en los bordes del tracking
+   * @param contenedor 
+   */
+  alScroll(contenedor: HTMLElement): void {
+    const scrollIzquierda = contenedor.scrollLeft;
+    const scrollAncho = contenedor.scrollWidth;
+    const clientAncho = contenedor.clientWidth;
+
+    this.mostrarDesvanecerIzquierda = scrollIzquierda > 0;
+    this.mostrarDesvanecerDerecha = scrollIzquierda + clientAncho < scrollAncho;
+  }
+  /**
+   * Obtiene la información de tracking de la guía actual
+   * y construye la línea de tiempo.
+   */
+  private obtenerTracking(): void {
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
       next: (response) => {
-        if (!response.operacionExitosa || !response.resultado) {         
-          return;
-        }
-        const resultado: TrackingResultado = response.resultado;
-        const estado = resultado.estado as EstadoTracking;
+        if (!response.operacionExitosa || !response.resultado) return;
 
-        /*
-        // ajuste de data para probar caso de entrega fallida
-        resultado.viajando = '';
-        resultado.bodegaDestino = '';
-        resultado.primerIntento = '';
-        */
+        this.resultadoRespuesta = response.resultado;
+        const estado = this.resultadoRespuesta.estado as EstadoTracking;
 
-        // se asigna valor de bodega origen por ahora para el segundo caso de viajando "en camino hacia ti", luego se debe traer el valor del servicio
-        resultado.viajando2 = resultado.bodegaOrigen;
-
-        this.etapas = this.etapasService.construirEtapas(estado, resultado);
+        this.etapas = this.etapasService.construirEtapas(estado, this.resultadoRespuesta);
         this.ultimaEtapaConFechaIndex =
-          this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+        this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+        this.ActivarContador();
       },
       error: (err) => console.error('Error HTTP:', err),
     });
   }
 
-  ngOnDestroy() {
-    // alert('Destruyendo componente TrackingTimeline');
-  }
-  async verHistorial(): Promise<void> {
-    const objEnviar: { guia: string } = {
-      guia: this.guiaRecibida,
-    };
+  /**
+   * recibe el del tracking al que ingresa y retorna el porcentaje de avance
+   * @param paso
+   * @returns string
+   */
+  calcularAnchoProgreso(paso: number): string {
+    const totalEtapas = this.etapas.length;
+    if (totalEtapas <= 1) return '0%';
 
+    const stepWidthPercentage = 100 / (totalEtapas - 1);
+    return `${paso * stepWidthPercentage}%`;
+  }
+
+  /**
+   * Lanza la acción para abrir el historial detallado del envío.
+   */
+  async verHistorial(): Promise<void> {
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: 'MF_HistorialDetallado:BuscarHistorial', data: objEnviar }
+      {
+        accion: 'MF_HistorialDetallado:BuscarHistorial',
+        data: { guia: this.guiaRecibida },
+      }
+    );
+  }
+
+  async ActivarContador() {
+    const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string } =
+    {
+      guia: this.guiaRecibida,
+      accionInicioFecha: this.resultadoRespuesta?.primerIntento ?? undefined,
+      entregado: this.resultadoRespuesta?.entregado ?? 'false'
+    }
+    await this.bus.request<RespuestaDto>(
+      'MF_EvidenciasNovedades:activarContador',
+      { data: ActivarcontadorObj }
     );
   }
 }

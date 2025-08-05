@@ -2,13 +2,3 @@
   @tailwind components;
   @tailwind utilities;
 
-  
-@font-face {
-  font-family: 'Titulos';
-  src: url('/assets/Fuentes/Mori/PPMori-SemiBold.otf') format('opentype');
-}
-
-@font-face {
-  font-family: 'Regular';
-  src: url('/assets/Fuentes/Mori/PPMori-Regular.otf') format('opentype');
-}

@@ -1,7 +1,54 @@
-.color-letra-azul{
-    @apply text-[#2569B3]
+.subtitulo-otp {
+  @apply absolute w-full left-0 h-[5%] text-center top-[40%] font-ppMoriRegular text-[1.6vh] text-grisOscuro mb-4;
 }
 
-.color-letra-negra{
-    @apply  text-[#212529]
+.contenedor-casillas {
+  @apply flex justify-start gap-[1.7vw] w-full mt-[5.5vh];
+}
+
+.casilla {
+  @apply w-[2.8vw] h-[6vh] aspect-square border rounded-[10px] text-[2.8rem] text-center leading-none pt-[2%] font-ppMoriRegular transition-colors duration-200 text-azulInter;
+}
+
+.estado-digitando {
+  @apply border-grisMedio text-azulInter;
+}
+
+.estado-valido {
+  @apply border-azulInter text-azulInter;
+}
+
+.estado-invalido {
+  @apply border-rojo text-colorInter;
+}
+
+.mensaje-error {
+  @apply w-full inline-flex items-start justify-center text-center gap-1 mt-2;
+}
+
+.icono-error {
+  @apply w-4 h-4 bg-invalido bg-no-repeat bg-center bg-contain;
+}
+
+.texto-error {
+  @apply font-ppMoriRegular text-rojo text-[1.3vh] m-0;
+}
+
+.contador {
+  @apply w-full text-center text-[1.2vh] font-ppMoriRegular text-ambar mt-5;
+}
+
+.contador-negrita {
+  @apply font-ppMoriSemibold;
+}
+
+.texto-reenvio {
+  @apply w-full text-center text-[1.3vh] text-black font-ppMoriRegular mt-5;
+}
+
+.boton-reenviar {
+  @apply w-full text-center text-[1.3vh] font-ppMoriSemibold text-azulInter mb-1 pb-3;
+  background: none;
+  border: none;
+  cursor: pointer;
 }

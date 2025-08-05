@@ -1,47 +1,45 @@
 <div class="flex items-center justify-center">
-  <div *ngIf="esSegundiIntento">
-    <div
-      class="w-[90%] max-w-xs mx-auto bg-white rounded-2xl px-[7%] pt-[7%] pb-[7%] flex flex-col items-center text-center"
-    >
-      <!-- Slide -->
-      <div class="w-full">
-        <h2
-          style="font-size: 1.1vw"
-          class="PP-Mori font-semibold text-black leading-tight"
-        >
-          {{ slides[current].title }}
-        </h2>
-        <p
-          style="font-size: 0.7vw"
-          class="text-gray-700 font-semibold leading-snug mt-[6%]"
-        >
-          {{ slides[current].content }}
-        </p>
-      </div>
-
-      <!-- Indicadores -->
-      <div class="flex gap-2 mt-6">
-        <div
-          *ngFor="let slide of slides; let i = index"
-          class="w-[10px] h-[10px] rounded-full transition-colors duration-300"
-          [ngClass]="current === i ? 'bg-gray-900' : 'bg-gray-300'"
-        ></div>
-      </div>
-
-      <!-- Botón -->
-      <a
-        style="font-size: 0.8vw"
-        (click)="HacerCambios()"
-        *ngIf="slides[current]?.linkText"
-        class="text-blue-600 font-semibold hover:underline mt-[8%] cursor-pointer"
-      >
-        Hacer cambios
-      </a>
+<div *ngIf="!mostrarContador">
+  <div
+    class="w-[90%] max-w-xs mx-auto bg-white rounded-2xl px-[7%] pt-[7%] pb-[10%] flex flex-col items-center text-center">
+    <!-- Slide -->
+    <div class="w-full">
+      <h2
+        style="font-size: 1.1vw"
+        class="PP-Mori font-semibold text-black leading-tight">
+        {{ slides[current].title }}
+      </h2>
+      <p
+        style="font-size: 0.7vw"
+        class="text-gray-700 font-semibold leading-snug mt-[6%]">
+        {{ slides[current].content }}
+      </p>
     </div>
+
+    <!-- Indicadores -->
+<div class="flex gap-2 mt-4">
+  <div
+    *ngFor="let slide of slides; let i = index"
+    class="w-[10px] h-[10px] rounded-full transition-colors duration-300"
+    [ngClass]="current === i ? 'bg-gray-900' : 'bg-gray-300'"
+  ></div>
+</div>
+
+<!-- Botón -->
+<a
+  style="font-size: 0.8vw"
+  (click)="HacerCambios()"
+  *ngIf="slides[current]?.linkText"
+  class="text-blue-600 font-semibold hover:underline mt-4 mb-4 cursor-pointer">
+  Hacer cambios
+</a>
+
   </div>
+</div>
+
 
   <!--Contador-->
-  <div *ngIf="!esSegundiIntento">
+  <div *ngIf="mostrarContador">
       <div
   class="w-[90%] max-w-xs mx-auto bg-white rounded-2xl px-[5%] pt-[4%] pb-[4%] flex flex-col items-center text-center"
 >
@@ -65,7 +63,7 @@
       >
         {{ hours }}
       </h3>
-      <p style="font-size: 0.75vw" class="text-gray-800 PP-Mori mt-[1px] leading-none">
+      <p style="font-size: 0.60vw" class="text-gray-800 PP-Mori mt-[1px] leading-none">
         Horas
       </p>
     </div>
@@ -84,7 +82,7 @@
       >
         {{ minutes }}
       </h3>
-      <p style="font-size: 0.75vw" class="text-gray-800 PP-Mori mt-[1px] leading-none">
+      <p style="font-size: 0.60vw" class="text-gray-800 PP-Mori mt-[1px] leading-none">
         Minutos
       </p>
     </div>
@@ -103,7 +101,7 @@
       >
         {{ seconds }}
       </h3>
-      <p style="font-size: 0.75vw" class="text-gray-800 PP-Mori mt-[1px] leading-none">
+      <p style="font-size: 0.60vw" class="text-gray-800 PP-Mori mt-[1px] leading-none">
         Segundos
       </p>
     </div>
@@ -114,8 +112,7 @@
     <a
       (click)="HacerCambios()"
       style="font-size: 1.0vw"
-      class="font-semibold text-blue-600 hover:underline cursor-pointer"
-    >
+      class="font-semibold text-blue-600 hover:underline cursor-pointer">
       Hacer cambios
     </a>
   </div>

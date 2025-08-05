@@ -16,6 +16,8 @@
     "baseUrl": ".",
     "paths": {
       "@sigue-tu-envio/event-bus": ["shared/src/index.ts"],
+      "@sigue-tu-envio/interfaces": ["libs/shared/src/lib/interfaces/index.ts"],
+      "@sigue-tu-envio/interfaces/*": ["libs/shared/src/lib/interfaces/*"],
       "MF_BusquedaGuias/Routes": [
         "apps/MF_BusquedaGuias/src/app/remote-entry/entry.routes.ts"
       ],

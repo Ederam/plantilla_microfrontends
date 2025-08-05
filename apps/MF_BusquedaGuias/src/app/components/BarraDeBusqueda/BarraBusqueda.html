@@ -1,18 +1,22 @@
-<div class="flex relative top-0 bottom-0 mt-[0.74vh]">
+<div class="flex relative top-0 bottom-0 mt-[0.74vh] w-full px-2">
   <!-- Input + Botón dentro de borde redondeado -->
   <div
-    class="flex justify-center w-[18.75vw] h-[3.70vh] border border-gray-400 rounded-xl px-4 shadow-sm"
+    class="flex items-center justify-between w-full h-[3.7vh] border border-gray-400 rounded-xl px-4 shadow-sm bg-white"
   >
     <!-- Campo de entrada -->
     <input
       type="text"
       placeholder="Ingresa el número de guías"
-      class="flex-1 text-[1.9vh] text-gray-500 placeholder-gray-400 outline-none bg-transparent"
+      [(ngModel)]="guiasConsulta"
+      class="flex-1 text-[1.9vh] text-gray-700 placeholder-gray-400 outline-none bg-transparent"
     />
 
     <!-- Ícono de búsqueda -->
-    <button class="ml-4 text-gray-600 hover:text-gray-800">
-      <!-- Heroicon: lupa -->
+    <button
+      class="ml-4 text-gray-600 hover:text-gray-800"
+      (click)="buscarGuia()"
+      aria-label="Buscar guía"
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         class="h-6 w-6"
@@ -30,6 +34,3 @@
     </button>
   </div>
 </div>
-
-<!-- Espacio inferior exacto (8px) -->
-<div class="h-2"></div>

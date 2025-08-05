@@ -3,9 +3,8 @@ import { CommonModule } from '@angular/common';
 import { GuiaCardComponent } from '../guia-card/guia-card.component';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
-import { ConsultarGuiasService } from '../../../services/consultar-guias-service';
-import { Resultado } from '../../interfaces/resultado.interface';
-import { Guia } from '../../interfaces/guia.interface';
+import { ConsultarGuiasService } from '../services/consultar-guias-service';
+import { Resultado } from 'shared/src/lib/interfaces/resultado.interface';
 
 @Component({
   selector: 'app-lista-guias',
@@ -117,6 +116,7 @@ export class ListaGuiasComponent implements OnInit {
   }
 
   mapearEstadoAGuardilla(estado: string): string {
+    console.log('Estado:', estado);
     switch (estado.toLowerCase()) {
       case 'recibimos tu envío':
         return 'bg-azulInicial text-azulInformativo';
@@ -140,6 +140,8 @@ export class ListaGuiasComponent implements OnInit {
         return 'bg-verdeInicial text-verde';
       case 'entrega fallida':
         return 'bg-rojoInicial text-rojo';
+      case 'reclame en oficina':
+        return 'bg-azulInicial text-azulInformativo';
       default:
         return 'bg-gray-200 text-gray-700';
     }

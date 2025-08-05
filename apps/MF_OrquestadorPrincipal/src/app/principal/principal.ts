@@ -6,10 +6,11 @@ import { RespuestaDto } from '../modelos/modelosOrquestador';
 import { EntregaFallida } from '../components/entrega-fallida/entrega-fallida';
 import { ReclamoOficina } from '../components/reclamo-oficina/reclamo-oficina';
 import { ComprobanteEnvio } from '../components/comprobante-envio/comprobante-envio';
+import { DevueltoRemitente } from '../components/devuelto-remitente/devuelto-remitente';
 
 @Component({
   selector: 'mi-org-principal',
-  imports: [CommonModule, RouterOutlet, EntregaFallida, ReclamoOficina,ComprobanteEnvio],
+  imports: [CommonModule, RouterOutlet, EntregaFallida, ReclamoOficina,ComprobanteEnvio, DevueltoRemitente],
   templateUrl: './principal.html',
   styleUrl: './principal.css',
 })
@@ -30,13 +31,16 @@ export class Principal implements OnInit {
   guia = '';
   fechaIntento = '';
   isMobile = false;
+  debeMostrarTrackingGrafico = false;
+  mostrarTrackingMobile = false;
+  mostrarTrackingDesktop = false;
 
   ngOnInit() {
     this.checkScreenSize();
     //para validar el caso de entraga fallida
     //console.log('🔁 OnInit del princiapl');
     this.estadoActual = ''; // cámbialo a probar otros estados
-    this.MF_Mostrar = "Comprobante-Envio"; // Forzar a mostrar el componente de entrega fallida      ;
+    // this.MF_Mostrar = "Comprobante-Envio"; // Forzar a mostrar el componente de entrega fallida      ;
     //console.log('🔁 MF_Mostrar:', this.MF_Mostrar)
     //this.estadoActual = 'Envio-Exitoso'; // para ver el tracking
     //this.guia = 'ABC123456789';
@@ -99,14 +103,28 @@ export class Principal implements OnInit {
     );
   }
 
+    ngAfterViewInit() {
+    this.updateFlags();
+    }
+
     @HostListener('window:resize', [])
       onResize() {
     this.checkScreenSize();
+    this.updateFlags();
   }
 
   private checkScreenSize() {
     // Tailwind md breakpoint = 768px
-    this.isMobile = window.innerWidth < 768;
+    const width = window.innerWidth;
+    this.isMobile = width < 768;
+    this.mostrarTrackingMobile = this.isMobile;
+    this.mostrarTrackingDesktop = !this.isMobile;
+  }
+
+  updateFlags() {
+  const width = window.innerWidth;
+  this.isMobile = width <= 768;
+  this.debeMostrarTrackingGrafico = true;
   }
 
   mfeSizeMap: Record<string, { width: string; height: string } | undefined> = {
