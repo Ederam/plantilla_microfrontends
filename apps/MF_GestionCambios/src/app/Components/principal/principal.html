@@ -1,8 +1,9 @@
-<div
+<form
+  (ngSubmit)="GuardarCambios()"
+  [formGroup]="form"
   class="bg-white text-gray-900 flex flex-col items-center py-10 px-4 rounded-xl"
 >
-  <!-- Contenedor principal -->
-  <div class="w-full">
+  <div class="w-full max-w-4xl mx-auto">
     <!-- Encabezado -->
     <div
       class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4"
@@ -17,6 +18,7 @@
       </h1>
       <button
         class="text-gray-400 hover:text-black text-2xl font-bold self-end sm:self-auto"
+        (click)="cerrar()"
       >
         &times;
       </button>
@@ -33,18 +35,15 @@
 
       <div class="relative">
         <select
-          id="accion"
-          [(ngModel)]="opcionSeleccionadaId"
-          (change)="SeleccionarOpcion(opcionSeleccionadaId)"
+          formControlName="accion"
+          (change)="SeleccionarOpcion(form.value.accion)"
           class="w-full rounded-xl border border-gray-300 py-2 px-4 pr-10 appearance-none text-base text-gray-700 shadow-sm font-ppMoriRegular focus:outline-none focus:ring-0"
         >
-          <option value="0" selected>Selecciona</option>
+          <option value="0">Selecciona</option>
           <option *ngFor="let opcion of opciones" [value]="opcion.id">
             {{ opcion.nombre }}
           </option>
         </select>
-
-        <!-- Flecha desplegable -->
         <div
           class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-gray-400"
         >
@@ -64,100 +63,108 @@
         </div>
       </div>
     </div>
-    <!-- Formularios -->
+
     <p
       *ngIf="MostrarTitulo"
-      class="text-left block text-base sm:text-lg mb-3 font-ppMoriRegular text-[14px] text-gray-500"
+      class="text-left block text-base sm:text-lg mb-3 font-ppMoriRegular text-[18px] text-gray-500"
     >
       {{TituloModal}}
     </p>
 
     <div *ngIf="VerContenedor" class="border rounded-xl p-4 space-y-4">
-      <!-- Primera fila -->
+      <!-- Cambio Dirección -->
       <div
-        class="font-ppMoriRegular text-[14px] text-left grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         *ngIf="VerCambioDireccion"
+        formGroupName="cambioDireccion"
+        class="font-ppMoriRegular text-[14px] text-left grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
       >
         <div>
           <label class="block text-sm mb-1 text-gray-500"
             >Tipo de dirección</label
           >
           <select
+            formControlName="tipoDireccion"
             class="w-full py-2 px-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-0"
+            (change)="onTipoDireccionChange(form.get('cambioDireccion.tipoDireccion')?.value)"
           >
-            <option>Carrera</option>
+            <option value="0">Selecciona</option>
+            <option
+              *ngFor="let tipo of tiposDireccion"
+              [value]="tipo.idTipoDireccion"
+            >
+              {{ tipo.descripcion }}
+            </option>
           </select>
         </div>
         <div>
-          <label class="block text-sm mb-1 text-gray-500">Dirección</label>
+          <label class="block text-sm mb-1 text-gray-500">{{textolabel}}</label>
           <input
             type="text"
-            value="74"
+            formControlName="direccion"
             class="w-full py-2 px-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-0"
           />
         </div>
-        <div>
+        <div *ngIf="mostrarInputNumero">
           <label class="block text-sm mb-1 text-gray-500">Número</label>
           <input
             type="text"
-            value="48010"
+            formControlName="numero"
             class="w-full py-2 px-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-0"
           />
         </div>
-        <div>
+        <div *ngIf="mostrarInputNumero">
           <label class="block text-sm mb-1 text-gray-500">Complemento</label>
           <input
             type="text"
-            value="Casa"
+            formControlName="complemento"
             class="w-full py-2 px-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-0"
           />
         </div>
       </div>
 
-      <!-- Campo de barrio -->
-      <div class="flex flex-wrap items-center gap-4" *ngIf="VerCambioDireccion">
+      <!-- Barrio y orientación -->
+      <div
+        *ngIf="VerCambioDireccion"
+        formGroupName="cambioDireccion"
+        class="flex flex-wrap items-center gap-4"
+      >
         <div class="flex flex-col">
-          <label
-            class="font-ppMoriRegular text-[14px] text-left block text-sm mb-1 text-gray-500"
+          <label class="text-left block text-sm mb-1 text-gray-500"
             >Barrio</label
           >
           <input
             type="text"
-            value="Laureles"
+            formControlName="barrio"
             class="w-[296px] py-2 px-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-0"
           />
         </div>
-
-        <!-- Radios -->
         <div class="flex items-center gap-4 mt-6 sm:mt-8">
-          <!-- Norte -->
           <label class="inline-flex items-center gap-1 text-gray-500">
             Norte
             <input
               type="radio"
-              name="zona"
+              formControlName="orientacion"
               value="norte"
-              class="text-blue-600 focus:outline-none focus:ring-0 accent-blue-600"
-              checked
+              class="text-blue-600 accent-blue-600 focus:outline-none focus:ring-0"
             />
           </label>
-
-          <!-- Sur -->
           <label class="inline-flex items-center gap-1 text-gray-500">
             Sur
             <input
               type="radio"
-              name="zona"
+              formControlName="orientacion"
               value="sur"
-              class="text-blue-600 ffocus:outline-none focus:ring-0 accent-blue-600"
+              class="text-blue-600 accent-blue-600 focus:outline-none focus:ring-0"
             />
           </label>
         </div>
       </div>
 
+      <!-- Entrega vecino -->
       <div
-        class="font-ppMoriRegular text-[14px] text-left"
         *ngIf="VerEntregaVecino"
+        formGroupName="entregaVecino"
+        class="font-ppMoriRegular text-[14px] text-left"
       >
         <div>
           <label class="block text-sm mb-1 text-gray-500"
@@ -165,6 +172,7 @@
           >
           <input
             type="text"
+            formControlName="nombre"
             placeholder="Ej: Don Pascual Rodriguez"
             class="w-full py-2 px-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-0"
           />
@@ -174,7 +182,8 @@
           <label class="block text-sm mb-1 text-gray-500">Ubicación</label>
           <input
             type="text"
-            placeholder="Ej: Calle 45 # 27-12, panadería de la esquina con letrero rojo puerta café"
+            formControlName="ubicacion"
+            placeholder="Ej: Calle 45 # 27-12, panadería de la esquina..."
             class="w-full py-2 px-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-0"
           />
           <p class="flex items-start gap-1 text-sm mt-2 text-sky-700">
@@ -197,30 +206,36 @@
         </div>
       </div>
 
-      <div class="font-ppMoriRegular text-[14px] text-left" *ngIf="VerRechazo">
+      <!-- Rechazo -->
+      <div
+        *ngIf="VerRechazo"
+        formGroupName="rechazo"
+        class="font-ppMoriRegular text-[14px] text-left"
+      >
         <div>
           <label class="block text-sm mb-1 text-gray-500"
             >Motivo de rechazo</label
           >
           <select
+            formControlName="motivo"
             class="w-full py-2 px-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-0"
           >
-            <option selected value="0">Selecciona</option>
+            <option value="0">Selecciona</option>
           </select>
         </div>
-
         <div class="mt-2">
           <label class="block text-sm mb-1 text-gray-500">Observaciones</label>
           <textarea
+            formControlName="observaciones"
             class="w-full h-32 p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
             placeholder="Escribe aquí tus observaciones o comentarios adicionales."
           ></textarea>
         </div>
       </div>
 
+      <!-- Nuevo intento de entrega -->
       <div *ngIf="VerNuevoIntentoEntrega">
         <label
-          for="accion"
           class="block text-base sm:text-lg mb-2 font-semibold text-gray-800 text-center font-ppMoriRegular"
         >
           ¿Estas de acuerdo?
@@ -228,11 +243,13 @@
 
         <div class="flex flex-col sm:flex-row justify-around mt-4 gap-2">
           <button
+            type="button"
             class="w-full sm:w-auto px-4 py-2 border border-gray-400 rounded-md hover:bg-gray-50"
           >
             Cancelar
           </button>
           <button
+            type="submit"
             class="w-full sm:w-auto px-6 py-2 bg-black text-white rounded-md hover:opacity-90"
           >
             Aceptar
@@ -240,34 +257,39 @@
         </div>
       </div>
 
-      <div
-        class="flex items-center mt-2 sm:mt-2"
-        *ngIf="!VerNuevoIntentoEntrega"
-      >
-        <input
-          type="checkbox"
-          checked
-          class="mr-2 w-4 h-4 text-black border-gray-300 rounded"
-        />
-        <label class="text-sm">Aceptar términos y condiciones</label>
-      </div>
+      <!-- Checkbox y acciones -->
+      <div *ngIf="!VerNuevoIntentoEntrega">
+        <div class="flex items-center mt-2 sm:mt-2">
+          <input
+            type="checkbox"
+            formControlName="aceptarTerminos"
+            class="mr-2 w-4 h-4 text-black border-gray-300 rounded"
+          />
+          <label class="text-sm">Aceptar términos y condiciones</label>
+        </div>
 
-      <!-- Botones -->
-      <div
-        class="flex flex-col sm:flex-row justify-between mt-4 gap-2"
-        *ngIf="!VerNuevoIntentoEntrega"
-      >
-        <button
-          class="w-full sm:w-auto px-4 py-2 border border-gray-400 rounded-md hover:bg-gray-50"
-        >
-          Borrar
-        </button>
-        <button
-          class="w-full sm:w-auto px-6 py-2 bg-black text-white rounded-md hover:opacity-90"
-        >
-          Guardar
-        </button>
+        <div class="flex flex-col sm:flex-row justify-between mt-4 gap-2">
+          <button
+            formControlName="aceptarTerminos"
+            type="button"
+            class="w-full sm:w-auto px-4 py-2 border border-gray-400 rounded-md hover:bg-gray-50"
+          >
+            Borrar
+          </button>
+          <button
+            type="submit"
+            class="w-full sm:w-auto px-6 py-2 bg-black text-white rounded-md hover:opacity-90"
+          >
+            Guardar
+          </button>
+        </div>
       </div>
     </div>
   </div>
-</div>
+</form>
+
+<!-- [disabled]="form.invalid" -->
+<!-- [ngClass]="{
+                  'bg-gray-400 cursor-not-allowed': form.invalid,
+                  'bg-black hover:opacity-90': form.valid
+                }" -->
