@@ -28,21 +28,11 @@ export class TrackingService {
    * @param numeroGuia
    * @returns
    */
-
   obtenerMotivoPrimerIntento(
     numeroGuia: string
   ): Observable<MotivoIntentoEntregaResponse> {
     const url = `http://localhost:5246/serviciostracking/api/v1/IntentosEntrega/ObtenerPrimerIntentoEntrega?numeroGuia=${numeroGuia}`;
     console.log('URL de obtenerMotivoPrimerIntento:', url);
     return this.http.get<MotivoIntentoEntregaResponse>(url);
-  }
-  /*obtenerMotivoPrimerIntento(numeroGuia: string): Observable<TrackingResponse> {
-    //url del swagger     http://localhost:5246/serviciostracking/api/v1/IntentosEntrega/ObtenerPrimerIntentoEntrega?numeroGuia=700012414390
-    //url enviada front   http://localhost:5246/serviciostracking/api/v1/EstadoTracking?numeroGuia=700012414390
-    //url del environment http://localhost:5246/serviciostracking/api/v1/EstadoTracking?numeroGuia
-    //return this.http.get<TrackingResponse>(`${this.apiUrl}=${numeroGuia}`);
-    let url = `http://localhost:5246/serviciostracking/api/v1/EstadoTracking?numeroGuia=${numeroGuia}`;
-    console.log('URL de obtenerMotivoPrimerIntento:', url);
-    return this.http.get<TrackingResponse>(`http://localhost:5246/serviciostracking/api/v1/IntentosEntrega/ObtenerPrimerIntentoEntrega?numeroGuia=${numeroGuia}`);
-  }*/
+  }  
 }

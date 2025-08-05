@@ -6,13 +6,6 @@ export interface ApiResponse<T> {
   resultado: T;
 }
 
-// export interface EvidenciaEntrega {
-//   vodNumeroEvidencia: number;
-//   vodDescripcionTipoEvidenciaDevolucion: string;
-//   vodFechaGrabacion: string; // Fecha en ISO
-//   arvRutaArchivo: string;    // Ruta compartida Windows
-// }
-
 export interface EvidenciaEntrega {
   vodNumeroEvidencia: number;
   vodDescripcionTipoEvidenciaDevolucion: string;
@@ -26,15 +19,6 @@ export interface EvidenciaEntrega {
   fechaCreacionGuia: string;
 }
 
-
-// export interface DetalleEntregaFallida {
-//   guia: string;
-//   destino: string;
-//   motivo: string;
-//   fechaIntento: string;
-//   hora: string;
-//   evidenciaUrl: string;
-// }
 
 export interface DetalleEntregaFallida {
   guia: string;

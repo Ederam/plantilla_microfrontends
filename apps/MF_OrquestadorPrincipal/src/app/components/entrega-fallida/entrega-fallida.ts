@@ -61,13 +61,6 @@ export class EntregaFallida implements OnInit {
           );
         }
 
-        console.log('📦 Detalle entrega fallida:', this.detalle);
-
-        console.log(
-          'continua en  componente EntregaFallida',
-          this.guiaRecibida
-        );
-
         if (this.guiaRecibida) {
           this.detalle = {
             guia: this.guiaRecibida,
@@ -78,7 +71,7 @@ export class EntregaFallida implements OnInit {
             fechaEstimada: payload.data.fechaEstimada || '',
             fechaIntento: this.soloFecha,
             hora: this.soloHora,
-            evidenciaUrl: '', // lo dejamos vacío porque usamos el blob
+            evidenciaUrl: '', 
           };
 
           // Cargar la imagen
@@ -92,30 +85,7 @@ export class EntregaFallida implements OnInit {
           });
 
           // Cargar Motivo y Destino de servicio de Tracking
-          // url swagger  http://localhost:5246/serviciostracking/api/v1/IntentosEntrega/ObtenerPrimerIntentoEntrega?numeroGuia=700012414390
-          /*Objeto devuelto
-        {
-          "operacionExitosa": true,
-          "mensaje": null,
-          "errores": [],
-          "resultado": {
-            "fila": 1,
-            "ciudadDestino": "QUIBDO\\CHOC\\COL",
-            "motivoIntento": "REHUSADO / NO PAGARON EL ALCOBRO",
-            "fechaIntento": "2017-03-23T16:32:14.907"
-        }
-}
-         */
-          console.log('Obteniendo motivo del primer intento de entrega...');
-          this.obtenerMotivoPrimerIntento();
-          // this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
-          //   next: (blob) => {
-          //     this.imagenBlobUrl = URL.createObjectURL(blob);
-          //   },
-          //   error: (err) => {
-          //     console.error('Error cargando imagen:', err);
-          //   },
-          // });
+          this.obtenerMotivoPrimerIntento();          
         }
       }
     );
