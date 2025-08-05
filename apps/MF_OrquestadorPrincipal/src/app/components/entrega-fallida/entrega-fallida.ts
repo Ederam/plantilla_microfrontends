@@ -24,32 +24,26 @@ export class EntregaFallida implements OnInit {
   }
 
   private cargarDetalle(): void {
-    //console.log('📦 Cargando detalle de entrega fallida para la guía:', this.guiaRecibida);
-    
-    
-    // this.entregaFallidaService.obtenerDetalle(this.guiaRecibida).subscribe({
-    //   next: (data) => {
-    //     this.detalle = data;
-    //     console.log('📦 Detalle entrega fallida:', this.detalle);
-    //   },
-    //   error: (err) => console.error('❌ Error cargando entrega fallida:', err),
-    // });
-
     this.entregaFallidaService.obtenerDetalle(this.guiaRecibida).subscribe({
       next: (detalle) => {
         this.detalle = detalle;
 
-        // EXTRAER solo el nombre del archivo de la URL
-        const nombreArchivo = this.extraerNombreArchivo(detalle.evidenciaUrl);
+        // // EXTRAER solo el nombre del archivo de la URL
+        // const nombreArchivo = this.extraerNombreArchivo(detalle.evidenciaUrl);
 
-        // Solicitar el blob
-        //this.entregaFallidaService.getImagen(nombreArchivo).subscribe({
-        //   este es el endpoint que funciona
-        // http://localhost:5250/Evidencias/api/v1/Imagenes/ObtenerImagen?numeroGuia=700012166938
-        // de tracking return this.http.get<TrackingResponse>(`${this.apiUrl}=${numeroGuia}`);
-        this.entregaFallidaService.getImagen(nombreArchivo).subscribe({          
+        // // Solicitar el blob
+        // this.entregaFallidaService.getImagen(nombreArchivo).subscribe({
+        //   next: (blob) => {
+        //     this.imagenBlobUrl = URL.createObjectURL(blob);
+        //   },
+        //   error: (err) => {
+        //     console.error('Error cargando imagen:', err);
+        //   },
+        // });
+
+        // Cargar imagen como blob
+        this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
           next: (blob) => {
-            //console.log('Ver si la imagen tien algun valor::: ',this.imagenBlobUrl);
             this.imagenBlobUrl = URL.createObjectURL(blob);
           },
           error: (err) => {
