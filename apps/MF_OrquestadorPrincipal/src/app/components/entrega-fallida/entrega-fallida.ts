@@ -53,15 +53,12 @@ export class EntregaFallida implements OnInit {
           this.soloHora = fechaObj.toLocaleTimeString('es-CO', {
             hour: '2-digit',
             minute: '2-digit',
-          }); // Ej: 04:32 p. m.
+          });
           console.log(
             'Fecha formateada:',
             this.soloFecha + ' Hora:',
             this.soloHora
           );
-          //comodeberian quedar los datos
-          // fechaIntento: '17/02/2024',
-          // hora: '08:04 a.m.',
         }
 
         console.log('📦 Detalle entrega fallida:', this.detalle);
@@ -70,10 +67,7 @@ export class EntregaFallida implements OnInit {
           'continua en  componente EntregaFallida',
           this.guiaRecibida
         );
-        // if (this.guiaRecibida) {
-        //   console.log('guia para otenerdetalle:', this.guiaRecibida);
-        //   this.cargarDetalle();
-        // }
+
         if (this.guiaRecibida) {
           this.detalle = {
             guia: this.guiaRecibida,
@@ -96,6 +90,32 @@ export class EntregaFallida implements OnInit {
               console.error('Error cargando imagen:', err);
             },
           });
+
+          // Cargar Motivo y Destino de servicio de Tracking
+          // url swagger  http://localhost:5246/serviciostracking/api/v1/IntentosEntrega/ObtenerPrimerIntentoEntrega?numeroGuia=700012414390
+          /*Objeto devuelto
+        {
+          "operacionExitosa": true,
+          "mensaje": null,
+          "errores": [],
+          "resultado": {
+            "fila": 1,
+            "ciudadDestino": "QUIBDO\\CHOC\\COL",
+            "motivoIntento": "REHUSADO / NO PAGARON EL ALCOBRO",
+            "fechaIntento": "2017-03-23T16:32:14.907"
+        }
+}
+         */
+          console.log('Obteniendo motivo del primer intento de entrega...');
+          this.obtenerMotivoPrimerIntento();
+          // this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
+          //   next: (blob) => {
+          //     this.imagenBlobUrl = URL.createObjectURL(blob);
+          //   },
+          //   error: (err) => {
+          //     console.error('Error cargando imagen:', err);
+          //   },
+          // });
         }
       }
     );
@@ -184,6 +204,30 @@ export class EntregaFallida implements OnInit {
       error: (err) => {
         console.error('Error obteniendo detalle entrega fallida:', err);
       },
+    });
+  }
+
+  /**
+   * Obtiene el motivo del primer intento de entrega
+   */
+  private obtenerMotivoPrimerIntento(): void {
+    console.log('Obteniendo data de obtenerMotivoPrimerIntento()...');
+    
+    this.trackingService.obtenerMotivoPrimerIntento(this.guiaRecibida).subscribe({
+      next: async (response) => {
+        console.log('Respuesta del primer intento:', response);
+        
+        if (!response.operacionExitosa || !response.resultado) return;
+
+        const resultado = response.resultado;
+        // this.detalle.motivo = resultado.motivoIntento || '';
+        // this.detalle.destino = resultado.ciudadDestino || '';
+
+        // Aquí podrías actualizar la vista o hacer algo con el motivo y destino
+        // console.log('Motivo del primer intento:', this.detalle.motivo);
+        // console.log('Destino del primer intento:', this.detalle.destino);
+      },
+      error: (err) => console.error('Error HTTP:', err),
     });
   }
 
