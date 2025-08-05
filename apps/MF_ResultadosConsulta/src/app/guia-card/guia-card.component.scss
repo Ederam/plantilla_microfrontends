@@ -1,0 +1,24 @@
+/* guia-card.component.scss */
+.responsive-guia {
+  @apply relative w-full px-7 py-4;
+
+  @screen sm {
+    @apply px-4 py-2 mb-2 text-base;
+  }
+
+  @screen md {
+    @apply px-0 py-0 mb-[1.481vh] text-[18px];
+  }
+
+  .estado-badge {
+    @apply absolute top-[-12px] left-[16px] text-[11px] font-ppMoriSemibold py-1 px-2 rounded-[8px] z-10;
+  }
+
+
+  @screen sm {
+    .estado-badge {
+      @apply static z-0 mt-2 mb-2;
+    }
+  }
+
+}

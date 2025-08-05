@@ -1,4 +1,6 @@
-<div class="transition-all duration-300 rounded-2xl shadow-[8px_8px_10px_rgba(0,0,0,0.14)] cursor-pointer" [ngClass]="
+<div
+  class="responsive-guia transition-all duration-300 rounded-2xl shadow-[8px_8px_10px_rgba(0,0,0,0.14)] cursor-pointer"
+  [ngClass]="
     expandida
       ? 'border-gray-400 border-[2px] bg-white p-[2.5vh]'
       : 'bg-gray-50 p-4 opacity-90'
@@ -35,7 +37,7 @@
 
   <!-- Badge Estado -->
   <div class="mb-[1.481vh]">
-    <span class="text-[11px] font-ppMoriSemibold py-[1.204vh] px-[1.25vw] rounded-[8px]"
+    <span class="estado-badge text-[11px] font-ppMoriSemibold py-1 px-2 sm:py-[1.204vh] sm:px-[1.25vw] rounded-[8px]"
       [ngClass]="guia.estadoClass">
       {{ guia.estado }}
     </span>
@@ -44,7 +46,7 @@
   <!-- Contenido expandido -->
   <div *ngIf="expandida">
     <!-- Origen -->
-    <div class="mb-[2.963vh]">
+    <div class="mb-[2.963vh] hidden md:block">
       <div class="flex items-center gap-2 mb-1">
         <span class="h-2 w-2 bg-black rounded-full"></span>
         <span class="font-ppMoriSemibold text-colorInter text-[16px]">Origen</span>
@@ -60,31 +62,27 @@
     <!-- Destino -->
     <div class="mb-[4.352vh]">
       <div class="flex items-center gap-2 mb-1">
-        <span class="h-2 w-2 bg-black rounded-full"></span>
-        <span class="font-ppMoriSemibold text-colorInter text-[16px]">Destino</span>
+        <span class="h-2 w-2 bg-black rounded-full hidden md:block"></span>
+        <span class="font-ppMoriSemibold text-colorInter text-[16px] hidden md:block ">Destino</span>
       </div>
       <div class="ml-[17.8px]">
         <p class="text-[14px] font-ppMoriSemibold mb-1 text-grisOscuro">Entrega estimada: {{ guia.destino.fecha }}</p>
-        <p class="text-[14px] font-ppMoriRegular text-grisOscuro mb-1 leading-[1.6]">
+        <p class="text-[14px] font-ppMoriRegular text-grisOscuro mb-1 leading-[1.6] hidden md:block">
           {{ guia.destino.ciudad }}, {{ guia.destino.departamento }}
         </p>
       </div>
     </div>
 
-    <div class="border-t border-gray-200 mb-[2.222vh]"></div>
+    <div class="border-t border-gray-200 mb-[2.222vh] hidden md:block"></div>
 
     <!-- Botones -->
-    <div class="flex gap-4 justify-center text-[1.481vh]">
-      <button
-        (click)="accionGuia(1, guia.numero); $event.stopPropagation()"
-        class="h-[3.704vh] rounded-[8px] bg-white text-colorInter font-ppMoriSemibold border-[1.95px] px-5 border-colorInter"
-      >
+    <div class="flex gap-4 justify-center text-[1.481vh] hidden md:flex">
+      <button (click)="accionGuia(1, guia.numero); $event.stopPropagation()"
+        class="h-[3.704vh] rounded-[8px] bg-white text-colorInter font-ppMoriSemibold border-[1.95px] px-5 border-colorInter">
         Ver más
       </button>
-      <button
-        (click)="accionGuia(2, guia.numero);$event.stopPropagation()" 
-        class="h-[3.704vh] rounded-[8px] bg-colorInter text-white font-ppMoriSemibold px-5"
-      >
+      <button (click)="accionGuia(2, guia.numero);$event.stopPropagation()"
+        class="h-[3.704vh] rounded-[8px] bg-colorInter text-white font-ppMoriSemibold px-5">
         Modificar
       </button>
     </div>
