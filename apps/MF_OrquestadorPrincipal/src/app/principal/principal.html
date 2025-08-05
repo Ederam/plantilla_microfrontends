@@ -61,7 +61,8 @@
             <li>
               <button (click)="selectedTab='EntregaOficina'" [ngClass]="{
         'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'EntregaOficina',
-        'text-gray-700': selectedTab !== 'EntregaOficina'
+        'text-gray-700': selectedTab !== 'EntregaOficina',
+        'hidden': MF_Mostrar !== 'Reclamo-Oficina'
       }" class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition" role="tab">
                 Entrega en Oficina
               </button>

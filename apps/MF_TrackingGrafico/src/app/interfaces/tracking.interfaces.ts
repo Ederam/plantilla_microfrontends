@@ -17,6 +17,7 @@ export interface TrackingResultado {
   primerIntento: string | null;
   reclamarOficina: string | null;
   entregado: string | null;
+  entregaEstimada:string | null;
 }
 
 export interface TrackingResponse {
@@ -26,14 +27,3 @@ export interface TrackingResponse {
   resultado: TrackingResultado;
 }
 
-export interface TrackingResultado {
-  estado: string;
-  porIniciar: string | null;
-  recibimosTuEnvio: string | null;
-  bodegaOrigen: string | null;
-  viajando: string | null;
-  bodegaDestino: string | null;
-  primerIntento: string | null;
-  reclamarOficina: string | null;
-  entregado: string | null;
-}
