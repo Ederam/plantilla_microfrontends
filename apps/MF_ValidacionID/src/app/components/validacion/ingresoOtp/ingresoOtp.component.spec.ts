@@ -3,7 +3,7 @@ import { IngresoOtpComponent } from './ingresoOtp.component';
 import { FormsModule } from '@angular/forms';
 import { of } from 'rxjs';
 import { ValidacionService } from '../validacion.service';
-import { ValidarOtpService } from '../../services/validar-otp';
+import { ValidarOtpService } from '../../services/validar-otp.service';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { ValidarOtpResponse } from '../../modelos/validar-otp-response.model';
 
@@ -17,7 +17,7 @@ describe('IngresoOtpComponent (Jest)', () => {
   beforeEach(async () => {
     validarOtpServiceMock = {
       ValidarOtp: jest.fn()
-    } as any;
+    } as jest.Mocked<ValidarOtpService>;
 
     validacionServiceMock = {
       bloquearIntento: jest.fn(),
@@ -28,11 +28,11 @@ describe('IngresoOtpComponent (Jest)', () => {
       actorSeleccionado: 1,
       medioSeleccionado: 1,
       accionSiguiente: 'continuar'
-    } as any;
+    } as jest.Mocked<ValidacionService>;
 
     busMock = {
       request: jest.fn()
-    } as any;
+    } as jest.Mocked<MessageBusService>;
 
     await TestBed.configureTestingModule({
       imports: [FormsModule, IngresoOtpComponent],
@@ -118,6 +118,142 @@ describe('IngresoOtpComponent (Jest)', () => {
     setTimeout(() => {
       expect(component.mostrarReenviar).toBe(true);
       done();
-    }, 1100); // esperar un poco más de 1 segundo
+    }, 1100);
+  });
+
+  describe('onKeyDown', () => {
+    beforeEach(() => {
+      component.digitos = ['', '', '', '', '', ''];
+      component.length = 6;
+    });
+
+    it('debe prevenir tecla inválida', () => {
+      const event = {
+        key: 'a',
+        target: document.createElement('input'),
+        preventDefault: jest.fn()
+      } as unknown as KeyboardEvent;
+
+      component.onKeyDown(event, 0);
+
+      expect(event.preventDefault).toHaveBeenCalled();
+    });
+
+    it('debe permitir teclas permitidas como Tab y flechas', () => {
+      const teclasPermitidas = ['Tab', 'ArrowLeft', 'ArrowRight', 'Backspace'];
+      for (const tecla of teclasPermitidas) {
+        const event = {
+          key: tecla,
+          target: document.createElement('input'),
+          preventDefault: jest.fn()
+        } as unknown as KeyboardEvent;
+
+        component.onKeyDown(event, 0);
+
+        expect(event.preventDefault).not.toHaveBeenCalled();
+      }
+    });
+
+    it('debe aceptar número y mover el foco al siguiente input', () => {
+      const nextInput = document.createElement('input');
+      const spy = jest.spyOn(nextInput, 'focus');
+      const input = document.createElement('input');
+      Object.defineProperty(input, 'nextElementSibling', {
+        configurable: true,
+        get: () => nextInput
+      });
+
+      const event = {
+        key: '3',
+        target: input,
+        preventDefault: jest.fn()
+      } as unknown as KeyboardEvent;
+
+      component.onKeyDown(event, 0);
+
+      expect(component.digitos[0]).toBe('3');
+      expect(spy).toHaveBeenCalled();
+      expect(event.preventDefault).toHaveBeenCalled();
+    });
+
+    it('no debe hacer focus si no hay siguiente input', () => {
+      const input = document.createElement('input');
+
+      const event = {
+        key: '4',
+        target: input,
+        preventDefault: jest.fn()
+      } as unknown as KeyboardEvent;
+
+      component.onKeyDown(event, 5);
+
+      expect(component.digitos[5]).toBe('4');
+      expect(event.preventDefault).toHaveBeenCalled();
+    });
+
+    it('debe borrar y mover el foco al input anterior con Backspace', () => {
+      const input = document.createElement('input');
+      const prevInput = document.createElement('input');
+      const spy = jest.spyOn(prevInput, 'focus');
+
+      Object.defineProperty(input, 'previousElementSibling', {
+        configurable: true,
+        get: () => prevInput
+      });
+
+      component.digitos[1] = '7';
+
+      const event = {
+        key: 'Backspace',
+        target: input,
+        preventDefault: jest.fn()
+      } as unknown as KeyboardEvent;
+
+      component.onKeyDown(event, 1);
+
+      expect(component.digitos[1]).toBe('');
+      expect(spy).toHaveBeenCalled();
+      expect(event.preventDefault).toHaveBeenCalled();
+    });
+
+    it('debe mover el foco atrás si input estaba vacío', () => {
+      const input = document.createElement('input');
+      const prevInput = document.createElement('input');
+      const spy = jest.spyOn(prevInput, 'focus');
+
+      Object.defineProperty(input, 'previousElementSibling', {
+        configurable: true,
+        get: () => prevInput
+      });
+
+      component.digitos[1] = '';
+
+      const event = {
+        key: 'Backspace',
+        target: input,
+        preventDefault: jest.fn()
+      } as unknown as KeyboardEvent;
+
+      component.onKeyDown(event, 1);
+
+      expect(spy).toHaveBeenCalled();
+      expect(event.preventDefault).toHaveBeenCalled();
+    });
+
+    it('no debe mover foco atrás si es el primer input', () => {
+      const input = document.createElement('input');
+
+      const event = {
+        key: 'Backspace',
+        target: input,
+        preventDefault: jest.fn()
+      } as unknown as KeyboardEvent;
+
+      component.digitos[0] = '';
+
+      component.onKeyDown(event, 0);
+
+      expect(event.preventDefault).toHaveBeenCalled();
+    });
   });
 });
