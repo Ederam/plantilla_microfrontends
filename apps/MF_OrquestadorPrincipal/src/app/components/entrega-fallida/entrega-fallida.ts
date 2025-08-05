@@ -212,24 +212,99 @@ export class EntregaFallida implements OnInit {
    */
   private obtenerMotivoPrimerIntento(): void {
     console.log('Obteniendo data de obtenerMotivoPrimerIntento()...');
-    
-    this.trackingService.obtenerMotivoPrimerIntento(this.guiaRecibida).subscribe({
-      next: async (response) => {
-        console.log('Respuesta del primer intento:', response);
-        
-        if (!response.operacionExitosa || !response.resultado) return;
 
-        const resultado = response.resultado;
-        // this.detalle.motivo = resultado.motivoIntento || '';
-        // this.detalle.destino = resultado.ciudadDestino || '';
+    this.trackingService
+      .obtenerMotivoPrimerIntento(this.guiaRecibida)
+      .subscribe({
+        next: (response) => {
+          console.log('Respuesta del primer intento:', response);
 
-        // Aquí podrías actualizar la vista o hacer algo con el motivo y destino
-        // console.log('Motivo del primer intento:', this.detalle.motivo);
-        // console.log('Destino del primer intento:', this.detalle.destino);
-      },
-      error: (err) => console.error('Error HTTP:', err),
-    });
+          if (!response.operacionExitosa || !response.resultado) return;
+
+          const resultado = response.resultado;
+
+          if (!this.detalle) {
+            // Creamos detalle si no existe aún
+            this.detalle = {
+              guia: this.guiaRecibida,
+              motivo: resultado.motivoIntento ?? '',
+              destino: resultado.ciudadDestino ?? '',
+              origen: '',
+              fechaCreacion: '',
+              fechaEstimada: '',
+              fechaIntento: this.soloFecha,
+              hora: this.soloHora,
+              evidenciaUrl: '',
+            };
+          } else {
+            // Si ya existe, lo completamos
+            this.detalle.motivo =
+              resultado.motivoIntento ?? this.detalle.motivo;
+            this.detalle.destino =
+              resultado.ciudadDestino ?? this.detalle.destino;
+            if (!this.detalle.fechaIntento && resultado.fechaIntento) {
+              const fechaObj = new Date(resultado.fechaIntento);
+              this.detalle.fechaIntento = fechaObj.toLocaleDateString('es-CO');
+              this.detalle.hora = fechaObj.toLocaleTimeString('es-CO', {
+                hour: '2-digit',
+                minute: '2-digit',
+              });
+            }
+          }
+
+          console.log(
+            'Detalle actualizado con datos del intento:',
+            this.detalle
+          );
+        },
+        error: (err) => {
+          console.error('Error al obtener motivo del intento:', err);
+        },
+      });
   }
+
+  /*private obtenerMotivoPrimerIntento(): void {
+    console.log('Obteniendo data de obtenerMotivoPrimerIntento()...');
+
+    this.trackingService
+      .obtenerMotivoPrimerIntento(this.guiaRecibida)
+      .subscribe({
+        next: (response) => {
+          console.log('Respuesta del primer intento:', response);
+
+          if (!response.operacionExitosa || !response.resultado) return;
+
+          const resultado = response.resultado;
+
+          // ✅ Validamos que detalle ya exista
+          if (!this.detalle) {
+            this.detalle = {
+              guia: this.guiaRecibida,
+              motivo: resultado.motivoIntento ?? '',
+              destino: resultado.ciudadDestino ?? '',
+              origen: '', // puedes completarlo si lo tienes
+              fechaCreacion: '',
+              fechaEstimada: '',
+              fechaIntento: this.soloFecha,
+              hora: this.soloHora,
+              evidenciaUrl: '',
+            };
+          } else {
+            // ✅ Complementamos si ya existía
+            this.detalle.motivo =
+              resultado.motivoIntento ?? this.detalle.motivo;
+            this.detalle.destino =
+              resultado.ciudadDestino ?? this.detalle.destino;
+          }
+
+          console.log(
+            '✅ Detalle actualizado con motivo y destino:',
+            this.detalle
+          );
+        },
+        error: (err) => console.error('Error HTTP:', err),
+      });
+  }*/
 
   private extraerNombreArchivo(url: string): string {
     return url.split('/').pop() ?? '';

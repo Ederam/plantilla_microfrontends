@@ -37,3 +37,17 @@ export interface TrackingResultado {
   reclamarOficina: string | null;
   entregado: string | null;
 }
+
+export interface MotivoIntentoEntrega {
+  fila: number;
+  ciudadDestino: string;
+  motivoIntento: string;
+  fechaIntento: string;
+}
+
+export interface MotivoIntentoEntregaResponse {
+  operacionExitosa: boolean;
+  mensaje: string | null;
+  errores: string[];
+  resultado: MotivoIntentoEntrega;
+}
