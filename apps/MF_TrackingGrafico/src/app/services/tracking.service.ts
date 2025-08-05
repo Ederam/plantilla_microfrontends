@@ -22,4 +22,15 @@ export class TrackingService {
   obtenerTracking(numeroGuia: string): Observable<TrackingResponse> {
     return this.http.get<TrackingResponse>(`${this.apiUrl}=${numeroGuia}`);
   }
+
+  /**
+   * Obtien el motivo del primer intento de entrega para una guía específica.
+   * @param numeroGuia 
+   * @returns 
+   */
+  obtenerMotivoPrimerIntento(numeroGuia: string): Observable<TrackingResponse> {
+    //url del swagger     http://localhost:5246/serviciostracking/api/v1/IntentosEntrega/ObtenerPrimerIntentoEntrega?numeroGuia=700012414390
+    //url del environment http://localhost:5246/serviciostracking/api/v1/EstadoTracking?numeroGuia
+    return this.http.get<TrackingResponse>(`${this.apiUrl}=${numeroGuia}`);
+  }
 }

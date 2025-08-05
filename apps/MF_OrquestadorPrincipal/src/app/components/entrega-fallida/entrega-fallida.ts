@@ -5,6 +5,7 @@ import {
   DetalleEntregaFallida,
 } from '../../Services/entrega-fallida.service';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
+import { TrackingService } from 'apps/MF_TrackingGrafico/src/app/services/tracking.service';
 
 @Component({
   selector: 'mi-org-entrega-fallida',
@@ -15,6 +16,7 @@ import { MessageBusService } from '@sigue-tu-envio/event-bus';
 })
 export class EntregaFallida implements OnInit {
   private entregaFallidaService = inject(EntregaFallidaService);
+  private trackingService = inject(TrackingService);
 
   detalle?: DetalleEntregaFallida;
   imagenBlobUrl: string = '';
@@ -97,8 +99,6 @@ export class EntregaFallida implements OnInit {
         }
       }
     );
-
-    // this.cargarDetalle();
   }
 
   private cargarDetalle(): void {
@@ -106,20 +106,7 @@ export class EntregaFallida implements OnInit {
       next: (detalle) => {
         this.detalle = detalle;
 
-        // // EXTRAER solo el nombre del archivo de la URL
-        // const nombreArchivo = this.extraerNombreArchivo(detalle.evidenciaUrl);
-
-        // // Solicitar el blob
-        // this.entregaFallidaService.getImagen(nombreArchivo).subscribe({
-        //   next: (blob) => {
-        //     this.imagenBlobUrl = URL.createObjectURL(blob);
-        //   },
-        //   error: (err) => {
-        //     console.error('Error cargando imagen:', err);
-        //   },
-        // });
-
-        // Cargar imagen como blob
+        // Cargar imagen como blob desde el servicio de Evidencias
         this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
           next: (blob) => {
             this.imagenBlobUrl = URL.createObjectURL(blob);
@@ -128,6 +115,71 @@ export class EntregaFallida implements OnInit {
             console.error('Error cargando imagen:', err);
           },
         });
+
+        // Cargar Motivo y Destino de servicio de Tracking
+        // url swagger  http://localhost:5246/serviciostracking/api/v1/IntentosEntrega/ObtenerPrimerIntentoEntrega?numeroGuia=700012414390
+        /*Objeto devuelto
+        {
+          "operacionExitosa": true,
+          "mensaje": null,
+          "errores": [],
+          "resultado": {
+            "fila": 1,
+            "ciudadDestino": "QUIBDO\\CHOC\\COL",
+            "motivoIntento": "REHUSADO / NO PAGARON EL ALCOBRO",
+            "fechaIntento": "2017-03-23T16:32:14.907"
+        }
+}
+         */
+        this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
+          next: (blob) => {
+            this.imagenBlobUrl = URL.createObjectURL(blob);
+          },
+          error: (err) => {
+            console.error('Error cargando imagen:', err);
+          },
+        });
+        //metodo de Tracking
+        /*
+        this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
+          next: async (response) => {
+            if (!response.operacionExitosa || !response.resultado) return;
+
+            const resultado: TrackingResultado = response.resultado;
+            const estado = resultado.estado as EstadoTracking;
+
+            this.etapas = this.etapasService.construirEtapas(estado, resultado);
+            this.ultimaEtapaConFechaIndex =
+              this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+            // console.log('this.ultimaEtapaConFechaIndex:', this.ultimaEtapaConFechaIndex);
+            // console.log('Etapas construidas:', this.etapas);
+            // console.log('Etapa final con fecha:', this.etapas[this.ultimaEtapaConFechaIndex]);
+            // console.log('fecha de ultima etapa:', this.etapas[this.ultimaEtapaConFechaIndex].fecha);
+
+            // 👇 Enviar datos a otros microfrontends
+            // this.bus.request('MF_TrackingGrafico:trackingListo', {
+            //   guia: this.guiaRecibida,
+            //   estado,
+            //   etapas: this.etapas,
+            //   ultimaEtapaIndex: this.ultimaEtapaConFechaIndex,
+            // });
+
+            // //
+
+            await this.bus.request<RespuestaDto>(
+              'EntregaFallida:mostrarEntregaFallida',
+              {
+                data: {
+                  guia: this.guiaRecibida,
+                  estado: estado,
+                  fechaIntento:
+                    this.etapas[this.ultimaEtapaConFechaIndex].fecha,
+                },
+              }
+            );
+          },
+          error: (err) => console.error('Error HTTP:', err),
+        });*/
       },
       error: (err) => {
         console.error('Error obteniendo detalle entrega fallida:', err);
