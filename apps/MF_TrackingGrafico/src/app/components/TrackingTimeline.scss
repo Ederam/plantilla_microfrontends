@@ -31,15 +31,17 @@
     @apply w-max flex flex-col relative mx-[4.444vw];
   }
 
-  .pasos-contenedor {
-    
-    @apply w-[28.611vw] ml-[13vw];
+  .pasos-contenedor {    
+    @apply  ml-[13vw] first:ml-[4.444vw] ;
   }
 
   .linea-tracking {
-    @apply flex text-center h-auto relative h-[0.625vh] bg-[#E0E0E0] justify-between items-center rounded-full mt-[1.406vh] w-full;
+    @apply flex text-center h-auto relative h-[0.625vh] bg-[#E0E0E0] justify-around rounded-full mt-[1.406vh] ml-[6vw] mr-[6vw];
   }
 
+  .linea-tracking :nth-child(2){
+    @apply ml-0;
+  }
   .carrito {
     @apply hidden;
   }
