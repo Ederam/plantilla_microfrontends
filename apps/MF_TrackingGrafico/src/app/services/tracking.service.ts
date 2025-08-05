@@ -11,6 +11,8 @@ import { MotivoIntentoEntregaResponse, TrackingResponse } from '../interfaces/tr
 @Injectable({ providedIn: 'root' })
 export class TrackingService {
   private apiUrl = `${environment.UrlMicroServicioTracking}`;
+  private apiUrlEstadoTracking = `${environment.UrlMicroServicioTracking}EstadoTracking?numeroGuia`;
+  private apiUrlPrimerIntento = `${environment.UrlMicroServicioTracking}IntentosEntrega/ObtenerPrimerIntentoEntrega?numeroGuia`;
   private http = inject(HttpClient);
 
   /**
@@ -20,7 +22,7 @@ export class TrackingService {
    * @returns Observable con la respuesta del tracking.
    */
   obtenerTracking(numeroGuia: string): Observable<TrackingResponse> {
-    return this.http.get<TrackingResponse>(`${this.apiUrl}=${numeroGuia}`);
+    return this.http.get<TrackingResponse>(`${this.apiUrlEstadoTracking}=${numeroGuia}`);
   }
 
   /**
@@ -31,8 +33,6 @@ export class TrackingService {
   obtenerMotivoPrimerIntento(
     numeroGuia: string
   ): Observable<MotivoIntentoEntregaResponse> {
-    const url = `http://localhost:5246/serviciostracking/api/v1/IntentosEntrega/ObtenerPrimerIntentoEntrega?numeroGuia=${numeroGuia}`;
-    console.log('URL de obtenerMotivoPrimerIntento:', url);
-    return this.http.get<MotivoIntentoEntregaResponse>(url);
+    return this.http.get<MotivoIntentoEntregaResponse>(`${this.apiUrlPrimerIntento}=${numeroGuia}`);
   }  
 }
