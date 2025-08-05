@@ -30,21 +30,25 @@ export class EntregaFallida implements OnInit {
   ngOnInit(): void {
     this.bus.handle(
       'EntregaFallida:mostrarEntregaFallida',
-      async (payload: any) => {        
+      async (payload: any) => {
         this.guiaRecibida = payload.data.guia;
-        this.fechaIntento = payload.data.fechaIntento || '';        
+        this.fechaIntento = payload.data.fechaIntento || '';
 
         //ajustar y separa fecha de hora
         // Si viene en formato ISO: "2017-03-23T16:32:14.907"
         if (this.fechaIntento) {
-          const fechaObj = new Date(this.fechaIntento);
+          const { fecha, hora } = this.formatearFechaHora(this.fechaIntento);
+          this.soloFecha = fecha;
+          this.soloHora = hora;
+
+          /*const fechaObj = new Date(this.fechaIntento);
 
           // Guardamos formateado para mostrar en vista
           this.soloFecha = fechaObj.toLocaleDateString('es-CO'); // Ej: 23/03/2017
           this.soloHora = fechaObj.toLocaleTimeString('es-CO', {
             hour: '2-digit',
             minute: '2-digit',
-          });          
+          });*/
         }
 
         if (this.guiaRecibida) {
@@ -57,7 +61,7 @@ export class EntregaFallida implements OnInit {
             fechaEstimada: payload.data.fechaEstimada || '',
             fechaIntento: this.soloFecha,
             hora: this.soloHora,
-            evidenciaUrl: '', 
+            evidenciaUrl: '',
           };
 
           // Cargar la imagen
@@ -71,12 +75,12 @@ export class EntregaFallida implements OnInit {
           });
 
           // Cargar Motivo y Destino de servicio de Tracking
-          this.obtenerMotivoPrimerIntento();          
+          this.obtenerMotivoPrimerIntento();
         }
       }
     );
   }
-
+  /*
   private cargarDetalle(): void {
     this.entregaFallidaService.obtenerDetalle(this.guiaRecibida).subscribe({
       next: (detalle) => {
@@ -106,15 +110,15 @@ export class EntregaFallida implements OnInit {
       },
     });
   }
-
+*/
   /**
    * Obtiene el motivo del primer intento de entrega
    */
-  private obtenerMotivoPrimerIntento(): void {    
+  private obtenerMotivoPrimerIntento(): void {
     this.trackingService
       .obtenerMotivoPrimerIntento(this.guiaRecibida)
       .subscribe({
-        next: (response) => {          
+        next: (response) => {
           if (!response.operacionExitosa || !response.resultado) return;
 
           const resultado = response.resultado;
@@ -157,9 +161,23 @@ export class EntregaFallida implements OnInit {
           console.error('Error al obtener motivo del intento:', err);
         },
       });
-  }  
+  }
 
   private extraerNombreArchivo(url: string): string {
     return url.split('/').pop() ?? '';
+  }
+
+  private formatearFechaHora(fechaISO: string): {
+    fecha: string;
+    hora: string;
+  } {
+    const fechaObj = new Date(fechaISO);
+    return {
+      fecha: fechaObj.toLocaleDateString('es-CO'),
+      hora: fechaObj.toLocaleTimeString('es-CO', {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+    };
   }
 }
