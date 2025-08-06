@@ -18,7 +18,8 @@ export class GuiaCardComponent {
   async accionGuia(accionF: number, numGuia: string): Promise<void> {
     /*NOTA*/
     /*Se debe validar si ya tiene el token activo para esta guia y en caso dado que no llamamos el OTP */
-
+    console.log('entro a ver mas o modificar');
+    
     const params = new URLSearchParams(window.location.search);
     const guidURL = params.get('emp') || '';
     

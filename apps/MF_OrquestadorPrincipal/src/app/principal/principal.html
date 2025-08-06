@@ -17,7 +17,11 @@
         </div>
       </div>
 
-      <div class="flex-grow"></div>
+      <div class="flex-grow">
+        <!--<ng-container *ngIf="MF_Mostrar === 'MF_ValidacionID'">-->
+            <router-outlet name="MF_ValidacionID"></router-outlet>
+          <!--</ng-container>-->
+      </div>
 
       <!-- Tabs abajo -->
       <div class="w-screen pointer-events-auto">
@@ -87,7 +91,7 @@
 
 
           <!-- Contenido del tab con scroll vertical -->
-          <div class="mt-4 px-4 max-h-[300px] overflow-y-auto">
+          <div class="mt-4 px-4 max-h-[300px] overflow-y-auto pointer-events-auto">
             <ng-container [ngSwitch]="selectedTab">
               <!-- Pestaña de guía -->
               <router-outlet *ngSwitchCase="'guia'" name="MF_ResultadosConsulta">
@@ -146,7 +150,7 @@
       @if(mostrarPanel){
       <div class="flex sm:justify-start justify-center ml-[2.5vw]">
         <div class="flex-shrink-0 w-[21.25vw] h-[91.856vh] flex flex-col gap-y-[1.48vh] relative pointer-events-auto">
-          <div class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-[1.25vw] pt-[0.74vh] pb-[0.73vh]">
+          <div class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-[1.25vw] pb-[0.73vh]">
             <router-outlet name="buscar_guias"></router-outlet>
           </div>
 

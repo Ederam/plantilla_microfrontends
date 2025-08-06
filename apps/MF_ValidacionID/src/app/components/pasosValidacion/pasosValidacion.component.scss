@@ -2,54 +2,86 @@
 @tailwind components;
 @tailwind utilities;
 
-.modal-container {
-  @apply fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center;
+@media (max-width: 1023px) {
+  .modal-container {
+    @apply fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center;
+  }
+  .modal-box {
+    @apply w-[92.222vw] h-[40vh] bg-white rounded-2xl shadow-2xl overflow-hidden p-2;
+  }
+
+  .cerrar {
+    @apply absolute  right-[-0.3rem] w-6 h-6 bg-cerrar bg-no-repeat cursor-pointer z-10
+  }
+
+  .modal-title-container {
+    @apply relative w-full top-5;
+  }
+  .modal-title {
+    @apply mt-[5%] text-center font-ppMoriSemibold text-[3.125vh] text-colorInter;
+  }
 }
 
-.modal-box {
-  @apply w-[36.6vw] h-[38.7vh] bg-white rounded-2xl shadow-2xl overflow-hidden;
+@media (min-width: 1024px) {
+  .modal-container {
+    @apply fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center;
+  }
+
+  .modal-box {
+    @apply w-[36.6vw] h-[38.7vh] bg-white rounded-2xl shadow-2xl overflow-hidden;
+  } 
+
+  .cerrar {
+    @apply  absolute top-4 right-[-0.4rem] w-6 h-6 bg-cerrar bg-no-repeat cursor-pointer z-10
+  }
+
+  .modal-title-container {
+    @apply relative w-full;
+  }
+
+  .modal-title {
+    @apply mt-[5%] text-center font-ppMoriSemibold text-[2.5vh] text-colorInter;
+  }
 }
 
-.modal-inner {
-  @apply w-full h-full scale-[0.95] origin-top transform pointer-events-auto;
-}
+ .modal-inner {
+    @apply w-full h-full scale-[0.95] origin-top transform pointer-events-auto;
+  }
 
-.modal-title {
-  @apply mt-[5%] text-center font-ppMoriSemibold text-[2vh] text-colorInter;
-}
+  
 
-.progress-container {
-  @apply relative w-[70%] mx-auto mt-[5%];
-}
+  .progress-container {
+    @apply relative w-[70%] mx-auto mt-[5%];
+  }
 
-.progress-line {
-  @apply absolute top-[15%] left-0 right-0 h-[4px] bg-grisClaro -translate-y-1/2;
-}
+  .progress-line {
+    @apply absolute top-[15%] left-0 right-0 h-[4px] bg-grisClaro -translate-y-1/2;
+  }
 
-.progress-fill {
-  @apply absolute top-[15%] left-0 h-[4px] bg-black rounded-full -translate-y-1/2;
-}
+  .progress-fill {
+    @apply absolute top-[15%] left-0 h-[4px] bg-black rounded-full -translate-y-1/2;
+  }
 
-.paso-button {
-  @apply w-[28px] h-[28px] rounded-full flex items-center justify-center text-[1.21rem] font-ppMoriRegular z-10;
-}
+  .paso-button {
+    @apply w-[28px] h-[28px] rounded-full flex items-center justify-center text-[1.21rem] font-ppMoriRegular z-10;
+  }
 
-.overlay-bloqueado {
-  @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
-}
+  .overlay-bloqueado {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+  }
 
-.bloqueado-box {
-  @apply bg-white rounded-lg p-8 w-[380px] text-center shadow-lg flex flex-col items-center;
-}
+  .bloqueado-box {
+    @apply bg-white rounded-lg p-8 w-[380px] text-center shadow-lg flex flex-col items-center;
+  }
 
-.bloqueado-title {
-  @apply text-xl font-ppMoriSemibold mb-2 mt-5;
-}
+  .bloqueado-title {
+    @apply text-xl font-ppMoriSemibold mb-2 mt-5;
+  }
 
-.bloqueado-text {
-  @apply mb-6 text-[0.9rem] leading-none font-ppMoriRegular;
-}
+  .bloqueado-text {
+    @apply mb-6 text-[0.9rem] leading-none font-ppMoriRegular;
+  }
 
-.bloqueado-button {
-  @apply px-6 py-2 w-full bg-black text-white rounded-lg font-ppMoriRegular;
-}
+  .bloqueado-button {
+    @apply px-6 py-2 w-full bg-black text-white rounded-lg font-ppMoriRegular;
+  }
