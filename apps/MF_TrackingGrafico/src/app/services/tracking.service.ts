@@ -11,7 +11,7 @@ import { MotivoIntentoEntregaResponse, TrackingResponse } from '../interfaces/tr
 @Injectable({ providedIn: 'root' })
 export class TrackingService {
   private apiUrl = `${environment.UrlMicroServicioTracking}`;
-  private apiUrlEstadoTracking = `${environment.UrlMicroServicioTracking}EstadoTracking?numeroGuia`;
+  private apiUrlEstadoTracking = `${environment.UrlMicroServicioTracking}EstadoTracking/ObtenerEstadoTracking?numeroGuia`;
   private apiUrlPrimerIntento = `${environment.UrlMicroServicioTracking}IntentosEntrega/ObtenerPrimerIntentoEntrega?numeroGuia`;
   private http = inject(HttpClient);
 
