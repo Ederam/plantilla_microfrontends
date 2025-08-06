@@ -1,4 +1,5 @@
 export enum EtapaEstado {
   Pendiente = 'Pendiente',
-  Completada = 'Completada'
+  Completada = 'Completada',
+  Estimada = 'Estimada',
 }

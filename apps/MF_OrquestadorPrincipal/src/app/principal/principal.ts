@@ -19,7 +19,7 @@ export class Principal implements OnInit {
     private router: Router,
     private location: Location,
     private route: ActivatedRoute,
-    private bus: MessageBusService,
+    private bus: MessageBusService
   ) {}
   mostrarPanel: boolean = true;
   esContenedorGuias: boolean = false;
@@ -27,8 +27,9 @@ export class Principal implements OnInit {
   esOtp = false;
   MF_Mostrar: string = '';
   selectedTab = 'guia';
-  estadoActual = '';
+  //estadoActual = '';
   guia = '';
+  //data ={ numguia: this.guia, estado: '' , this.data: ''};
   fechaIntento = '';
   isMobile = false;
   debeMostrarTrackingGrafico = false;
@@ -37,17 +38,10 @@ export class Principal implements OnInit {
 
   ngOnInit() {
     this.checkScreenSize();
-    //para validar el caso de entraga fallida
-    //console.log('🔁 OnInit del princiapl');
-    this.estadoActual = ''; // cámbialo a probar otros estados
-    // this.MF_Mostrar = "Comprobante-Envio"; // Forzar a mostrar el componente de entrega fallida      ;
-    //console.log('🔁 MF_Mostrar:', this.MF_Mostrar)
-    //this.estadoActual = 'Envio-Exitoso'; // para ver el tracking
-    //this.guia = 'ABC123456789';
-    //console.log('🔁 Guia en principal:', this.guia);
-    //this.fechaIntento = '2025-07-20 09:35 a.m.';
+    //this.estadoActual = '';
     
-
+    //obtener guia desde otro
+    
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
     this.router
       .navigate(
@@ -60,8 +54,8 @@ export class Principal implements OnInit {
               MF_ResultadosConsulta: ['MF_ResultadosConsulta'],
               MF_HistorialDetallado: ['MF_HistorialDetallado'],
               MF_ValidacionID: ['MF_ValidacionID'],
-              buscar_guias:['buscar_guias'],
-              MF_GestionCambios:['MF_GestionCambios']
+              buscar_guias: ['buscar_guias'],
+              MF_GestionCambios: ['MF_GestionCambios'],
             },
           },
         ],
@@ -81,6 +75,11 @@ export class Principal implements OnInit {
       };
     });
 
+    //redirige al inicio de busqueda guias
+    this.bus.handle('MF_Orquestador:irInicio', async (payload) => {
+      this.router.navigate(['']);
+    });
+
     //Muesta el MF que necesita y ejecuta una acción/
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
       this.MF_Mostrar = (payload as any).accion.split(':')[0];
@@ -90,25 +89,18 @@ export class Principal implements OnInit {
         });
       }, 0);
     });
-    this.simularSegundoInt();
   }
 
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
   }
-  async simularSegundoInt() {
-    await this.bus.request<RespuestaDto>(
-      'MF_EvidenciasNovedades:recibirSegundoIntento',
-      {banderilla: true}
-    );
+
+  ngAfterViewInit() {
+    this.updateFlags();
   }
 
-    ngAfterViewInit() {
-    this.updateFlags();
-    }
-
-    @HostListener('window:resize', [])
-      onResize() {
+  @HostListener('window:resize', [])
+  onResize() {
     this.checkScreenSize();
     this.updateFlags();
   }
@@ -122,14 +114,14 @@ export class Principal implements OnInit {
   }
 
   updateFlags() {
-  const width = window.innerWidth;
-  this.isMobile = width <= 768;
-  this.debeMostrarTrackingGrafico = true;
+    const width = window.innerWidth;
+    this.isMobile = width <= 768;
+    this.debeMostrarTrackingGrafico = true;
   }
 
   mfeSizeMap: Record<string, { width: string; height: string } | undefined> = {
     MF_EvidenciasNovedades: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
     MF_GestionCambios: { width: 'w-[48.3vw]', height: 'h-[47.4vh]' },
-    Comprobante_Envio: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' }
+    Comprobante_Envio: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
   };
 }
