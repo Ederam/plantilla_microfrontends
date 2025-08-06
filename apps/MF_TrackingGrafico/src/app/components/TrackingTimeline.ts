@@ -82,7 +82,7 @@ export class TrackingTimeline implements OnInit {
   private obtenerTracking(): void {
     
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
-      next: (response) => {        
+      next: async(response) => {        
         
         if (!response.operacionExitosa || !response.resultado) return;
 
@@ -91,7 +91,14 @@ export class TrackingTimeline implements OnInit {
         
         this.etapas = this.etapasService.construirEtapas(estado, this.resultadoRespuesta);        
         this.ultimaEtapaConFechaIndex =
-        this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+          this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+        
+
+        await this.bus.request<RespuestaDto>(
+          'EntregaFallida:mostrarEntregaFallida',
+          { data: { guia: this.guiaRecibida, estado: estado ,fechaIntento: this.etapas[this.ultimaEtapaConFechaIndex].fecha} }
+        );
+        
         this.ActivarContador();        
       },
       error: (err) => console.error('Error HTTP:', err),

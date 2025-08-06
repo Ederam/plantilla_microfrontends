@@ -27,8 +27,9 @@ export class Principal implements OnInit {
   esOtp = false;
   MF_Mostrar: string = '';
   selectedTab = 'guia';
-  estadoActual = '';
+  //estadoActual = '';
   guia = '';
+  //data ={ numguia: this.guia, estado: '' , this.data: ''};
   fechaIntento = '';
   isMobile = false;
   debeMostrarTrackingGrafico = false;
@@ -37,17 +38,10 @@ export class Principal implements OnInit {
 
   ngOnInit() {
     this.checkScreenSize();
-    //para validar el caso de entraga fallida
-    //console.log('🔁 OnInit del princiapl');
-    this.estadoActual = ''; // cámbialo a probar otros estados
-    // this.MF_Mostrar = "Comprobante-Envio"; // Forzar a mostrar el componente de entrega fallida      ;
-    //console.log('🔁 MF_Mostrar:', this.MF_Mostrar)
-    //this.estadoActual = 'Envio-Exitoso'; // para ver el tracking
-    //this.guia = 'ABC123456789';
-    //console.log('🔁 Guia en principal:', this.guia);
-    //this.fechaIntento = '2025-07-20 09:35 a.m.';
+    //this.estadoActual = '';
     
-
+    //obtener guia desde otro
+    
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
     this.router
       .navigate(
@@ -84,6 +78,8 @@ export class Principal implements OnInit {
     //Muesta el MF que necesita y ejecuta una acción/
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
       this.MF_Mostrar = (payload as any).accion.split(':')[0];
+      console.log(`Mostrando microfrontend: ${this.MF_Mostrar}`);
+      
       setTimeout(async () => {
         await this.bus.request<RespuestaDto>((payload as any).accion, {
           data: (payload as any).data,

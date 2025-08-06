@@ -27,3 +27,28 @@ export interface TrackingResponse {
   resultado: TrackingResultado;
 }
 
+export interface TrackingResultado {
+  estado: string;
+  porIniciar: string | null;
+  recibimosTuEnvio: string | null;
+  bodegaOrigen: string | null;
+  viajando: string | null;
+  bodegaDestino: string | null;
+  primerIntento: string | null;
+  reclamarOficina: string | null;
+  entregado: string | null;
+}
+
+export interface MotivoIntentoEntrega {
+  fila: number;
+  ciudadDestino: string;
+  motivoIntento: string;
+  fechaIntento: string;
+}
+
+export interface MotivoIntentoEntregaResponse {
+  operacionExitosa: boolean;
+  mensaje: string | null;
+  errores: string[];
+  resultado: MotivoIntentoEntrega;
+}
