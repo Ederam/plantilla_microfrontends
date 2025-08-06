@@ -65,7 +65,7 @@ export class TrackingTimeline implements OnInit {
 
   /**
    * genera el blur en los bordes del tracking
-   * @param contenedor 
+   * @param contenedor
    */
   alScroll(contenedor: HTMLElement): void {
     const scrollIzquierda = contenedor.scrollLeft;
@@ -87,9 +87,12 @@ export class TrackingTimeline implements OnInit {
         this.resultadoRespuesta = response.resultado;
         const estado = this.resultadoRespuesta.estado as EstadoTracking;
 
-        this.etapas = this.etapasService.construirEtapas(estado, this.resultadoRespuesta);
+        this.etapas = this.etapasService.construirEtapas(
+          estado,
+          this.resultadoRespuesta
+        );
         this.ultimaEtapaConFechaIndex =
-        this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+          this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
         this.ActivarContador();
       },
       error: (err) => console.error('Error HTTP:', err),
@@ -123,12 +126,20 @@ export class TrackingTimeline implements OnInit {
   }
 
   async ActivarContador() {
-    const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string } =
-    {
+    debugger;
+    const ActivarcontadorObj: {
+      guia: string;
+      accionInicioFecha: string | undefined;
+      entregado: string;
+      estado: string;
+    } = {
       guia: this.guiaRecibida,
       accionInicioFecha: this.resultadoRespuesta?.primerIntento ?? undefined,
-      entregado: this.resultadoRespuesta?.entregado ?? 'false'
-    }
+      entregado: this.resultadoRespuesta?.entregado ?? 'false',
+      estado: this.resultadoRespuesta!.estado as EstadoTracking,
+    };
+
+    console.log('Objeto traking =>', ActivarcontadorObj);
     await this.bus.request<RespuestaDto>(
       'MF_EvidenciasNovedades:activarContador',
       { data: ActivarcontadorObj }

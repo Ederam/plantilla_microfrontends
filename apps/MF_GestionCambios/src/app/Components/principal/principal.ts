@@ -84,6 +84,13 @@ export class Principal {
       this.ActorValidacion = payload.data.actor;
     });
 
+    this.bus.handle(
+      'MF_EvidenciasNovedades:activarContador',
+      async (payload: any) => {
+        console.log('Acción recibida:', payload);
+      }
+    );
+
     this.CargarInformacionGeneral();
   }
 
