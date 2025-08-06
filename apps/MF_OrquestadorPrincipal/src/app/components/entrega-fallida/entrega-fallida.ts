@@ -151,11 +151,6 @@ export class EntregaFallida implements OnInit {
               });
             }
           }
-
-          console.log(
-            'Detalle actualizado con datos del intento:',
-            this.detalle
-          );
         },
         error: (err) => {
           console.error('Error al obtener motivo del intento:', err);

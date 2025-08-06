@@ -26,7 +26,6 @@ export class ComunicacionRecibe {
   async recibirObjActivarContador() {
     this.bus.handle('MF_EvidenciasNovedades:activarContador', async (payload) => {
       const data = (payload as any).data;
-      console.log('Recibido desde MF_EvidenciasNovedades:activarContador', data);
       if (data.accionInicioFecha != undefined && data.accionInicioFecha !== null) {
         this.ValidarActivarContador(data.accionInicioFecha, data.guia, data.entregado);
       }

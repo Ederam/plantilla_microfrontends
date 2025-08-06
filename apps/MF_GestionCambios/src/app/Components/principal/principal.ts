@@ -76,11 +76,9 @@ export class Principal {
 
     this.bus.handle('MF_ValidacionID:validEstGuia', async (payload) => {
       const guia = (payload as any).data.guia;
-      console.log('guia: ', guia);
     });
 
     this.bus.handle('MF_GestionCambios:recibirGuia', async (payload: any) => {
-      console.log('Acción recibida:', payload);
       this.ActorValidacion = payload.data.actor;
     });
 
@@ -219,10 +217,6 @@ export class Principal {
     }
 
     this.mensajeCamposObligatorios = false;
-
-    // Aquí envías solo lo necesario
-    console.log('Acción:', accion);
-    console.log('Datos del subformulario:', subForm.value);
   }
 
   onTipoDireccionChange(id: string) {

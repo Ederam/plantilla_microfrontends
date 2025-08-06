@@ -19,7 +19,7 @@ export class Principal implements OnInit {
     private router: Router,
     private location: Location,
     private route: ActivatedRoute,
-    private bus: MessageBusService,
+    private bus: MessageBusService
   ) {}
   mostrarPanel: boolean = true;
   esContenedorGuias: boolean = false;
@@ -54,8 +54,8 @@ export class Principal implements OnInit {
               MF_ResultadosConsulta: ['MF_ResultadosConsulta'],
               MF_HistorialDetallado: ['MF_HistorialDetallado'],
               MF_ValidacionID: ['MF_ValidacionID'],
-              buscar_guias:['buscar_guias'],
-              MF_GestionCambios:['MF_GestionCambios']
+              buscar_guias: ['buscar_guias'],
+              MF_GestionCambios: ['MF_GestionCambios'],
             },
           },
         ],
@@ -75,36 +75,32 @@ export class Principal implements OnInit {
       };
     });
 
+    //redirige al inicio de busqueda guias
+    this.bus.handle('MF_Orquestador:irInicio', async (payload) => {
+      this.router.navigate(['']);
+    });
+
     //Muesta el MF que necesita y ejecuta una acción/
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
       this.MF_Mostrar = (payload as any).accion.split(':')[0];
-      console.log(`Mostrando microfrontend: ${this.MF_Mostrar}`);
-      
       setTimeout(async () => {
         await this.bus.request<RespuestaDto>((payload as any).accion, {
           data: (payload as any).data,
         });
       }, 0);
     });
-    this.simularSegundoInt();
   }
 
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
   }
-  async simularSegundoInt() {
-    await this.bus.request<RespuestaDto>(
-      'MF_EvidenciasNovedades:recibirSegundoIntento',
-      {banderilla: true}
-    );
+
+  ngAfterViewInit() {
+    this.updateFlags();
   }
 
-    ngAfterViewInit() {
-    this.updateFlags();
-    }
-
-    @HostListener('window:resize', [])
-      onResize() {
+  @HostListener('window:resize', [])
+  onResize() {
     this.checkScreenSize();
     this.updateFlags();
   }
@@ -118,14 +114,14 @@ export class Principal implements OnInit {
   }
 
   updateFlags() {
-  const width = window.innerWidth;
-  this.isMobile = width <= 768;
-  this.debeMostrarTrackingGrafico = true;
+    const width = window.innerWidth;
+    this.isMobile = width <= 768;
+    this.debeMostrarTrackingGrafico = true;
   }
 
   mfeSizeMap: Record<string, { width: string; height: string } | undefined> = {
     MF_EvidenciasNovedades: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
     MF_GestionCambios: { width: 'w-[48.3vw]', height: 'h-[47.4vh]' },
-    Comprobante_Envio: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' }
+    Comprobante_Envio: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
   };
 }
