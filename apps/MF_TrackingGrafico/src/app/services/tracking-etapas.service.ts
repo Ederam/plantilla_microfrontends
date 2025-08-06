@@ -27,6 +27,9 @@ export class TrackingEtapasService {
     ],
     [EstadoTracking.PrimerIntento]: [
       'recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'primerIntento'
+    ],
+    [EstadoTracking.EnCurso]:[
+      'recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'entregaEstimada'
     ]
   };
 
@@ -38,7 +41,8 @@ export class TrackingEtapasService {
     bodegaDestino: 'Bodega de destino',
     entregado: 'Entregado',
     primerIntento: 'Primer intento de entrega',
-    reclamarOficina: 'Disponible para recoger'
+    reclamarOficina: 'Disponible para recoger',
+    entregaEstimada: 'Entrega Estimada'
   };
 
   construirEtapas(
@@ -46,24 +50,25 @@ export class TrackingEtapasService {
     resultado: TrackingResultado
   ): Etapa[] {
     const orden = this.estadoEtapasOrden[estado] || [];
-
+    
+    
     return orden.map((clave, index) => {
       const valor = resultado[clave];
       const hayFecha = !!valor && String(valor).trim() !== '';
-
       return {
         titulo: this.etiquetas[clave] || clave,
         fecha: hayFecha ? String(valor) : null,
-        estado: hayFecha ? EtapaEstado.Completada : EtapaEstado.Pendiente,
+        estado: hayFecha ? this.etiquetas[clave] === this.etiquetas['entregaEstimada'] ?  EtapaEstado.Estimada :EtapaEstado.Completada :  EtapaEstado.Pendiente,
         color: this.colores[index % this.colores.length]
       };
     });
   }
 
-  obtenerIndiceUltimaEtapaConFecha(etapas: Etapa[]): number {
-    return etapas.reduce(
-      (ultimo, etapa, index) =>
-        etapa.estado !== EtapaEstado.Pendiente ? index : ultimo,
+  obtenerIndiceUltimaEtapaConFecha(etapas: Etapa[]): number {     
+    
+    return etapas.reduce(            
+      (ultimo, etapa, index) =>      
+        etapa.estado === EtapaEstado.Completada ?  index:ultimo,
       0
     );
   }
