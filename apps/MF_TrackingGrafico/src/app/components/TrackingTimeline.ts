@@ -1,5 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  inject,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { EstadoTracking } from '../enums/estado-tracking.enum';
 import { Etapa, TrackingResultado } from '../interfaces/tracking.interfaces';
 import { TrackingEtapasService } from '../services/tracking-etapas.service';
@@ -20,9 +26,10 @@ import { EtapaEstado } from '../enums/etapa.enum';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './TrackingTimeline.html',
-  styleUrl: './TrackingTimeline.css',
+  styleUrl: './TrackingTimeline.scss',
 })
 export class TrackingTimeline implements OnInit {
+  @ViewChild('contenedor') contenedorRef!: ElementRef;
   /** Lista de etapas que conforman la línea de tiempo */
   etapas: Etapa[] = [];
 
@@ -37,58 +44,79 @@ export class TrackingTimeline implements OnInit {
   private bus = inject(MessageBusService);
   /** Número de guía recibido desde otro microfrontend */
   private guiaRecibida = '';
+  mostrarDesvanecerIzquierda = false;
+  mostrarDesvanecerDerecha = false;
 
+  resultadoRespuesta: TrackingResultado | undefined;
   /**
    * Suscribe a eventos del bus para recibir la guía
    * y dispara la obtención de datos de tracking.
    */
-  ngOnInit(): void {
+  ngOnInit(): void {            
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
       this.guiaRecibida = (payload as any).guia;
       this.obtenerTracking();
     });
   }
 
+  ngAfterViewInit() {
+    this.alScroll(this.contenedorRef.nativeElement);
+  }
+
+  /**
+   * genera el blur en los bordes del tracking
+   * @param contenedor 
+   */
+  alScroll(contenedor: HTMLElement): void {
+    const scrollIzquierda = contenedor.scrollLeft;
+    const scrollAncho = contenedor.scrollWidth;
+    const clientAncho = contenedor.clientWidth;
+
+    this.mostrarDesvanecerIzquierda = scrollIzquierda > 0;
+    this.mostrarDesvanecerDerecha = scrollIzquierda + clientAncho < scrollAncho;
+  }
   /**
    * Obtiene la información de tracking de la guía actual
    * y construye la línea de tiempo.
    */
   private obtenerTracking(): void {
+    
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
-      next: async (response) => {
+      next: async(response) => {        
+        
         if (!response.operacionExitosa || !response.resultado) return;
 
-        const resultado: TrackingResultado = response.resultado;
-        const estado = resultado.estado as EstadoTracking;
-
-        this.etapas = this.etapasService.construirEtapas(estado, resultado);
+        this.resultadoRespuesta = response.resultado;
+        const estado = this.resultadoRespuesta.estado as EstadoTracking;
+        
+        this.etapas = this.etapasService.construirEtapas(estado, this.resultadoRespuesta);        
         this.ultimaEtapaConFechaIndex =
           this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
-        // console.log('this.ultimaEtapaConFechaIndex:', this.ultimaEtapaConFechaIndex);
-        // console.log('Etapas construidas:', this.etapas);
-        // console.log('Etapa final con fecha:', this.etapas[this.ultimaEtapaConFechaIndex]);
-        // console.log('fecha de ultima etapa:', this.etapas[this.ultimaEtapaConFechaIndex].fecha);
         
-        
-
-
-        // 👇 Enviar datos a otros microfrontends
-        // this.bus.request('MF_TrackingGrafico:trackingListo', {
-        //   guia: this.guiaRecibida,
-        //   estado,
-        //   etapas: this.etapas,
-        //   ultimaEtapaIndex: this.ultimaEtapaConFechaIndex,
-        // });
-
-        // //
 
         await this.bus.request<RespuestaDto>(
           'EntregaFallida:mostrarEntregaFallida',
           { data: { guia: this.guiaRecibida, estado: estado ,fechaIntento: this.etapas[this.ultimaEtapaConFechaIndex].fecha} }
         );
+        
+        this.ActivarContador();        
       },
       error: (err) => console.error('Error HTTP:', err),
     });
+  }
+
+  /**
+   * recibe el del tracking al que ingresa y retorna el porcentaje de avance
+   * @param paso
+   * @returns string
+   */
+  calcularAnchoProgreso(paso: number): string {
+    const totalEtapas = this.etapas.length;        
+    if (totalEtapas <= 1) return '0%';    
+    
+    const stepWidthPercentage =  paso == (totalEtapas - 1)? 100 / (totalEtapas - 1) : 100/(totalEtapas -1 ) + 3;      
+    
+    return `${paso * stepWidthPercentage}%`;
   }
 
   /**
@@ -101,6 +129,19 @@ export class TrackingTimeline implements OnInit {
         accion: 'MF_HistorialDetallado:BuscarHistorial',
         data: { guia: this.guiaRecibida },
       }
+    );
+  }
+
+  async ActivarContador() {
+    const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string } =
+    {
+      guia: this.guiaRecibida,
+      accionInicioFecha: this.resultadoRespuesta?.primerIntento ?? undefined,
+      entregado: this.resultadoRespuesta?.entregado ?? 'false'
+    }
+    await this.bus.request<RespuestaDto>(
+      'MF_EvidenciasNovedades:activarContador',
+      { data: ActivarcontadorObj }
     );
   }
 }

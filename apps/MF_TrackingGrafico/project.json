@@ -27,7 +27,7 @@
             "output": "assets/imagenes"
           }
         ],
-        "styles": ["apps/MF_TrackingGrafico/src/styles.css"],
+        "styles": ["apps/MF_TrackingGrafico/src/styles.css","shared/src/lib/assets/fonts.css"],
         "customWebpackConfig": {
           "path": "apps/MF_TrackingGrafico/webpack.config.ts"
         }

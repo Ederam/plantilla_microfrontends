@@ -17,6 +17,7 @@ export interface TrackingResultado {
   primerIntento: string | null;
   reclamarOficina: string | null;
   entregado: string | null;
+  entregaEstimada:string | null;
 }
 
 export interface TrackingResponse {

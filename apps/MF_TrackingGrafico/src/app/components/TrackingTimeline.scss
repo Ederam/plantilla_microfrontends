@@ -1,0 +1,144 @@
+@media (max-width: 1023px) {
+  .contenedor-envoltorio {
+    @apply relative w-screen overflow-hidden;
+  }
+  .contenedor {
+    @apply relative;
+    @apply overflow-x-auto bg-white w-full;
+    @apply whitespace-nowrap;
+  }
+
+  .desvanecer-izquierda,
+  .desvanecer-derecha {
+    @apply absolute top-0 h-full w-[24px] z-30 pointer-events-none;
+  }
+
+  .desvanecer-izquierda {
+    @apply left-0;
+    background: linear-gradient(to right, white 0%, transparent 100%);
+  }
+
+  .desvanecer-derecha {
+    @apply right-0;
+    background: linear-gradient(to left, white 0%, transparent 100%);
+  }
+
+  .progreso-llenado {
+    @apply absolute left-0 top-0 h-full bg-black rounded-full z-0 !ml-0 !absolute;
+  }
+
+  .scroll-lateral {
+    @apply w-max flex flex-col relative mx-[4.444vw];
+  }
+
+  .pasos-contenedor {    
+    @apply  ml-[13vw] first:ml-[4.444vw] ;
+  }
+
+  .linea-tracking {
+    @apply flex text-center h-auto relative h-[0.625vh] bg-[#E0E0E0] justify-around rounded-full mt-[1.406vh] ml-[6vw] mr-[6vw];
+  }
+
+  .linea-tracking :nth-child(2){
+    @apply ml-0;
+  }
+  .carrito {
+    @apply hidden;
+  }
+
+  .punto {
+    @apply w-[0.5vh] h-[0.5vh] bg-[#FEFEFE] rounded-full;
+  }
+
+  .etiquetas {
+    @apply flex text-center h-auto relative;
+  }
+
+  .etapas-titulo {
+    @apply text-[1.875vh] leading-[1.2] text-center font-ppMoriSemibold break-words whitespace-normal;
+  }
+
+  .etapas {
+    @apply mt-[0.625vh] w-[28.611vw] mr-[12vw] first:ml-[4.444vw] last:mr-[4.444vw];
+  }
+
+  .etapas-fecha > div {
+    @apply text-[#727272] text-[1.875vh] leading-[1.2] text-center font-ppMoriRegular;
+  }
+
+  .historial {
+    @apply hidden;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contenedor {
+    @apply p-4 relative ;
+  }
+
+.desvanecer-izquierda,
+  .desvanecer-derecha {
+    @apply hidden;
+  }
+  
+    .progreso-llenado {
+    @apply absolute left-0 top-0 h-full bg-black rounded-full z-0 !ml-0 !absolute;
+  }
+
+
+  .linea-tracking {
+    @apply relative h-[4px] bg-gray-300 mb-[1.85vh] mt-[5.37vh] flex justify-between items-center rounded-full ;
+  }
+
+  .linea-tracking > div {
+    @apply  flex justify-center relative;
+  }
+
+  .linea-tracking :nth-child(3){
+    @apply ml-[3vw];
+  }
+
+  .linea-tracking :nth-child(5){
+    @apply mr-[3vw];
+  }
+
+  .carrito {
+    @apply w-[2.76vw] h-[7.12vh] mr-[2vw] absolute -top-[6.55vh];
+  }
+
+  .punto {
+    @apply w-1 h-1 bg-white border border-gray-400 rounded-full absolute -top-0.5;
+  }
+
+  .etiquetas {
+    @apply flex justify-between items-start text-center text-sm h-auto relative;
+  }
+
+  .etapas {
+    @apply px-1 flex flex-col items-center;
+  }
+
+  .etapas-titulo {
+    @apply font-semibold text-[clamp(10px,0.8vw,15px)] leading-[1.2] text-center font-ppMoriRegular;
+  }
+
+  .etapas-fecha {
+    @apply text-gray-800 text-[clamp(10px,0.8vw,14px)] leading-[1.2] text-center font-ppMoriRegular;
+  }
+
+  .pendiente {
+    @apply text-gray-500 text-[clamp(10px,0.8vw,14px)] italic text-center font-ppMoriRegular;
+  }
+
+  .historial {
+    @apply absolute top-[17.4vh] left-[0.8vw] w-1/5 pl-[2vw] flex flex-col items-baseline;
+  }
+
+  .historial > a {
+    @apply cursor-pointer text-[clamp(10px,0.8vw,16px)] font-ppMoriSemibold colorVerHistorial hover:underline;
+  }
+}
+
+.colorVerHistorial {
+  color: #2569b3;
+}
