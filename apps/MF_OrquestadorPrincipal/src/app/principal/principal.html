@@ -20,7 +20,7 @@
       <div class="flex-grow"></div>
 
       <!-- Tabs abajo -->
-      <div class="w-screen pointer-events-auto">
+      <div class="w-screen pointer-events-auto w-max-[100vw]">
         <div class="bg-white w-full">
           <!-- Tabs -->
           <ul
@@ -28,33 +28,33 @@
             role="tablist">
             <li>
               <button (click)="selectedTab='guia'" [ngClass]="{
-        'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'guia',
+        'bg-white text-grisOscuro font-semibold shadow-sm': selectedTab === 'guia',
         'text-gray-700': selectedTab !== 'guia'
-      }" class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition" role="tab">
+      }" class="text-base px-5 py-2 rounded-[12px] whitespace-nowrap hover:bg-gray-200 transition" role="tab">
                 Guía
               </button>
             </li>
             <li>
               <button (click)="selectedTab='ver'" [ngClass]="{
-        'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'ver',
+        'bg-white text-grisOscuro font-semibold shadow-sm': selectedTab === 'ver',
         'text-gray-700': selectedTab !== 'ver'
-      }" class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition" role="tab">
-                Ver
+      }" class="text-base px-5 py-2 rounded-[12px] whitespace-nowrap hover:bg-gray-200 transition" role="tab">
+                Ver más
               </button>
             </li>
             <li>
               <button (click)="selectedTab='historicos'" [ngClass]="{
-        'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'historicos',
+        'bg-white text-grisOscuro font-semibold shadow-sm': selectedTab === 'historicos',
         'text-gray-700': selectedTab !== 'historicos'
-      }" class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition" role="tab">
+      }" class="text-base px-5 py-2 rounded-[12px] whitespace-nowrap hover:bg-gray-200 transition" role="tab">
                 Históricos
               </button>
             </li>
             <li>
               <button (click)="selectedTab='cambios'" [ngClass]="{
-        'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'cambios',
+        'bg-white text-grisOscuro font-semibold shadow-sm': selectedTab === 'cambios',
         'text-gray-700': selectedTab !== 'cambios'
-      }" class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition" role="tab">
+      }" class="text-base px-5 py-2 rounded-[12px] whitespace-nowrap hover:bg-gray-200 transition" role="tab">
                 Cambios
               </button>
             </li>
@@ -63,7 +63,7 @@
         'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'EntregaOficina',
         'text-gray-700': selectedTab !== 'EntregaOficina','hidden': MF_Mostrar !== 'Reclamo-Oficina'
 
-      }" class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition" role="tab">
+      }" class="text-base px-5 py-2 rounded-[12px] whitespace-nowrap hover:bg-gray-200 transition" role="tab">
                 Entrega en Oficina
               </button>
             </li>
@@ -71,7 +71,7 @@
               <button (click)="selectedTab='IntentosEntrega'" [ngClass]="{
         'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'IntentosEntrega',
         'text-gray-700': selectedTab !== 'IntentosEntrega'
-      }" class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition" role="tab">
+      }" class="text-base px-5 py-2 rounded-[12px] whitespace-nowrap hover:bg-gray-200 transition" role="tab">
                 Intentos de Entrega
               </button>
             </li>
@@ -79,7 +79,7 @@
               <button (click)="selectedTab='DevueltoRemitente'" [ngClass]="{
         'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'DevueltoRemitente',
         'text-gray-700': selectedTab !== 'DevueltoRemitente'
-      }" class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition" role="tab">
+      }" class="text-base px-5 py-2 rounded-[12px] whitespace-nowrap hover:bg-gray-200 transition" role="tab">
                 Devuelto al Remitente
               </button>
             </li>
@@ -87,7 +87,7 @@
 
 
           <!-- Contenido del tab con scroll vertical -->
-          <div class="mt-4 px-4 max-h-[300px] overflow-y-auto">
+          <div class="px-2 max-h-[300px] overflow-y-auto">
             <ng-container [ngSwitch]="selectedTab">
               <!-- Pestaña de guía -->
               <router-outlet *ngSwitchCase="'guia'" name="MF_ResultadosConsulta">
@@ -195,12 +195,13 @@
           mfeSizeMap[MF_Mostrar]?.width  || 'w-[72vw]',
           mfeSizeMap[MF_Mostrar]?.height || 'h-[68.8vh]'
         ]">
-              <div class="items-center gap-2 pointer-events-auto flex-[2] overflow-y-auto  scroll-thin scroll-with-end  hide-scrollbar">
+              <div
+                class="items-center gap-2 pointer-events-auto flex-[2] overflow-y-auto  scroll-thin scroll-with-end  hide-scrollbar">
                 <ng-container [ngSwitch]="MF_Mostrar">
                   <router-outlet *ngSwitchDefault [name]="MF_Mostrar">
                   </router-outlet>
 
-                  <mi-org-entrega-fallida *ngSwitchCase="'Entrega-Fallida'" class="relative flex-[2]" >
+                  <mi-org-entrega-fallida *ngSwitchCase="'Entrega-Fallida'" class="relative flex-[2]">
                   </mi-org-entrega-fallida>
 
                   <mi-org-reclamo-oficina *ngSwitchCase="'Reclamo-Oficina'" class="relative flex-[2]">
