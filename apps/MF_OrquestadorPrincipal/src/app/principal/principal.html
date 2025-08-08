@@ -61,7 +61,8 @@
             <li>
               <button (click)="selectedTab='EntregaOficina'" [ngClass]="{
         'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'EntregaOficina',
-        'text-gray-700': selectedTab !== 'EntregaOficina'
+        'text-gray-700': selectedTab !== 'EntregaOficina','hidden': MF_Mostrar !== 'Reclamo-Oficina'
+
       }" class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition" role="tab">
                 Entrega en Oficina
               </button>
@@ -80,6 +81,14 @@
         'text-gray-700': selectedTab !== 'DevueltoRemitente'
       }" class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition" role="tab">
                 Devuelto al Remitente
+              </button>
+            </li>
+           <li>
+              <button (click)="selectedTab='EntregaFallida'" [ngClass]="{
+        'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'EntregaFallida',
+        'text-gray-700': selectedTab !== 'EntregaFallida'
+      }" class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition" role="tab">
+                Entrega Fallida
               </button>
             </li>
           </ul>
@@ -114,6 +123,8 @@
               <mi-org-devuelto-remitente *ngSwitchCase="'DevueltoRemitente'">
               </mi-org-devuelto-remitente>
 
+              <!--Entrega fallida-->
+              <mi-org-entrega-fallida *ngSwitchCase="'EntregaFallida'"></mi-org-entrega-fallida>
               <!-- opcional: default para manejo de errores o tab no esperado -->
               <!--
     <p *ngSwitchDefault class="text-center text-gray-500">
@@ -145,7 +156,7 @@
       @if(mostrarPanel){
       <div class="flex sm:justify-start justify-center ml-[2.5vw]">
         <div class="flex-shrink-0 w-[21.25vw] h-[91.856vh] flex flex-col gap-y-[1.48vh] relative pointer-events-auto">
-          <div class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-[1.25vw] pt-[0.74vh] pb-[0.73vh]">
+          <div class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-[1.25vw] pb-[0.73vh]">
             <router-outlet name="buscar_guias"></router-outlet>
           </div>
 
@@ -199,8 +210,7 @@
                   <router-outlet *ngSwitchDefault [name]="MF_Mostrar">
                   </router-outlet>
 
-                  <mi-org-entrega-fallida *ngSwitchCase="'Entrega-Fallida'" class="relative flex-[2]" [guia]="guia"
-                    [fechaIntento]="fechaIntento">
+                  <mi-org-entrega-fallida *ngSwitchCase="'Entrega-Fallida'" class="relative flex-[2]" >
                   </mi-org-entrega-fallida>
 
                   <mi-org-reclamo-oficina *ngSwitchCase="'Reclamo-Oficina'" class="relative flex-[2]">

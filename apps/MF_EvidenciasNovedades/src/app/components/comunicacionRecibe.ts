@@ -26,9 +26,11 @@ export class ComunicacionRecibe {
   async recibirObjActivarContador() {
     this.bus.handle('MF_EvidenciasNovedades:activarContador', async (payload) => {
       const data = (payload as any).data;
-      console.log('Recibido desde MF_EvidenciasNovedades:activarContador', data);
       if (data.accionInicioFecha != undefined && data.accionInicioFecha !== null) {
-        this.ValidarActivarContador(data.accionInicioFecha, data.guia, data.entregado);
+        this.ValidarActivarContador(data.accionInicioFecha, data.guia, data.entregado,data.bandera);
+      }
+      else{
+        this.mostrarContador = false;
       }
     });
   }
@@ -37,7 +39,7 @@ export class ComunicacionRecibe {
     {
       title: 'Sabías que…',
       content:
-        'Con nosotros puedes realizar distintos cambios según el estado del envío',
+        'Puedes realizar distintos cambios según el estado del envío',
       linkText: 'Hacer cambios',
     },
     {
@@ -71,11 +73,21 @@ export class ComunicacionRecibe {
   esSegundoIntentoEntrega: boolean = false;
   fechaConversion: Date = new Date();
 
-  ValidarActivarContador(accionInicioFecha: string, guia: string, entregado: string) {
+  ValidarActivarContador(accionInicioFecha: Date, guia: string, entregado: string, bandera: boolean) {
 
-    this.fechaConversion = new Date(accionInicioFecha);
+    const date = new Date(accionInicioFecha);
+    const resultado = date.toLocaleString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    });
 
-    let tiempoFechaActual = this.fechaConversion.getTime();
+    accionInicioFecha = new Date(resultado);
+    let tiempoFechaActual = accionInicioFecha.getTime();
     
     if (!accionInicioFecha != null && !accionInicioFecha != undefined && (entregado === '' || entregado === 'false')) {
       this.ActivarContador(tiempoFechaActual);
@@ -84,63 +96,42 @@ export class ComunicacionRecibe {
 
 ActivarContador(tiempoFechaActual: number) {
 
-  this.mostrarContador = true;
-
-  const x = setInterval(() => {
-    const now = new Date().getTime();
-    let diff = tiempoFechaActual - now;
-
-    if (diff <= 0) {
-      clearInterval(x);
-
-      this.days = this.hours = this.minutes = this.seconds = '00';
-
-      const countdownElements = document.getElementsByClassName('countdown-element');
-      for (let i = 0; i < countdownElements.length; i++) {
-        const className = countdownElements[i].classList[1];
-        countdownElements[i].innerHTML = '0';
+      this.mostrarContador = true;
+      const x = setInterval(() => {
+      const now = new Date().getTime();
+      const diff = tiempoFechaActual - now;
+      if (diff <= 0) {
+        clearInterval(x);
+        // return;
       }
 
-      return;
-    }
+      this.days = String(Math.floor(diff / (1000 * 60 * 60 * 24)));
+      this.hours = String(
+        Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))
+      );
+      this.minutes = String(
+        Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))
+      );
 
-    
-    this.days = String(Math.floor(diff / (1000 * 60 * 60 * 24)));
-    this.hours = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
-    this.minutes = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
-    this.seconds = String(Math.floor((diff % (1000 * 60)) / 1000));
-
-    
-    const days = +this.days < 10 ? `0${this.days}` : this.days;
-    const hours = +this.hours < 10 ? `0${this.hours}` : this.hours;
-    const minutes = +this.minutes < 10 ? `0${this.minutes}` : this.minutes;
-    const seconds = +this.seconds < 10 ? `0${this.seconds}` : this.seconds;
-
-    const countdownElements = document.getElementsByClassName('countdown-element');
-    for (let i = 0; i < countdownElements.length; i++) {
-      const className = countdownElements[i].classList[1];
-      switch (className) {
-        case 'days':
-          countdownElements[i].innerHTML = days;
-          break;
-        case 'hours':
-          countdownElements[i].innerHTML = hours;
-          break;
-        case 'minutes':
-          countdownElements[i].innerHTML = minutes;
-          break;
-        case 'seconds':
-          countdownElements[i].innerHTML = seconds;
-          break;
-      }
-    }
-  }, 1000);
-}
-
+      this.seconds = String(Math.floor((diff % (1000 * 60)) / 1000));
+      (['days', 'hours', 'minutes', 'seconds'] as const).forEach((key) => {
+        if (parseInt((this as any)[key]) <= 0) {
+          (this as any)[key] = '00';
+        }
+      });
+    }, 500);
+  }
   async HacerCambios(): Promise<void> {
+    const urlParams = new URLSearchParams(window.location.search);
+    const emp = urlParams.get('emp') ?? '';
+    const objEnviar: { guia: string; guid: string; accion: string } = {
+      guia: this.guia,
+      guid: emp,
+      accion: 'MF_GestionCambios',
+    };
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: 'MF_ValidacionID:hacerCambios', data: [{accion: 'MF_GestionCambios'}] }
+      { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
     );
   }
 }

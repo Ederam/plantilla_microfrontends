@@ -1,55 +1,110 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
-import { FormsModule } from '@angular/forms';
 import {
-  GestionCambiosService,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { GestionCambiosService } from '../../Service/Gestion-cambios.service';
+import {
   OpcionAccion,
-} from '../../Service/Gestion-cambios.service';
-import {
+  RespuestaDto,
   SeleccionConfig,
+  TipoDireccion,
+  TipoDireccionConfig,
   TITULOS_MODAL,
 } from '../../Modelos/ModelosGestionCambios';
 
 @Component({
   selector: 'app-principal-gestionCambios',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
   templateUrl: './principal.html',
   styleUrl: './principal.css',
 })
 export class Principal {
-  actorSeleccionado: number = 0;
-  constructor() {}
   private readonly _gestionCambiosService = inject(GestionCambiosService);
   private readonly bus = inject(MessageBusService);
+  private formBuilder = inject(FormBuilder);
+  form!: FormGroup;
+  actorSeleccionado: number = 0;
+  mensajeCamposObligatorios: boolean = false;
+  tiposDireccion: TipoDireccion[] = [];
+  mostrarInputNumero: boolean = true;
+  private ocultarInputPara: number[] = [5, 8, 12, 14, 16, 21, 22];
+  constructor() {}
   VerCambioDireccion: boolean = false;
   MostrarTitulo: boolean = false;
   VerEntregaVecino: boolean = false;
   VerContenedor: boolean = false;
   VerRechazo: boolean = false;
   VerNuevoIntentoEntrega: boolean = false;
-  opcionSeleccionadaId: string = '0';
+  opcionSeleccionadaId!: string;
+  tipoSeleccionadoId!: string;
   TituloModal: string = '';
   opciones: OpcionAccion[] = [];
   ActorValidacion!: string;
+  textolabel: string = 'Dirección';
 
   ngOnInit() {
+    this.form = this.formBuilder.group({
+      accion: ['0', Validators.required],
+      cambioDireccion: this.formBuilder.group({
+        tipoDireccion: ['0', Validators.required],
+        direccion: ['', Validators.required],
+        numero: ['', Validators.required],
+        complemento: [''],
+        barrio: [''],
+        orientacion: ['norte'], // radio button
+      }),
+
+      entregaVecino: this.formBuilder.group({
+        nombre: ['', Validators.required],
+        ubicacion: ['', Validators.required],
+      }),
+
+      rechazo: this.formBuilder.group({
+        motivo: ['0', Validators.required],
+        observaciones: [''],
+      }),
+
+      aceptarTerminos: [true, Validators.requiredTrue],
+    });
+
     this.bus.handle('MF_ValidacionID:validEstGuia', async (payload) => {
       const guia = (payload as any).data.guia;
-      console.log('guia: ', guia);
     });
 
     this.bus.handle('MF_GestionCambios:recibirGuia', async (payload: any) => {
-      console.log('Acción recibida:', payload);
       this.ActorValidacion = payload.data.actor;
     });
 
     this.CargarInformacionGeneral();
   }
 
-  CargarInformacionGeneral() {
-    this._gestionCambiosService.obtenerOpciones().subscribe((data) => {
-      this.opciones = data;
+  CargarInformacionGeneral(): void {
+    this._gestionCambiosService.obtenerOpciones().subscribe({
+      next: (data) => {
+        this.opciones = data;
+        this.CargarTiposDireccion();
+      },
+      error: (err) => {
+        console.error('Error al obtener opciones:', err);
+      },
+    });
+  }
+
+  CargarTiposDireccion(): void {
+    this._gestionCambiosService.ObtenerTipoDireccion().subscribe({
+      next: (data: any) => {
+        this.tiposDireccion = data.resultado.tiposDireccion;
+      },
+      error: (err) => {
+        console.error('Error al obtener tipos de dirección:', err);
+      },
     });
   }
 
@@ -122,5 +177,62 @@ export class Principal {
     this.VerNuevoIntentoEntrega = config.VerNuevoIntentoEntrega ?? false;
     this.VerRechazo = config.VerRechazo ?? false;
     this.TituloModal = config.TituloModal ?? '';
+  }
+
+  async cerrar() {
+    await this.bus.request<RespuestaDto>(
+      'MF_OrquestadorPrincipal:accionadorMF',
+      { accion: '' /*Se deja en blanco para cerrarlo*/, data: {} }
+    );
+  }
+
+  GuardarCambios() {
+    const accion = this.form.get('accion')?.value;
+
+    let subForm: FormGroup | null = null;
+
+    switch (accion) {
+      case '1': // Cambio de dirección
+        subForm = this.form.get('cambioDireccion') as FormGroup;
+        break;
+      case '2': // Entrega a vecino
+        subForm = this.form.get('entregaVecino') as FormGroup;
+        break;
+      case '3': // Rechazo
+        subForm = this.form.get('rechazo') as FormGroup;
+        break;
+      default:
+        this.mensajeCamposObligatorios = true;
+        return;
+    }
+
+    // También validar términos si aplica
+    const terminosAceptados = this.form.get('aceptarTerminos')?.valid;
+
+    if (!subForm.valid || !terminosAceptados) {
+      subForm.markAllAsTouched();
+      this.form.get('aceptarTerminos')?.markAsTouched();
+      this.mensajeCamposObligatorios = true;
+      return;
+    }
+
+    this.mensajeCamposObligatorios = false;
+  }
+
+  onTipoDireccionChange(id: string) {
+    const idNumero = +id;
+
+    const tipo = this.tiposDireccion.find(
+      (t) => t.idTipoDireccion === idNumero
+    );
+
+    if (tipo) {
+      this.mostrarInputNumero = !this.ocultarInputPara.includes(idNumero);
+      this.textolabel = tipo.descripcion;
+    } else {
+      // valor por defecto si no se encuentra
+      this.mostrarInputNumero = false;
+      this.textolabel = 'Dirección';
+    }
   }
 }

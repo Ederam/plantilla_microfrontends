@@ -65,7 +65,6 @@ export class ValidacionService {
       const bytes = CryptoJS.AES.decrypt(encriptado, secreto);
       const desbloqueoEnStr = bytes.toString(CryptoJS.enc.Utf8);
       const desbloqueoEn = Number(desbloqueoEnStr);
-      console.log('Bloqueo activo ', Date.now() < Number(desbloqueoEn));
       return Date.now() < Number(desbloqueoEn);
     } catch (e) {
       console.error('Error verificando modal bloqueo', e);
@@ -188,6 +187,5 @@ export class ValidacionService {
   //Muestra modal de bloqueo
   forzarMostrarModalBloqueo() {
     this.modalBloqueoCerrado = false;
-    console.log('modal cerdado: ', this.modalBloqueoCerrado);
   }
 }

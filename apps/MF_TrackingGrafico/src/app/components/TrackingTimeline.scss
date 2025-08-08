@@ -31,24 +31,23 @@
     @apply w-max flex flex-col relative mx-[4.444vw];
   }
 
-  .pasos-contenedor {
-    @apply inline-flex justify-center relative z-10 h-full;
-    @apply w-[28.611vw] mr-[12vw] last:mr-[4.444vw];
+  .pasos-contenedor {    
+    @apply  ml-[13vw] first:ml-[4.444vw] ;
   }
 
   .linea-tracking {
-    @apply relative h-[0.625vh] bg-[#E0E0E0] justify-between items-center rounded-full mt-[1.406vh] w-full;
-  }
-  .linea-tracking :nth-child(2) {
-    @apply ml-[4.444vw];
+    @apply flex text-center h-auto relative h-[0.625vh] bg-[#E0E0E0] justify-around rounded-full mt-[1.406vh] ml-[6vw] mr-[6vw];
   }
 
+  .linea-tracking :nth-child(2){
+    @apply ml-0;
+  }
   .carrito {
     @apply hidden;
   }
 
   .punto {
-    @apply w-1 h-1 bg-[#FEFEFE] border absolute rounded-full top-[-2.1vh] border-[#FEFEFE];
+    @apply w-[0.5vh] h-[0.5vh] bg-[#FEFEFE] rounded-full;
   }
 
   .etiquetas {
@@ -74,23 +73,50 @@
 
 @media (min-width: 1024px) {
   .contenedor {
-    @apply p-4 relative;
+    @apply p-4 relative px-[2vw];
   }
+
+.desvanecer-izquierda,
+  .desvanecer-derecha {
+    @apply hidden;
+  }
+  
+    .progreso-llenado {
+    @apply absolute left-0 top-0 h-full bg-black rounded-full z-0 !ml-0 !absolute;
+  }
+
 
   .linea-tracking {
     @apply relative h-[4px] bg-gray-300 mb-[1.85vh] mt-[5.37vh] flex justify-between items-center rounded-full;
   }
 
   .linea-tracking > div {
-    @apply flex-1 flex justify-center relative;
+    @apply  flex justify-center relative px-[1vw];
+  }
+
+  .linea-tracking :nth-child(1){
+    @apply px-[0];
+  }
+
+  .linea-tracking :nth-child(3){
+    @apply ml-[3vw];
+  }
+
+  .linea-tracking :nth-child(5){
+    @apply mr-[3vw];
   }
 
   .carrito {
-    @apply absolute -top-[6.55vh];
+    @apply w-[2.76vw] h-[7.12vh] ml-[1vw] absolute -top-[6.55vh] box-border; 
   }
+  
 
   .punto {
-    @apply w-1 h-1 bg-white border border-gray-400 rounded-full absolute -top-0.5;
+    @apply w-1 h-1 bg-white border border-gray-400 rounded-full absolute -top-0.5 ml-[2vw] ;
+  }
+  
+  .punto:not(:last-child){
+    @apply mr-[2vw];
   }
 
   .etiquetas {
@@ -98,7 +124,7 @@
   }
 
   .etapas {
-    @apply flex-1 px-1 flex flex-col items-center;
+    @apply px-1 flex flex-col items-center;
   }
 
   .etapas-titulo {
@@ -114,7 +140,7 @@
   }
 
   .historial {
-    @apply absolute top-[17.4vh] left-[0.8vw] w-1/5 pl-1 flex flex-col items-center;
+    @apply absolute top-[17.4vh] left-[0.8vw] w-1/5 pl-[2vw] flex flex-col items-baseline;
   }
 
   .historial > a {

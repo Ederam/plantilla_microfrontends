@@ -1,27 +1,51 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../../modelos/modelosHistorialDetallado';
 import { PDFDocument } from 'pdf-lib';
 import html2canvas from 'html2canvas';
 import { constantesHistorialDetallado } from '../../constantes/constantesHistorialDetallado';
+import { ConsultarHistoricoService } from '../../Services/consultarHistorico.service';
+import { ActivatedRoute, RouterModule } from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
 
 @Component({
   selector: 'app-historial-detallado',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule, HttpClientModule],
   templateUrl: './HistorialDetallado.html',
   styleUrl: './HistorialDetallado.css',
+  standalone: true,
+
 })
 export class HistorialDetallado {
-  constructor(private bus: MessageBusService) {}
-
+  private readonly _historicoService = inject(ConsultarHistoricoService);
+  private readonly bus = inject(MessageBusService);
+   private cdr = inject(ChangeDetectorRef)
+  historico: any = [];
   ngOnInit(): void {
     this.bus.handle(
       'MF_HistorialDetallado:BuscarHistorial',
-      async (payload) => {}
+      async (payload) => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const emp = urlParams.get('emp') ?? '';
+        this.obtenerHistorico(emp, (payload as any).data.guia);
+
+          this.cdr.detectChanges();
+
+      }
     );
   }
 
+  obtenerHistorico(guid: string, guia: string): void {
+    this.historico = [];
+    this._historicoService
+      .ConsultarHistorico(guid, guia)
+      .subscribe((data: any) => {
+        if((data as any).operacionExitosa){
+          this.historico = data.resultado.historialAgrupadoPorDia;
+        }
+      });
+  }
   async cerrar() {
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',

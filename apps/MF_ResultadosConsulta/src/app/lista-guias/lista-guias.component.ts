@@ -5,6 +5,9 @@ import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
 import { ConsultarGuiasService } from '../services/consultar-guias-service';
 import { Resultado } from 'shared/src/lib/interfaces/resultado.interface';
+import { Router } from '@angular/router';
+import { catchError } from 'rxjs/operators';
+import { of } from 'rxjs';
 
 @Component({
   selector: 'app-lista-guias',
@@ -14,6 +17,8 @@ import { Resultado } from 'shared/src/lib/interfaces/resultado.interface';
   styleUrls: ['./lista-guias.component.scss'],
 })
 export class ListaGuiasComponent implements OnInit {
+  router = inject(Router);
+
   guias: any[] = [];
   seleccionada = '';
   guidData: Resultado | undefined;
@@ -25,32 +30,46 @@ export class ListaGuiasComponent implements OnInit {
       'MF_ResultadoConsulta:ready',
       []
     );
-
-    this.servicio.getGuias(this.guidData.GUID).subscribe({
-      next: (resp) => {
-        this.guias = resp.resultado.guias.map((g) => ({
-          numero: g.numeroGuia.toString(),
-          estado: g.estadoGuia,
-          estadoClass: this.mapearEstadoAGuardilla(g.estadoGuia),
-          origen: {
-            fecha: this.formatoFecha(g.fechaCreacion),
-            ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
+    this.servicio
+      .getGuias(this.guidData.GUID)
+      .pipe(
+        catchError((err) => {
+          return of(null);
+        })
+      )
+      .subscribe({
+        next: (resp) => {
+          if (resp && resp.resultado && resp.resultado.guias) {
+            this.guias = resp.resultado.guias.map((g) => ({
+              numero: g.numeroGuia.toString(),
+              estado: g.estadoGuia,
+              estadoClass: this.mapearEstadoAGuardilla(g.estadoGuia),
+              origen: {
+                fecha: this.formatoFecha(g.fechaCreacion),
+                ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
             departamento: this.capitalizarPrimeraLetra(g.departamentoOrigen),
-            direccion: g.direccionRemitenteEnm,
-            remitente: g.emailRemitenteEnm,
-          },
-          destino: {
-            fecha: this.formatoFecha(g.fechaEstimadaEntrega),
-            ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadDestino),
+                direccion: g.direccionRemitenteEnm,
+                remitente: g.emailRemitenteEnm,
+              },
+              destino: {
+                fecha: this.formatoFecha(g.fechaEstimadaEntrega),
+                ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadDestino),
             departamento: this.capitalizarPrimeraLetra(g.departamentoDestino),
-            direccion: g.direccionDestinatarioEnm,
-            destinatario: g.emailDestinatarioEnm,
-          },
-        }));
+                direccion: g.direccionDestinatarioEnm,
+                destinatario: g.emailDestinatarioEnm,
+              },
+            }));
 
         this.seleccionada = this.guias[0]?.numero ?? '';
         this.seleccionarGuia(this.seleccionada, this.guias[0]?.estado ?? '');
         this.emitirGuiaTracking(this.seleccionada);
+          } else {
+            this.bus.request<RespuestaDto>(
+              'MF_Orquestador:irInicio',
+              {}
+            );
+          }
+
       },
       error: (err) => console.error('Error cargando guías:', err),
     });
