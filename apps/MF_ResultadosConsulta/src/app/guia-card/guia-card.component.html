@@ -30,7 +30,9 @@
   <!-- Destino -->
   <div class="text-colorInter font-ppMoriSemibold text-[18px] mb-[1.389vh]">
     Destino:
-    <span class="font-ppMoriRegular text-grisOscuro text-[18px]">{{ guia.destino.ciudad }}</span>
+    <span class="font-ppMoriRegular text-grisOscuro text-[18px]">
+      {{ guia.destino.ciudad }}, {{ guia.destino.departamento }}
+    </span>
   </div>
 
   <!-- Badge Estado -->
@@ -50,10 +52,25 @@
         <span class="font-ppMoriSemibold text-colorInter text-[16px]">Origen</span>
       </div>
       <div class="ml-[1.648vh]">
-        <p class="text-[14px] font-ppMoriSemibold mb-1 text-grisOscuro">Creación: {{ guia.origen.fecha }}</p>
+        <p class="text-[14px] font-ppMoriRegular mb-1 text-grisOscuro">
+          <span class="font-ppMoriSemibold">Creación:</span> {{ guia.origen.fecha }}
+        </p>
         <p class="text-[14px] font-ppMoriRegular text-grisOscuro mb-1 leading-[1.6]">
           {{ guia.origen.ciudad }}, {{ guia.origen.departamento }}
         </p>
+
+        <!-- Si está validado -->
+        <ng-container *ngIf="guia.validada">
+          <p class="text-[14px] font-ppMoriRegular text-colorInter mb-1 leading-[1.6]">
+            {{ guia.origen.direccionRemitente }}
+          </p>
+          <p class="text-[14px] font-ppMoriSemibold text-colorInter mb-1 leading-[1.6]">
+            Remitente
+          </p>
+          <p class="text-[14px] font-ppMoriRegular text-grisOscuro mb-1 leading-[1.6]">
+            {{ guia.origen.nombreRemitente }}
+          </p>
+        </ng-container>
       </div>
     </div>
 
@@ -68,6 +85,19 @@
         <p class="text-[14px] font-ppMoriRegular text-grisOscuro mb-1 leading-[1.6]">
           {{ guia.destino.ciudad }}, {{ guia.destino.departamento }}
         </p>
+
+        <!-- Si está validado -->
+        <ng-container *ngIf="guia.validada">
+          <p class="text-[14px] font-ppMoriRegular text-colorInter mb-1 leading-[1.6]">
+            {{ guia.destino.direccionDestinatario }}
+          </p>
+          <p class="text-[14px] font-ppMoriSemibold text-colorInter mb-1 leading-[1.6]">
+            Destinatario
+          </p>
+          <p class="text-[14px] font-ppMoriRegular text-grisOscuro mb-1 leading-[1.6]">
+            {{ guia.destino.nombreDestinatario }}
+          </p>
+        </ng-container>
       </div>
     </div>
 
@@ -81,7 +111,8 @@
       >
         Ver más
       </button>
-      <button
+      <button 
+        *ngIf="guia.estadoClass !== 'bg-verdeInicial text-verde'"
         (click)="accionGuia(2, guia.numero);$event.stopPropagation()" 
         class="h-[3.704vh] rounded-[8px] bg-colorInter text-white font-ppMoriSemibold px-5"
       >

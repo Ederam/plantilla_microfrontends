@@ -91,15 +91,13 @@ export class TrackingTimeline implements OnInit {
         
         this.etapas = this.etapasService.construirEtapas(estado, this.resultadoRespuesta);        
         this.ultimaEtapaConFechaIndex =
-          this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
-        
+        this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
 
+        await this.ActivarContador();
         await this.bus.request<RespuestaDto>(
           'EntregaFallida:mostrarEntregaFallida',
           { data: { guia: this.guiaRecibida, estado: estado ,fechaIntento: this.etapas[this.ultimaEtapaConFechaIndex].fecha} }
-        );
-        
-        this.ActivarContador();        
+        );        
       },
       error: (err) => console.error('Error HTTP:', err),
     });
@@ -150,11 +148,11 @@ export class TrackingTimeline implements OnInit {
   }
 
   async ActivarContador() {
-    const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string } =
+    const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string} =
     {
       guia: this.guiaRecibida,
       accionInicioFecha: this.resultadoRespuesta?.primerIntento ?? undefined,
-      entregado: this.resultadoRespuesta?.entregado ?? 'false'
+      entregado: this.resultadoRespuesta?.entregado ?? 'false',
     }
     await this.bus.request<RespuestaDto>(
       'MF_EvidenciasNovedades:activarContador',
