@@ -83,6 +83,14 @@
                 Devuelto al Remitente
               </button>
             </li>
+           <li>
+              <button (click)="selectedTab='EntregaFallida'" [ngClass]="{
+        'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === 'EntregaFallida',
+        'text-gray-700': selectedTab !== 'EntregaFallida'
+      }" class="text-base px-5 py-2 rounded-full whitespace-nowrap hover:bg-gray-200 transition" role="tab">
+                Entrega Fallida
+              </button>
+            </li>
           </ul>
 
 
@@ -115,6 +123,8 @@
               <mi-org-devuelto-remitente *ngSwitchCase="'DevueltoRemitente'">
               </mi-org-devuelto-remitente>
 
+              <!--Entrega fallida-->
+              <mi-org-entrega-fallida *ngSwitchCase="'EntregaFallida'"></mi-org-entrega-fallida>
               <!-- opcional: default para manejo de errores o tab no esperado -->
               <!--
     <p *ngSwitchDefault class="text-center text-gray-500">

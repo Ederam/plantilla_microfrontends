@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, HostListener, inject, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   EntregaFallidaService,
@@ -6,24 +6,39 @@ import {
 } from '../../Services/entrega-fallida.service';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { TrackingService } from 'apps/MF_TrackingGrafico/src/app/services/tracking.service';
+import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'mi-org-entrega-fallida',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,RouterOutlet],
   templateUrl: './entrega-fallida.html',
   styleUrl: './entrega-fallida.css',
 })
 export class EntregaFallida implements OnInit {
+
   private entregaFallidaService = inject(EntregaFallidaService);
   private trackingService = inject(TrackingService);
 
-  detalle?: DetalleEntregaFallida;
+  detalle = {
+    guia: '',
+    destino:'',
+    motivo:'',
+    fechaIntento: '',
+    hora:'',
+    evidenciaUrl: '',
+    origen: '',
+    fechaEstimada: '',
+    fechaCreacion: ''
+  }
   imagenBlobUrl: string = '';
   private guiaRecibida = '';
   private fechaIntento = '';
   private soloFecha = '';
   private soloHora = '';
+  isMobile = false;
+  mostrarTrackingMobile = false;
+  mostrarTrackingDesktop = false;
 
   private bus = inject(MessageBusService);
 
@@ -79,7 +94,13 @@ export class EntregaFallida implements OnInit {
         }
       }
     );
-  }
+   }
+  
+  @HostListener('window:resize', [])
+      onResize() {
+        this.checkScreenSize();
+        this.updateFlags();
+      }
   /*
   private cargarDetalle(): void {
     this.entregaFallidaService.obtenerDetalle(this.guiaRecibida).subscribe({
@@ -173,6 +194,29 @@ export class EntregaFallida implements OnInit {
         hour: '2-digit',
         minute: '2-digit',
       }),
+    };
+  }
+
+      private checkScreenSize() {
+    // Tailwind md breakpoint = 768px
+    const width = window.innerWidth;
+    this.isMobile = width < 768;
+    this.mostrarTrackingMobile = this.isMobile;
+    this.mostrarTrackingDesktop = !this.isMobile;
+  }
+
+    updateFlags() {
+  const width = window.innerWidth;
+  this.isMobile = width <= 768;
+  }
+
+    AbrirPopUp(){
+    const urlParams = new URLSearchParams(window.location.search)
+    const emp= urlParams.get('emp') ?? '';
+    const objEnviar: { guia: string; guid: string; accion: string } = {
+      guia: '1234567',
+      guid: emp,
+      accion: 'MF_GestionCambios',
     };
   }
 }
