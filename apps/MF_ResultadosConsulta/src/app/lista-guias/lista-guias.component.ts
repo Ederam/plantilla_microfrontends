@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ElementRef, QueryList, ViewChildren, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GuiaCardComponent } from '../guia-card/guia-card.component';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
@@ -18,10 +18,12 @@ import { of } from 'rxjs';
 })
 export class ListaGuiasComponent implements OnInit {
   router = inject(Router);
+  cdr = inject(ChangeDetectorRef);
 
   guias: any[] = [];
   seleccionada = '';
   guidData: Resultado | undefined;
+  @ViewChildren('guiaCard', {read: ElementRef}) guiaCards!: QueryList<ElementRef>;
   private bus = inject(MessageBusService);
   private servicio = inject(ConsultarGuiasService);
 
@@ -120,6 +122,17 @@ export class ListaGuiasComponent implements OnInit {
       this.guias.find((g) => g.numero === numero)!,
       ...this.guias.filter((g) => g.numero !== numero),
     ];
+
+    setTimeout(() => {
+      // Esperamos un poco para que Angular actualice la vista
+      this.cdr.detectChanges();
+      // Buscamos el elemento de la guía seleccionada y lo desplazamos a la vista
+      // Esto es necesario porque la lista puede cambiar de orden
+      const elemento = document.getElementById(`guia-${numero}`);
+      if (elemento) {
+        elemento.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }, 100);
   }
 
   formatoFecha(fecha: string): string {
