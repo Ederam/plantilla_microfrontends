@@ -21,16 +21,21 @@ export class GuiaCardComponent {
 
     const params = new URLSearchParams(window.location.search);
     const guidURL = params.get('emp') || '';
-    
+
     const objEnviar: { guia: string; guid: string; accion: string } = {
       guia: numGuia,
       guid: guidURL,
-      accion: accionF == 1 ? 'Comprobante_Envio' : accionF == 2 ? 'MF_GestionCambios' : '',
+      accion:
+        accionF == 1
+          ? 'Comprobante_Envio'
+          : accionF == 2
+          ? 'MF_GestionCambios'
+          : '',
     };
 
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
+      { accion: 'Reclamo-Oficina', data: { guia: numGuia } }
     );
   }
 }

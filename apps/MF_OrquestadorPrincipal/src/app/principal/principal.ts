@@ -10,7 +10,14 @@ import { DevueltoRemitente } from '../components/devuelto-remitente/devuelto-rem
 
 @Component({
   selector: 'mi-org-principal',
-  imports: [CommonModule, RouterOutlet, EntregaFallida, ReclamoOficina,ComprobanteEnvio, DevueltoRemitente],
+  imports: [
+    CommonModule,
+    RouterOutlet,
+    EntregaFallida,
+    ReclamoOficina,
+    ComprobanteEnvio,
+    DevueltoRemitente,
+  ],
   templateUrl: './principal.html',
   styleUrl: './principal.css',
 })
@@ -39,9 +46,9 @@ export class Principal implements OnInit {
   ngOnInit() {
     this.checkScreenSize();
     //this.estadoActual = '';
-    
+
     //obtener guia desde otro
-    
+
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
     this.router
       .navigate(
@@ -80,14 +87,27 @@ export class Principal implements OnInit {
       this.router.navigate(['']);
     });
 
-    //Muesta el MF que necesita y ejecuta una acción/
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
-      this.MF_Mostrar = (payload as any).accion.split(':')[0];
-      setTimeout(async () => {
-        await this.bus.request<RespuestaDto>((payload as any).accion, {
-          data: (payload as any).data,
-        });
-      }, 0);
+      const accion = (payload as any).accion.split(':')[0];
+      const data = (payload as any).data;
+
+      this.MF_Mostrar = accion;
+
+      // Aquí hace el "puente" para enviar la guía
+      if (accion === 'Reclamo-Oficina' && data?.guia) {
+        setTimeout(async () => {
+          await this.bus.request<RespuestaDto>('MF_ValidacionID:validEstGuia', {
+            data,
+          });
+        }, 0);
+      } else {
+        // Acción genérica por defecto
+        setTimeout(async () => {
+          await this.bus.request<RespuestaDto>((payload as any).accion, {
+            data,
+          });
+        }, 0);
+      }
     });
   }
 
