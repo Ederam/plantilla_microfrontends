@@ -27,7 +27,10 @@ export class ComunicacionRecibe {
     this.bus.handle('MF_EvidenciasNovedades:activarContador', async (payload) => {
       const data = (payload as any).data;
       if (data.accionInicioFecha != undefined && data.accionInicioFecha !== null) {
-        this.ValidarActivarContador(data.accionInicioFecha, data.guia, data.entregado);
+        this.ValidarActivarContador(data.accionInicioFecha, data.guia, data.entregado,data.bandera);
+      }
+      else{
+        this.mostrarContador = false;
       }
     });
   }
@@ -70,10 +73,9 @@ export class ComunicacionRecibe {
   esSegundoIntentoEntrega: boolean = false;
   fechaConversion: Date = new Date();
 
-  ValidarActivarContador(accionInicioFecha: Date, guia: string, entregado: string) {
+  ValidarActivarContador(accionInicioFecha: Date, guia: string, entregado: string, bandera: boolean) {
 
-    const date = new Date("2025-12-25T10:00:00.237");
-    //const date = new Date(accionInicioFecha);
+    const date = new Date(accionInicioFecha);
     const resultado = date.toLocaleString('en-US', {
       month: 'short',
       day: 'numeric',

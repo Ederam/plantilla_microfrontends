@@ -1,7 +1,51 @@
+<ng-container *ngIf="isMobile; else desktopView">
+    <!-- Versión Móvil -->
+  <div class="w-full flex flex-col px-4">
+  <!-- Contenedor de columnas con separador -->
+  <div class="flex justify-start items-start gap-4">
+    <!-- Columna izquierda -->
+    <div class="text-left max-w-[45%]">
+      <h2 class="text-[2vh] font-ppMoriSemibold mb-2">Detalles del intento</h2>
+      <div class="flex flex-col justify-start text-left space-y-[0.5vh]">
+        <p><span class="font-bold text-[1.852vh]">Destino:</span> {{ detalle.destino }}</p>
+        <p><span class="font-bold text-[1.852vh]">Hora:</span> {{ detalle.hora }}</p>
+        <p><span class="font-bold text-[1.852vh]">Fecha:</span> {{ detalle.fechaIntento }}</p>
+      </div>
+    </div>
+
+    <!-- Línea separadora -->
+    <div class="border-l border-gray-300" style="height: 4.5rem;"></div>
+
+    <!-- Columna derecha -->
+    <div class="text-left max-w-[45%]">
+      <p class="font-bold PP-Mori text-[1.852vh] text-[#B37700] mb-2">1° intento de entrega fallido</p>
+      <p>
+        <span class="font-bold PP-Mori text-[1.852vh]">Motivo:</span>
+        {{ detalle.motivo }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Enlace "Ver foto de entrega" -->
+  <div class="pt-4 text-center">
+    <!-- href="{{ detalle.urlFotoEntrega }}" -->
+    <a  (click)="AbrirPopUp()" class="text-[#0057D7] font-ppMoriMedium underline">
+      Ver foto de entrega
+    </a>
+  </div>
+
+  <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
+
+</div>
+
+</ng-container>
+
+
+<ng-template #desktopView>
 <div class="w-full h-full overflow-y-auto hide-scrollbar" *ngIf="detalle">
   <div class="w-full max-w-none">
 
-    <h2 class="text-left pl-[1.927vw] text-[1.852vh] pt-[1.852vh] font-ppMoriSemibold">
+    <h2 class="text-left pl-[1.8vw] text-[2.0vh] pt-[1.852vh] font-ppMoriSemibold">
       Detalles del intento
     </h2>
 
@@ -46,3 +90,4 @@
     </div>
   </div>
 </div>
+</ng-template>
