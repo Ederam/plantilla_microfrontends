@@ -11,5 +11,14 @@ export interface Guia {
   telefonoDestinatarioEnm: string;
   direccionRemitenteEnm: string;
   direccionDestinatarioEnm: string;
+  direccionRemitente: string;
+  direccionDestinatario: string;
+  nombreRemitente: string;
+  nombreDestinatario: string;
+  validada: boolean;
   guid: string;
+  descripcionCiudadOrigen: string;
+  descripcionCiudadDestino: string;
+  departamentoOrigen: string;
+  departamentoDestino: string;
 }

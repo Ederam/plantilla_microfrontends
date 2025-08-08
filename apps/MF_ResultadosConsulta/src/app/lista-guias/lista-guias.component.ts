@@ -34,15 +34,15 @@ export class ListaGuiasComponent implements OnInit {
           estadoClass: this.mapearEstadoAGuardilla(g.estadoGuia),
           origen: {
             fecha: this.formatoFecha(g.fechaCreacion),
-            ciudad: g.ciudadOrigen,
-            departamento: this.extraerDepartamento(g.ciudadOrigen),
+            ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
+            departamento: this.capitalizarPrimeraLetra(g.departamentoOrigen),
             direccion: g.direccionRemitenteEnm,
             remitente: g.emailRemitenteEnm,
           },
           destino: {
             fecha: this.formatoFecha(g.fechaEstimadaEntrega),
-            ciudad: g.ciudadDestino,
-            departamento: this.extraerDepartamento(g.ciudadDestino),
+            ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadDestino),
+            departamento: this.capitalizarPrimeraLetra(g.departamentoDestino),
             direccion: g.direccionDestinatarioEnm,
             destinatario: g.emailDestinatarioEnm,
           },
@@ -59,6 +59,10 @@ export class ListaGuiasComponent implements OnInit {
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
       guia: guia,
     });
+  }
+  capitalizarPrimeraLetra(texto: string): string {
+    if (!texto) return '';
+    return texto.charAt(0).toUpperCase() + texto.slice(1).toLowerCase();
   }
   async verPantallaNueva(pantalla: number, guia: string) {
     const objEnviar: { guia: string } = {
@@ -116,32 +120,70 @@ export class ListaGuiasComponent implements OnInit {
   }
 
   mapearEstadoAGuardilla(estado: string): string {
-    console.log('Estado:', estado);
-    switch (estado.toLowerCase()) {
-      case 'recibimos tu envío':
-        return 'bg-azulInicial text-azulInformativo';
-      case '1º intento de entrega':
-        return 'bg-ambarInicial text-ambar';
-      case '2º intento de entrega':
-        return 'bg-ambarInicial text-ambar';
-      case '3º intento de entrega':
-        return 'bg-ambarInicial text-ambar';
+    if (!estado) return 'bg-gray-200 text-gray-700';
+
+    const estadoNormalizado = estado
+      .trim()
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+    console.log('Estado normalizado:', estadoNormalizado);
+
+    switch (estadoNormalizado) {
+      // Verde = entregado
+      case 'entregada':
+        return 'bg-verdeInicial text-verde';
+
+      //Rojo = problemas / fallos / devoluciones
+      case 'anulado':
+      case 'anulada':
+      case 'entrega fallida':
+      case 'devolucion en espera conf':
+      case 'devolucion ratificada':
+      case 'devolucion regional':
+      case 'devolucion regiona':
+      case 'fisico faltante':
+      case 'nota credito':
+      case 'preanulado':
+      case 'incautado':
+      case 'indemnizacion':
       case 'devuelto a remitente':
         return 'bg-rojoInicial text-rojo';
-      case 'reparto':
-        return 'bg-azulInicial text-azulInformativo';
+
+      // Ambar = intentos de entrega
+      case 'intento de entrega':
+      case '1º intento de entrega':
+      case '2º intento de entrega':
+      case '3º intento de entrega':
+        return 'bg-ambarInicial text-ambar';
+
+      // Azul = en proceso / sin problemas
+      case 'admitida':
       case 'archivada':
-        return 'bg-azulInicial text-azulInformativo';
-      case 'viajando':
-        return 'bg-azulInicial text-azulInformativo';
-      case 'bodega de destino':
-        return 'bg-azulInicial text-azulInformativo';
-      case 'entregado':
-        return 'bg-verdeInicial text-verde';
-      case 'entrega fallida':
-        return 'bg-rojoInicial text-rojo';
+      case 'auditoria':
+      case 'centro acopio':
+      case 'en centro acopio':
+      case 'custodia':
+      case 'digitalizada':
+      case 'disposicion final':
+      case 'distribucion':
+      case 'distribucion urbana':
+      case 'envio trocado':
+      case 'ingreso a bodega':
+      case 'pend ing custodia':
       case 'reclame en oficina':
+      case 'reenvio':
+      case 'reparto':
+      case 'recertificar':
+      case 'telemercadeo':
+      case 'transito nacional':
+      case 'transito regional':
+      case 'transito urbano':
+      case 'facturado':
+      case 'recibimos tu envio':
         return 'bg-azulInicial text-azulInformativo';
+
       default:
         return 'bg-gray-200 text-gray-700';
     }
