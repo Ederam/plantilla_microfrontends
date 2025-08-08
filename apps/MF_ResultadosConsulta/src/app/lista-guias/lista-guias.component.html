@@ -1,14 +1,16 @@
-<div class="responsive-lista flex flex-col gap-4  overflow-y-auto hide-scrollbar">
-  @for (guia of guias; track $index)
-{
-  <app-guia-card
-    [guia]="guia"
-    [expandida]="guia.numero === seleccionada"
-    (click)="seleccionarGuia(guia.numero, guia.estado)"
-    [ngClass]="$last ? 'mb-6' : ''"
-  ></app-guia-card>
-}
-
+<div class="responsive-lista flex flex-col gap-4 overflow-y-auto hide-scrollbar">
+  @for (guia of guias; track $index) {
+    <div 
+      [@fadeIn]
+      [attr.id]="'guia-' + guia.numero">
+      <app-guia-card
+        [guia]="guia"
+        [expandida]="guia.numero === seleccionada"
+        (click)="seleccionarGuia(guia.numero, guia.estado)"
+        [ngClass]="$last ? 'mb-6' : ''"
+      ></app-guia-card>
+    </div>
+  }
 </div>
 
  
