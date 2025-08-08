@@ -23,70 +23,20 @@ export class GuiaCardComponent {
     const params = new URLSearchParams(window.location.search);
     const guidURL = params.get('emp') || '';
 
-    const objEnviar = {
+    const objEnviar: { guia: string; guid: string; accion: string } = {
       guia: numGuia,
       guid: guidURL,
       accion:
-        accionF === 1
+        accionF == 1
           ? 'Comprobante_Envio'
-          : accionF === 2
+          : accionF == 2
           ? 'MF_GestionCambios'
           : '',
     };
 
-    try {
-      // TODO: Reemplazar con llamado real a back cuando esté disponible.
-      // const respuesta = await firstValueFrom(
-      //   this.http.post('/api/comprobante-envio', objEnviar).pipe(
-      //     catchError((error) => {
-      //       if (error.status === 401) {
-      //         return throwError(() => new Error('401'));
-      //       }
-      //       return of(null);
-      //     })
-      //   )
-      // );
-
-      // 🔧 MOCK: Simulamos que la guía ya fue validada con datos completos
-
-      if (accionF === 1) {
-        await this.bus.request<RespuestaDto>(
-          'MF_OrquestadorPrincipal:accionadorMF',
-          { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
-        );
-        return;
-      } else if (accionF === 2) {
-
-        this.guia.validada = true;
-        this.guia.origen = {
-          ...this.guia.origen,
-          direccionRemitente: 'Av. El Dorado #69-76 Torre 1, Bogotá, Cundinamarca',
-          nombreRemitente: 'Camilo Andres Romero',
-        };
-        this.guia.destino = {
-          ...this.guia.destino,
-          direccionDestinatario: 'Calle 74 #48-10 Laureles, Medellín, Antioquia',
-          nombreDestinatario: 'Katherine Andrea Mosquera',
-        };
-
-
-        // Seguimos con la navegación normal
-        await this.bus.request<RespuestaDto>(
-          'MF_OrquestadorPrincipal:accionadorMF',
-          { accion: objEnviar.accion, data: objEnviar }
-        );
-
-      } 
-    } catch (error) {
-      if ((error as Error).message === '401') {
-        console.warn('Guía requiere validación OTP');
-        await this.bus.request<RespuestaDto>(
-          'MF_OrquestadorPrincipal:accionadorMF',
-          { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
-        );
-      } else {
-        console.error('Error inesperado:', error);
-      }
-    }
+    await this.bus.request<RespuestaDto>(
+      'MF_OrquestadorPrincipal:accionadorMF',
+      { accion: 'Reclamo-Oficina', data: { guia: numGuia } }
+    );
   }
 }
