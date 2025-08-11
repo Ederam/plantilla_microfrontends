@@ -19,7 +19,7 @@
 
       <div class="flex-grow">
         <!--<ng-container *ngIf="MF_Mostrar === 'MF_ValidacionID'">-->
-            <router-outlet name="MF_ValidacionID"></router-outlet>
+            <!--<router-outlet name="MF_ValidacionID"></router-outlet>-->
           <!--</ng-container>-->
       </div>
 
@@ -159,7 +159,7 @@
     <div class="absolute top-[3.7vh] z-10 w-full h-full px-6 flex gap-x-[1.48vw] pointer-events-none sm:p-0">
       @if(mostrarPanel){
       <div class="flex sm:justify-start justify-center ml-[2.5vw]">
-        <div class="flex-shrink-0 w-[21.25vw] h-[91.856vh] flex flex-col gap-y-[1.48vh] relative pointer-events-auto">
+        <div class="flex-shrink-0 w-[21.25vw] h-[91.856vh] flex flex-col gap-y-[1.18vh] relative pointer-events-auto">
           <div class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-[1.25vw] pb-[0.73vh]">
             <router-outlet name="buscar_guias"></router-outlet>
           </div>
@@ -174,7 +174,7 @@
         </div>
       </div>
       } @if(!mostrarPanel){
-      <div class="flex-shrink-0 w-[4.84vw] h-[91.856vh]flex flex-col gap-y-[1.48vh] relative h-screen ml-[2.5vw]">
+      <div class="flex-shrink-0 w-[4.84vw] h-[91.856vh]flex flex-col gap-y-[1.18vh] relative h-screen ml-[2.5vw]">
         <div class="h-[5.1vh] rounded-t-2xl bg-white flex items-center px-4">
           <p>lupa</p>
         </div>
