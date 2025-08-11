@@ -6,8 +6,10 @@ import { PDFDocument } from 'pdf-lib';
 import html2canvas from 'html2canvas';
 import { constantesHistorialDetallado } from '../../constantes/constantesHistorialDetallado';
 import { ConsultarHistoricoService } from '../../Services/consultarHistorico.service';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
+import { ConsultarGuiasService } from '../../Services/Consultar-guias.service';
+import { environment } from 'apps/MF_HistorialDetallado/src/enviroments/environment.development';
 
 @Component({
   selector: 'app-historial-detallado',
@@ -15,12 +17,12 @@ import { HttpClientModule } from '@angular/common/http';
   templateUrl: './HistorialDetallado.html',
   styleUrl: './HistorialDetallado.css',
   standalone: true,
-
 })
 export class HistorialDetallado {
   private readonly _historicoService = inject(ConsultarHistoricoService);
   private readonly bus = inject(MessageBusService);
-   private cdr = inject(ChangeDetectorRef)
+  private readonly _ConsultarGuias = inject(ConsultarGuiasService);
+  private rutaInicio = `${environment.rutaInicio}`;
   historico: any = [];
   ngOnInit(): void {
     this.bus.handle(
@@ -29,9 +31,6 @@ export class HistorialDetallado {
         const urlParams = new URLSearchParams(window.location.search);
         const emp = urlParams.get('emp') ?? '';
         this.obtenerHistorico(emp, (payload as any).data.guia);
-
-          this.cdr.detectChanges();
-
       }
     );
   }
@@ -41,18 +40,35 @@ export class HistorialDetallado {
     this._historicoService
       .ConsultarHistorico(guid, guia)
       .subscribe((data: any) => {
-        if((data as any).operacionExitosa){
+        console.log('data: ', data);
+        if ((data as any).operacionExitosa) {
           this.historico = data.resultado.historialAgrupadoPorDia;
         }
       });
   }
+
   async cerrar() {
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
       { accion: '', data: {} }
     );
   }
+  
+  buscarGuia(guia: string): void {
+    this._ConsultarGuias.ConsultarGuias(guia).subscribe({
+      next: (resp) => this.procesarRespuesta(resp),
+      error: () => {},
+    });
+  }
 
+  private procesarRespuesta(resp: any): void {
+    if (!resp?.operacionExitosa) {
+      return;
+    }
+
+    window.location.assign(`${this.rutaInicio}?emp=${resp.resultado.guid}`);
+  }
+  
   async descargar() {
     const container = document.getElementById('historialDetallado');
     if (!container) return;

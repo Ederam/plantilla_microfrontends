@@ -1,5 +1,5 @@
 <form
-  (ngSubmit)="GuardarCambios()"
+  (ngSubmit)="ConfirmarCambios()"
   [formGroup]="form"
   class="bg-white text-gray-900 flex flex-col items-center py-10 px-4 rounded-xl"
 >
@@ -40,8 +40,11 @@
           class="w-full rounded-xl border border-gray-300 py-2 px-4 pr-10 appearance-none text-base text-gray-700 shadow-sm font-ppMoriRegular focus:outline-none focus:ring-0"
         >
           <option value="0">Selecciona</option>
-          <option *ngFor="let opcion of opciones" [value]="opcion.id">
-            {{ opcion.nombre }}
+          <option
+            *ngFor="let opcion of opcionesFiltradas"
+            [value]="opcion.idTipo"
+          >
+            {{ opcion.descripcion }}
           </option>
         </select>
         <div
@@ -265,7 +268,14 @@
             formControlName="aceptarTerminos"
             class="mr-2 w-4 h-4 text-black border-gray-300 rounded"
           />
-          <label class="text-sm">Aceptar términos y condiciones</label>
+          <a
+            href="https://interrapidisimo.com/terminos-condiciones-pre-envios/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline"
+          >
+            Aceptar términos y condiciones
+          </a>
         </div>
 
         <div class="flex flex-col sm:flex-row justify-between mt-4 gap-2">
@@ -278,6 +288,11 @@
           </button>
           <button
             type="submit"
+            [disabled]="isBotonGuardarDeshabilitado()"
+            [ngClass]="{
+    'bg-gray-300 text-gray-500 cursor-not-allowed': isBotonGuardarDeshabilitado(),
+    'bg-black text-white hover:opacity-90': !isBotonGuardarDeshabilitado()
+  }"
             class="w-full sm:w-auto px-6 py-2 bg-black text-white rounded-md hover:opacity-90"
           >
             Guardar

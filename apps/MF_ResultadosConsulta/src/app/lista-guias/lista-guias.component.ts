@@ -1,4 +1,12 @@
-import { Component, OnInit, inject } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  inject,
+  ElementRef,
+  QueryList,
+  ViewChildren,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GuiaCardComponent } from '../guia-card/guia-card.component';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
@@ -18,10 +26,13 @@ import { of } from 'rxjs';
 })
 export class ListaGuiasComponent implements OnInit {
   router = inject(Router);
+  cdr = inject(ChangeDetectorRef);
 
   guias: any[] = [];
   seleccionada = '';
   guidData: Resultado | undefined;
+  @ViewChildren('guiaCard', { read: ElementRef })
+  guiaCards!: QueryList<ElementRef>;
   private bus = inject(MessageBusService);
   private servicio = inject(ConsultarGuiasService);
 
@@ -47,37 +58,48 @@ export class ListaGuiasComponent implements OnInit {
               origen: {
                 fecha: this.formatoFecha(g.fechaCreacion),
                 ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
-            departamento: this.capitalizarPrimeraLetra(g.departamentoOrigen),
+                departamento: this.capitalizarPrimeraLetra(
+                  g.departamentoOrigen
+                ),
                 direccion: g.direccionRemitenteEnm,
                 remitente: g.emailRemitenteEnm,
               },
               destino: {
                 fecha: this.formatoFecha(g.fechaEstimadaEntrega),
-                ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadDestino),
-            departamento: this.capitalizarPrimeraLetra(g.departamentoDestino),
+                ciudad: this.capitalizarPrimeraLetra(
+                  g.descripcionCiudadDestino
+                ),
+                departamento: this.capitalizarPrimeraLetra(
+                  g.departamentoDestino
+                ),
                 direccion: g.direccionDestinatarioEnm,
                 destinatario: g.emailDestinatarioEnm,
               },
             }));
 
-        this.seleccionada = this.guias[0]?.numero ?? '';
-        this.seleccionarGuia(this.seleccionada, this.guias[0]?.estado ?? '');
-        this.emitirGuiaTracking(this.seleccionada);
-          } else {
-            this.bus.request<RespuestaDto>(
-              'MF_Orquestador:irInicio',
-              {}
+            this.seleccionada = this.guias[0]?.numero ?? '';
+            this.seleccionarGuia(
+              this.seleccionada,
+              this.guias[0]?.estado ?? ''
             );
+            this.emitirGuiaTracking(this.seleccionada);
+          } else {
+            this.bus.request<RespuestaDto>('MF_Orquestador:irInicio', {});
           }
-
-      },
-      error: (err) => console.error('Error cargando guías:', err),
-    });
+        },
+        error: (err) => console.error('Error cargando guías:', err),
+      });
   }
   async emitirGuiaTracking(guia: string) {
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
       guia: guia,
     });
+    await this.bus.request<RespuestaDto>(
+      'MF_OrquestadorPrincipal:guardarGuiaGlobal',
+      {
+        guia: guia,
+      }
+    );
   }
   capitalizarPrimeraLetra(texto: string): string {
     if (!texto) return '';
@@ -94,7 +116,7 @@ export class ListaGuiasComponent implements OnInit {
           pantalla == 1
             ? 'Entrega-Fallida'
             : pantalla == 2
-            ? 'Reclamo-Oficina'
+            ? 'Reclamo-Oficina:validEstGuia'
             : '',
         data: objEnviar,
       }
@@ -120,6 +142,17 @@ export class ListaGuiasComponent implements OnInit {
       this.guias.find((g) => g.numero === numero)!,
       ...this.guias.filter((g) => g.numero !== numero),
     ];
+
+    setTimeout(() => {
+      // Esperamos un poco para que Angular actualice la vista
+      this.cdr.detectChanges();
+      // Buscamos el elemento de la guía seleccionada y lo desplazamos a la vista
+      // Esto es necesario porque la lista puede cambiar de orden
+      const elemento = document.getElementById(`guia-${numero}`);
+      if (elemento) {
+        elemento.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }, 100);
   }
 
   formatoFecha(fecha: string): string {
@@ -146,8 +179,6 @@ export class ListaGuiasComponent implements OnInit {
       .toLowerCase()
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '');
-
-    console.log('Estado normalizado:', estadoNormalizado);
 
     switch (estadoNormalizado) {
       // Verde = entregado

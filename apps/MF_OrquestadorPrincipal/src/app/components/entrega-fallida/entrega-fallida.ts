@@ -7,6 +7,7 @@ import {
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { TrackingService } from 'apps/MF_TrackingGrafico/src/app/services/tracking.service';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
+import { RespuestaDto } from '../../modelos/modelosOrquestador';
 
 @Component({
   selector: 'mi-org-entrega-fallida',
@@ -39,10 +40,12 @@ export class EntregaFallida implements OnInit {
   isMobile = false;
   mostrarTrackingMobile = false;
   mostrarTrackingDesktop = false;
+  mostrarImagenes = false;
 
   private bus = inject(MessageBusService);
 
   ngOnInit(): void {
+    console.log('Componente EntregaFallida inicializado');
     this.bus.handle(
       'EntregaFallida:mostrarEntregaFallida',
       async (payload: any) => {
@@ -55,15 +58,6 @@ export class EntregaFallida implements OnInit {
           const { fecha, hora } = this.formatearFechaHora(this.fechaIntento);
           this.soloFecha = fecha;
           this.soloHora = hora;
-
-          /*const fechaObj = new Date(this.fechaIntento);
-
-          // Guardamos formateado para mostrar en vista
-          this.soloFecha = fechaObj.toLocaleDateString('es-CO'); // Ej: 23/03/2017
-          this.soloHora = fechaObj.toLocaleTimeString('es-CO', {
-            hour: '2-digit',
-            minute: '2-digit',
-          });*/
         }
 
         if (this.guiaRecibida) {
@@ -95,7 +89,8 @@ export class EntregaFallida implements OnInit {
       }
     );
    }
-  
+   
+
   @HostListener('window:resize', [])
       onResize() {
         this.checkScreenSize();
@@ -143,6 +138,15 @@ export class EntregaFallida implements OnInit {
           if (!response.operacionExitosa || !response.resultado) return;
 
           const resultado = response.resultado;
+
+          this.bus.handle(
+            'MF_EntregaFallida:obtenerMotivoPrimerIntento',
+            async (payload: any) => {
+              const idGuia = this.guiaRecibida;
+              const motivo = resultado.idMotivoGuia;
+              return motivo;
+            }
+          );
 
           if (!this.detalle) {
             // Creamos detalle si no existe aún
@@ -197,12 +201,15 @@ export class EntregaFallida implements OnInit {
     };
   }
 
-      private checkScreenSize() {
+    private checkScreenSize() {
     // Tailwind md breakpoint = 768px
     const width = window.innerWidth;
     this.isMobile = width < 768;
     this.mostrarTrackingMobile = this.isMobile;
     this.mostrarTrackingDesktop = !this.isMobile;
+    if(this.isMobile) {
+    this.activarContadorResponsive();
+    }
   }
 
     updateFlags() {
@@ -211,12 +218,30 @@ export class EntregaFallida implements OnInit {
   }
 
     AbrirPopUp(){
-    const urlParams = new URLSearchParams(window.location.search)
-    const emp= urlParams.get('emp') ?? '';
-    const objEnviar: { guia: string; guid: string; accion: string } = {
-      guia: '1234567',
-      guid: emp,
-      accion: 'MF_GestionCambios',
-    };
+      this.mostrarImagenes = !this.mostrarImagenes;
+  }
+
+  async activarContadorResponsive(){
+    console.log('Activar contador responsive');
+    // const urlParams = new URLSearchParams(window.location.search);
+    //     const emp = urlParams.get('emp') ?? '';
+    //     const objEnviar: {activar:boolean;accion: string } = {
+    //       activar: true,
+    //       accion: 'MF_GestionCambios',
+    //     };
+    //     await this.bus.request<RespuestaDto>(
+    //       'MF_OrquestadorPrincipal:accionadorMF',
+    //       { accion: 'MF_EvidenciasNovedades:ActivarContadorResponsive', data: objEnviar }
+    //     );
+      const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string} =
+        {
+          guia: this.guiaRecibida,
+          accionInicioFecha: 'accionInicioFecha',
+          entregado: 'false',
+        }
+        await this.bus.request<RespuestaDto>(
+          'MF_EvidenciasNovedades:ActivarContadorResponsive',
+          { data: ActivarcontadorObj }
+        );
   }
 }

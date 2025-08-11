@@ -1,26 +1,68 @@
 import { EstadoTracking } from '../enums/estado-tracking.enum';
-import { TrackingResultado } from '../interfaces/tracking.interfaces';
+import { EtapaEstado } from '../enums/etapa.enum';
+import { Etapa, TrackingResultado } from '../interfaces/tracking.interfaces';
 
-export const ETIQUETAS: Record<string, string> = {
-  porIniciar: 'Por iniciar',
-  recibimosTuEnvio: 'Recibimos tu envío',
-  bodegaOrigen: 'Bodega de origen',
-  viajando: 'En tránsito',
-  viajando2: 'En camino hacia ti',
-  bodegaDestino: 'Bodega de destino',
-  entregado: 'Entregado',
-  primerIntento: 'Primer intento de entrega',
-  reclamarOficina: 'Disponible para recoger',
-  entregaEstimada: 'Entrega Estimada'
+type EtapaKey = keyof EtapaEstado;
+
+//export const TRACKING_ETAPAS_MAP: Record<EstadoTracking, { key: keyof Etapa, estado: EtapaEstado, titulo: string, color: string }[]> = {
+export const TRACKING_ETAPAS_MAP: Record<EstadoTracking, { key: keyof TrackingResultado, estado: EtapaEstado, titulo: string, color: string, icono?: string, claseCss?: string  }[]> = {
+
+  [EstadoTracking.EnvioExitoso]: [
+    { key: 'recibimosTuEnvio', estado: EtapaEstado.Recibido, titulo: 'Recibimos tu envío', color: 'verde' },
+    { key: 'bodegaOrigen', estado: EtapaEstado.BodegaOrigen, titulo: 'Bodega de origen', color: 'verde' },
+    { key: 'viajando', estado: EtapaEstado.Transito, titulo: 'En tránsito', color: 'verde' },
+    { key: 'bodegaDestino', estado: EtapaEstado.BodegaDestino, titulo: 'Bodega de destino', color: 'verde' },
+    { key: 'entregado', estado: EtapaEstado.Entregado, titulo: 'Entregado', color: 'verde' },
+  ],
+  [EstadoTracking.PreGuia]: [
+    { key: 'porIniciar', estado: EtapaEstado.PorIniciar, titulo: 'Por iniciar', color: 'gris' },
+    { key: 'recibimosTuEnvio', estado: EtapaEstado.Recibido, titulo: 'Recibimos tu envío', color: 'gris' },
+    { key: 'bodegaOrigen', estado: EtapaEstado.BodegaOrigen, titulo: 'Bodega de origen', color: 'gris' },
+  ],
+  [EstadoTracking.EntregaFallida]: [
+    { key: 'primerIntento', estado: EtapaEstado.PrimerIntento, titulo: 'Intento fallido', color: 'rojo' },
+    { key: 'reclamarOficina', estado: EtapaEstado.Oficina, titulo: 'Reclamar en oficina', color: 'rojo' },
+  ],
+  [EstadoTracking.EntregaOficina]: [
+    { key: 'recibimosTuEnvio', estado: EtapaEstado.Recibido, titulo: 'Recibimos tu envío', color: 'verde' },
+    { key: 'bodegaOrigen', estado: EtapaEstado.BodegaOrigen, titulo: 'Bodega de origen', color: 'verde' },
+    { key: 'viajando', estado: EtapaEstado.Transito, titulo: 'En tránsito', color: 'verde' },
+    { key: 'bodegaDestino', estado: EtapaEstado.BodegaDestino, titulo: 'Bodega de destino', color: 'verde' },        
+    { key: 'reclamarOficina', estado: EtapaEstado.Oficina, titulo: 'Reclamar en oficina', color: 'naranja' },
+  ],
+  [EstadoTracking.EnCurso]: [
+    { key: 'porIniciar', estado: EtapaEstado.PorIniciar, titulo: 'Por iniciar', color: 'gris' },
+    { key: 'recibimosTuEnvio', estado: EtapaEstado.Recibido, titulo: 'Recibimos tu envío', color: 'gris' },
+    { key: 'bodegaOrigen', estado: EtapaEstado.BodegaOrigen, titulo: 'Bodega de origen', color: 'gris' },
+    { key: 'viajando', estado: EtapaEstado.Transito, titulo: 'En tránsito', color: 'gris' },
+    { key: 'bodegaDestino', estado: EtapaEstado.BodegaDestino, titulo: 'Bodega de destino', color: 'gris' },    
+    { key: 'entregado', estado: EtapaEstado.Entregado, titulo: 'Entregado', color: 'gris' },
+  ],
+  [EstadoTracking.PrimerIntento]: [
+    //'recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'primerIntento'
+    { key: 'recibimosTuEnvio', estado: EtapaEstado.Recibido, titulo: 'Recibimos tu envío', color: 'verde' },
+    { key: 'bodegaOrigen', estado: EtapaEstado.BodegaOrigen, titulo: 'Bodega de origen', color: 'verde' },
+    { key: 'viajando', estado: EtapaEstado.Transito, titulo: 'En tránsito', color: 'verde' },
+    { key: 'bodegaDestino', estado: EtapaEstado.BodegaDestino, titulo: 'Bodega de destino', color: 'verde' },    
+    { key: 'primerIntento', estado: EtapaEstado.PrimerIntento, titulo: 'Primer intento', color: 'naranja' },    
+  ],
+  [EstadoTracking.SegundoIntento]: [
+    { key: 'primerIntento', estado: EtapaEstado.SegundoIntento, titulo: 'Segundo intento', color: 'naranja' },
+    { key: 'reclamarOficina', estado: EtapaEstado.Oficina, titulo: 'Reclamar en oficina', color: 'naranja' },
+  ],
+  [EstadoTracking.DevueltoRemitente]: [
+    { key: 'recibimosTuEnvio', estado: EtapaEstado.Recibido, titulo: 'Recibimos tu envío', color: 'verde' },
+    { key: 'bodegaOrigen', estado: EtapaEstado.BodegaOrigen, titulo: 'Bodega de origen', color: 'verde' },
+    { key: 'viajando', estado: EtapaEstado.Transito, titulo: 'En tránsito', color: 'verde' },
+    { key: 'bodegaDestino', estado: EtapaEstado.BodegaDestino, titulo: 'Bodega de destino', color: 'verde' },    
+    { key: 'devueltoRemitente', estado: EtapaEstado.DevueltoRemitente, titulo: 'Devuelto al remitente', color: 'rojo' , icono: 'X',  claseCss: 'etapa-alerta' },    
+  ],
+  // [EstadoTracking.ReclamarOficina]: [
+  //   { key: 'recibimosTuEnvio', estado: EtapaEstado.Recibido, titulo: 'Recibimos tu envío', color: 'verde' },
+  //   { key: 'bodegaOrigen', estado: EtapaEstado.BodegaOrigen, titulo: 'Bodega de origen', color: 'verde' },
+  //   { key: 'viajando', estado: EtapaEstado.Transito, titulo: 'En tránsito', color: 'verde' },
+  //   { key: 'bodegaDestino', estado: EtapaEstado.BodegaDestino, titulo: 'Bodega de destino', color: 'verde' },        
+  //   { key: 'reclamarOficina', estado: EtapaEstado.Oficina, titulo: 'Reclamar en oficina', color: 'naranja' },
+  // ],    
+  // Agregar nuevos estados aquí fácilmente
 };
-
-export const ESTADO_ETAPAS_ORDEN: Record<EstadoTracking, (keyof TrackingResultado)[]> = {
-  [EstadoTracking.EnvioExitoso]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'entregado'],
-  [EstadoTracking.PreGuia]: ['porIniciar', 'recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'entregado'],
-  [EstadoTracking.EntregaFallida]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'primerIntento'],
-  [EstadoTracking.EntregaOficina]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'reclamarOficina'],
-  [EstadoTracking.PrimerIntento]: ['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'primerIntento'],
-  [EstadoTracking.EnCurso]:['recibimosTuEnvio', 'bodegaOrigen', 'viajando', 'bodegaDestino', 'entregaEstimada']
-};
-
-export const COLORES_ETAPAS = ['#0d6efd', '#6f42c1', '#ffc107', '#20c997', '#198754', '#dc3545'];
