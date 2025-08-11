@@ -58,8 +58,6 @@ export class Principal implements OnInit, AfterViewInit {
     { key: 'cambios', label: 'Cambios' },
     { key: 'EntregaOficina', label: 'Entrega en Oficina' },
     { key: 'IntentosEntrega', label: 'Intentos de Entrega' },
-    { key: 'DevueltoRemitente', label: 'Devuelto al Remitente' },
-    { key: 'EntregaFallida', label: 'Entrega Fallida' },
   ];
 
   get selectedTab(): TabKey {
@@ -166,6 +164,9 @@ export class Principal implements OnInit, AfterViewInit {
 
   private checkScreenSize() {
     this.isMobile = window.innerWidth < 768;
+    if(this.isMobile){
+      this._selectedTab = 'guia';
+    }
   }
 
   updateFlags() {
