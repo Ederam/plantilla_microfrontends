@@ -17,6 +17,7 @@ export class ComunicacionRecibe {
 
   constructor(private bus: MessageBusService) {}
   ngOnInit(): void {
+    this.recibirObjActivarContadorResponsive();
     this.recibirObjActivarContador();
     this.intervalId = setInterval(() => {
       this.current = (this.current + 1) % this.slides.length;
@@ -33,6 +34,15 @@ export class ComunicacionRecibe {
         this.mostrarContador = false;
       }
     });
+  }
+
+    async recibirObjActivarContadorResponsive() {
+      console.log('Recibiendo objeto para activar contador responsive');
+      this.bus.handle('MF_EvidenciasNovedades:ActivarContadorResponsive', async (payload) => {
+        const data = (payload as any).data;
+        console.log('MF_EvidenciasNovedades:ActivarContadorResponsive',data);
+        this.mostrarContador = data.activar;
+      });
   }
 
   slides = [
@@ -121,6 +131,7 @@ ActivarContador(tiempoFechaActual: number) {
       });
     }, 500);
   }
+
   async HacerCambios(): Promise<void> {
     const urlParams = new URLSearchParams(window.location.search);
     const emp = urlParams.get('emp') ?? '';
@@ -134,4 +145,6 @@ ActivarContador(tiempoFechaActual: number) {
       { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
     );
   }
+
+
 }
