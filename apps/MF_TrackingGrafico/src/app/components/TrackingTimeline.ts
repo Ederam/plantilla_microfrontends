@@ -96,7 +96,7 @@ export class TrackingTimeline implements OnInit {
         ) {
           this.ultimaEtapaConFechaIndex =
             this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
-
+          await this.ActivarContador();
           // valida null y undefined
           await this.bus.request<RespuestaDto>(
             'EntregaFallida:mostrarEntregaFallida',
@@ -120,8 +120,6 @@ export class TrackingTimeline implements OnInit {
             return this.resultadoRespuesta?.estado;
           }
         );
-
-        this.ActivarContador();
       },
       error: (err) => console.error('Error HTTP:', err),
     });
@@ -136,7 +134,26 @@ export class TrackingTimeline implements OnInit {
     const totalEtapas = this.etapas.length;
     if (totalEtapas <= 1) return '0%';
 
-    const stepWidthPercentage =
+    let stepWidthPercentage;
+    switch (paso) {
+      case 1: {
+        stepWidthPercentage = 100 / (totalEtapas - 1) + 6;
+        break;
+      }
+      case 2: {
+        stepWidthPercentage = 100 / (totalEtapas - 1) + 1;
+        break;
+      }
+      case 3: {
+        stepWidthPercentage = 100 / (totalEtapas - 1) - 0.5;
+        break;
+      }
+      default: {
+        stepWidthPercentage = 100 / (totalEtapas - 1);
+        break;
+      }
+    }
+    stepWidthPercentage =
       paso == totalEtapas - 1
         ? 100 / (totalEtapas - 1)
         : 100 / (totalEtapas - 1) + 3;

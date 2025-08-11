@@ -12,17 +12,25 @@ import {
 @Injectable({ providedIn: 'root' })
 export class EntregaFallidaService {
   private http = inject(HttpClient);
-  private baseUrl = environment.UrlMicroServicioEvidencias; // Configurado en environment.ts
-  private baseUrlImagenes = environment.UrlMicroServicioEvidenciasImagen; // Configurado en environment.ts
+  //private baseUrl = environment.UrlMicroServicioEvidencias; // Configurado en environment.ts
+  //private baseUrlImagenes = environment.UrlMicroServicioEvidenciasImagen; // Configurado en environment.ts
+  private baseUrlImagenes = environment.baseUrlMSEvidencias; // Configurado en environment.ts
 
   /**
    * Obtiene el detalle de un intento fallido de entrega desde la API.
    */
   obtenerDetalle(guia: string): Observable<DetalleEntregaFallida> {
-    const url = `${this.baseUrl}/entrega-fallida/${guia}`;
+    const url = `${this.baseUrlImagenes}/entrega-fallida/${guia}`;
+    console.log('URL de detalle:', url);
+    
+    // http://localhost:5250/Evidencias/api/v1/Imagenes?numeroGuia
+    // url en servicio http://localhost:5250/Evidencias/api/v1/Imagenes/ObtenerImagen?numeroGuia=700012166938
+    const urlObtenerImagenes = `${this.baseUrlImagenes}Imagenes?numeroGuia`;
 
     return this.http.get<ApiResponse<EvidenciaEntrega>>(url).pipe(
       map((response) => {
+        console.log('Respuesta del API:', response);
+        
         if (!response.operacionExitosa || !response.resultado) {
           throw new Error(response.mensaje || 'No se pudo obtener el detalle');
         }
@@ -57,14 +65,15 @@ export class EntregaFallidaService {
   //este metodo consumiria el api, aunque falta ajustar
   getImagen_Old(guia: string): Observable<Blob> {
     const url = `${this.baseUrlImagenes}/entrega-fallida/${guia}`;
-    console.log('URL de la imagen:', url);
     return this.http.get(`${url}=${guia}`, {
       responseType: 'blob',
     });
   }
   // CORRECTO: solo una vez el parámetro
+  // http://localhost:5250/Evidencias/api/v1/Imagenes?numeroGuia
+    // url en servicio http://localhost:5250/Evidencias/api/v1/Imagenes/ObtenerImagen?numeroGuia=700012166938
   getImagen(guia: string): Observable<Blob> {
-    const url = `${this.baseUrlImagenes}?numeroGuia=${guia}`;
+    const url = `${this.baseUrlImagenes}Imagenes/ObtenerImagen?numeroGuia=${guia}`;
     console.log('URL de la imagen:', url);
     return this.http.get(url, {
       responseType: 'blob',

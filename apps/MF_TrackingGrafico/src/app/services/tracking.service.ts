@@ -33,7 +33,6 @@ export class TrackingService {
   obtenerMotivoPrimerIntento(
     numeroGuia: string
   ): Observable<MotivoIntentoEntregaResponse> {
-    console.log('url a enviar', `${this.apiUrlPrimerIntento}=${numeroGuia}`);
     return this.http.get<MotivoIntentoEntregaResponse>(`${this.apiUrlPrimerIntento}=${numeroGuia}`);
   }  
 }

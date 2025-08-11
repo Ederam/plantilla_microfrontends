@@ -1,0 +1,96 @@
+/* =======================
+    Estilos Mobile/Tablet
+   ======================= */
+@media (max-width: 1023px) {
+  .responsive-guia {
+    @apply w-full bg-white rounded-2xl px-6 py-4 shadow-[8px_8px_10px_rgba(0,0,0,0.14)]; // 24px de padding lateral
+
+    // BADGES
+    .badge-mobile {
+      @apply block;
+      margin-top: 1.111vh;     // separación con número de guía
+      margin-bottom: 1.389vh;  // antes de “Destino”
+    }
+
+    .badge-desktop {
+      @apply hidden;
+    }
+
+    // BOTONES
+    .botones-acciones {
+      @apply hidden;
+    }
+
+    // OCULTAR ORIGEN
+    .seccion-origen {
+      @apply hidden;
+    }
+
+    // AJUSTAR "Entrega estimada" alineada a la izquierda
+    .entrega-mobile-ajustada {
+      margin-left: 0 !important;
+    }
+
+    // TIPOGRAFÍAS MOBILE
+    .text-20px {
+      font-size: 17px; // Número guía
+    }
+
+    .text-18px {
+      font-size: 13px; // "Destino:"
+    }
+
+    .text-16px {
+      font-size: 16px; // "Guía"
+    }
+
+    .text-14px {
+      font-size: 14px; // "Entrega estimada"
+    }
+
+    .text-11px {
+      font-size: 12px; // Badge
+    }
+
+    // MÁRGENES FINOS
+    .mb-1 {
+      margin-bottom: 0.8vh !important;
+    }
+
+    .mb-2 {
+      margin-bottom: 1.111vh !important;
+    }
+
+    .mb-3 {
+      margin-bottom: 1.389vh !important;
+    }
+    .mb-reducida-mobile {
+      margin-bottom: 1.5vh !important;
+    }
+
+  }
+}
+
+
+/* =======================
+    Estilos Desktop
+   ======================= */
+@media (min-width: 1024px) {
+  .responsive-guia {
+    @apply bg-gray-50 transition-all rounded-2xl duration-300 shadow-[8px_8px_10px_rgba(0,0,0,0.14)] cursor-pointer;
+
+    // BADGES
+    .badge-mobile {
+      @apply hidden;
+    }
+
+    .badge-desktop {
+      @apply block mb-[1.481vh];
+    }
+
+    // BOTONES
+    .botones-acciones {
+      @apply flex gap-4 justify-center text-[1.481vh];
+    }
+  }
+}

@@ -73,7 +73,7 @@
 
 @media (min-width: 1024px) {
   .contenedor {
-    @apply p-4 relative ;
+    @apply p-4 relative px-[2vw];
   }
 
 .desvanecer-izquierda,
@@ -87,11 +87,15 @@
 
 
   .linea-tracking {
-    @apply relative h-[4px] bg-gray-300 mb-[1.85vh] mt-[5.37vh] flex justify-between items-center rounded-full ;
+    @apply relative h-[4px] bg-gray-300 mb-[1.85vh] mt-[5.37vh] flex justify-between items-center rounded-full;
   }
 
   .linea-tracking > div {
-    @apply  flex justify-center relative;
+    @apply  flex justify-center relative px-[1vw];
+  }
+
+  .linea-tracking :nth-child(1){
+    @apply px-[0];
   }
 
   .linea-tracking :nth-child(3){
@@ -103,11 +107,16 @@
   }
 
   .carrito {
-    @apply w-[2.76vw] h-[7.12vh] mr-[2vw] absolute -top-[6.55vh];
+    @apply w-[2.76vw] h-[7.12vh] ml-[1vw] absolute -top-[6.55vh] box-border; 
   }
+  
 
   .punto {
-    @apply w-1 h-1 bg-white border border-gray-400 rounded-full absolute -top-0.5;
+    @apply w-1 h-1 bg-white border border-gray-400 rounded-full absolute -top-0.5 ml-[2vw] ;
+  }
+  
+  .punto:not(:last-child){
+    @apply mr-[2vw];
   }
 
   .etiquetas {
@@ -142,3 +151,18 @@
 .colorVerHistorial {
   color: #2569b3;
 }
+
+.etapa-alerta {
+  color: #d32f2f; // rojo fuerte
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icono-alerta {
+  color: #d32f2f;
+  font-size: 1.2em;
+  margin-right: 4px;
+}
+

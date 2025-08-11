@@ -123,6 +123,7 @@ export class IngresoOtpComponent implements OnInit {
 
     //Si el código ya está completo se valida el OTP
     if (this.codigoCompleto) {
+      this.irAlPasoSiguiente();
       this.enviarCodigo();
     }
   }
@@ -155,11 +156,9 @@ export class IngresoOtpComponent implements OnInit {
         .subscribe({
           next: (resp: ValidarOtpResponse) => {
             if (resp.resultado?.validacionExitosa) {
-              console.log('OTP válido: ', resp.resultado.mensaje);
               this.codigoInvalido = false;
               this.irAlPasoSiguiente();
             } else {
-              console.warn('OTP inválido:', resp.resultado.mensaje);
               this.codigoInvalido = true;
               this.intentosFallidos++;
               this.verificarIntentos();
@@ -183,10 +182,6 @@ export class IngresoOtpComponent implements OnInit {
 
   //Continua con el proceso (Ver Más o Modificar)
   async irAlPasoSiguiente() {
-    console.log(
-      'this.validacionService.accionSiguiente: ',
-      this.validacionService.accionSiguiente
-    );
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
       {

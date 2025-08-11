@@ -1,25 +1,50 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../../modelos/modelosHistorialDetallado';
 import { PDFDocument } from 'pdf-lib';
 import html2canvas from 'html2canvas';
 import { constantesHistorialDetallado } from '../../constantes/constantesHistorialDetallado';
+import { ConsultarHistoricoService } from '../../Services/consultarHistorico.service';
+import { RouterModule } from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
+import { ConsultarGuiasService } from '../../Services/Consultar-guias.service';
+import { environment } from 'apps/MF_HistorialDetallado/src/enviroments/environment.development';
 
 @Component({
   selector: 'app-historial-detallado',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule, HttpClientModule],
   templateUrl: './HistorialDetallado.html',
   styleUrl: './HistorialDetallado.css',
+  standalone: true,
 })
 export class HistorialDetallado {
-  constructor(private bus: MessageBusService) {}
-
+  private readonly _historicoService = inject(ConsultarHistoricoService);
+  private readonly bus = inject(MessageBusService);
+  private readonly _ConsultarGuias = inject(ConsultarGuiasService);
+  private rutaInicio = `${environment.rutaInicio}`;
+  historico: any = [];
   ngOnInit(): void {
     this.bus.handle(
       'MF_HistorialDetallado:BuscarHistorial',
-      async (payload) => {}
+      async (payload) => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const emp = urlParams.get('emp') ?? '';
+        this.obtenerHistorico(emp, (payload as any).data.guia);
+      }
     );
+  }
+
+  obtenerHistorico(guid: string, guia: string): void {
+    this.historico = [];
+    this._historicoService
+      .ConsultarHistorico(guid, guia)
+      .subscribe((data: any) => {
+        console.log('data: ', data);
+        if ((data as any).operacionExitosa) {
+          this.historico = data.resultado.historialAgrupadoPorDia;
+        }
+      });
   }
 
   async cerrar() {
@@ -28,7 +53,22 @@ export class HistorialDetallado {
       { accion: '', data: {} }
     );
   }
+  
+  buscarGuia(guia: string): void {
+    this._ConsultarGuias.ConsultarGuias(guia).subscribe({
+      next: (resp) => this.procesarRespuesta(resp),
+      error: () => {},
+    });
+  }
 
+  private procesarRespuesta(resp: any): void {
+    if (!resp?.operacionExitosa) {
+      return;
+    }
+
+    window.location.assign(`${this.rutaInicio}?emp=${resp.resultado.guid}`);
+  }
+  
   async descargar() {
     const container = document.getElementById('historialDetallado');
     if (!container) return;
