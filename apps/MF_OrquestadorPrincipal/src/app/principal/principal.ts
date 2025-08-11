@@ -84,14 +84,14 @@ export class Principal implements OnInit, AfterViewInit {
         'MF_OrquestadorPrincipal:accionadorMF',
         { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
       );
-    }else if(tab === 'historicos'){
-        await this.bus.request<RespuestaDto>(
-          'MF_OrquestadorPrincipal:accionadorMF',
-          {
-            accion: 'MF_HistorialDetallado:BuscarHistorial',
-            data: { guia: this.guiaGlobal },
-          }
-        );
+    } else if (tab === 'historicos') {
+      await this.bus.request<RespuestaDto>(
+        'MF_OrquestadorPrincipal:accionadorMF',
+        {
+          accion: 'MF_HistorialDetallado:BuscarHistorial',
+          data: { guia: this.guiaGlobal },
+        }
+      );
     }
   }
 
@@ -174,7 +174,7 @@ export class Principal implements OnInit, AfterViewInit {
 
   mfeSizeMap: Record<string, { width: string; height: string } | undefined> = {
     MF_EvidenciasNovedades: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
-    MF_GestionCambios: { width: 'w-[48.3vw]', height: 'h-[47.4vh]' },
+    MF_GestionCambios: { width: 'w-[57.3vw]', height: 'h-auto' },
     Comprobante_Envio: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
   };
 }

@@ -80,8 +80,8 @@ export class TrackingTimeline implements OnInit {
    * y construye la línea de tiempo.
    */
   private obtenerTracking(): void {
-    this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({    
-     next: async (response) => {
+    this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
+      next: async (response) => {
         if (!response.operacionExitosa || !response.resultado) return;
 
         this.resultadoRespuesta = response.resultado;
@@ -95,10 +95,9 @@ export class TrackingTimeline implements OnInit {
           this.etapas?.some((e) => e.fecha)
         ) {
           this.ultimaEtapaConFechaIndex =
-        this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
-        await this.ActivarContador();
-        await this.bus.request<RespuestaDto>(
-         // valida null y undefined
+            this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+          await this.ActivarContador();
+          // valida null y undefined
           await this.bus.request<RespuestaDto>(
             'EntregaFallida:mostrarEntregaFallida',
             {
@@ -120,7 +119,7 @@ export class TrackingTimeline implements OnInit {
             );
             return this.resultadoRespuesta?.estado;
           }
-        );        
+        );
       },
       error: (err) => console.error('Error HTTP:', err),
     });
@@ -136,21 +135,21 @@ export class TrackingTimeline implements OnInit {
     if (totalEtapas <= 1) return '0%';
 
     let stepWidthPercentage;
-    switch(paso){
-      case 1:{
-         stepWidthPercentage = 100 / (totalEtapas - 1) + 6
-         break;
-      }
-      case 2:{
-        stepWidthPercentage = 100 / (totalEtapas - 1) + 1 
+    switch (paso) {
+      case 1: {
+        stepWidthPercentage = 100 / (totalEtapas - 1) + 6;
         break;
       }
-      case 3:{
-        stepWidthPercentage = 100 / (totalEtapas - 1) - 0.5 
+      case 2: {
+        stepWidthPercentage = 100 / (totalEtapas - 1) + 1;
         break;
       }
-      default:{
-        stepWidthPercentage = 100/(totalEtapas -1 )
+      case 3: {
+        stepWidthPercentage = 100 / (totalEtapas - 1) - 0.5;
+        break;
+      }
+      default: {
+        stepWidthPercentage = 100 / (totalEtapas - 1);
         break;
       }
     }
