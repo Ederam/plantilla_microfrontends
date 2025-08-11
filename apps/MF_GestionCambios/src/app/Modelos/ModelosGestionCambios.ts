@@ -28,11 +28,22 @@ export class RespuestaDto<T = any> {
 }
 
 export interface OpcionAccion {
-  id: number;
-  nombre: string;
+  idTipo: number;
+  descripcion: string;
+  claveHabilitacion: string;
+  habilitacion: boolean;
 }
 
 export interface TipoDireccion {
   idTipoDireccion: number;
   descripcion: string;
+  abreviaturaDireccion: string;
+}
+
+export interface CambioDireccionPayload {
+  guid: string;
+  numeroGuia: string;
+  tratamientoDatos: boolean;
+  direccionNueva: string;
+  complemento?: string;
 }
