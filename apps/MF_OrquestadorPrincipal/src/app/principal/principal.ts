@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, SimpleChanges } from '@angular/core';
+import { Component, HostListener, OnInit, AfterViewInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
@@ -8,8 +8,24 @@ import { ReclamoOficina } from '../components/reclamo-oficina/reclamo-oficina';
 import { ComprobanteEnvio } from '../components/comprobante-envio/comprobante-envio';
 import { DevueltoRemitente } from '../components/devuelto-remitente/devuelto-remitente';
 
+type TabKey =
+  | 'guia'
+  | 'ver'
+  | 'historicos'
+  | 'cambios'
+  | 'EntregaOficina'
+  | 'IntentosEntrega'
+  | 'DevueltoRemitente'
+  | 'EntregaFallida';
+
+interface Tab {
+  key: TabKey;
+  label: string;
+}
+
 @Component({
   selector: 'mi-org-principal',
+  standalone: true,
   imports: [
     CommonModule,
     RouterOutlet,
@@ -21,49 +37,68 @@ import { DevueltoRemitente } from '../components/devuelto-remitente/devuelto-rem
   templateUrl: './principal.html',
   styleUrl: './principal.css',
 })
-export class Principal implements OnInit {
+export class Principal implements OnInit, AfterViewInit {
   constructor(
     private router: Router,
     private location: Location,
     private route: ActivatedRoute,
     private bus: MessageBusService
   ) {}
-  private _selectedTab: string = '';
-  mostrarPanel: boolean = true;
-  MF_Mostrar: string = '';
-  isMobile = false;
-  debeMostrarTrackingGrafico = false;
-  mostrarTrackingMobile = false;
-  mostrarTrackingDesktop = false;
 
-  get selectedTab() {
+  private _selectedTab: TabKey = 'guia';
+  mostrarPanel = true;
+  MF_Mostrar = '';
+  isMobile = false;
+  guiaGlobal = '';
+
+  tabs: Tab[] = [
+    { key: 'guia', label: 'Guía' },
+    { key: 'ver', label: 'Ver' },
+    { key: 'historicos', label: 'Históricos' },
+    { key: 'cambios', label: 'Cambios' },
+    { key: 'EntregaOficina', label: 'Entrega en Oficina' },
+    { key: 'IntentosEntrega', label: 'Intentos de Entrega' },
+    { key: 'DevueltoRemitente', label: 'Devuelto al Remitente' },
+    { key: 'EntregaFallida', label: 'Entrega Fallida' },
+  ];
+
+  get selectedTab(): TabKey {
     return this._selectedTab;
   }
-  set selectedTab(v) {
+  set selectedTab(v: TabKey) {
     if (v === this._selectedTab) return;
     this._selectedTab = v;
     this.accionResponsive(v);
   }
-  accionResponsive(tab: string) {
+
+  async accionResponsive(tab: TabKey) {
     if (tab === 'ver') {
       const params = new URLSearchParams(window.location.search);
       const guidURL = params.get('emp') || '';
-
-      // const objEnviar: { guia: string; guid: string; accion: string } = {
-      //   guia: numGuia,
-      //   guid: guidURL,
-      //   accion: 'Comprobante_Envio',
-      // };
-      // this.bus.request<RespuestaDto>('MF_OrquestadorPrincipal:accionadorMF', {
-      //   accion: 'MF_ValidacionID:validEstGuia',
-      //   data: objEnviar,
-      // });
+      const objEnviar = {
+        guia: this.guiaGlobal,
+        guid: guidURL,
+        accion: 'Comprobante_Envio',
+      };
+      await this.bus.request<RespuestaDto>(
+        'MF_OrquestadorPrincipal:accionadorMF',
+        { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
+      );
+    }else if(tab === 'historicos'){
+        await this.bus.request<RespuestaDto>(
+          'MF_OrquestadorPrincipal:accionadorMF',
+          {
+            accion: 'MF_HistorialDetallado:BuscarHistorial',
+            data: { guia: this.guiaGlobal },
+          }
+        );
     }
   }
 
   ngOnInit() {
     this.checkScreenSize();
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
+
     this.router
       .navigate(
         [
@@ -80,40 +115,41 @@ export class Principal implements OnInit {
             },
           },
         ],
-        {
-          relativeTo: this.route,
-          skipLocationChange: true,
-        }
+        { relativeTo: this.route, skipLocationChange: true }
       )
       .then(async () => {
         await this.location.replaceState(`principal?emp=${guidUrl}`);
       });
+
     this.activarHandlers(guidUrl || '');
   }
-  activarHandlers(guidUrl: string): void {
-    //Escucha que el componente este activo y le devuelve el GUID/
-    this.bus.handle('MF_ResultadoConsulta:ready', async (payload) => {
-      return {
-        GUID: guidUrl,
-      };
-    });
 
-    //redirige al inicio de busqueda guias
-    this.bus.handle('MF_Orquestador:irInicio', async (payload) => {
+  activarHandlers(guidUrl: string): void {
+    this.bus.handle('MF_ResultadoConsulta:ready', async () => ({
+      GUID: guidUrl,
+    }));
+
+    this.bus.handle(
+      'MF_OrquestadorPrincipal:guardarGuiaGlobal',
+      async (payload) => {
+        this.guiaGlobal = (payload as any).guia;
+      }
+    );
+
+    this.bus.handle('MF_Orquestador:irInicio', async () => {
       this.router.navigate(['']);
     });
 
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
       const accion = (payload as any).accion.split(':')[0];
       const data = (payload as any).data;
-      this.MF_Mostrar = accion; 
-        setTimeout(async () => {
-          await this.bus.request<RespuestaDto>((payload as any).accion, {
-            data,
-          });
-        }, 0);
+      this.MF_Mostrar = accion;
+      setTimeout(async () => {
+        await this.bus.request<RespuestaDto>((payload as any).accion, { data });
+      }, 0);
     });
   }
+
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
   }
@@ -129,17 +165,11 @@ export class Principal implements OnInit {
   }
 
   private checkScreenSize() {
-    // Tailwind md breakpoint = 768px
-    const width = window.innerWidth;
-    this.isMobile = width < 768;
-    this.mostrarTrackingMobile = this.isMobile;
-    this.mostrarTrackingDesktop = !this.isMobile;
+    this.isMobile = window.innerWidth < 768;
   }
 
   updateFlags() {
-    const width = window.innerWidth;
-    this.isMobile = width <= 768;
-    this.debeMostrarTrackingGrafico = true;
+    this.isMobile = window.innerWidth <= 768;
   }
 
   mfeSizeMap: Record<string, { width: string; height: string } | undefined> = {
