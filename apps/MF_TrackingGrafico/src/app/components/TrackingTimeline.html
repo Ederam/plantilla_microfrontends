@@ -1,27 +1,17 @@
 <div class="contenedor-envoltorio">
-      <div class="desvanecer-izquierda" *ngIf="mostrarDesvanecerIzquierda"></div>
-    <div class="desvanecer-derecha" *ngIf="mostrarDesvanecerDerecha"></div>
-  <div class="contenedor"  #contenedor (scroll)="alScroll(contenedor)">
+  <div class="desvanecer-izquierda" *ngIf="mostrarDesvanecerIzquierda"></div>
+  <div class="desvanecer-derecha" *ngIf="mostrarDesvanecerDerecha"></div>
+  <div class="contenedor" #contenedor (scroll)="alScroll(contenedor)">
 
     <div class="scroll-lateral">
       <!-- Línea de progreso -->
       <div class="linea-tracking">
-        <div
-          class="progreso-llenado"
-          [ngStyle]="{ width: calcularAnchoProgreso(ultimaEtapaConFechaIndex) }"
-        ></div>
-        <div
-          *ngFor="let etapa of etapas; let i = index"
-          class="pasos-contenedor"
-          [ngClass]="{ 'relative': true, 'z-10': i === ultimaEtapaConFechaIndex }"
-        >
+        <div class="progreso-llenado" [ngStyle]="{ width: calcularAnchoProgreso(ultimaEtapaConFechaIndex) }"></div>
+        <div *ngFor="let etapa of etapas; let i = index" class="pasos-contenedor"
+          [ngClass]="{ 'relative': true, 'z-10': i === ultimaEtapaConFechaIndex }">
           <div class="punto"></div>
           <div *ngIf="i === ultimaEtapaConFechaIndex" class="carrito">
-            <img
-              src="/assets/imagenes/Carrito.svg"
-              alt="Carrito"
-              class="w-[2.76vw] h-[7.12vh]"
-            />
+            <img src="/assets/imagenes/Carrito.svg" alt="Carrito" class="w-[2.76vw] h-[7.12vh]" />
           </div>
         </div>
       </div>
@@ -29,6 +19,51 @@
       <!-- Etiquetas -->
       <div class="etiquetas">
         <div class="etapas" *ngFor="let etapa of etapas">
+          <div class="etapas-titulo" [ngClass]="{
+    'etapa-alerta': etapa.estado === etapaEstadoEnum.DevueltoRemitente
+  }">
+            <ng-container *ngIf="etapa.estado === etapaEstadoEnum.DevueltoRemitente">
+              <!-- SVG Icono de X -->
+              <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg"
+                class="icono-alerta">
+                <g clip-path="url(#clip0_9953_4806)">
+                  <path
+                    d="M6.00008 10.5L10.0001 6.49996M10.0001 10.5L6.00008 6.49996M1.33341 8.49996C1.33341 4.81806 4.31818 1.83329 8.00008 1.83329C11.682 1.83329 14.6667 4.81806 14.6667 8.49996C14.6667 12.1819 11.682 15.1666 8.00008 15.1666C4.31818 15.1666 1.33341 12.1819 1.33341 8.49996Z"
+                    stroke="#A10303" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+                <defs>
+                  <clipPath id="clip0_9953_4806">
+                    <rect width="16" height="16" fill="white" transform="matrix(-1 0 0 -1 16 16.5)" />
+                  </clipPath>
+                </defs>
+              </svg>
+            </ng-container>
+
+            {{ etapa.titulo }}
+          </div>
+
+          <!-- <div class="etapas-titulo" [ngClass]="{
+                'etapa-alerta': etapa.estado === etapaEstadoEnum.DevueltoRemitente
+              }">
+            <ng-container *ngIf="etapa.estado === etapaEstadoEnum.DevueltoRemitente">
+              <span class="icono-alerta">✖</span>
+            </ng-container>
+            {{ etapa.titulo }}
+          </div> -->
+
+          <ng-container *ngIf="etapa.estado !== etapaEstadoEnum.Pendiente; else pendienteTemplate">
+            <div class="etapas-fecha">
+              <div>{{ etapa.fecha | date: 'dd/MM/yyyy' }}</div>
+              <div class="mt-[1px]">{{ etapa.fecha | date: 'h:mm a' }}</div>
+            </div>
+          </ng-container>
+
+          <ng-template #pendienteTemplate>
+            <div class="pendiente">Pendiente</div>
+          </ng-template>
+        </div>
+
+        <!-- <div class="etapas" *ngFor="let etapa of etapas">
           <div class="etapas-titulo">{{ etapa.titulo }}</div>
 
           <ng-container
@@ -43,7 +78,7 @@
           <ng-template #pendienteTemplate>
             <div class="pendiente">Pendiente</div>
           </ng-template>
-        </div>
+        </div> -->
       </div>
     </div>
 

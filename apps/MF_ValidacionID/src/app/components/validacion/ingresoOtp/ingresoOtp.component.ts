@@ -123,6 +123,7 @@ export class IngresoOtpComponent implements OnInit {
 
     //Si el código ya está completo se valida el OTP
     if (this.codigoCompleto) {
+      this.irAlPasoSiguiente();
       this.enviarCodigo();
     }
   }

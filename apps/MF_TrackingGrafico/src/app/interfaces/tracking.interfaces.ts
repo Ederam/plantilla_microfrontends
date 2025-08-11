@@ -2,7 +2,7 @@ import { EtapaEstado } from '../enums/etapa.enum';
 export interface Etapa {
   titulo: string;
   fecha: string | null; // null cuando no hay fecha real
-  estado: EtapaEstado;  // usamos el enum en vez de un string suelto
+  estado: EtapaEstado; // usamos el enum en vez de un string suelto
   color: string;
 }
 
@@ -18,6 +18,7 @@ export interface TrackingResultado {
   reclamarOficina: string | null;
   entregado: string | null;
   entregaEstimada:string | null;
+  devueltoRemitente: string | null;
 }
 
 export interface TrackingResponse {
@@ -44,6 +45,7 @@ export interface MotivoIntentoEntrega {
   ciudadDestino: string;
   motivoIntento: string;
   fechaIntento: string;
+  idMotivoGuia: number;
 }
 
 export interface MotivoIntentoEntregaResponse {

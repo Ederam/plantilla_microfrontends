@@ -1,4 +1,12 @@
-import { Component, OnInit, inject, ElementRef, QueryList, ViewChildren, ChangeDetectorRef } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  inject,
+  ElementRef,
+  QueryList,
+  ViewChildren,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GuiaCardComponent } from '../guia-card/guia-card.component';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
@@ -23,7 +31,8 @@ export class ListaGuiasComponent implements OnInit {
   guias: any[] = [];
   seleccionada = '';
   guidData: Resultado | undefined;
-  @ViewChildren('guiaCard', {read: ElementRef}) guiaCards!: QueryList<ElementRef>;
+  @ViewChildren('guiaCard', { read: ElementRef })
+  guiaCards!: QueryList<ElementRef>;
   private bus = inject(MessageBusService);
   private servicio = inject(ConsultarGuiasService);
 
@@ -49,37 +58,48 @@ export class ListaGuiasComponent implements OnInit {
               origen: {
                 fecha: this.formatoFecha(g.fechaCreacion),
                 ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
-            departamento: this.capitalizarPrimeraLetra(g.departamentoOrigen),
+                departamento: this.capitalizarPrimeraLetra(
+                  g.departamentoOrigen
+                ),
                 direccion: g.direccionRemitenteEnm,
                 remitente: g.emailRemitenteEnm,
               },
               destino: {
                 fecha: this.formatoFecha(g.fechaEstimadaEntrega),
-                ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadDestino),
-            departamento: this.capitalizarPrimeraLetra(g.departamentoDestino),
+                ciudad: this.capitalizarPrimeraLetra(
+                  g.descripcionCiudadDestino
+                ),
+                departamento: this.capitalizarPrimeraLetra(
+                  g.departamentoDestino
+                ),
                 direccion: g.direccionDestinatarioEnm,
                 destinatario: g.emailDestinatarioEnm,
               },
             }));
 
-        this.seleccionada = this.guias[0]?.numero ?? '';
-        this.seleccionarGuia(this.seleccionada, this.guias[0]?.estado ?? '');
-        this.emitirGuiaTracking(this.seleccionada);
-          } else {
-            this.bus.request<RespuestaDto>(
-              'MF_Orquestador:irInicio',
-              {}
+            this.seleccionada = this.guias[0]?.numero ?? '';
+            this.seleccionarGuia(
+              this.seleccionada,
+              this.guias[0]?.estado ?? ''
             );
+            this.emitirGuiaTracking(this.seleccionada);
+          } else {
+            this.bus.request<RespuestaDto>('MF_Orquestador:irInicio', {});
           }
-
-      },
-      error: (err) => console.error('Error cargando guías:', err),
-    });
+        },
+        error: (err) => console.error('Error cargando guías:', err),
+      });
   }
   async emitirGuiaTracking(guia: string) {
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
       guia: guia,
     });
+    await this.bus.request<RespuestaDto>(
+      'MF_OrquestadorPrincipal:guardarGuiaGlobal',
+      {
+        guia: guia,
+      }
+    );
   }
   capitalizarPrimeraLetra(texto: string): string {
     if (!texto) return '';
@@ -159,8 +179,6 @@ export class ListaGuiasComponent implements OnInit {
       .toLowerCase()
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '');
-
-    console.log('Estado normalizado:', estadoNormalizado);
 
     switch (estadoNormalizado) {
       // Verde = entregado
