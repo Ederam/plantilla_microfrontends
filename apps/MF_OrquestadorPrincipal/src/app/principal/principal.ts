@@ -164,9 +164,6 @@ export class Principal implements OnInit, AfterViewInit {
 
   private checkScreenSize() {
     this.isMobile = window.innerWidth < 768;
-    if(this.isMobile){
-      this._selectedTab = 'guia';
-    }
   }
 
   updateFlags() {
