@@ -123,6 +123,15 @@ export class EntregaFallida implements OnInit {
 
           const resultado = response.resultado;
 
+          this.bus.handle(
+            'MF_EntregaFallida:obtenerMotivoPrimerIntento',
+            async (payload: any) => {
+              const idGuia = this.guiaRecibida;
+              const motivo = resultado.idMotivoGuia;
+              return motivo;
+            }
+          );
+
           if (!this.detalle) {
             // Creamos detalle si no existe aún
             this.detalle = {

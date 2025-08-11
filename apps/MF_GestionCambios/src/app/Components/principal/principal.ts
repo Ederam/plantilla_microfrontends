@@ -11,6 +11,7 @@ import {
 } from '@angular/forms';
 import { GestionCambiosService } from '../../Service/Gestion-cambios.service';
 import {
+  CambioDireccionPayload,
   OpcionAccion,
   RespuestaDto,
   SeleccionConfig,
@@ -19,6 +20,7 @@ import {
   TITULOS_MODAL,
 } from '../../Modelos/ModelosGestionCambios';
 
+import Swal from 'sweetalert2';
 @Component({
   selector: 'app-principal-gestionCambios',
   imports: [CommonModule, FormsModule, ReactiveFormsModule],
@@ -35,6 +37,10 @@ export class Principal {
   tiposDireccion: TipoDireccion[] = [];
   mostrarInputNumero: boolean = true;
   private ocultarInputPara: number[] = [5, 8, 12, 14, 16, 21, 22];
+  EstadoRecibidoTracking!: string;
+  guiaGlobal: any;
+  ObjetoMotivo!: { idMotivo: number };
+  guidGlobal: any;
   constructor() {}
   VerCambioDireccion: boolean = false;
   MostrarTitulo: boolean = false;
@@ -46,10 +52,12 @@ export class Principal {
   tipoSeleccionadoId!: string;
   TituloModal: string = '';
   opciones: OpcionAccion[] = [];
+  opcionesFiltradas!: any;
   ActorValidacion!: string;
   textolabel: string = 'Dirección';
+  payload!: CambioDireccionPayload;
 
-  ngOnInit() {
+  async ngOnInit() {
     this.form = this.formBuilder.group({
       accion: ['0', Validators.required],
       cambioDireccion: this.formBuilder.group({
@@ -76,28 +84,22 @@ export class Principal {
 
     this.bus.handle('MF_ValidacionID:validEstGuia', async (payload) => {
       const guia = (payload as any).data.guia;
-      console.log('guia: ', guia);
     });
 
     this.bus.handle('MF_GestionCambios:recibirGuia', async (payload: any) => {
-      console.log('Acción recibida:', payload);
       this.ActorValidacion = payload.data.actor;
+      this.guiaGlobal = payload.data.guia;
+      this.guidGlobal = payload.data.guid;
+      console.log(payload);
     });
-
-    this.bus.handle(
-      'MF_EvidenciasNovedades:activarContador',
-      async (payload: any) => {
-        console.log('Acción recibida:', payload);
-      }
-    );
-
     this.CargarInformacionGeneral();
   }
 
   CargarInformacionGeneral(): void {
+    this.refrescarEstado();
     this._gestionCambiosService.obtenerOpciones().subscribe({
-      next: (data) => {
-        this.opciones = data;
+      next: (data: any) => {
+        this.opciones = data.resultado.tiposDevolucion;
         this.CargarTiposDireccion();
       },
       error: (err) => {
@@ -106,10 +108,24 @@ export class Principal {
     });
   }
 
+  async refrescarEstado() {
+    this.EstadoRecibidoTracking =
+      (await this.bus.request<string>('TrackingTimeLine:EmitirEstadoGuia', {
+        data: {},
+      })) ?? '';
+  }
+
   CargarTiposDireccion(): void {
     this._gestionCambiosService.ObtenerTipoDireccion().subscribe({
       next: (data: any) => {
         this.tiposDireccion = data.resultado.tiposDireccion;
+        if (this.EstadoRecibidoTracking === 'Primer-Intento') {
+          this.ValidarEstadoPirmerIntento();
+        } else {
+          this.opcionesFiltradas = this.opciones.filter(
+            (o) => o.habilitacion === true
+          );
+        }
       },
       error: (err) => {
         console.error('Error al obtener tipos de dirección:', err);
@@ -117,8 +133,33 @@ export class Principal {
     });
   }
 
+  ValidarEstadoPirmerIntento() {
+    this.bus
+      .request<string>('MF_EntregaFallida:obtenerMotivoPrimerIntento', {
+        idGuia: this.guiaGlobal,
+      })
+      .then((motivo) => {
+        this.ObjetoMotivo = {
+          idMotivo: +motivo,
+        };
+        this.consultarConfigMotivo();
+      });
+  }
+
+  consultarConfigMotivo() {
+    this._gestionCambiosService
+      .ValidarMotivoPrimerIntento(this.ObjetoMotivo)
+      .subscribe((respuesta) => {
+        const config = respuesta.resultado.configuraciones[0]; // Tomamos el primer objeto
+        // respuesta tiene las banderas activas/inactivas
+        this.opcionesFiltradas = this.opciones
+          .filter((op) => config[op.claveHabilitacion] === 1)
+          .map(({ claveHabilitacion, ...resto }) => resto); // eliminamos claveBackend al retornar
+      });
+  }
+
   SeleccionarOpcion(id: string) {
-    const seleccionada = this.opciones.find((o) => o.id === +id);
+    const seleccionada = this.opciones.find((o) => o.idTipo === +id);
 
     if (!seleccionada) {
       this.resetFlags();
@@ -159,7 +200,7 @@ export class Principal {
       },
     };
 
-    const config = configMap[seleccionada.id];
+    const config = configMap[seleccionada.idTipo];
 
     if (config) {
       this.applyConfig(config);
@@ -195,41 +236,115 @@ export class Principal {
     );
   }
 
-  GuardarCambios() {
-    const accion = this.form.get('accion')?.value;
+  ConfirmarCambios() {
+    if (this.isBotonGuardarDeshabilitado()) {
+      // Detecta la acción actual y marca los campos correspondientes
+      const accion = this.form.get('accion')?.value;
 
-    let subForm: FormGroup | null = null;
+      switch (accion) {
+        case '1': // Cambio de dirección
+          this.form.get('cambioDireccion')?.markAllAsTouched();
+          break;
+        case '2': // Entrega a vecino
+          this.form.get('entregaVecino')?.markAllAsTouched();
+          break;
+        case '3': // Rechazo
+          this.form.get('rechazo')?.markAllAsTouched();
+          break;
+        case '4': // Nuevo intento de entrega
+          // No hay subform pero marcamos términos
+          break;
+      }
 
-    switch (accion) {
-      case '1': // Cambio de dirección
-        subForm = this.form.get('cambioDireccion') as FormGroup;
-        break;
-      case '2': // Entrega a vecino
-        subForm = this.form.get('entregaVecino') as FormGroup;
-        break;
-      case '3': // Rechazo
-        subForm = this.form.get('rechazo') as FormGroup;
-        break;
-      default:
-        this.mensajeCamposObligatorios = true;
-        return;
-    }
-
-    // También validar términos si aplica
-    const terminosAceptados = this.form.get('aceptarTerminos')?.valid;
-
-    if (!subForm.valid || !terminosAceptados) {
-      subForm.markAllAsTouched();
+      // Marcar términos como tocado si existe
       this.form.get('aceptarTerminos')?.markAsTouched();
+
       this.mensajeCamposObligatorios = true;
-      return;
+      return; // No continúa con el guardado
     }
 
+    this.ventanaConfirmacion();
+
+    // // Si pasa validación
     this.mensajeCamposObligatorios = false;
 
-    // Aquí envías solo lo necesario
-    console.log('Acción:', accion);
-    console.log('Datos del subformulario:', subForm.value);
+    const cambioDireccionForm = this.form.get('cambioDireccion')?.value;
+    const tipoDir = this.tiposDireccion.find(
+      (t) => t.idTipoDireccion === Number(cambioDireccionForm.tipoDireccion)
+    );
+    const abreviatura = tipoDir ? tipoDir.abreviaturaDireccion : '';
+    this.payload = {
+      guid: this.guidGlobal ?? '',
+      numeroGuia: this.guiaGlobal ?? '',
+      tratamientoDatos: this.form.get('aceptarTerminos')?.value ?? false,
+      direccionNueva:
+        `${abreviatura} ${cambioDireccionForm.direccion} ${cambioDireccionForm.numero} ${cambioDireccionForm.orientacion}`.trim(),
+      complemento: cambioDireccionForm.complemento,
+    };
+
+    // Lógica real de guardado
+    console.log('Formulario válido, enviando datos:', this.payload);
+  }
+
+  GuardarCambios() {
+    this._gestionCambiosService
+      .GuardarCambioDireccion(this.payload)
+      .subscribe((response) => {
+        console.log(response);
+        this.cerrar();
+      });
+  }
+
+  ventanaConfirmacion() {
+    const cambioDireccionForm = this.form.get('cambioDireccion')?.value;
+
+    // Aquí buscarías la abreviatura desde tu catálogo
+    const tipoSeleccionado = this.tiposDireccion.find(
+      (t) => t.idTipoDireccion === +cambioDireccionForm.tipoDireccion
+    );
+    const abreviatura = tipoSeleccionado?.abreviaturaDireccion || '';
+
+    const direccionFormateada = `
+    <div class="text-lg font-ppMoriSemibold text-[#216895]">
+      ${abreviatura} ${cambioDireccionForm.direccion} #${
+      cambioDireccionForm.numero
+    }
+    </div>
+    <div class="text-sm font-ppMoriRegular text-[#216895]">
+      ${cambioDireccionForm.complemento || ''}
+    </div>
+    <div class="text-sm text-[#216895]">
+      ${cambioDireccionForm.barrio || ''}
+    </div>
+  `;
+
+    Swal.fire({
+      title:
+        '<p class="text-2xl font-ppMoriSemibold">¿La nueva dirección es correcta?</p>',
+      html: `
+      <div class="border-2 border-[#6395b5] rounded-lg p-3 my-2 bg-[#edf4f8]">
+        ${direccionFormateada}
+      </div>
+    `,
+      showCancelButton: true,
+      cancelButtonText: 'Cancelar',
+      confirmButtonText: 'Confirmar',
+      customClass: {
+        popup: 'rounded-xl p-4',
+        confirmButton:
+          'bg-black text-white px-4 py-2 rounded  focus:outline-none',
+        cancelButton:
+          'bg-white border border-black text-gray-700 px-4 py-2 rounded hover:bg-gray-100 focus:outline-none ml-3',
+      },
+      buttonsStyling: false,
+      allowEscapeKey: false,
+      allowOutsideClick: false,
+      allowEnterKey: false,
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.GuardarCambios();
+      }
+    });
   }
 
   onTipoDireccionChange(id: string) {
@@ -247,5 +362,31 @@ export class Principal {
       this.mostrarInputNumero = false;
       this.textolabel = 'Dirección';
     }
+  }
+
+  isBotonGuardarDeshabilitado(): boolean {
+    // Si no hay opción seleccionada
+    if (this.form.get('accion')?.value === '0') {
+      return true;
+    }
+
+    if (this.VerCambioDireccion) {
+      return this.form.get('cambioDireccion')?.invalid ?? true;
+    }
+
+    if (this.VerEntregaVecino) {
+      return this.form.get('entregaVecino')?.invalid ?? true;
+    }
+
+    if (this.VerRechazo) {
+      return this.form.get('rechazo')?.invalid ?? true;
+    }
+
+    if (this.VerNuevoIntentoEntrega) {
+      // Si solo hay aceptarTerminos como validación
+      return this.form.get('aceptarTerminos')?.invalid ?? true;
+    }
+
+    return true;
   }
 }

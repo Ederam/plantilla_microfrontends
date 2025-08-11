@@ -52,7 +52,7 @@ export class TrackingTimeline implements OnInit {
    * Suscribe a eventos del bus para recibir la guía
    * y dispara la obtención de datos de tracking.
    */
-  ngOnInit(): void {            
+  ngOnInit(): void {
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
       this.guiaRecibida = (payload as any).guia;
       this.obtenerTracking();
@@ -80,24 +80,48 @@ export class TrackingTimeline implements OnInit {
    * y construye la línea de tiempo.
    */
   private obtenerTracking(): void {
-    
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
-      next: async(response) => {        
-        
+      next: async (response) => {
         if (!response.operacionExitosa || !response.resultado) return;
 
         this.resultadoRespuesta = response.resultado;
-        const estado = this.resultadoRespuesta.estado as EstadoTracking;        
-        this.etapas = this.etapasService.construirEtapas(estado, this.resultadoRespuesta);       
-        this.ultimaEtapaConFechaIndex =  this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
-        
-
-        await this.bus.request<RespuestaDto>(
-          'EntregaFallida:mostrarEntregaFallida',
-          { data: { guia: this.guiaRecibida, estado: estado ,fechaIntento: this.etapas[this.ultimaEtapaConFechaIndex].fecha} }
+        const estado = this.resultadoRespuesta.estado as EstadoTracking;
+        this.etapas = this.etapasService.construirEtapas(
+          estado,
+          this.resultadoRespuesta
         );
-        
-        this.ActivarContador();        
+        if (
+          estado !== EstadoTracking.EnCurso &&
+          this.etapas?.some((e) => e.fecha)
+        ) {
+          this.ultimaEtapaConFechaIndex =
+            this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+
+          // valida null y undefined
+          await this.bus.request<RespuestaDto>(
+            'EntregaFallida:mostrarEntregaFallida',
+            {
+              data: {
+                guia: this.guiaRecibida,
+                estado: estado,
+                fechaIntento: this.etapas[this.ultimaEtapaConFechaIndex].fecha,
+              },
+            }
+          );
+        }
+
+        this.bus.handle(
+          'TrackingTimeLine:EmitirEstadoGuia',
+          async (payload: any) => {
+            console.log(
+              'Estado por emitir =>',
+              this.resultadoRespuesta?.estado
+            );
+            return this.resultadoRespuesta?.estado;
+          }
+        );
+
+        this.ActivarContador();
       },
       error: (err) => console.error('Error HTTP:', err),
     });
@@ -109,11 +133,14 @@ export class TrackingTimeline implements OnInit {
    * @returns string
    */
   calcularAnchoProgreso(paso: number): string {
-    const totalEtapas = this.etapas.length;        
-    if (totalEtapas <= 1) return '0%';    
-    
-    const stepWidthPercentage =  paso == (totalEtapas - 1)? 100 / (totalEtapas - 1) : 100/(totalEtapas -1 ) + 3;      
-    
+    const totalEtapas = this.etapas.length;
+    if (totalEtapas <= 1) return '0%';
+
+    const stepWidthPercentage =
+      paso == totalEtapas - 1
+        ? 100 / (totalEtapas - 1)
+        : 100 / (totalEtapas - 1) + 3;
+
     return `${paso * stepWidthPercentage}%`;
   }
 
@@ -131,20 +158,15 @@ export class TrackingTimeline implements OnInit {
   }
 
   async ActivarContador() {
-    debugger;
     const ActivarcontadorObj: {
       guia: string;
       accionInicioFecha: string | undefined;
       entregado: string;
-      estado: string;
     } = {
       guia: this.guiaRecibida,
       accionInicioFecha: this.resultadoRespuesta?.primerIntento ?? undefined,
       entregado: this.resultadoRespuesta?.entregado ?? 'false',
-      estado: this.resultadoRespuesta!.estado as EstadoTracking,
     };
-
-    console.log('Objeto traking =>', ActivarcontadorObj);
     await this.bus.request<RespuestaDto>(
       'MF_EvidenciasNovedades:activarContador',
       { data: ActivarcontadorObj }
