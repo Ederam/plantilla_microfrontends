@@ -83,6 +83,7 @@ export class TrackingTimeline implements OnInit {
     
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
       next: async(response) => {        
+        console.log('Respuesta del tracking:', response);
         
         if (!response.operacionExitosa || !response.resultado) return;
 

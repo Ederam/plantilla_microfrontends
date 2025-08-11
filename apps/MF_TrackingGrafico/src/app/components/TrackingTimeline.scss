@@ -142,3 +142,18 @@
 .colorVerHistorial {
   color: #2569b3;
 }
+
+.etapa-alerta {
+  color: #d32f2f; // rojo fuerte
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icono-alerta {
+  color: #d32f2f;
+  font-size: 1.2em;
+  margin-right: 4px;
+}
+
