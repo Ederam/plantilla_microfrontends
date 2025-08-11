@@ -92,15 +92,13 @@ export class TrackingTimeline implements OnInit {
         
         this.etapas = this.etapasService.construirEtapas(estado, this.resultadoRespuesta);        
         this.ultimaEtapaConFechaIndex =
-          this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
-        
+        this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
 
+        await this.ActivarContador();
         await this.bus.request<RespuestaDto>(
           'EntregaFallida:mostrarEntregaFallida',
           { data: { guia: this.guiaRecibida, estado: estado ,fechaIntento: this.etapas[this.ultimaEtapaConFechaIndex].fecha} }
-        );
-        
-        this.ActivarContador();        
+        );        
       },
       error: (err) => console.error('Error HTTP:', err),
     });
@@ -114,9 +112,26 @@ export class TrackingTimeline implements OnInit {
   calcularAnchoProgreso(paso: number): string {
     const totalEtapas = this.etapas.length;        
     if (totalEtapas <= 1) return '0%';    
-    
-    const stepWidthPercentage =  paso == (totalEtapas - 1)? 100 / (totalEtapas - 1) : 100/(totalEtapas -1 ) + 3;      
-    
+    let stepWidthPercentage;
+    switch(paso){
+      case 1:{
+         stepWidthPercentage = 100 / (totalEtapas - 1) + 6
+         break;
+      }
+      case 2:{
+        stepWidthPercentage = 100 / (totalEtapas - 1) + 1 
+        break;
+      }
+      case 3:{
+        stepWidthPercentage = 100 / (totalEtapas - 1) - 0.5 
+        break;
+      }
+      default:{
+        stepWidthPercentage = 100/(totalEtapas -1 )
+        break;
+      }
+    }
+
     return `${paso * stepWidthPercentage}%`;
   }
 
@@ -134,11 +149,11 @@ export class TrackingTimeline implements OnInit {
   }
 
   async ActivarContador() {
-    const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string } =
+    const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string} =
     {
       guia: this.guiaRecibida,
       accionInicioFecha: this.resultadoRespuesta?.primerIntento ?? undefined,
-      entregado: this.resultadoRespuesta?.entregado ?? 'false'
+      entregado: this.resultadoRespuesta?.entregado ?? 'false',
     }
     await this.bus.request<RespuestaDto>(
       'MF_EvidenciasNovedades:activarContador',

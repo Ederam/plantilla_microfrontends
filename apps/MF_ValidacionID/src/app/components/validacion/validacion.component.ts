@@ -12,7 +12,6 @@ export class ValidacionComponent {
   pasoActual = 1;
 
   seleccionarRol(rol: string) {
-    console.log('Rol seleccionado:',rol);
     this.pasoActual = 2;
   }
 

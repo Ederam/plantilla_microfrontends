@@ -63,13 +63,12 @@ export class EntregaFallidaService {
   }
 
   //este metodo consumiria el api, aunque falta ajustar
-  // getImagen_Old(guia: string): Observable<Blob> {
-  //   const url = `${this.baseUrlImagenes}/entrega-fallida/${guia}`;
-  //   console.log('URL de la imagen:', url);
-  //   return this.http.get(`${url}=${guia}`, {
-  //     responseType: 'blob',
-  //   });
-  // }
+  getImagen_Old(guia: string): Observable<Blob> {
+    const url = `${this.baseUrlImagenes}/entrega-fallida/${guia}`;
+    return this.http.get(`${url}=${guia}`, {
+      responseType: 'blob',
+    });
+  }
   // CORRECTO: solo una vez el parámetro
   // http://localhost:5250/Evidencias/api/v1/Imagenes?numeroGuia
     // url en servicio http://localhost:5250/Evidencias/api/v1/Imagenes/ObtenerImagen?numeroGuia=700012166938

@@ -1,17 +1,14 @@
-import { Injectable } from '@angular/core';
-import { Subject, Observable } from 'rxjs';
-import { filter, map, take } from 'rxjs/operators';
-
-interface MessageEvent<T = any> {
+import { Injectable } from "@angular/core";
+import { filter, map, Observable, Subject, Subscription, take } from "rxjs";
+interface BusEvent<T = any> {
   type: string;
   payload: T;
 }
 
 @Injectable({ providedIn: 'root' })
 export class MessageBusService {
-  private registeredHandlers = new Set<string>();
-
-  private channel$ = new Subject<MessageEvent>();
+  private registeredHandlers = new Map<string, Subscription>();
+  private channel$ = new Subject<BusEvent>();
 
   emit<T = any>(type: string, payload: T): void {
     this.channel$.next({ type, payload });
@@ -28,9 +25,7 @@ export class MessageBusService {
   }
 
   request<TRes>(type: string, data: object | object[]): Promise<TRes> {
-    const requestId = `${Date.now()}-${Math.random()
-      .toString(36)
-      .substring(2)}`;
+    const requestId = `${Date.now()}-${Math.random().toString(36).substring(2)}`;
 
     return new Promise<TRes>((resolve) => {
       this.on<any>(
@@ -48,35 +43,17 @@ export class MessageBusService {
     });
   }
 
-  // handle<TRes = any>(
-  //   type: string,
-  //   handler: (req: object | object[]) => TRes | Promise<TRes>
-  // ): void {
-  //   this.on<{ requestId: string } & any>(
-  //     type,
-  //     (payload) => (payload as any).__isRequest === true
-  //   ).subscribe(async (payload) => {
-  //     const responseData = await handler(payload);
-
-  //     this.emit(type, {
-  //       requestId: payload.requestId,
-  //       __isResponse: true,
-  //       data: responseData,
-  //     });
-  //   });
-  // }
   handle<TRes = any>(
     type: string,
     handler: (req: object | object[]) => TRes | Promise<TRes>
   ): void {
-    if (
-      this.registeredHandlers.has(type) &&
-      type !== 'MF_TrackingGrafico:guiaConsultar'
-    )
-      return; /*Se pone el MF del tracking para que si pueda tener mas de una vez el evento ya que se necesita para el responsive*/
-    this.registeredHandlers.add(type);
+    // Eliminar suscripción previa si existe
+    if (this.registeredHandlers.has(type)) {
+      this.registeredHandlers.get(type)!.unsubscribe();
+      this.registeredHandlers.delete(type);
+    }
 
-    this.on<{ requestId: string } & any>(
+    const sub = this.on<{ requestId: string } & any>(
       type,
       (payload) => (payload as any).__isRequest === true
     ).subscribe(async (payload) => {
@@ -88,5 +65,14 @@ export class MessageBusService {
         data: responseData,
       });
     });
+
+    this.registeredHandlers.set(type, sub);
+  }
+
+  unhandle(type: string): void {
+    if (this.registeredHandlers.has(type)) {
+      this.registeredHandlers.get(type)!.unsubscribe();
+      this.registeredHandlers.delete(type);
+    }
   }
 }
