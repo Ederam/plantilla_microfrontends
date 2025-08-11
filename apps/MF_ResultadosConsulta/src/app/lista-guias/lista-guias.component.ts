@@ -77,6 +77,7 @@ export class ListaGuiasComponent implements OnInit {
               },
             }));
 
+            console.log("this.guias: ", this.guias);
             this.seleccionada = this.guias[0]?.numero ?? '';
             this.seleccionarGuia(
               this.seleccionada,
@@ -130,7 +131,7 @@ export class ListaGuiasComponent implements OnInit {
   }
   seleccionarGuia(numero: string, estado: string): void {
     this.seleccionada = numero;
-    if (estado.toLowerCase() == 'intento de entrega') {
+    if (estado.toLowerCase() == '1º intento entrega' || estado.toLowerCase() == '2º intento entrega') {
       this.verPantallaNueva(1, numero);
     } else if (estado.toLowerCase() == 'reclamar en oficina') {
       this.verPantallaNueva(2, numero);

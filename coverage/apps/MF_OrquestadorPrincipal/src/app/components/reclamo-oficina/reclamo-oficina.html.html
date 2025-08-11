@@ -1,0 +1,526 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/app/components/reclamo-oficina/reclamo-oficina.html</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../../prettify.css" />
+    <link rel="stylesheet" href="../../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../../../index.html">All files</a> / <a href="index.html">src/app/components/reclamo-oficina</a> reclamo-oficina.html</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>1/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>1/1</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">&lt;div class="contenedor"&gt;
+  &lt;!--Titulo--&gt;
+  &lt;span class="mostrar-titulo"&gt;Detalles del intento&lt;/span&gt;
+&nbsp;
+  &lt;!-- Header --&gt;
+  &lt;div class="contenedor-header" *ngIf="dataEntrega"&gt;
+    &lt;div class="items-header-izquierda-uno"&gt;
+      &lt;p&gt;&lt;strong&gt;Destino:&lt;/strong&gt; {{ dataEntrega.ciudadDestino }}&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="items-header-derecha-uno"&gt;
+      &lt;p&gt;&lt;strong&gt;Oficina:&lt;/strong&gt; {{ dataEntrega.oficina }}&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="items-header-derecha-dos"&gt;
+      &lt;p&gt;&lt;strong&gt;Ciudad:&lt;/strong&gt; {{ dataEntrega.ciudadOficina }}&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="items-header-izquierda-dos"&gt;
+      &lt;p&gt;&lt;strong&gt;Horario:&lt;/strong&gt; {{ dataEntrega.horario }}&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&nbsp;
+  &lt;!-- Mensaje --&gt;
+  &lt;div class="contenedor-icono"&gt;
+    &lt;div class="icono"&gt;
+      &lt;svg
+        width="22"
+        height="22"
+        viewBox="0 0 22 22"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      &gt;
+        &lt;path
+          d="M1 5.88681L10.6722 10.1098L11.3278 8.66344L1.65556 4.44043L1 5.88681ZM12.0747 20.9999V9.38663H9.92537V20.9999H12.0747ZM11.3278 10.1098L21 5.88681L20.3444 4.44043L10.6722 8.66344L11.3278 10.1098Z"
+          fill="#035487"
+        /&gt;
+        &lt;path
+          d="M1.32764 16.3653V7.27523C1.32767 7.15278 1.36382 5.33322 1.43172 5.23054C1.49962 5.12786 2.28846 4.68564 2.40233 4.63585L10.7376 1.05475C10.8202 1.01865 10.9095 1 10.9999 1C11.0902 1 11.1795 1.01865 11.2621 1.05475L20.2895 4.99692C20.4034 5.04672 20.5001 5.12786 20.568 5.23054C20.6359 5.33322 20.672 5.45303 20.6721 5.57547V16.3653C20.672 16.4877 20.6359 16.6075 20.568 16.7102C20.5001 16.8129 20.4034 16.894 20.2895 16.9438L11.2621 20.886C11.1795 20.9221 11.0902 20.9407 10.9999 20.9407C10.9095 20.9407 10.8202 20.9221 10.7376 20.886L1.71023 16.9438C1.59636 16.894 1.49962 16.8129 1.43172 16.7102C1.36382 16.6075 1.32767 16.4877 1.32764 16.3653Z"
+          stroke="#035487"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        /&gt;
+        &lt;path
+          d="M6.16406 3.05176L15.4537 7.10796C15.5676 7.15775 15.6643 7.2389 15.7322 7.34157C15.8001 7.44425 15.8363 7.56406 15.8363 7.68651V11.4978"
+          stroke="#035487"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        /&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;span class="texto"
+      &gt;Tu envío está disponible desde el &lt;strong&gt;20/02/2024&lt;/strong&gt;.&lt;/span
+    &gt;
+  &lt;/div&gt;
+&nbsp;
+&nbsp;
+  &lt;!-- Imagen --&gt;
+&nbsp;
+  &lt;div class="imagen"&gt;
+    &lt;div&gt;
+      &lt;img
+        [src]="dataEntrega?.foto || 'assets/imagenes/oficina.png'"
+        alt="Foto del intento"
+        class="rounded-xs object-contain"
+      /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&nbsp;
+&nbsp;
+  &lt;!-- Footer --&gt;
+  
+  &lt;div class="footer"&gt;
+    &lt;div&gt;
+      &lt;svg
+        width="25"
+        height="24"
+        viewBox="0 0 25 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      &gt;
+        &lt;path
+          d="M12.5 15.75C14.1569 15.75 15.5 14.4069 15.5 12.75C15.5 11.0931 14.1569 9.75 12.5 9.75C10.8431 9.75 9.5 11.0931 9.5 12.75C9.5 14.4069 10.8431 15.75 12.5 15.75Z"
+          fill="black"
+        /&gt;
+        &lt;path
+          d="M20.75 6.75H17.9844C17.8438 6.75 17.6694 6.65906 17.5334 6.51562L16.3175 4.59656C16.2983 4.5661 16.2768 4.53712 16.2533 4.50984C15.8333 4.02 15.2656 3.75 14.6562 3.75H10.3438C9.73438 3.75 9.16672 4.02 8.74672 4.50984C8.72319 4.53712 8.70173 4.5661 8.6825 4.59656L7.46656 6.51844C7.3625 6.63187 7.21625 6.75281 7.0625 6.75281V6.37781C7.0625 6.1789 6.98348 5.98813 6.84283 5.84748C6.70218 5.70683 6.51141 5.62781 6.3125 5.62781H5.1875C4.98859 5.62781 4.79782 5.70683 4.65717 5.84748C4.51652 5.98813 4.4375 6.1789 4.4375 6.37781V6.75281H4.25C3.65345 6.75343 3.08152 6.99069 2.6597 7.41251C2.23787 7.83433 2.00062 8.40627 2 9.00281V18C2.00062 18.5965 2.23787 19.1685 2.6597 19.5903C3.08152 20.0121 3.65345 20.2494 4.25 20.25H20.75C21.3465 20.2494 21.9185 20.0121 22.3403 19.5903C22.7621 19.1685 22.9994 18.5965 23 18V9C22.9994 8.40345 22.7621 7.83152 22.3403 7.40969C21.9185 6.98787 21.3465 6.75062 20.75 6.75ZM12.5 17.25C11.61 17.25 10.74 16.9861 9.99993 16.4916C9.25991 15.9971 8.68314 15.2943 8.34254 14.4721C8.00195 13.6498 7.91283 12.745 8.08647 11.8721C8.2601 10.9992 8.68868 10.1974 9.31802 9.56802C9.94736 8.93868 10.7492 8.5101 11.6221 8.33647C12.495 8.16283 13.3998 8.25195 14.2221 8.59254C15.0443 8.93314 15.7471 9.50991 16.2416 10.2499C16.7361 10.99 17 11.86 17 12.75C16.9986 13.9431 16.5241 15.0869 15.6805 15.9305C14.8369 16.7741 13.6931 17.2486 12.5 17.25Z"
+          fill="black"
+        /&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;span class="texto-footer"&gt; Foto: Sitio Oficina&lt;/span&gt;
+  &lt;/div&gt;
+&nbsp;
+  &lt;button class="boton-foto" (click)="verImagen()"&gt;Ver foto de oficina&lt;/button&gt;
+&lt;/div&gt;
+&nbsp;
+@if(mostrarImanges){
+&lt;div
+  class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center"
+&gt;
+  &lt;div
+    class="w-[85.833vw] h-[46.25vh] bg-white rounded-2xl shadow-2xl overflow-hidden"
+  &gt;
+    &lt;div class="relative w-full h-2 mt-[1vh]"&gt;
+      &lt;i
+        class="flex absolute w-4 bg-cerrar bg-right-top bg-no-repeat bg-contain h-2 right-3"
+        (click)="verImagen()"
+      &gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;div
+      class="w-full h-full scale-[0.95] origin-top transform pointer-events-auto"
+    &gt;
+      &lt;div class="imagen-responsive mt-[6.5vh] mb-[3.75vh] mx-[9.028vw]"&gt;
+        &lt;div&gt;
+          &lt;img
+            src="assets/imagenes/oficina.png"
+            alt="Foto del intento"
+            class="rounded-xs object-contain"
+          /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+&nbsp;
+      &lt;div class="footer-responsive justify-center"&gt;
+        &lt;div&gt;
+          &lt;svg
+            width="25"
+            height="24"
+            viewBox="0 0 25 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          &gt;
+            &lt;path
+              d="M12.5 15.75C14.1569 15.75 15.5 14.4069 15.5 12.75C15.5 11.0931 14.1569 9.75 12.5 9.75C10.8431 9.75 9.5 11.0931 9.5 12.75C9.5 14.4069 10.8431 15.75 12.5 15.75Z"
+              fill="black"
+            /&gt;
+            &lt;path
+              d="M20.75 6.75H17.9844C17.8438 6.75 17.6694 6.65906 17.5334 6.51562L16.3175 4.59656C16.2983 4.5661 16.2768 4.53712 16.2533 4.50984C15.8333 4.02 15.2656 3.75 14.6562 3.75H10.3438C9.73438 3.75 9.16672 4.02 8.74672 4.50984C8.72319 4.53712 8.70173 4.5661 8.6825 4.59656L7.46656 6.51844C7.3625 6.63187 7.21625 6.75281 7.0625 6.75281V6.37781C7.0625 6.1789 6.98348 5.98813 6.84283 5.84748C6.70218 5.70683 6.51141 5.62781 6.3125 5.62781H5.1875C4.98859 5.62781 4.79782 5.70683 4.65717 5.84748C4.51652 5.98813 4.4375 6.1789 4.4375 6.37781V6.75281H4.25C3.65345 6.75343 3.08152 6.99069 2.6597 7.41251C2.23787 7.83433 2.00062 8.40627 2 9.00281V18C2.00062 18.5965 2.23787 19.1685 2.6597 19.5903C3.08152 20.0121 3.65345 20.2494 4.25 20.25H20.75C21.3465 20.2494 21.9185 20.0121 22.3403 19.5903C22.7621 19.1685 22.9994 18.5965 23 18V9C22.9994 8.40345 22.7621 7.83152 22.3403 7.40969C21.9185 6.98787 21.3465 6.75062 20.75 6.75ZM12.5 17.25C11.61 17.25 10.74 16.9861 9.99993 16.4916C9.25991 15.9971 8.68314 15.2943 8.34254 14.4721C8.00195 13.6498 7.91283 12.745 8.08647 11.8721C8.2601 10.9992 8.68868 10.1974 9.31802 9.56802C9.94736 8.93868 10.7492 8.5101 11.6221 8.33647C12.495 8.16283 13.3998 8.25195 14.2221 8.59254C15.0443 8.93314 15.7471 9.50991 16.2416 10.2499C16.7361 10.99 17 11.86 17 12.75C16.9986 13.9431 16.5241 15.0869 15.6805 15.9305C14.8369 16.7741 13.6931 17.2486 12.5 17.25Z"
+              fill="black"
+            /&gt;
+          &lt;/svg&gt;
+        &lt;/div&gt;
+        &amp;nbsp;Foto: Sitio Oficina
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2025-08-11T21:57:22.793Z
+            </div>
+        <script src="../../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../../sorter.js"></script>
+        <script src="../../../../block-navigation.js"></script>
+    </body>
+</html>
+    
