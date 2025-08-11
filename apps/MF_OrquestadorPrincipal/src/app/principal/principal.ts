@@ -66,6 +66,8 @@ export class Principal implements OnInit, AfterViewInit {
     return this._selectedTab;
   }
   set selectedTab(v: TabKey) {
+    console.log(v);
+    
     if (v === this._selectedTab) return;
     this._selectedTab = v;
     this.accionResponsive(v);

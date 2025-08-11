@@ -14,12 +14,6 @@
         </div>
       </div>
 
-      <div class="flex-grow">
-        <!--<ng-container *ngIf="MF_Mostrar === 'MF_ValidacionID'">-->
-            <!--<router-outlet name="MF_ValidacionID"></router-outlet>-->
-          <!--</ng-container>-->
-      </div>
-
       <div class="pointer-events-auto w-screen">
         <div class="w-full bg-white">
           <ul class="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 flex overflow-x-auto rounded-full bg-gray-100 p-1 px-4" role="tablist">
@@ -69,19 +63,19 @@
     <div class="absolute top-[3.7vh] z-10 flex h-full w-full gap-x-[1.48vw] px-6 sm:p-0">
       @if(mostrarPanel){
       <div class="ml-[2.5vw] flex justify-center sm:justify-start">
-        <div class="pointer-events-auto relative flex h-[91.856vh] w-[21.25vw] flex-col gap-y-[1.48vh] flex-shrink-0">
+        <div class="pointer-events-auto relative flex h-[91.856vh] w-[21.25vw] flex-col gap-y-[1.18vh] flex-shrink-0">
           <div class="flex h-[5.1vh] items-center rounded-t-2xl bg-white px-[1.25vw] pt-[0.74vh] pb-[0.73vh]">
             <router-outlet name="buscar_guias"></router-outlet>
           </div>
-          <div class="scroll-thin scroll-with-end pointer-events-auto relative h-[85.926vh] overflow-y-auto rounded-b-xl bg-white p-4 shadow-md">
-            <div class="bg-chevronLeft absolute top-1/2 right-0 flex h-12 w-6 -translate-y-1/2 translate-x-5 cursor-pointer items-center justify-center rounded-r-xl border-none bg-white bg-center bg-no-repeat" (click)="colapsarPanel()"></div>
+          <div class="scroll-thin scroll-with-end pointer-events-auto relative h-[85.926vh] overflow-y-auto rounded-b-xl bg-white p-4 shadow-md">            
             <router-outlet name="MF_ResultadosConsulta"></router-outlet>
           </div>
+          <div class="bg-chevronLeft absolute top-1/2 right-0 flex h-12 w-6 -translate-y-1/2 translate-x-5 cursor-pointer items-center justify-center rounded-r-xl border-none bg-white bg-center bg-no-repeat" (click)="colapsarPanel()"></div>
         </div>
       </div>
       }
       @if(!mostrarPanel){
-      <div class="ml-[2.5vw] h-screen flex-shrink-0 flex h-[91.856vh] w-[4.84vw] flex-col gap-y-[1.48vh]">
+      <div class="ml-[2.5vw] h-screen flex-shrink-0 flex h-[91.856vh] w-[4.84vw] flex-col gap-y-[1.18vh]">
         <div class="flex h-[5.1vh] items-center rounded-t-2xl bg-white px-4">
           <p>lupa</p>
         </div>

@@ -57,6 +57,7 @@ module.exports = {
         chevronRight: 'url(/assets/imagenes/chevron-right.svg)',
         ubicacionCaja: 'url(/assets/imagenes/ubicacionCaja.svg)',
         circuloInformativo: 'url(/assets/imagenes/circulo-informativo.svg)',
+        chatbotResponsive: 'url(/assets/imagenes/RobotResponsive.svg)',
       },
     },
   },

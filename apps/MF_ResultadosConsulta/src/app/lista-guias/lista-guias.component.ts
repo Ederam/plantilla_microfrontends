@@ -132,7 +132,7 @@ export class ListaGuiasComponent implements OnInit {
     this.seleccionada = numero;
     if (estado.toLowerCase() == 'intento de entrega') {
       this.verPantallaNueva(1, numero);
-    } else if (estado.toLowerCase() == 'reclame en oficina') {
+    } else if (estado.toLowerCase() == 'reclamar en oficina') {
       this.verPantallaNueva(2, numero);
     } else {
       this.cerrarModal();
