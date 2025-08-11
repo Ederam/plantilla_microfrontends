@@ -96,7 +96,7 @@ export class ListaGuiasComponent implements OnInit {
           pantalla == 1
             ? 'Entrega-Fallida'
             : pantalla == 2
-            ? 'Reclamo-Oficina'
+            ? 'Reclamo-Oficina:validEstGuia'
             : '',
         data: objEnviar,
       }

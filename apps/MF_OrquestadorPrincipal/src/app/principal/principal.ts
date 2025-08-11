@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, SimpleChanges } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
@@ -28,27 +28,41 @@ export class Principal implements OnInit {
     private route: ActivatedRoute,
     private bus: MessageBusService
   ) {}
+  private _selectedTab: string = '';
   mostrarPanel: boolean = true;
-  esContenedorGuias: boolean = false;
-  esModificarEnvio: boolean = false;
-  esOtp = false;
   MF_Mostrar: string = '';
-  selectedTab = 'guia';
-  //estadoActual = '';
-  guia = '';
-  //data ={ numguia: this.guia, estado: '' , this.data: ''};
-  fechaIntento = '';
   isMobile = false;
   debeMostrarTrackingGrafico = false;
   mostrarTrackingMobile = false;
   mostrarTrackingDesktop = false;
 
+  get selectedTab() {
+    return this._selectedTab;
+  }
+  set selectedTab(v) {
+    if (v === this._selectedTab) return;
+    this._selectedTab = v;
+    this.accionResponsive(v);
+  }
+  accionResponsive(tab: string) {
+    if (tab === 'ver') {
+      const params = new URLSearchParams(window.location.search);
+      const guidURL = params.get('emp') || '';
+
+      // const objEnviar: { guia: string; guid: string; accion: string } = {
+      //   guia: numGuia,
+      //   guid: guidURL,
+      //   accion: 'Comprobante_Envio',
+      // };
+      // this.bus.request<RespuestaDto>('MF_OrquestadorPrincipal:accionadorMF', {
+      //   accion: 'MF_ValidacionID:validEstGuia',
+      //   data: objEnviar,
+      // });
+    }
+  }
+
   ngOnInit() {
     this.checkScreenSize();
-    //this.estadoActual = '';
-
-    //obtener guia desde otro
-
     const guidUrl = this.route.snapshot.queryParamMap.get('emp');
     this.router
       .navigate(
@@ -74,7 +88,9 @@ export class Principal implements OnInit {
       .then(async () => {
         await this.location.replaceState(`principal?emp=${guidUrl}`);
       });
-
+    this.activarHandlers(guidUrl || '');
+  }
+  activarHandlers(guidUrl: string): void {
     //Escucha que el componente este activo y le devuelve el GUID/
     this.bus.handle('MF_ResultadoConsulta:ready', async (payload) => {
       return {
@@ -90,27 +106,14 @@ export class Principal implements OnInit {
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
       const accion = (payload as any).accion.split(':')[0];
       const data = (payload as any).data;
-
-      this.MF_Mostrar = accion;
-
-      // Aquí hace el "puente" para enviar la guía
-      if (accion === 'Reclamo-Oficina' && data?.guia) {
-        setTimeout(async () => {
-          await this.bus.request<RespuestaDto>('MF_ValidacionID:validEstGuia', {
-            data,
-          });
-        }, 0);
-      } else {
-        // Acción genérica por defecto
+      this.MF_Mostrar = accion; 
         setTimeout(async () => {
           await this.bus.request<RespuestaDto>((payload as any).accion, {
             data,
           });
         }, 0);
-      }
     });
   }
-
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
   }

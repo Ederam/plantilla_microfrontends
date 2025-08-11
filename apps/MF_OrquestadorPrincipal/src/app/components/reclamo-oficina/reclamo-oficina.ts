@@ -31,7 +31,8 @@ export class ReclamoOficina implements OnInit {
     this.idConsulta = guidData.GUID;
 
     // Handler para recibir guía desde el orquestador
-    this.bus.handle('MF_ValidacionID:validEstGuia', async (payload: any) => {
+    this.bus.handle('Reclamo-Oficina:validEstGuia', async (payload: any) => {
+      console.log("payload: ", payload);
       const numeroGuia = payload?.data?.guia;
       if (numeroGuia) {
         this.guia = numeroGuia;
