@@ -45,7 +45,6 @@ export class EntregaFallida implements OnInit {
   private bus = inject(MessageBusService);
 
   ngOnInit(): void {
-    console.log('Componente EntregaFallida inicializado');
     this.bus.handle(
       'EntregaFallida:mostrarEntregaFallida',
       async (payload: any) => {
@@ -222,7 +221,6 @@ export class EntregaFallida implements OnInit {
   }
 
   async activarContadorResponsive(){
-    console.log('Activar contador responsive');
     // const urlParams = new URLSearchParams(window.location.search);
     //     const emp = urlParams.get('emp') ?? '';
     //     const objEnviar: {activar:boolean;accion: string } = {

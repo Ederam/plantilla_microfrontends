@@ -37,10 +37,8 @@ export class ComunicacionRecibe {
   }
 
     async recibirObjActivarContadorResponsive() {
-      console.log('Recibiendo objeto para activar contador responsive');
       this.bus.handle('MF_EvidenciasNovedades:ActivarContadorResponsive', async (payload) => {
         const data = (payload as any).data;
-        console.log('MF_EvidenciasNovedades:ActivarContadorResponsive',data);
         this.mostrarContador = data.activar;
       });
   }
