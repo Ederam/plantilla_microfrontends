@@ -1,18 +1,43 @@
-.subtitulo-seleccion {
-  @apply absolute w-full left-0 h-[5%] text-center top-[45%] font-ppMoriRegular text-[1.6vh] text-grisOscuro mb-4;
+@media (max-width: 1023px) {
+  .subtitulo-seleccion {
+    @apply absolute w-full left-0 h-[5%] text-center top-[40%] font-ppMoriRegular text-[2.5vh] text-grisOscuro mb-4;
+  }
+
+  .contenedor-botones {
+    @apply absolute top-[67%] w-full;
+  }
+
+  .boton-opcion {
+    @apply absolute w-[43%] h-[37px] border border-colorInter rounded-[8px]
+          text-colorInter font-ppMoriSemibold text-[2vh] bg-blancoInter
+          overflow-hidden text-ellipsis;
+    left: -47%;
+  }
+
+  .boton-opcion.segunda {
+    left: 6%;
+  }
+
 }
 
-.contenedor-botones {
-  @apply absolute top-[67%] w-full;
+@media (min-width: 1024px) {
+  .subtitulo-seleccion {
+    @apply absolute w-full left-0 h-[5%] text-center top-[45%] font-ppMoriRegular text-[1.6vh] text-grisOscuro mb-4;
+  }
+
+  .contenedor-botones {
+    @apply absolute top-[67%] w-full;
+  }
+
+  .boton-opcion {
+    @apply absolute w-[23%] h-[37px] border border-colorInter rounded-[8px]
+          text-colorInter font-ppMoriSemibold text-[1.4vh] bg-blancoInter
+          overflow-hidden text-ellipsis;
+    left: -28%;
+  }
+
+  .boton-opcion.segunda {
+    left: 6%;
+  }
 }
 
-.boton-opcion {
-  @apply absolute w-[23%] h-[37px] border border-colorInter rounded-[8px]
-         text-colorInter font-ppMoriSemibold text-[1.4vh] bg-blancoInter
-         overflow-hidden text-ellipsis;
-  left: -28%;
-}
-
-.boton-opcion.segunda {
-  left: 6%;
-}

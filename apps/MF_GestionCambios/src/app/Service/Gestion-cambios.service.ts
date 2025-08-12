@@ -12,16 +12,37 @@ export class GestionCambiosService {
   constructor(private http: HttpClient) {}
 
   obtenerOpciones(): Observable<OpcionAccion[]> {
-    const opciones: OpcionAccion[] = [
-      { id: 1, nombre: 'Cambiar dirección' },
-      { id: 2, nombre: 'Entrega a un vecino' },
-      { id: 3, nombre: 'Rechazar envío' },
-      { id: 4, nombre: 'Aceptar nuevo intento de entrega' },
-    ];
-    return of(opciones); // Simulando una petición HTTP
+    return this.http.get<OpcionAccion[]>(
+      `${this.baseUrl}${'ConsultarTiposDevolucion'}`
+    );
+    // const opciones = [
+    //   { id: 1, nombre: 'Cambiar dirección', claveBackend: 'cambioDireccion' },
+    //   { id: 2, nombre: 'Entrega a un vecino', claveBackend: 'entregaAVecino' },
+    //   { id: 3, nombre: 'Rechazar envío', claveBackend: 'devolverRemitente' },
+    //   {
+    //     id: 4,
+    //     nombre: 'Aceptar nuevo intento de entrega',
+    //     claveBackend: 'aceptarNuevoIntentoEntrega',
+    //   },
+    // ];
+    // return of(opciones); // Simulando una petición HTTP
   }
 
   ObtenerTipoDireccion(): Observable<TipoDireccion[]> {
     return this.http.get<any>(`${this.baseUrl}${'ConsultarTipoDireccion'}`);
+  }
+
+  ValidarMotivoPrimerIntento(ObjetoMotivo: any): Observable<any> {
+    return this.http.post<any>(
+      `${this.baseUrl}${'ConsultarConfiguracionPorMotivo'}`,
+      ObjetoMotivo
+    );
+  }
+
+  GuardarCambioDireccion(ObjetoCambios: any): Observable<any> {
+    return this.http.post<any>(
+      `${this.baseUrl}${'GestionarCambioDireccion'}`,
+      ObjetoCambios
+    );
   }
 }

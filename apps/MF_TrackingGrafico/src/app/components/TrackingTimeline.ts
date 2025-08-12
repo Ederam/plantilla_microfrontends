@@ -33,7 +33,7 @@ export class TrackingTimeline implements OnInit {
   /** Lista de etapas que conforman la línea de tiempo */
   etapas: Etapa[] = [];
 
-  /** Índice de la última etapa que tiene fecha asignada */
+  /** Ýndice de la última etapa que tiene fecha asignada */
   ultimaEtapaConFechaIndex = 0;
   etapaEstadoEnum = EtapaEstado; // para usarlo en el HTML
 
@@ -94,23 +94,34 @@ export class TrackingTimeline implements OnInit {
           estado,
           this.resultadoRespuesta
         );
-        console.log('Etapas construidas en el Tracking ', this.etapas);
-
-        this.ultimaEtapaConFechaIndex =
-          this.etapasService.obtenerIndiceUltimaEtapaConFecha(
-            this.etapas,
-            estado
+        if (
+          estado !== EstadoTracking.EnCurso &&
+          this.etapas?.some((e) => e.fecha)
+        ) {
+          this.ultimaEtapaConFechaIndex =
+            this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas, estado);
+          await this.ActivarContador();
+          // valida null y undefined
+          await this.bus.request<RespuestaDto>(
+            'EntregaFallida:mostrarEntregaFallida',
+            {
+              data: {
+                guia: this.guiaRecibida,
+                estado: estado,
+                fechaIntento: this.etapas[this.ultimaEtapaConFechaIndex].fecha,
+              },
+            }
           );
+        }
 
-        await this.ActivarContador();
-        await this.bus.request<RespuestaDto>(
-          'EntregaFallida:mostrarEntregaFallida',
-          {
-            data: {
-              guia: this.guiaRecibida,
-              estado: estado,
-              fechaIntento: this.etapas[this.ultimaEtapaConFechaIndex].fecha,
-            },
+        this.bus.handle(
+          'TrackingTimeLine:EmitirEstadoGuia',
+          async (payload: any) => {
+            console.log(
+              'Estado por emitir =>',
+              this.resultadoRespuesta?.estado
+            );
+            return this.resultadoRespuesta?.estado;
           }
         );
       },
@@ -145,6 +156,10 @@ export class TrackingTimeline implements OnInit {
         break;
       }
     }
+    stepWidthPercentage =
+      paso == totalEtapas - 1
+        ? 100 / (totalEtapas - 1)
+        : 100 / (totalEtapas - 1) + 3;
 
     return `${paso * stepWidthPercentage}%`;
   }
