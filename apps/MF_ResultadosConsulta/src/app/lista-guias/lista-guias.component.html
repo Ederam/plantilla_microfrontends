@@ -2,7 +2,7 @@
   @for (guia of guias; track $index) {
   <div [attr.id]="'guia-' + guia.numero">
     <app-guia-card [guia]="guia" [expandida]="guia.numero === seleccionada"
-      (click)="seleccionarGuia(guia.numero, guia.estado, guia.preenvio, guia.fechaEstimadaEntrega)" [ngClass]="$last ? 'mb-6' : ''"></app-guia-card>
+      (click)="seleccionarGuia(guia.numero, guia.estado, guia.preenvio, guia.fechaEstimadaEntrega, guia.fechaPreenvio)" [ngClass]="$last ? 'mb-6' : ''"></app-guia-card>
   </div>
   }
 </div>
