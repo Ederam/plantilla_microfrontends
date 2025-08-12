@@ -82,13 +82,10 @@ export class TrackingTimeline implements OnInit {
   private obtenerTracking(): void {
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
       next: async (response) => {
-        console.log('Respuesta del tracking:', response);
-
         if (!response.operacionExitosa || !response.resultado) return;
 
         this.resultadoRespuesta = response.resultado;
         const estado = this.resultadoRespuesta.estado as EstadoTracking;
-        console.log('Estado del tracking:', estado);
 
         this.etapas = this.etapasService.construirEtapas(
           estado,
@@ -117,10 +114,6 @@ export class TrackingTimeline implements OnInit {
         this.bus.handle(
           'TrackingTimeLine:EmitirEstadoGuia',
           async (payload: any) => {
-            console.log(
-              'Estado por emitir =>',
-              this.resultadoRespuesta?.estado
-            );
             return this.resultadoRespuesta?.estado;
           }
         );

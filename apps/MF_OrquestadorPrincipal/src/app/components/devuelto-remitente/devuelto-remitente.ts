@@ -12,10 +12,10 @@ export class DevueltoRemitente implements OnInit, AfterViewInit, OnDestroy {
   private static _seq = 0;
   private id = ++DevueltoRemitente._seq;
 
-  constructor() { console.log(`[DR#${this.id}] ctor`); }
-  ngOnInit() { console.log(`[DR#${this.id}] ngOnInit`); }
-  ngAfterViewInit() { console.log(`[DR#${this.id}] ngAfterViewInit (render)`); }
-  ngOnDestroy() { console.log(`[DR#${this.id}] ngOnDestroy`); }
+  constructor() {  }
+  ngOnInit() { }
+  ngAfterViewInit() {}
+  ngOnDestroy() {}
 
   @Input() intento1 = { fecha: '17/02/24', motivo: 'Intentamos entregar...', hora: '08:04 a.m.' };
   @Input() intento2 = { fecha: '18/02/24', motivo: 'El destinatario no quiso...', hora: '09:46 a.m.' };
