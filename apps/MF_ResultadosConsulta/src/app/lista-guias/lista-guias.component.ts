@@ -17,6 +17,8 @@ import { Router } from '@angular/router';
 import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 
+type TrackingResult = { ok: boolean; data?: any; mensaje?: string };
+
 @Component({
   selector: 'app-lista-guias',
   standalone: true,
@@ -31,8 +33,10 @@ export class ListaGuiasComponent implements OnInit {
   guias: any[] = [];
   seleccionada = '';
   guidData: Resultado | undefined;
+
   @ViewChildren('guiaCard', { read: ElementRef })
   guiaCards!: QueryList<ElementRef>;
+
   private bus = inject(MessageBusService);
   private servicio = inject(ConsultarGuiasService);
 
@@ -41,17 +45,14 @@ export class ListaGuiasComponent implements OnInit {
       'MF_ResultadoConsulta:ready',
       []
     );
+
     this.servicio
       .getGuias(this.guidData.GUID)
-      .pipe(
-        catchError((err) => {
-          return of(null);
-        })
-      )
+      .pipe(catchError(() => of(null)))
       .subscribe({
         next: (resp) => {
-          if (resp && resp.resultado && resp.resultado.guias) {
-            this.guias = resp.resultado.guias.map((g) => ({
+          if (resp && resp.resultado?.guias) {
+            this.guias = resp.resultado.guias.map((g: any) => ({
               numero: g.numeroGuia.toString(),
               estado: g.estadoGuia,
               estadoClass: this.mapearEstadoAGuardilla(g.estadoGuia),
@@ -77,12 +78,14 @@ export class ListaGuiasComponent implements OnInit {
               },
             }));
 
+            // Selecciona primera guía y sincroniza tracking
             this.seleccionada = this.guias[0]?.numero ?? '';
             this.seleccionarGuia(
               this.seleccionada,
               this.guias[0]?.estado ?? ''
             );
             this.emitirGuiaTracking(this.seleccionada);
+            this.actualizarEstadoDesdeTracking(this.seleccionada);
           } else {
             this.bus.request<RespuestaDto>('MF_Orquestador:irInicio', {});
           }
@@ -90,25 +93,19 @@ export class ListaGuiasComponent implements OnInit {
         error: (err) => console.error('Error cargando guías:', err),
       });
   }
+
   async emitirGuiaTracking(guia: string) {
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
-      guia: guia,
+      guia,
     });
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
-      {
-        guia: guia,
-      }
+      { guia }
     );
   }
-  capitalizarPrimeraLetra(texto: string): string {
-    if (!texto) return '';
-    return texto.charAt(0).toUpperCase() + texto.slice(1).toLowerCase();
-  }
+
   async verPantallaNueva(pantalla: number, guia: string) {
-    const objEnviar: { guia: string } = {
-      guia: guia,
-    };
+    const objEnviar = { guia };
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
       {
@@ -122,37 +119,83 @@ export class ListaGuiasComponent implements OnInit {
       }
     );
   }
+
   async cerrarModal() {
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: '', data: [] }
+      {
+        accion: '',
+        data: [],
+      }
     );
   }
+
   seleccionarGuia(numero: string, estado: string): void {
     this.seleccionada = numero;
-    if (estado.toLowerCase() == 'intento de entrega') {
+
+    if (estado?.toLowerCase() === 'intento de entrega') {
       this.verPantallaNueva(1, numero);
-    } else if (estado.toLowerCase() == 'reclame en oficina') {
+    } else if (estado?.toLowerCase() === 'reclame en oficina') {
       this.verPantallaNueva(2, numero);
     } else {
       this.cerrarModal();
     }
+
     this.emitirGuiaTracking(this.seleccionada);
+    this.actualizarEstadoDesdeTracking(this.seleccionada);
+
+    // Lleva la seleccionada al tope
     this.guias = [
       this.guias.find((g) => g.numero === numero)!,
       ...this.guias.filter((g) => g.numero !== numero),
     ];
 
     setTimeout(() => {
-      // Esperamos un poco para que Angular actualice la vista
       this.cdr.detectChanges();
-      // Buscamos el elemento de la guía seleccionada y lo desplazamos a la vista
-      // Esto es necesario porque la lista puede cambiar de orden
       const elemento = document.getElementById(`guia-${numero}`);
-      if (elemento) {
-        elemento.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      elemento?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }, 100);
+  }
+
+  // === Integración con MF_TrackingGrafico ===
+  private async actualizarEstadoDesdeTracking(numero: string) {
+    try {
+      const trackingResp = await this.bus.request<TrackingResult>(
+        'MF_TrackingGrafico:getEstadoGuia',
+        { numeroGuia: String(numero) }
+      );
+
+      if (!trackingResp?.ok || !trackingResp.data) {
+        console.warn(
+          '[ListaGuias] Tracking no disponible:',
+          trackingResp?.mensaje
+        );
+        return;
+      }
+
+      // Ajusta este path según tu TrackingResponse real
+      const estado =
+        trackingResp.data?.estadoActual?.nombre ??
+        trackingResp.data?.estado ??
+        '';
+
+      const idx = this.guias.findIndex((g) => g.numero === numero);
+      if (idx >= 0) {
+        const estadoClass = this.mapearEstadoAGuardilla(estado);
+        this.guias = this.guias.map((g) =>
+          g.numero === numero ? { ...g, estado, estadoClass } : g
+        );
+        this.cdr.detectChanges();
+      }
+    } catch (e) {
+      console.error('[ListaGuias] Error consultando tracking:', e);
+    }
+  }
+
+  // === Utilidades ===
+  capitalizarPrimeraLetra(texto: string): string {
+    if (!texto) return '';
+    return texto.charAt(0).toUpperCase() + texto.slice(1).toLowerCase();
   }
 
   formatoFecha(fecha: string): string {
@@ -181,11 +224,11 @@ export class ListaGuiasComponent implements OnInit {
       .replace(/[\u0300-\u036f]/g, '');
 
     switch (estadoNormalizado) {
-      // Verde = entregado
+      // Verde
       case 'entregada':
         return 'bg-verdeInicial text-verde';
 
-      //Rojo = problemas / fallos / devoluciones
+      // Rojo
       case 'anulado':
       case 'anulada':
       case 'entrega fallida':
@@ -201,14 +244,14 @@ export class ListaGuiasComponent implements OnInit {
       case 'devuelto a remitente':
         return 'bg-rojoInicial text-rojo';
 
-      // Ambar = intentos de entrega
+      // Ámbar
       case 'intento de entrega':
       case '1º intento de entrega':
       case '2º intento de entrega':
       case '3º intento de entrega':
         return 'bg-ambarInicial text-ambar';
 
-      // Azul = en proceso / sin problemas
+      // Azul (default proceso)
       case 'admitida':
       case 'archivada':
       case 'auditoria':

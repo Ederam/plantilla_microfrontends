@@ -18,6 +18,8 @@ type TabKey =
   | 'DevueltoRemitente'
   | 'EntregaFallida';
 
+type TrackingResult = { ok: boolean; data?: any; mensaje?: string };
+
 interface Tab {
   key: TabKey;
   label: string;
@@ -50,7 +52,8 @@ export class Principal implements OnInit, AfterViewInit {
   MF_Mostrar = '';
   isMobile = false;
   guiaGlobal = '';
-
+  estadoTracking = ''; 
+  
   tabs: Tab[] = [
     { key: 'guia', label: 'Guía' },
     { key: 'ver', label: 'Ver' },
@@ -133,6 +136,11 @@ export class Principal implements OnInit, AfterViewInit {
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
       async (payload) => {
         this.guiaGlobal = (payload as any).guia;
+
+        // 👉 ADD: al guardar la guía global, refrescar el estado real desde Tracking
+        await this.obtenerEstadoDesdeTracking();
+
+        return { ok: true };
       }
     );
 
@@ -147,6 +155,11 @@ export class Principal implements OnInit, AfterViewInit {
       setTimeout(async () => {
         await this.bus.request<RespuestaDto>((payload as any).accion, { data });
       }, 0);
+    });
+
+    // 👉 ADD: endpoint para que otros MFs (p.ej. Gestión Cambios) lean el estado actual
+    this.bus.handle('TrackingTimeLine:EmitirEstadoGuia', async () => {
+      return this.estadoTracking || '';
     });
   }
 
@@ -177,4 +190,29 @@ export class Principal implements OnInit, AfterViewInit {
     MF_GestionCambios: { width: 'w-[57.3vw]', height: 'h-auto' },
     Comprobante_Envio: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
   };
+
+  // 👉 ADD: método auxiliar para consultar el estado al MF_TrackingGrafico y cachearlo
+  private async obtenerEstadoDesdeTracking(): Promise<void> {
+    try {
+      if (!this.guiaGlobal) return;
+
+      const resp = await this.bus.request<TrackingResult>(
+        'MF_TrackingGrafico:getEstadoGuia',
+        { numeroGuia: String(this.guiaGlobal) }
+      );
+
+      if (resp?.ok && resp.data) {
+        // Ajusta este path si tu TrackingResponse es diferente
+        const estado =
+          resp.data?.estadoActual?.nombre ?? resp.data?.estado ?? '';
+        this.estadoTracking = estado;
+      } else {
+        console.warn('[Principal] Tracking no disponible:', resp?.mensaje);
+        this.estadoTracking = '';
+      }
+    } catch (e) {
+      console.error('[Principal] Error consultando tracking:', e);
+      this.estadoTracking = '';
+    }
+  }
 }
