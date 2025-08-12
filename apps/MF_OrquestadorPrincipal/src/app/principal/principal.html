@@ -18,7 +18,7 @@
           <ul
             class="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 flex overflow-x-auto rounded-full bg-gray-100 p-1 px-4"
             role="tablist">
-            <li *ngFor="let t of tabs">
+            <li *ngFor="let t of tabsMostrar">
               <button (click)="selectedTab = t.key" [ngClass]="{
                   'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === t.key,
                   'text-gray-700': selectedTab !== t.key,

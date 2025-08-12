@@ -84,7 +84,7 @@ export class ListaGuiasComponent implements OnInit {
               this.seleccionada,
               this.guias[0]?.estado ?? ''
             );
-            this.emitirGuiaTracking(this.seleccionada);
+            this.emitirGuiaTracking(this.seleccionada, this.guias[0]?.estado);
             this.actualizarEstadoDesdeTracking(this.seleccionada);
           } else {
             this.bus.request<RespuestaDto>('MF_Orquestador:irInicio', {});
@@ -93,14 +93,16 @@ export class ListaGuiasComponent implements OnInit {
         error: (err) => console.error('Error cargando guías:', err),
       });
   }
-
-  async emitirGuiaTracking(guia: string) {
+  async emitirGuiaTracking(guia: string, estado: string) {
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
       guia,
     });
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
-      { guia }
+      {
+        guia: guia,
+        estado: estado
+      }
     );
   }
 
@@ -114,7 +116,7 @@ export class ListaGuiasComponent implements OnInit {
             ? 'Entrega-Fallida'
             : pantalla == 2
             ? 'Reclamo-Oficina:validEstGuia'
-            : '',
+            : 'Devuelto-Remitente',
         data: objEnviar,
       }
     );
@@ -136,14 +138,12 @@ export class ListaGuiasComponent implements OnInit {
       this.verPantallaNueva(1, numero);
     } else if (estado.toLowerCase() == 'reclamar en oficina') {
       this.verPantallaNueva(2, numero);
+    }else if (estado.toLowerCase() == 'devuelto al remitente') {
+      this.verPantallaNueva(3, numero);
     } else {
       this.cerrarModal();
     }
-
-    this.emitirGuiaTracking(this.seleccionada);
-    this.actualizarEstadoDesdeTracking(this.seleccionada);
-
-    // Lleva la seleccionada al tope
+    this.emitirGuiaTracking(this.seleccionada, estado);
     this.guias = [
       this.guias.find((g) => g.numero === numero)!,
       ...this.guias.filter((g) => g.numero !== numero),

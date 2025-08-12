@@ -62,6 +62,7 @@ export class Principal implements OnInit, AfterViewInit {
     { key: 'EntregaOficina', label: 'Entrega en Oficina' },
     { key: 'IntentosEntrega', label: 'Intentos de Entrega' },
   ];
+  tabsMostrar: Tab[] = this.tabs;
 
   get selectedTab(): TabKey {
     return this._selectedTab;
@@ -136,10 +137,8 @@ export class Principal implements OnInit, AfterViewInit {
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
       async (payload) => {
         this.guiaGlobal = (payload as any).guia;
-
-        // 👉 ADD: al guardar la guía global, refrescar el estado real desde Tracking
+        this.validarPestaniasResponsive((payload as any).estado);
         await this.obtenerEstadoDesdeTracking();
-
         return { ok: true };
       }
     );
@@ -163,6 +162,16 @@ export class Principal implements OnInit, AfterViewInit {
     });
   }
 
+  validarPestaniasResponsive(estado: string): void{
+    console.log("estado: ", estado);
+    estado = estado.toLocaleLowerCase();
+    if (['devuelto al remitente', 'reclamar en oficina', 'por iniciar', 'entregado'].includes(estado)) {
+      this.tabsMostrar = this.tabs.filter(tab => tab.key !== 'cambios');
+    }else{
+      this.tabsMostrar = this.tabs;
+    }
+
+  }
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
   }
