@@ -182,56 +182,30 @@ export class ListaGuiasComponent implements OnInit {
 
     switch (estadoNormalizado) {
       // Verde = entregado
-      case 'entregada':
+      case 'entregado':
         return 'bg-verdeInicial text-verde';
 
       //Rojo = problemas / fallos / devoluciones
-      case 'anulado':
-      case 'anulada':
-      case 'entrega fallida':
-      case 'devolucion en espera conf':
-      case 'devolucion ratificada':
-      case 'devolucion regional':
-      case 'devolucion regiona':
-      case 'fisico faltante':
-      case 'nota credito':
-      case 'preanulado':
-      case 'incautado':
-      case 'indemnizacion':
-      case 'devuelto a remitente':
+       case 'devuelto al remitente':
         return 'bg-rojoInicial text-rojo';
 
       // Ambar = intentos de entrega
       case 'intento de entrega':
       case '1º intento de entrega':
       case '2º intento de entrega':
-      case '3º intento de entrega':
+      case '1º intento entrega':            
+      case '2º intento entrega':
+      case 'novedad': 
         return 'bg-ambarInicial text-ambar';
 
       // Azul = en proceso / sin problemas
-      case 'admitida':
-      case 'archivada':
-      case 'auditoria':
-      case 'centro acopio':
-      case 'en centro acopio':
-      case 'custodia':
-      case 'digitalizada':
-      case 'disposicion final':
-      case 'distribucion':
-      case 'distribucion urbana':
-      case 'envio trocado':
-      case 'ingreso a bodega':
-      case 'pend ing custodia':
-      case 'reclame en oficina':
-      case 'reenvio':
-      case 'reparto':
-      case 'recertificar':
-      case 'telemercadeo':
-      case 'transito nacional':
-      case 'transito regional':
-      case 'transito urbano':
-      case 'facturado':
+      case 'bodega de destino            ':
+      case 'viajando   ':
+      case 'bodega de origen':
       case 'recibimos tu envio':
+      case 'por iniciar':
+      case 'reclamar en oficina':
+      case 'en camino hacia ti':
         return 'bg-azulInicial text-azulInformativo';
 
       default:
