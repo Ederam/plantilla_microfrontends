@@ -16,7 +16,6 @@ import {
   RespuestaDto,
   SeleccionConfig,
   TipoDireccion,
-  TipoDireccionConfig,
   TITULOS_MODAL,
 } from '../../Modelos/ModelosGestionCambios';
 
@@ -41,6 +40,7 @@ export class Principal {
   guiaGlobal: any;
   ObjetoMotivo!: { idMotivo: number };
   guidGlobal: any;
+  puedeGuardar: boolean = false;
   constructor() {}
   VerCambioDireccion: boolean = false;
   MostrarTitulo: boolean = false;
@@ -56,7 +56,8 @@ export class Principal {
   ActorValidacion!: string;
   textolabel: string = 'Dirección';
   payload!: CambioDireccionPayload;
-
+  direccionInicial!: any;
+  ActorId!: number;
   async ngOnInit() {
     this.form = this.formBuilder.group({
       accion: ['0', Validators.required],
@@ -66,7 +67,7 @@ export class Principal {
         numero: ['', Validators.required],
         complemento: [''],
         barrio: [''],
-        orientacion: ['norte'], // radio button
+        orientacion: [''], // radio button
       }),
 
       entregaVecino: this.formBuilder.group({
@@ -90,8 +91,9 @@ export class Principal {
       this.ActorValidacion = payload.data.actor;
       this.guiaGlobal = payload.data.guia;
       this.guidGlobal = payload.data.guid;
-      console.log(payload);
+      this.ActorId = payload.data.IdActor;
     });
+
     this.CargarInformacionGeneral();
   }
 
@@ -166,6 +168,22 @@ export class Principal {
       return;
     }
 
+    // Aplicar configuración según el idTipo
+    const config = this.obtenerConfig(seleccionada.idTipo);
+
+    if (config) {
+      this.applyConfig(config);
+
+      // Si es tipo 1, llamar al nuevo servicio
+      if (seleccionada.idTipo === 1) {
+        this.consultarDirecciones();
+      }
+    } else {
+      this.resetFlags();
+    }
+  }
+
+  private obtenerConfig(idTipo: number): Partial<SeleccionConfig> | null {
     const configMap: Record<number, Partial<SeleccionConfig>> = {
       1: {
         VerContenedor: true,
@@ -200,13 +218,7 @@ export class Principal {
       },
     };
 
-    const config = configMap[seleccionada.idTipo];
-
-    if (config) {
-      this.applyConfig(config);
-    } else {
-      this.resetFlags();
-    }
+    return configMap[idTipo] || null;
   }
 
   private resetFlags() {
@@ -228,6 +240,113 @@ export class Principal {
     this.VerRechazo = config.VerRechazo ?? false;
     this.TituloModal = config.TituloModal ?? '';
   }
+
+  private consultarDirecciones() {
+    this._gestionCambiosService
+      .ConsultarDirecciones(this.guidGlobal, this.guiaGlobal)
+      .subscribe({
+        next: (resp) => {
+          this.direccionInicial = resp.resultado
+            .flatMap((d: { direcciones: any }) => d.direcciones) // Junta todas las direcciones de todos los objetos
+            .filter(
+              (res: { idDireccion: number }) => res.idDireccion === this.ActorId
+            );
+          console.log('Direcciones obtenidas:', resp);
+          console.log(
+            'Direccion por actor:',
+            this.direccionInicial[0].direccion
+          );
+
+          let direccionFinal = this.parsearDireccion(
+            this.direccionInicial[0].direccion,
+            this.tiposDireccion
+          );
+          // const tipo = this.tiposDireccion.find(
+          //   (td: any) => td.abreviaturaDireccion === direccionFinal.abreviatura
+          // );
+
+          const partesNormalizadas = this.normalizarDireccion({
+            tipoDireccion: direccionFinal?.idTipoDireccion ?? 0,
+            direccion: direccionFinal?.direccion ?? '',
+            numero: direccionFinal?.numero ?? '',
+            complemento: direccionFinal?.complemento ?? '',
+          });
+
+          this.form.get('cambioDireccion')?.patchValue(partesNormalizadas);
+          // Aquí puedes asignar el resultado a alguna propiedad
+        },
+        error: (err) => {
+          console.error('Error al consultar direcciones', err);
+        },
+      });
+  }
+
+  parsearDireccion(direccion: string, tiposDireccion: any[]) {
+    // Normalizamos la entrada
+    direccion = direccion.trim();
+
+    // Armamos regex dinámico con abreviaturas y descripciones
+    const abrevs = tiposDireccion
+      .map((t) => t.abreviaturaDireccion.replace(/\./g, '\\.'))
+      .join('|');
+    const descs = tiposDireccion
+      .map((t) => t.descripcion.replace(/\./g, '\\.'))
+      .join('|');
+
+    const regex = new RegExp(
+      `^(?<tipo>${abrevs}|${descs})\\s+(?<viaPrincipal>[\\w\\s]+?)\\s*#\\s*(?<numero>[\\w\\s-]+)(?:\\s+(?<complemento>.*))?$`,
+      'i'
+    );
+
+    const match = direccion.match(regex);
+    if (!match?.groups) {
+      return null;
+    }
+
+    // Buscar idTipoDireccion
+    const tipo = match.groups['tipo'].toUpperCase();
+    const tipoObj = tiposDireccion.find(
+      (t) =>
+        t.abreviaturaDireccion.toUpperCase() === tipo ||
+        t.descripcion.toUpperCase() === tipo
+    );
+
+    return {
+      idTipoDireccion: tipoObj?.idTipoDireccion || null,
+      direccion: match.groups['viaPrincipal'].trim(),
+      numero: match.groups['numero'].trim(),
+      complemento: match.groups['complemento']?.trim() || '',
+    };
+  }
+
+  // parsearDireccion(direccionCompleta: string) {
+  //   // Usamos expresión regular simple: [tipo][resto][numero final]
+  //   const regex = /^(\w+)\s+(.*?)-\s*(\d+)$/;
+  //   const match = direccionCompleta.match(regex);
+
+  //   if (!match) {
+  //     return {
+  //       abreviatura: '',
+  //       direccion: direccionCompleta,
+  //       numero: '',
+  //     };
+  //   }
+  //   const tipo = this.tiposDireccion.find(
+  //     (td: any) => td.abreviatura === match[1]
+  //   );
+
+  //   this.form.get('cambioDireccion')?.patchValue({
+  //     tipoDireccion: tipo,
+  //     direccion: match[2].trim(),
+  //     numero: match[3],
+  //   });
+
+  //   return {
+  //     abreviatura: match[1], // KR
+  //     direccion: match[2].trim(), // 70C # 63A
+  //     numero: match[3], // 23
+  //   };
+  // }
 
   async cerrar() {
     await this.bus.request<RespuestaDto>(
@@ -371,7 +490,14 @@ export class Principal {
     }
 
     if (this.VerCambioDireccion) {
-      return this.form.get('cambioDireccion')?.invalid ?? true;
+      let actual = this.normalizarDireccion(this.haCambiadoDireccion());
+      const invalido =
+        this.normalizarDireccion(this.form.get('cambioDireccion')?.invalid) ??
+        true;
+      const sinCambios =
+        JSON.stringify(actual) === JSON.stringify(this.direccionInicial);
+      // Deshabilitar si está inválido o no hay cambios
+      return invalido || sinCambios;
     }
 
     if (this.VerEntregaVecino) {
@@ -388,5 +514,38 @@ export class Principal {
     }
 
     return true;
+  }
+
+  resetearFormulario() {
+    this.form.get('cambioDireccion')?.reset({
+      tipoDireccion: 0,
+      direccion: '',
+      numero: '',
+      complemento: '',
+      barrio: '',
+    });
+  }
+
+  private normalizarDireccion(valor: any): any {
+    const limpio: any = {};
+    Object.keys(valor).forEach((key) => {
+      limpio[key] = String(valor[key] ?? '')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ');
+    });
+    return limpio;
+  }
+
+  haCambiadoDireccion(): string {
+    const actual = this.form.get('cambioDireccion')?.value;
+    const tipoDir = this.tiposDireccion.find(
+      (t) => t.idTipoDireccion === Number(actual.tipoDireccion)
+    );
+    const abreviatura = tipoDir ? tipoDir.abreviaturaDireccion : '';
+    let direccionNueva =
+      `${abreviatura} ${actual.direccion} ${actual.numero} ${actual.orientacion}`.trim();
+
+    return direccionNueva;
   }
 }

@@ -15,17 +15,6 @@ export class GestionCambiosService {
     return this.http.get<OpcionAccion[]>(
       `${this.baseUrl}${'ConsultarTiposDevolucion'}`
     );
-    // const opciones = [
-    //   { id: 1, nombre: 'Cambiar dirección', claveBackend: 'cambioDireccion' },
-    //   { id: 2, nombre: 'Entrega a un vecino', claveBackend: 'entregaAVecino' },
-    //   { id: 3, nombre: 'Rechazar envío', claveBackend: 'devolverRemitente' },
-    //   {
-    //     id: 4,
-    //     nombre: 'Aceptar nuevo intento de entrega',
-    //     claveBackend: 'aceptarNuevoIntentoEntrega',
-    //   },
-    // ];
-    // return of(opciones); // Simulando una petición HTTP
   }
 
   ObtenerTipoDireccion(): Observable<TipoDireccion[]> {
@@ -43,6 +32,14 @@ export class GestionCambiosService {
     return this.http.post<any>(
       `${this.baseUrl}${'GestionarCambioDireccion'}`,
       ObjetoCambios
+    );
+  }
+
+  ConsultarDirecciones(guid: string, numeroguia: string): Observable<any> {
+    return this.http.get<any>(
+      `${
+        this.baseUrl
+      }${'ConsultarDirecciones?guid='}${guid}&numeroguia=${numeroguia}`
     );
   }
 }

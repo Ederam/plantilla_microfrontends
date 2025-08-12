@@ -11,26 +11,25 @@ import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 @Component({
   selector: 'mi-org-entrega-fallida',
   standalone: true,
-  imports: [CommonModule,RouterOutlet],
+  imports: [CommonModule, RouterOutlet],
   templateUrl: './entrega-fallida.html',
   styleUrl: './entrega-fallida.css',
 })
 export class EntregaFallida implements OnInit {
-
   private entregaFallidaService = inject(EntregaFallidaService);
   private trackingService = inject(TrackingService);
 
   detalle = {
     guia: '',
-    destino:'',
-    motivo:'',
+    destino: '',
+    motivo: '',
     fechaIntento: '',
-    hora:'',
+    hora: '',
     evidenciaUrl: '',
     origen: '',
     fechaEstimada: '',
-    fechaCreacion: ''
-  }
+    fechaCreacion: '',
+  };
   imagenBlobUrl: string = '';
   private guiaRecibida = '';
   private fechaIntento = '';
@@ -95,13 +94,13 @@ export class EntregaFallida implements OnInit {
         }
       }
     );
-   }
-  
+  }
+
   @HostListener('window:resize', [])
-      onResize() {
-        this.checkScreenSize();
-        this.updateFlags();
-      }
+  onResize() {
+    this.checkScreenSize();
+    this.updateFlags();
+  }
   /*
   private cargarDetalle(): void {
     this.entregaFallidaService.obtenerDetalle(this.guiaRecibida).subscribe({
@@ -150,6 +149,7 @@ export class EntregaFallida implements OnInit {
             async (payload: any) => {
               const idGuia = this.guiaRecibida;
               const motivo = resultado.idMotivoGuia;
+              console.log('Motivo', resultado.idMotivoGuia);
               return motivo;
             }
           );
@@ -207,7 +207,7 @@ export class EntregaFallida implements OnInit {
     };
   }
 
-      private checkScreenSize() {
+  private checkScreenSize() {
     // Tailwind md breakpoint = 768px
     const width = window.innerWidth;
     this.isMobile = width < 768;
@@ -215,14 +215,14 @@ export class EntregaFallida implements OnInit {
     this.mostrarTrackingDesktop = !this.isMobile;
   }
 
-    updateFlags() {
-  const width = window.innerWidth;
-  this.isMobile = width <= 768;
+  updateFlags() {
+    const width = window.innerWidth;
+    this.isMobile = width <= 768;
   }
 
-    AbrirPopUp(){
-    const urlParams = new URLSearchParams(window.location.search)
-    const emp= urlParams.get('emp') ?? '';
+  AbrirPopUp() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const emp = urlParams.get('emp') ?? '';
     const objEnviar: { guia: string; guid: string; accion: string } = {
       guia: '1234567',
       guid: emp,
