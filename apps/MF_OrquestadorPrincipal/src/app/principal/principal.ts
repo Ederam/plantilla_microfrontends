@@ -53,6 +53,8 @@ export class Principal implements OnInit, AfterViewInit {
   isMobile = false;
   guiaGlobal = '';
   estadoTracking = ''; 
+  esPreenvio:boolean = false;
+  fechaEstimadaEntrega!:string;
   
   tabs: Tab[] = [
     { key: 'guia', label: 'Guía' },
@@ -128,6 +130,11 @@ export class Principal implements OnInit, AfterViewInit {
     this.activarHandlers(guidUrl || '');
   }
 
+  validarEsPreenvio(esPreenvio:boolean, fechaEstimadaEntrega:string){
+    this.esPreenvio = esPreenvio;    
+    this.fechaEstimadaEntrega = fechaEstimadaEntrega;
+    }
+
   activarHandlers(guidUrl: string): void {
     this.bus.handle('MF_ResultadoConsulta:ready', async () => ({
       GUID: guidUrl,
@@ -135,14 +142,17 @@ export class Principal implements OnInit, AfterViewInit {
 
     this.bus.handle(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
-      async (payload) => {
+      async (payload) => {   
+        console.log(payload);
+              
         this.guiaGlobal = (payload as any).guia;
-        this.validarPestaniasResponsive((payload as any).estado);
+        this.validarPestaniasResponsive((payload as any).estado);         
+        this.validarEsPreenvio((payload as any).esPreenvio, (payload as any).fechaEstimadaEntrega);        
         await this.obtenerEstadoDesdeTracking();
         return { ok: true };
       }
     );
-
+    
     this.bus.handle('MF_Orquestador:irInicio', async () => {
       this.router.navigate(['']);
     });
