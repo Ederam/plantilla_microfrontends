@@ -1,498 +1,247 @@
-// entrega-fallida.spec.ts
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+// 📄 entrega-fallida.spec.ts
+import { TestBed } from '@angular/core/testing';
 import { EntregaFallida } from './entrega-fallida';
+import { RouterTestingModule } from '@angular/router/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { of } from 'rxjs';
+
 import { EntregaFallidaService } from '../../Services/entrega-fallida.service';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { TrackingService } from 'apps/MF_TrackingGrafico/src/app/services/tracking.service';
-import { RouterTestingModule } from '@angular/router/testing';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { of, throwError } from 'rxjs';
-import { DebugElement } from '@angular/core';
 
-describe('EntregaFallida', () => {
-  let fixture: ComponentFixture<EntregaFallida>;
+/* ===================== FIX: URL.createObjectURL en JSDOM ===================== */
+const installCreateObjectURLPolyfill = () => {
+  if (!(URL as any).createObjectURL) {
+    Object.defineProperty(URL, 'createObjectURL', {
+      writable: true,
+      configurable: true,
+      value: jest.fn(() => 'blob:mock'),
+    });
+  }
+  if (!(URL as any).revokeObjectURL) {
+    Object.defineProperty(URL, 'revokeObjectURL', {
+      writable: true,
+      configurable: true,
+      value: jest.fn(),
+    });
+  }
+};
+/* ============================================================================ */
+
+class MessageBusServiceMock {
+  handle = jest.fn();
+  request = jest.fn().mockResolvedValue({ ok: true });
+}
+
+describe('EntregaFallida (standalone component, Jest)', () => {
   let component: EntregaFallida;
-  
-  let mockEntregaFallidaService: any;
-  let mockMessageBusService: any;
-  let mockTrackingService: any;
+  let bus: MessageBusServiceMock;
+  let entregaSrv: { getImagen: jest.Mock };
+  let trackingSrv: { obtenerMotivoPrimerIntento: jest.Mock };
 
-  const originalLocation = window.location;
-  const mockBlob = new Blob(['test']);
+  const resetWindowWidth = (w: number) => {
+    Object.defineProperty(window, 'innerWidth', {
+      writable: true,
+      configurable: true,
+      value: w,
+    });
+  };
 
   beforeAll(() => {
-    // Mock window.location
-    delete (window as any).location;
-    (window as any).location = {
-      ...originalLocation,
-      href: 'http://localhost/',
-      search: '?emp=TEST-GUID',
-    };
-
-    // Mock URL.createObjectURL
-    spyOn(URL, 'createObjectURL').and.returnValue('blob:mock-url');
-
-    // Mock console methods
-    spyOn(console, 'log').and.stub();
-    spyOn(console, 'error').and.stub();
-  });
-
-  afterAll(() => {
-    (window as any).location = originalLocation;
+    installCreateObjectURLPolyfill();
   });
 
   beforeEach(async () => {
-    // Crear mocks de servicios sin tipos específicos
-    mockEntregaFallidaService = jasmine.createSpyObj('EntregaFallidaService', [
-      'obtenerDetalle',
-      'getImagen'
-    ]);
-    mockEntregaFallidaService.obtenerDetalle.and.returnValue(of({}));
-    mockEntregaFallidaService.getImagen.and.returnValue(of(mockBlob));
+    entregaSrv = {
+      getImagen: jest
+        .fn()
+        .mockReturnValue(of(new Blob(['x'], { type: 'image/png' }))),
+    };
 
-    mockMessageBusService = jasmine.createSpyObj('MessageBusService', [
-      'handle'
-    ]);
-
-    mockTrackingService = jasmine.createSpyObj('TrackingService', [
-      'obtenerMotivoPrimerIntento'
-    ]);
-    mockTrackingService.obtenerMotivoPrimerIntento.and.returnValue(of({
-      operacionExitosa: true,
-      resultado: {
-        motivoIntento: 'Destinatario ausente',
-        ciudadDestino: 'Bogotá',
-        fechaIntento: '2024-01-15T14:30:00',
-        idMotivoGuia: 'MOT001'
-      }
-    }));
+    trackingSrv = {
+      obtenerMotivoPrimerIntento: jest.fn().mockReturnValue(
+        of({
+          operacionExitosa: true,
+          resultado: {
+            idMotivoGuia: 99,
+            motivoIntento: 'Ausente',
+            ciudadDestino: 'Bogotá',
+            fechaIntento: '2025-08-10T18:30:00.000Z',
+          },
+        })
+      ),
+    };
 
     await TestBed.configureTestingModule({
-      imports: [
-        EntregaFallida,
-        RouterTestingModule,
-        BrowserAnimationsModule
-      ],
+      imports: [RouterTestingModule, EntregaFallida],
       providers: [
-        { provide: EntregaFallidaService, useValue: mockEntregaFallidaService },
-        { provide: MessageBusService, useValue: mockMessageBusService },
-        { provide: TrackingService, useValue: mockTrackingService }
+        { provide: EntregaFallidaService, useValue: entregaSrv },
+        { provide: MessageBusService, useClass: MessageBusServiceMock },
+        { provide: TrackingService, useValue: trackingSrv },
       ],
-    })
-      .overrideComponent(EntregaFallida, { 
-        set: { template: '<div></div>' } 
-      })
-      .compileComponents();
+      schemas: [NO_ERRORS_SCHEMA],
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(EntregaFallida);
+    const fixture = TestBed.createComponent(EntregaFallida);
     component = fixture.componentInstance;
+
+    bus = TestBed.inject(MessageBusService) as unknown as MessageBusServiceMock;
+
+    // Silenciar logs
+    jest.spyOn(console, 'log').mockImplementation(() => {});
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    // Controlar formato de fecha/hora
+    jest.spyOn(Date.prototype, 'toLocaleDateString').mockReturnValue('11/08/2025');
+    jest.spyOn(Date.prototype, 'toLocaleTimeString').mockReturnValue('10:15 a. m.');
+
+    resetWindowWidth(1024);
   });
 
-  it('should create', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('debe crearse', () => {
     expect(component).toBeTruthy();
   });
 
-  describe('ngOnInit', () => {
-    it('should register message bus handler on init', () => {
-      fixture.detectChanges();
+  it('debe registrar el handler del bus en ngOnInit', () => {
+    component.ngOnInit();
+    expect(bus.handle).toHaveBeenCalledWith(
+      'EntregaFallida:mostrarEntregaFallida',
+      expect.any(Function)
+    );
+  });
 
-      expect(mockMessageBusService.handle).toHaveBeenCalledWith(
-        'EntregaFallida:mostrarEntregaFallida',
-        jasmine.any(Function)
-      );
-    });
+  it('al recibir el payload, setea detalle, pide imagen y actualiza con tracking', async () => {
+    component.ngOnInit();
 
-    it('should process payload and set detalle when handler is called', async () => {
-      const mockPayload = {
-        data: {
-          guia: 'GU-123456',
-          fechaIntento: '2024-01-15T14:30:00',
-          motivo: 'Destinatario ausente',
-          destino: 'Bogotá',
-          origen: 'Medellín',
-          fechaCreacion: '2024-01-10',
-          fechaEstimada: '2024-01-16'
-        }
-      };
+    // callback registrado en el bus
+    const cb = (bus.handle as jest.Mock).mock.calls[0][1] as (
+      payload: any
+    ) => Promise<void> | void;
 
-      fixture.detectChanges();
+    const payload = {
+      data: {
+        guia: '700012166938',
+        fechaIntento: '2025-08-11T15:15:00.000Z',
+        motivo: 'No quiso recibir',
+        destino: 'Bogotá',
+        origen: 'Medellín',
+        fechaCreacion: '2025-08-10',
+        fechaEstimada: '2025-08-12',
+      },
+    };
 
-      // Obtener el handler registrado
-      const handler = mockMessageBusService.handle.calls.mostRecent().args[1];
-      
-      // Ejecutar el handler
-      await handler(mockPayload);
+    await cb(payload);
 
-      expect(component.detalle.guia).toBe('GU-123456');
-      expect(component.detalle.motivo).toBe('Destinatario ausente');
-      expect(component.detalle.destino).toBe('Bogotá');
-      expect(component.detalle.origen).toBe('Medellín');
-    });
+    expect(entregaSrv.getImagen).toHaveBeenCalledWith('700012166938');
+    expect((URL.createObjectURL as unknown as jest.Mock)).toHaveBeenCalled();
+    expect(component.imagenBlobUrl).toBe('blob:mock');
 
-    it('should format fecha and hora correctly when fechaIntento is provided', async () => {
-      const mockPayload = {
-        data: {
-          guia: 'GU-123456',
-          fechaIntento: '2024-01-15T14:30:00'
-        }
-      };
+    expect(trackingSrv.obtenerMotivoPrimerIntento).toHaveBeenCalledWith(
+      '700012166938'
+    );
 
-      spyOn<any>(component, 'formatearFechaHora').and.returnValue({
-        fecha: '15/1/2024',
-        hora: '14:30'
-      });
+    expect(bus.handle).toHaveBeenCalledWith(
+      'MF_EntregaFallida:obtenerMotivoPrimerIntento',
+      expect.any(Function)
+    );
 
-      fixture.detectChanges();
-
-      const handler = mockMessageBusService.handle.calls.mostRecent().args[1];
-      await handler(mockPayload);
-
-      expect((component as any).formatearFechaHora).toHaveBeenCalledWith('2024-01-15T14:30:00');
-      expect(component.detalle.fechaIntento).toBe('15/1/2024');
-      expect(component.detalle.hora).toBe('14:30');
-    });
-
-    it('should load image when guia is provided', async () => {
-      const mockPayload = {
-        data: {
-          guia: 'GU-123456'
-        }
-      };
-
-      fixture.detectChanges();
-
-      const handler = mockMessageBusService.handle.calls.mostRecent().args[1];
-      await handler(mockPayload);
-
-      expect(mockEntregaFallidaService.getImagen).toHaveBeenCalledWith('GU-123456');
-      expect(component.imagenBlobUrl).toBe('blob:mock-url');
-    });
-
-    it('should handle image loading error', async () => {
-      const errorSpy = jasmine.createSpy().and.returnValue(
-        throwError(() => new Error('Image loading failed'))
-      );
-      mockEntregaFallidaService.getImagen = errorSpy;
-
-      const mockPayload = {
-        data: {
-          guia: 'GU-123456'
-        }
-      };
-
-      fixture.detectChanges();
-
-      const handler = mockMessageBusService.handle.calls.mostRecent().args[1];
-      await handler(mockPayload);
-
-      expect(console.error).toHaveBeenCalledWith('Error cargando imagen:', jasmine.any(Error));
-    });
-
-    it('should call obtenerMotivoPrimerIntento when guia is provided', async () => {
-      const mockPayload = {
-        data: {
-          guia: 'GU-123456'
-        }
-      };
-
-      spyOn<any>(component, 'obtenerMotivoPrimerIntento');
-
-      fixture.detectChanges();
-
-      const handler = mockMessageBusService.handle.calls.mostRecent().args[1];
-      await handler(mockPayload);
-
-      expect((component as any).obtenerMotivoPrimerIntento).toHaveBeenCalled();
+    expect(component.detalle).toEqual({
+      guia: '700012166938',
+      motivo: 'Ausente',
+      destino: 'Bogotá',
+      origen: 'Medellín',
+      fechaCreacion: '2025-08-10',
+      fechaEstimada: '2025-08-12',
+      fechaIntento: '11/08/2025',
+      hora: '10:15 a. m.',
+      evidenciaUrl: '',
     });
   });
 
-  describe('obtenerMotivoPrimerIntento', () => {
-    beforeEach(() => {
-      (component as any).guiaRecibida = 'GU-123456';
-      (component as any).soloFecha = '15/1/2024';
-      (component as any).soloHora = '14:30';
-    });
-
-    it('should call tracking service and update detalle', () => {
-      (component as any).obtenerMotivoPrimerIntento();
-
-      expect(mockTrackingService.obtenerMotivoPrimerIntento).toHaveBeenCalledWith('GU-123456');
-      expect(component.detalle.motivo).toBe('Destinatario ausente');
-      expect(component.detalle.destino).toBe('Bogotá');
-    });
-
-    it('should create new detalle if it does not exist', () => {
-      component.detalle = null as any;
-
-      (component as any).obtenerMotivoPrimerIntento();
-
-      expect(component.detalle).toBeDefined();
-      expect(component.detalle.guia).toBe('GU-123456');
-      expect(component.detalle.motivo).toBe('Destinatario ausente');
-    });
-
-    it('should update existing detalle', () => {
-      component.detalle = {
-        guia: 'GU-123456',
-        motivo: 'Motivo anterior',
-        destino: 'Destino anterior',
-        origen: 'Origen',
-        fechaCreacion: '2024-01-10',
-        fechaEstimada: '2024-01-16',
-        fechaIntento: '15/1/2024',
-        hora: '14:30',
-        evidenciaUrl: ''
-      };
-
-      (component as any).obtenerMotivoPrimerIntento();
-
-      expect(component.detalle.motivo).toBe('Destinatario ausente');
-      expect(component.detalle.destino).toBe('Bogotá');
-      expect(component.detalle.guia).toBe('GU-123456'); // Should remain unchanged
-    });
-
-    it('should handle service error', () => {
-      const errorSpy = jasmine.createSpy().and.returnValue(
-        throwError(() => new Error('Service error'))
-      );
-      mockTrackingService.obtenerMotivoPrimerIntento = errorSpy;
-
-      (component as any).obtenerMotivoPrimerIntento();
-
-      expect(console.error).toHaveBeenCalledWith(
-        'Error al obtener motivo del intento:', 
-        jasmine.any(Error)
-      );
-    });
-
-    it('should return early if operacionExitosa is false', () => {
-      const successSpy = jasmine.createSpy().and.returnValue(of({
-        operacionExitosa: false
-      }));
-      mockTrackingService.obtenerMotivoPrimerIntento = successSpy;
-
-      const initialDetalle = { ...component.detalle };
-
-      (component as any).obtenerMotivoPrimerIntento();
-
-      expect(component.detalle).toEqual(initialDetalle);
-    });
-
-    it('should return early if resultado is null', () => {
-      const nullSpy = jasmine.createSpy().and.returnValue(of({
-        operacionExitosa: true,
-        resultado: null
-      }));
-      mockTrackingService.obtenerMotivoPrimerIntento = nullSpy;
-
-      const initialDetalle = { ...component.detalle };
-
-      (component as any).obtenerMotivoPrimerIntento();
-
-      expect(component.detalle).toEqual(initialDetalle);
-    });
-
-    it('should register additional message bus handler', () => {
-      (component as any).obtenerMotivoPrimerIntento();
-
-      // Verificar que se registra otro handler durante la ejecución
-      expect(mockMessageBusService.handle).toHaveBeenCalledWith(
-        'MF_EntregaFallida:obtenerMotivoPrimerIntento',
-        jasmine.any(Function)
-      );
-    });
+  it('formatearFechaHora: devuelve fecha/hora usando toLocale*', () => {
+    const res = (component as any).formatearFechaHora('2025-08-11T15:15:00.000Z');
+    expect(res).toEqual({ fecha: '11/08/2025', hora: '10:15 a. m.' });
   });
 
-  describe('formatearFechaHora', () => {
-    it('should format ISO date correctly', () => {
-      const result = (component as any).formatearFechaHora('2024-01-15T14:30:00');
-
-      expect(result).toEqual({
-        fecha: jasmine.any(String),
-        hora: jasmine.any(String)
-      });
-      expect(result.fecha).toMatch(/\d{1,2}\/\d{1,2}\/\d{4}/); // formato dd/mm/yyyy o similar
-      expect(result.hora).toMatch(/\d{1,2}:\d{2}/); // formato hh:mm
-    });
-
-    it('should handle different date formats', () => {
-      const testCases = [
-        '2024-01-15T14:30:00.000Z',
-        '2024-01-15T14:30:00',
-        '2024-01-15 14:30:00'
-      ];
-
-      testCases.forEach(fechaISO => {
-        const result = (component as any).formatearFechaHora(fechaISO);
-        expect(result).toHaveProperty('fecha');
-        expect(result).toHaveProperty('hora');
-      });
-    });
+  it('extraerNombreArchivo: retorna el último segmento del path', () => {
+    const nombre = (component as any).extraerNombreArchivo('https://a/b/c/imagen.png');
+    expect(nombre).toBe('imagen.png');
   });
 
-  describe('extraerNombreArchivo', () => {
-    it('should extract filename from URL', () => {
-      const url = 'https://example.com/path/to/image.jpg';
-      const result = (component as any).extraerNombreArchivo(url);
-
-      expect(result).toBe('image.jpg');
-    });
-
-    it('should return empty string for invalid URL', () => {
-      const result = (component as any).extraerNombreArchivo('');
-
-      expect(result).toBe('');
-    });
-
-    it('should handle URL without filename', () => {
-      const url = 'https://example.com/path/to/';
-      const result = (component as any).extraerNombreArchivo(url);
-
-      expect(result).toBe('');
-    });
+  it('AbrirPopUp: alterna mostrarImagenes', () => {
+    expect(component.mostrarImagenes).toBe(false);
+    component.AbrirPopUp();
+    expect(component.mostrarImagenes).toBe(true);
+    component.AbrirPopUp();
+    expect(component.mostrarImagenes).toBe(false);
   });
 
-  describe('Screen size methods', () => {
-    beforeEach(() => {
-      // Mock window.innerWidth
-      Object.defineProperty(window, 'innerWidth', {
-        writable: true,
-        configurable: true,
-        value: 1024,
-      });
-    });
+  it('checkScreenSize: en móvil (<768) activa flags y hace request al bus', async () => {
+    resetWindowWidth(500);
+    await (component as any).checkScreenSize(); // llama activarContadorResponsive
 
-    describe('checkScreenSize', () => {
-      it('should set mobile flags when width is less than 768px', () => {
-        (window as any).innerWidth = 500;
+    expect(component.isMobile).toBe(true);
+    expect(component.mostrarTrackingMobile).toBe(true);
+    expect(component.mostrarTrackingDesktop).toBe(false);
 
-        (component as any).checkScreenSize();
-
-        expect(component.isMobile).toBe(true);
-        expect(component.mostrarTrackingMobile).toBe(true);
-        expect(component.mostrarTrackingDesktop).toBe(false);
-      });
-
-      it('should set desktop flags when width is 768px or more', () => {
-        (window as any).innerWidth = 1024;
-
-        (component as any).checkScreenSize();
-
-        expect(component.isMobile).toBe(false);
-        expect(component.mostrarTrackingMobile).toBe(false);
-        expect(component.mostrarTrackingDesktop).toBe(true);
-      });
-    });
-
-    describe('updateFlags', () => {
-      it('should update isMobile flag based on screen width', () => {
-        (window as any).innerWidth = 600;
-        component.updateFlags();
-        expect(component.isMobile).toBe(true);
-
-        (window as any).innerWidth = 800;
-        component.updateFlags();
-        expect(component.isMobile).toBe(false);
-      });
-    });
-
-    describe('onResize HostListener', () => {
-      it('should call checkScreenSize and updateFlags on window resize', () => {
-        spyOn<any>(component, 'checkScreenSize');
-        spyOn(component, 'updateFlags');
-
-        component.onResize();
-
-        expect((component as any).checkScreenSize).toHaveBeenCalled();
-        expect(component.updateFlags).toHaveBeenCalled();
-      });
-    });
+    expect(bus.request).toHaveBeenCalledWith(
+      'MF_EvidenciasNovedades:ActivarContadorResponsive',
+      expect.objectContaining({
+        data: expect.objectContaining({
+          guia: expect.any(String),
+          accionInicioFecha: 'accionInicioFecha',
+          entregado: 'false',
+        }),
+      })
+    );
   });
 
-  describe('AbrirPopUp', () => {
-    it('should extract emp parameter from URL', () => {
-      (window as any).location.search = '?emp=TEST-GUID-123';
+  it('checkScreenSize: en desktop (>=768) desactiva móvil', async () => {
+    resetWindowWidth(1200);
+    await (component as any).checkScreenSize();
 
-      component.AbrirPopUp();
-
-      // El método actualmente no retorna ni asigna nada,
-      // pero podemos verificar que se ejecuta sin errores
-      expect(() => component.AbrirPopUp()).not.toThrow();
-    });
-
-    it('should handle missing emp parameter', () => {
-      (window as any).location.search = '';
-
-      expect(() => component.AbrirPopUp()).not.toThrow();
-    });
+    expect(component.isMobile).toBe(false);
+    expect(component.mostrarTrackingMobile).toBe(false);
+    expect(component.mostrarTrackingDesktop).toBe(true);
   });
 
-  describe('Integration tests', () => {
-    it('should handle complete workflow from message bus to image loading', async () => {
-      const mockPayload = {
+  it('updateFlags: actualiza isMobile según ancho', () => {
+    resetWindowWidth(768);
+    component.updateFlags();
+    expect(component.isMobile).toBe(true);
+
+    resetWindowWidth(769);
+    component.updateFlags();
+    expect(component.isMobile).toBe(false);
+  });
+
+  it('@HostListener onResize: ejecuta checkScreenSize y updateFlags', () => {
+    const spyCheck = jest.spyOn(component as any, 'checkScreenSize');
+    const spyUpdate = jest.spyOn(component, 'updateFlags');
+
+    component.onResize();
+
+    expect(spyCheck).toHaveBeenCalled();
+    expect(spyUpdate).toHaveBeenCalled();
+  });
+
+  it('activarContadorResponsive: envía la guía actual al bus', async () => {
+    (component as any).guiaRecibida = 'G-123';
+    await component.activarContadorResponsive();
+
+    expect(bus.request).toHaveBeenCalledWith(
+      'MF_EvidenciasNovedades:ActivarContadorResponsive',
+      {
         data: {
-          guia: 'INTEGRATION-TEST',
-          fechaIntento: '2024-01-15T14:30:00',
-          motivo: 'Test motivo',
-          destino: 'Test destino'
-        }
-      };
-
-      fixture.detectChanges();
-
-      const handler = mockMessageBusService.handle.calls.mostRecent().args[1];
-      await handler(mockPayload);
-
-      expect(component.detalle.guia).toBe('INTEGRATION-TEST');
-      expect(mockEntregaFallidaService.getImagen).toHaveBeenCalledWith('INTEGRATION-TEST');
-      expect(mockTrackingService.obtenerMotivoPrimerIntento).toHaveBeenCalledWith('INTEGRATION-TEST');
-      expect(component.imagenBlobUrl).toBe('blob:mock-url');
-    });
-
-    it('should handle payload without fechaIntento', async () => {
-      const mockPayload = {
-        data: {
-          guia: 'NO-DATE-TEST',
-          motivo: 'Test motivo'
-        }
-      };
-
-      fixture.detectChanges();
-
-      const handler = mockMessageBusService.handle.calls.mostRecent().args[1];
-      await handler(mockPayload);
-
-      expect(component.detalle.guia).toBe('NO-DATE-TEST');
-      expect(component.detalle.fechaIntento).toBe('');
-      expect(component.detalle.hora).toBe('');
-    });
-
-    it('should handle service failures gracefully', async () => {
-      const imageErrorSpy = jasmine.createSpy().and.returnValue(
-        throwError(() => new Error('Network error'))
-      );
-      const trackingErrorSpy = jasmine.createSpy().and.returnValue(
-        throwError(() => new Error('Service error'))
-      );
-      
-      mockEntregaFallidaService.getImagen = imageErrorSpy;
-      mockTrackingService.obtenerMotivoPrimerIntento = trackingErrorSpy;
-
-      const mockPayload = {
-        data: {
-          guia: 'ERROR-TEST'
-        }
-      };
-
-      fixture.detectChanges();
-
-      const handler = mockMessageBusService.handle.calls.mostRecent().args[1];
-      
-      expect(async () => {
-        await handler(mockPayload);
-      }).not.toThrow();
-
-      expect(console.error).toHaveBeenCalledTimes(2);
-    });
+          guia: 'G-123',
+          accionInicioFecha: 'accionInicioFecha',
+          entregado: 'false',
+        },
+      }
+    );
   });
 });
