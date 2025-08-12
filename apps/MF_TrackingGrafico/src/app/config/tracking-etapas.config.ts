@@ -12,7 +12,7 @@ export const TRACKING_ETAPAS_MAP: Record<EstadoTracking, { key: keyof TrackingRe
     { key: 'bodegaOrigen', estado: EtapaEstado.BodegaOrigen, titulo: 'Bodega de origen', color: 'verde' },
     { key: 'viajando', estado: EtapaEstado.Transito, titulo: 'Viajando', color: 'verde' },
     { key: 'bodegaDestino', estado: EtapaEstado.BodegaDestino, titulo: 'Bodega de destino', color: 'verde' },
-    { key: 'enCaminoHaciaTi', estado: EtapaEstado.Transito, titulo: 'Viajando', color: 'gris' },// corresponde al segundo viajando, se debe verificar el tema de la fecha
+    { key: 'enCaminoHaciaTi', estado: EtapaEstado.Transito, titulo: 'En camino hacia ti', color: 'gris' },// corresponde al segundo viajando, se debe verificar el tema de la fecha
     { key: 'entregado', estado: EtapaEstado.Entregado, titulo: 'Entregado', color: 'verde' },
   ],
   [EstadoTracking.PreGuia]: [
@@ -29,7 +29,7 @@ export const TRACKING_ETAPAS_MAP: Record<EstadoTracking, { key: keyof TrackingRe
     { key: 'bodegaOrigen', estado: EtapaEstado.BodegaOrigen, titulo: 'Bodega de origen', color: 'verde' },
     { key: 'viajando', estado: EtapaEstado.Transito, titulo: 'Viajando', color: 'verde' },
     { key: 'bodegaDestino', estado: EtapaEstado.BodegaDestino, titulo: 'Bodega de destino', color: 'verde' },        
-    { key: 'enCaminoHaciaTi', estado: EtapaEstado.Transito, titulo: 'Viajando', color: 'gris' },// corresponde al segundo viajando, se debe verificar el tema de la fecha
+    { key: 'enCaminoHaciaTi', estado: EtapaEstado.Transito, titulo: 'En camino hacia ti', color: 'gris' },// corresponde al segundo viajando, se debe verificar el tema de la fecha
     { key: 'reclamarOficina', estado: EtapaEstado.Oficina, titulo: 'Reclamar en oficina', color: 'naranja' },
   ],
   [EstadoTracking.EnCurso]: [
@@ -47,8 +47,8 @@ export const TRACKING_ETAPAS_MAP: Record<EstadoTracking, { key: keyof TrackingRe
     { key: 'bodegaOrigen', estado: EtapaEstado.BodegaOrigen, titulo: 'Bodega de origen', color: 'verde' },
     { key: 'viajando', estado: EtapaEstado.Transito, titulo: 'Viajando', color: 'verde' },
     { key: 'bodegaDestino', estado: EtapaEstado.BodegaDestino, titulo: 'Bodega de destino', color: 'verde' },  
-    { key: 'enCaminoHaciaTi', estado: EtapaEstado.Transito, titulo: 'Viajando', color: 'gris' },// corresponde al segundo viajando, se debe verificar el tema de la fecha  
-    { key: 'primerIntento', estado: EtapaEstado.PrimerIntento, titulo: 'Primer intento', color: 'naranja' },    
+    { key: 'enCaminoHaciaTi', estado: EtapaEstado.Transito, titulo: 'En camino hacia ti', color: 'gris' },// corresponde al segundo viajando, se debe verificar el tema de la fecha  
+    { key: 'primerIntento', estado: EtapaEstado.PrimerIntento, titulo: '1° intento entrega', color: 'naranja' },    
   ],
   [EstadoTracking.SegundoIntento]: [
     { key: 'primerIntento', estado: EtapaEstado.SegundoIntento, titulo: 'Segundo intento', color: 'naranja' },
@@ -59,7 +59,7 @@ export const TRACKING_ETAPAS_MAP: Record<EstadoTracking, { key: keyof TrackingRe
     { key: 'bodegaOrigen', estado: EtapaEstado.BodegaOrigen, titulo: 'Bodega de origen', color: 'verde' },
     { key: 'viajando', estado: EtapaEstado.Transito, titulo: 'Viajando', color: 'verde' },
     { key: 'bodegaDestino', estado: EtapaEstado.BodegaDestino, titulo: 'Bodega de destino', color: 'verde' }, 
-    { key: 'viajando', estado: EtapaEstado.Transito, titulo: 'Viajando', color: 'gris' },// corresponde al segundo viajando, se debe verificar el tema de la fecha   
+    { key: 'viajando', estado: EtapaEstado.Transito, titulo: 'En camino hacia ti', color: 'gris' },// corresponde al segundo viajando, se debe verificar el tema de la fecha   
     { key: 'devueltoRemitente', estado: EtapaEstado.DevueltoRemitente, titulo: 'Devuelto al remitente', color: 'rojo' , icono: 'X',  claseCss: 'etapa-alerta' },    
   ],
   // [EstadoTracking.ReclamarOficina]: [
