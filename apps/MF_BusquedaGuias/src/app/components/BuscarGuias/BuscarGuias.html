@@ -21,6 +21,7 @@
       (ngModelChange)="onInputChange($event)"
       pattern="^\d+(,\d+){0,4}$"
       appDigitsComma
+      (keydown.enter)="buscarGuia()"
     />
     <button
       class="btn btn-square bg-neutral text-white hover:bg-neutral-focus"

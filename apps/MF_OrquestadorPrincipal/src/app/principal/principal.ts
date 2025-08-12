@@ -61,14 +61,14 @@ export class Principal implements OnInit, AfterViewInit {
     { key: 'cambios', label: 'Cambios' },
     { key: 'EntregaOficina', label: 'Entrega en Oficina' },
     { key: 'IntentosEntrega', label: 'Intentos de Entrega' },
-    { key: 'DevueltoRemitente', label: 'Devuelto al Remitente' },
-    { key: 'EntregaFallida', label: 'Entrega Fallida' },
   ];
 
   get selectedTab(): TabKey {
     return this._selectedTab;
   }
   set selectedTab(v: TabKey) {
+    console.log(v);
+    
     if (v === this._selectedTab) return;
     this._selectedTab = v;
     this.accionResponsive(v);

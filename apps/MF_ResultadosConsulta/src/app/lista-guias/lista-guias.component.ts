@@ -132,10 +132,9 @@ export class ListaGuiasComponent implements OnInit {
 
   seleccionarGuia(numero: string, estado: string): void {
     this.seleccionada = numero;
-
-    if (estado?.toLowerCase() === 'intento de entrega') {
+    if (estado.toLowerCase() == '1º intento entrega' || estado.toLowerCase() == '2º intento entrega') {
       this.verPantallaNueva(1, numero);
-    } else if (estado?.toLowerCase() === 'reclame en oficina') {
+    } else if (estado.toLowerCase() == 'reclamar en oficina') {
       this.verPantallaNueva(2, numero);
     } else {
       this.cerrarModal();
@@ -224,57 +223,31 @@ export class ListaGuiasComponent implements OnInit {
       .replace(/[\u0300-\u036f]/g, '');
 
     switch (estadoNormalizado) {
-      // Verde
-      case 'entregada':
+      // Verde = entregado
+      case 'entregado':
         return 'bg-verdeInicial text-verde';
 
-      // Rojo
-      case 'anulado':
-      case 'anulada':
-      case 'entrega fallida':
-      case 'devolucion en espera conf':
-      case 'devolucion ratificada':
-      case 'devolucion regional':
-      case 'devolucion regiona':
-      case 'fisico faltante':
-      case 'nota credito':
-      case 'preanulado':
-      case 'incautado':
-      case 'indemnizacion':
-      case 'devuelto a remitente':
+      //Rojo = problemas / fallos / devoluciones
+       case 'devuelto al remitente':
         return 'bg-rojoInicial text-rojo';
 
       // Ámbar
       case 'intento de entrega':
       case '1º intento de entrega':
       case '2º intento de entrega':
-      case '3º intento de entrega':
+      case '1º intento entrega':            
+      case '2º intento entrega':
+      case 'novedad': 
         return 'bg-ambarInicial text-ambar';
 
-      // Azul (default proceso)
-      case 'admitida':
-      case 'archivada':
-      case 'auditoria':
-      case 'centro acopio':
-      case 'en centro acopio':
-      case 'custodia':
-      case 'digitalizada':
-      case 'disposicion final':
-      case 'distribucion':
-      case 'distribucion urbana':
-      case 'envio trocado':
-      case 'ingreso a bodega':
-      case 'pend ing custodia':
-      case 'reclame en oficina':
-      case 'reenvio':
-      case 'reparto':
-      case 'recertificar':
-      case 'telemercadeo':
-      case 'transito nacional':
-      case 'transito regional':
-      case 'transito urbano':
-      case 'facturado':
+      // Azul = en proceso / sin problemas
+      case 'bodega de destino            ':
+      case 'viajando   ':
+      case 'bodega de origen':
       case 'recibimos tu envio':
+      case 'por iniciar':
+      case 'reclamar en oficina':
+      case 'en camino hacia ti':
         return 'bg-azulInicial text-azulInformativo';
 
       default:
