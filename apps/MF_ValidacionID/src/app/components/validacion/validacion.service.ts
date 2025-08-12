@@ -151,7 +151,6 @@ export class ValidacionService {
         .GenerarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio)
         .subscribe({
           next: () => {
-            console.log('Next called');
           },
           error: (err) => {
             console.error('Error generando OTP:', err);

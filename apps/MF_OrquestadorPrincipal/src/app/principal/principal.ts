@@ -132,7 +132,7 @@ export class Principal implements OnInit, AfterViewInit {
   validarEsPreenvio(esPreenvio:boolean, fechaEstimadaEntrega:string){
     this.esPreenvio = esPreenvio;    
     this.fechaEstimadaEntrega = fechaEstimadaEntrega;
-    }
+  }
 
   activarHandlers(guidUrl: string): void {
     this.bus.handle('MF_ResultadoConsulta:ready', async () => ({
@@ -142,8 +142,6 @@ export class Principal implements OnInit, AfterViewInit {
     this.bus.handle(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
       async (payload) => {   
-        console.log(payload);
-              
         this.guiaGlobal = (payload as any).guia;
         this.estadoGlobal = (payload as any).estado.toLocaleLowerCase()
         this.validarEsPreenvio((payload as any).esPreenvio, (payload as any).fechaEstimadaEntrega);        
