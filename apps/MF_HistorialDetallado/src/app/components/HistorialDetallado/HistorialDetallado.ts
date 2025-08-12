@@ -40,7 +40,6 @@ export class HistorialDetallado {
     this._historicoService
       .ConsultarHistorico(guid, guia)
       .subscribe((data: any) => {
-        console.log('data: ', data);
         if ((data as any).operacionExitosa) {
           this.historico = data.resultado.historialAgrupadoPorDia;
         }
@@ -53,7 +52,7 @@ export class HistorialDetallado {
       { accion: '', data: {} }
     );
   }
-  
+
   buscarGuia(guia: string): void {
     this._ConsultarGuias.ConsultarGuias(guia).subscribe({
       next: (resp) => this.procesarRespuesta(resp),
@@ -68,132 +67,119 @@ export class HistorialDetallado {
 
     window.location.assign(`${this.rutaInicio}?emp=${resp.resultado.guid}`);
   }
-  
+
   async descargar() {
     const container = document.getElementById('historialDetallado');
     if (!container) return;
 
     const secciones = Array.from(container.children) as HTMLElement[];
 
+    // === 1) Cargar membrete base y crear PDF final
     const base64PDF = constantesHistorialDetallado.membreteInterR;
     const byteArray = new Uint8Array(
       [...atob(base64PDF)].map((c) => c.charCodeAt(0))
     );
-    const membreteBase = await PDFDocument.load(byteArray);
+    const templatePdf = await PDFDocument.load(byteArray);
     const finalPdf = await PDFDocument.create();
 
-    const maxPageHeightPx = 1123;
-
+    // === 2) Particionar DOM en "páginas"
+    const MAX_PAGE_HEIGHT_PX = 1123;
     const grupos: HTMLElement[][] = [];
     let grupoActual: HTMLElement[] = [];
     let alturaAcumulada = 0;
 
     for (const seccion of secciones) {
       const altura = seccion.scrollHeight;
-
       if (
-        alturaAcumulada + altura > maxPageHeightPx &&
+        alturaAcumulada + altura > MAX_PAGE_HEIGHT_PX &&
         grupoActual.length > 0
       ) {
         grupos.push(grupoActual);
         grupoActual = [];
         alturaAcumulada = 0;
       }
-
       grupoActual.push(seccion);
       alturaAcumulada += altura;
     }
+    if (grupoActual.length > 0) grupos.push(grupoActual);
 
-    if (grupoActual.length > 0) {
-      grupos.push(grupoActual);
-    }
-
+    // === 3) Render por grupo -> página PDF
     for (const grupo of grupos) {
-      const tempContainer = document.createElement('div');
-      tempContainer.style.backgroundColor = 'transparent';
-      tempContainer.style.width = '794px';
-      tempContainer.style.position = 'absolute';
-      tempContainer.style.left = '-9999px';
-      tempContainer.style.top = '0';
-      tempContainer.style.fontSize = '16px';
-      tempContainer.style.display = 'block';
-      tempContainer.style.overflow = 'hidden';
-      tempContainer.style.boxSizing = 'border-box';
-      tempContainer.style.padding = '0';
-      tempContainer.style.margin = '0';
+      // Contenedor temporal para html2canvas
+      const temp = document.createElement('div');
+      Object.assign(temp.style, {
+        backgroundColor: 'transparent',
+        width: '794px', // ancho fijo para consistencia
+        position: 'absolute',
+        left: '-9999px',
+        top: '0',
+        fontSize: '16px',
+        display: 'block',
+        overflow: 'hidden',
+        boxSizing: 'border-box',
+        padding: '0',
+        margin: '0',
+      } as CSSStyleDeclaration);
 
       grupo.forEach((nodo) => {
         const clone = nodo.cloneNode(true) as HTMLElement;
         clone.style.marginBottom = '0';
         clone.style.paddingBottom = '0';
-        tempContainer.appendChild(clone);
+        temp.appendChild(clone);
       });
+      document.body.appendChild(temp);
+      await new Promise((r) => requestAnimationFrame(r));
 
-      document.body.appendChild(tempContainer);
+      // Limitar altura visible para evitar scrolls extraños
+      const MAX_PX_HEIGHT = 1100;
+      temp.style.maxHeight = `${MAX_PX_HEIGHT}px`;
 
-      //  Esperar un frame para que el DOM calcule tamaño real
-      await new Promise((res) => requestAnimationFrame(res));
-
-      const renderedHeight = tempContainer.offsetHeight;
-
-      // Limitar altura visible si se excede
-      const maxPxHeight = 1100;
-      tempContainer.style.maxHeight = `${maxPxHeight}px`;
-
-      const canvas = await html2canvas(tempContainer, {
+      const canvas = await html2canvas(temp, {
         scale: 2,
         backgroundColor: null,
         useCORS: true,
       });
-
       const imgData = canvas.toDataURL('image/png');
+      temp.remove();
 
-      const tempPdf = await PDFDocument.load(byteArray);
-      const [basePage] = await finalPdf.copyPages(tempPdf, [0]);
-      const page = basePage;
+      // === 4) Nueva página desde el template
+      // (copiamos la 1ra página del membrete para cada hoja)
+      const [templatePage] = await finalPdf.copyPages(templatePdf, [0]);
+      const page = templatePage;
+      const pdfW = page.getWidth();
+      const pdfH = page.getHeight();
 
-      const pdfWidth = page.getWidth();
-      const pdfHeight = page.getHeight();
+      const CONTENT_BOX_LEFT = 70; // antes 40
+      const CONTENT_BOX_RIGHT = 70; // antes 40
+      const CONTENT_BOX_TOP = 180; // antes 140
+      const CONTENT_BOX_BOTTOM = 110; // antes 70
 
-      const pngImage = await finalPdf.embedPng(imgData);
+      const boxW = pdfW - CONTENT_BOX_LEFT - CONTENT_BOX_RIGHT;
+      const boxH = pdfH - CONTENT_BOX_TOP - CONTENT_BOX_BOTTOM;
 
-      const imgOriginalWidth = canvas.width;
-      const imgOriginalHeight = canvas.height;
+      // === 6) Escalado "contain" + colchón de seguridad
+      const png = await finalPdf.embedPng(imgData);
+      const imgW = canvas.width;
+      const imgH = canvas.height;
 
-      const membreteHeight = 90;
-      const availableHeight = pdfHeight - membreteHeight;
+      const sx = boxW / imgW;
+      const sy = boxH / imgH;
+      let scale = Math.min(sx, sy);
 
-      let scale = pdfWidth / imgOriginalWidth;
-      let scaledHeight = imgOriginalHeight * scale;
+      // colchón para que nada toque los bordes (ajusta 0.96–0.99)
+      scale *= 0.98;
 
-      if (scaledHeight > availableHeight) {
-        scale = availableHeight / imgOriginalHeight;
-        scaledHeight = imgOriginalHeight * scale;
-      }
+      const drawW = imgW * scale;
+      const drawH = imgH * scale;
 
-      const scaledWidth = imgOriginalWidth * scale;
+      const x = CONTENT_BOX_LEFT + (boxW - drawW) / 2;
+      const y = CONTENT_BOX_BOTTOM + (boxH - drawH) / 2;
 
-      const x = (pdfWidth - scaledWidth) / 2;
-
-      // centrado vertical opcional SOLO si hay mucho espacio
-      let y = membreteHeight;
-      const espacioSobrante = availableHeight - scaledHeight;
-
-      if (espacioSobrante > 100) {
-        y += espacioSobrante / 2; // centrado visual dentro del área útil
-      }
-
-      page.drawImage(pngImage, {
-        x,
-        y,
-        width: scaledWidth,
-        height: scaledHeight,
-      });
-
+      page.drawImage(png, { x, y, width: drawW, height: drawH });
       finalPdf.addPage(page);
-      tempContainer.remove();
     }
 
+    // === 7) Descargar
     const pdfBytes = await finalPdf.save();
     const blob = new Blob([pdfBytes], { type: 'application/pdf' });
     const link = document.createElement('a');

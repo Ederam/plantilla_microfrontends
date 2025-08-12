@@ -8,12 +8,12 @@ module.exports = {
   ],
   theme: {
     borderRadius: {
-       DEFAULT: '4px',
+      DEFAULT: '4px',
       md: '0.375rem',
       xl: '10px',
       '2xl': '14px',
       full: '9999px',
-      lg: '8px'
+      lg: '8px',
     },
     extend: {
       colors: {
@@ -38,7 +38,7 @@ module.exports = {
       fontFamily: {
         ppMoriSemibold: ['PPMori-Semibold', 'sans-serif'],
         ppMoriExtralight: ['PPMori-Extralight', 'sans-serif'],
-        ppMoriRegular: ['PPMori-Regular', 'sans-serif']
+        ppMoriRegular: ['PPMori-Regular', 'sans-serif'],
       },
       fontWeight: {
         ppMoriSemibold: 600,
@@ -59,6 +59,7 @@ module.exports = {
         chevronRight: 'url(/assets/imagenes/chevron-right.svg)',
         ubicacionCaja: 'url(/assets/imagenes/ubicacionCaja.svg)',
         circuloInformativo: 'url(/assets/imagenes/circulo-informativo.svg)',
+        chatbotResponsive: 'url(/assets/imagenes/RobotResponsive.svg)',
       },
     },
   },

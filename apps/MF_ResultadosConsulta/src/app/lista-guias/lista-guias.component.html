@@ -1,7 +1,6 @@
 <div class="responsive-lista flex flex-col gap-4 overflow-y-auto hide-scrollbar">
   @for (guia of guias; track $index) {
     <div 
-      [@fadeIn]
       [attr.id]="'guia-' + guia.numero">
       <app-guia-card
         [guia]="guia"

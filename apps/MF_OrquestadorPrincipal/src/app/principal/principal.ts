@@ -58,14 +58,14 @@ export class Principal implements OnInit, AfterViewInit {
     { key: 'cambios', label: 'Cambios' },
     { key: 'EntregaOficina', label: 'Entrega en Oficina' },
     { key: 'IntentosEntrega', label: 'Intentos de Entrega' },
-    { key: 'DevueltoRemitente', label: 'Devuelto al Remitente' },
-    { key: 'EntregaFallida', label: 'Entrega Fallida' },
   ];
 
   get selectedTab(): TabKey {
     return this._selectedTab;
   }
   set selectedTab(v: TabKey) {
+    console.log(v);
+    
     if (v === this._selectedTab) return;
     this._selectedTab = v;
     this.accionResponsive(v);
@@ -84,14 +84,14 @@ export class Principal implements OnInit, AfterViewInit {
         'MF_OrquestadorPrincipal:accionadorMF',
         { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
       );
-    }else if(tab === 'historicos'){
-        await this.bus.request<RespuestaDto>(
-          'MF_OrquestadorPrincipal:accionadorMF',
-          {
-            accion: 'MF_HistorialDetallado:BuscarHistorial',
-            data: { guia: this.guiaGlobal },
-          }
-        );
+    } else if (tab === 'historicos') {
+      await this.bus.request<RespuestaDto>(
+        'MF_OrquestadorPrincipal:accionadorMF',
+        {
+          accion: 'MF_HistorialDetallado:BuscarHistorial',
+          data: { guia: this.guiaGlobal },
+        }
+      );
     }
   }
 
@@ -174,7 +174,7 @@ export class Principal implements OnInit, AfterViewInit {
 
   mfeSizeMap: Record<string, { width: string; height: string } | undefined> = {
     MF_EvidenciasNovedades: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
-    MF_GestionCambios: { width: 'w-[48.3vw]', height: 'h-[47.4vh]' },
+    MF_GestionCambios: { width: 'w-[57.3vw]', height: 'h-auto' },
     Comprobante_Envio: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
   };
 }

@@ -1,0 +1,16 @@
+{
+  "compact": true,
+  "controlFlowFlattening": true,
+  "controlFlowFlatteningThreshold": 0.75,
+  "deadCodeInjection": false,
+  "debugProtection": false,
+  "debugProtectionInterval": 0,
+  "disableConsoleOutput": true,
+  "identifierNamesGenerator": "hexadecimal",
+  "numbersToExpressions": true,
+  "renameGlobals": false,
+  "selfDefending": true,
+  "stringArray": true,
+  "stringArrayEncoding": ["base64"],
+  "stringArrayThreshold": 0.75
+}

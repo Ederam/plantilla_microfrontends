@@ -53,7 +53,7 @@
             {
               "type": "anyComponentStyle",
               "maximumWarning": "4kb",
-              "maximumError": "8kb"
+              "maximumError": "10kb"
             }
           ],
           "outputHashing": "all",
@@ -70,7 +70,8 @@
           "namedChunks": true
         }
       },
-      "defaultConfiguration": "production"
+      "defaultConfiguration": "production",
+      "postTargets": ["MF_OrquestadorPrincipal:obfuscate"]
     },
     "serve": {
       "continuous": true,
@@ -112,7 +113,13 @@
         "buildTarget": "MF_OrquestadorPrincipal:build",
         "port": 4200,
         "spa": true
+      },
+    "obfuscate": { 
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node obfuscate.mjs"
       }
+    }
     }
   }
 }
