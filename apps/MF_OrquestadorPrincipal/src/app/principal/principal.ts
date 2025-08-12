@@ -18,6 +18,8 @@ type TabKey =
   | 'DevueltoRemitente'
   | 'EntregaFallida';
 
+type TrackingResult = { ok: boolean; data?: any; mensaje?: string };
+
 interface Tab {
   key: TabKey;
   label: string;
@@ -50,6 +52,10 @@ export class Principal implements OnInit, AfterViewInit {
   MF_Mostrar = '';
   isMobile = false;
   guiaGlobal = '';
+  estadoTracking = ''; 
+  esPreenvio:boolean = false;
+  fechaEstimadaEntrega!:string;
+  estadoGlobal = ''
 
   tabs: Tab[] = [
     { key: 'guia', label: 'Guía' },
@@ -59,13 +65,12 @@ export class Principal implements OnInit, AfterViewInit {
     { key: 'EntregaOficina', label: 'Entrega en Oficina' },
     { key: 'IntentosEntrega', label: 'Intentos de Entrega' },
   ];
+  tabsMostrar: Tab[] = this.tabs;
 
   get selectedTab(): TabKey {
     return this._selectedTab;
   }
   set selectedTab(v: TabKey) {
-    console.log(v);
-    
     if (v === this._selectedTab) return;
     this._selectedTab = v;
     this.accionResponsive(v);
@@ -124,6 +129,11 @@ export class Principal implements OnInit, AfterViewInit {
     this.activarHandlers(guidUrl || '');
   }
 
+  validarEsPreenvio(esPreenvio:boolean, fechaEstimadaEntrega:string){
+    this.esPreenvio = esPreenvio;    
+    this.fechaEstimadaEntrega = fechaEstimadaEntrega;
+    }
+
   activarHandlers(guidUrl: string): void {
     this.bus.handle('MF_ResultadoConsulta:ready', async () => ({
       GUID: guidUrl,
@@ -131,11 +141,18 @@ export class Principal implements OnInit, AfterViewInit {
 
     this.bus.handle(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
-      async (payload) => {
+      async (payload) => {   
+        console.log(payload);
+              
         this.guiaGlobal = (payload as any).guia;
+        this.estadoGlobal = (payload as any).estado.toLocaleLowerCase()
+        this.validarEsPreenvio((payload as any).esPreenvio, (payload as any).fechaEstimadaEntrega);        
+        this.validarPestaniasResponsive(this.estadoGlobal);
+        await this.obtenerEstadoDesdeTracking();
+        return { ok: true };
       }
     );
-
+    
     this.bus.handle('MF_Orquestador:irInicio', async () => {
       this.router.navigate(['']);
     });
@@ -148,8 +165,27 @@ export class Principal implements OnInit, AfterViewInit {
         await this.bus.request<RespuestaDto>((payload as any).accion, { data });
       }, 0);
     });
+
+    // 👉 ADD: endpoint para que otros MFs (p.ej. Gestión Cambios) lean el estado actual
+    this.bus.handle('TrackingTimeLine:EmitirEstadoGuia', async () => {
+      return this.estadoTracking || '';
+    });
   }
 
+  validarPestaniasResponsive(estado: string): void {
+    if (
+      [
+        'devuelto al remitente',
+        'reclamar en oficina',
+        'por iniciar',
+        'entregado',
+      ].includes(estado)
+    ) {
+      this.tabsMostrar = this.tabs.filter((tab) => tab.key !== 'cambios');
+    } else {
+      this.tabsMostrar = this.tabs;
+    }
+  }
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
   }
@@ -177,4 +213,29 @@ export class Principal implements OnInit, AfterViewInit {
     MF_GestionCambios: { width: 'w-[57.3vw]', height: 'h-auto' },
     Comprobante_Envio: { width: 'w-[48.3vw]', height: 'h-[68.8vh]' },
   };
+
+  // 👉 ADD: método auxiliar para consultar el estado al MF_TrackingGrafico y cachearlo
+  private async obtenerEstadoDesdeTracking(): Promise<void> {
+    try {
+      if (!this.guiaGlobal) return;
+
+      const resp = await this.bus.request<TrackingResult>(
+        'MF_TrackingGrafico:getEstadoGuia',
+        { numeroGuia: String(this.guiaGlobal) }
+      );
+
+      if (resp?.ok && resp.data) {
+        // Ajusta este path si tu TrackingResponse es diferente
+        const estado =
+          resp.data?.estadoActual?.nombre ?? resp.data?.estado ?? '';
+        this.estadoTracking = estado;
+      } else {
+        console.warn('[Principal] Tracking no disponible:', resp?.mensaje);
+        this.estadoTracking = '';
+      }
+    } catch (e) {
+      console.error('[Principal] Error consultando tracking:', e);
+      this.estadoTracking = '';
+    }
+  }
 }

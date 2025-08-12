@@ -1,9 +1,6 @@
 import { Component, Input, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
-import { HttpClient } from '@angular/common/http';
-import { catchError } from 'rxjs/operators';
-import { of, throwError, firstValueFrom } from 'rxjs';
 import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
 
 @Component({
@@ -15,7 +12,7 @@ import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
 })
 export class GuiaCardComponent {
   private bus = inject(MessageBusService);
-  private http = inject(HttpClient);
+
   @Input() guia: any;
   @Input() expandida = false;
 
@@ -24,38 +21,26 @@ export class GuiaCardComponent {
     const guidURL = params.get('emp') || '';
 
     const objEnviar: { guia: string; guid: string; accion: string } = {
-      guia: numGuia,
+      guia: String(numGuia),
       guid: guidURL,
       accion:
-        accionF == 1
+        accionF === 1
           ? 'Comprobante_Envio'
-          : accionF == 2
+          : accionF === 2
           ? 'MF_GestionCambios'
           : '',
     };
 
     try {
-      // TODO: Reemplazar con llamado real a back cuando esté disponible.
-      // const respuesta = await firstValueFrom(
-      //   this.http.post('/api/comprobante-envio', objEnviar).pipe(
-      //     catchError((error) => {
-      //       if (error.status === 401) {
-      //         return throwError(() => new Error('401'));
-      //       }
-      //       return of(null);
-      //     })
-      //   )
-      // );
-
-      // 🔧 MOCK: Simulamos que la guía ya fue validada con datos completos
-
       if (accionF === 1) {
+        // Flujo actual: validación ID antes de ver más
         await this.bus.request<RespuestaDto>(
           'MF_OrquestadorPrincipal:accionadorMF',
           { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
         );
         return;
       } else if (accionF === 2) {
+        // Mock de datos extra (lo dejé igual)
         this.guia.validada = true;
         this.guia.origen = {
           ...this.guia.origen,
@@ -70,7 +55,6 @@ export class GuiaCardComponent {
           nombreDestinatario: 'Katherine Andrea Mosquera',
         };
 
-        // Seguimos con la navegación normal
         await this.bus.request<RespuestaDto>(
           'MF_OrquestadorPrincipal:accionadorMF',
           { accion: objEnviar.accion, data: objEnviar }
@@ -84,7 +68,7 @@ export class GuiaCardComponent {
           { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
         );
       } else {
-        console.error('Error inesperado:', error);
+        console.error('[GuiaCard] Error inesperado:', error);
       }
     }
   }
