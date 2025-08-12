@@ -82,10 +82,14 @@ export class TrackingTimeline implements OnInit {
   private obtenerTracking(): void {
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
       next: async (response) => {
+        console.log('Respuesta del tracking:', response);
+
         if (!response.operacionExitosa || !response.resultado) return;
 
         this.resultadoRespuesta = response.resultado;
         const estado = this.resultadoRespuesta.estado as EstadoTracking;
+        console.log('Estado del tracking:', estado);
+
         this.etapas = this.etapasService.construirEtapas(
           estado,
           this.resultadoRespuesta
@@ -95,7 +99,7 @@ export class TrackingTimeline implements OnInit {
           this.etapas?.some((e) => e.fecha)
         ) {
           this.ultimaEtapaConFechaIndex =
-            this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
+            this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas, estado);
           await this.ActivarContador();
           // valida null y undefined
           await this.bus.request<RespuestaDto>(
@@ -133,7 +137,6 @@ export class TrackingTimeline implements OnInit {
   calcularAnchoProgreso(paso: number): string {
     const totalEtapas = this.etapas.length;
     if (totalEtapas <= 1) return '0%';
-
     let stepWidthPercentage;
     switch (paso) {
       case 1: {

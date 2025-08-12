@@ -16,6 +16,7 @@ export interface Guia {
   nombreRemitente: string;
   nombreDestinatario: string;
   validada: boolean;
+  preenvio: boolean;
   guid: string;
   descripcionCiudadOrigen: string;
   descripcionCiudadDestino: string;

@@ -3,8 +3,9 @@
     <div class="absolute inset-0 z-0">
       <router-outlet name="MF_Mapa"></router-outlet>
     </div>
-
-    <div class="relative z-10 flex h-full flex-col justify-between">
+    <div
+      class="relative z-10 flex h-full flex-col justify-between pointer-events-none"
+    >
       <div class="pointer-events-auto flex w-screen flex-col">
         <div class="w-full bg-white px-4 pt-4 pb-2">
           <router-outlet name="buscar_guias"></router-outlet>
@@ -13,13 +14,14 @@
           <router-outlet name="MF_TrackingGrafico"></router-outlet>
         </div>
       </div>
-
       <div class="flex-grow"></div>
-
       <div class="pointer-events-auto w-screen">
         <div class="w-full bg-white">
-          <ul class="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 flex overflow-x-auto rounded-full bg-gray-100 p-1 px-4" role="tablist">
-            <li *ngFor="let t of tabs">
+          <ul
+            class="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 flex overflow-x-auto rounded-full bg-gray-100 p-1 px-4"
+            role="tablist"
+          >
+            <li *ngFor="let t of tabsMostrar">
               <button
                 (click)="selectedTab = t.key"
                 [ngClass]="{
@@ -28,7 +30,8 @@
                   'hidden': t.key === 'EntregaOficina' && MF_Mostrar !== 'Reclamo-Oficina'
                 }"
                 class="whitespace-nowrap rounded-full px-5 py-2 text-base hover:bg-gray-200 transition"
-                role="tab">
+                role="tab"
+              >
                 {{ t.label }}
               </button>
             </li>
@@ -37,19 +40,27 @@
           <ng-container *ngIf="MF_Mostrar === 'MF_ValidacionID'">
             <router-outlet name="MF_ValidacionID"></router-outlet>
           </ng-container>
-
           <div class="mt-4 max-h-[300px] overflow-y-auto px-4">
             <ng-container [ngSwitch]="selectedTab">
-              <router-outlet *ngSwitchCase="'guia'" name="MF_ResultadosConsulta"></router-outlet>
+              <router-outlet
+                *ngSwitchCase="'guia'"
+                name="MF_ResultadosConsulta"
+              ></router-outlet>
               <ng-container *ngSwitchCase="'ver'">
-                <mi-org-comprobante-envio *ngIf="MF_Mostrar == 'Comprobante_Envio'" class="relative flex-[2]"></mi-org-comprobante-envio>
+                <mi-org-comprobante-envio
+                  *ngIf="MF_Mostrar == 'Comprobante_Envio'"
+                  class="relative flex-[2]"
+                ></mi-org-comprobante-envio>
               </ng-container>
               <router-outlet *ngSwitchCase="'historicos'" name="MF_HistorialDetallado"></router-outlet>
               <router-outlet *ngSwitchCase="'cambios'" name="MF_GestionCambios"></router-outlet>
-              <router-outlet *ngSwitchCase="'IntentosEntrega'" name="MF_GestionCambios"></router-outlet>
               <mi-org-reclamo-oficina *ngSwitchCase="'EntregaOficina'"></mi-org-reclamo-oficina>
-              <mi-org-devuelto-remitente *ngSwitchCase="'DevueltoRemitente'"></mi-org-devuelto-remitente>
-              <mi-org-entrega-fallida *ngSwitchCase="'EntregaFallida'"></mi-org-entrega-fallida>
+              <ng-container *ngSwitchCase="'IntentosEntrega'">
+                <mi-org-devuelto-remitente *ngIf="estadoGlobal == 'devuelto al remitente'" class="relative flex-[2]">
+                </mi-org-devuelto-remitente>
+                <mi-org-entrega-fallida *ngIf="estadoGlobal != 'devuelto al remitente'" class="relative flex-[2]">
+                </mi-org-entrega-fallida>
+              </ng-container>
             </ng-container>
           </div>
         </div>
@@ -62,31 +73,50 @@
   <div class="pointer-events-auto relative h-[100vh] w-[100vw] overflow-hidden">
     <router-outlet name="MF_Mapa" class="absolute inset-0 z-0"></router-outlet>
 
-    <div class="absolute top-[3.7vh] z-10 flex h-full w-full gap-x-[1.48vw] px-6 sm:p-0">
+    <div
+      class="absolute top-[3.7vh] z-10 flex h-full w-full gap-x-[1.48vw] px-6 pointer-events-none sm:p-0"
+    >
       @if(mostrarPanel){
       <div class="ml-[2.5vw] flex justify-center sm:justify-start">
-        <div class="pointer-events-auto relative flex h-[91.856vh] w-[21.25vw] flex-col gap-y-[1.48vh] flex-shrink-0">
-          <div class="flex h-[5.1vh] items-center rounded-t-2xl bg-white px-[1.25vw] pt-[0.74vh] pb-[0.73vh]">
+        <div
+          class="pointer-events-auto relative flex h-[91.856vh] w-[21.25vw] flex-col gap-y-[1.18vh] flex-shrink-0"
+        >
+          <div
+            class="flex h-[5.1vh] items-center rounded-t-2xl bg-white px-[1.25vw] pt-[0.74vh] pb-[0.73vh]"
+          >
             <router-outlet name="buscar_guias"></router-outlet>
           </div>
-          <div class="scroll-thin scroll-with-end pointer-events-auto relative h-[85.926vh] overflow-y-auto rounded-b-xl bg-white p-4 shadow-md">
-            <div class="bg-chevronLeft absolute top-1/2 right-0 flex h-12 w-6 -translate-y-1/2 translate-x-5 cursor-pointer items-center justify-center rounded-r-xl border-none bg-white bg-center bg-no-repeat" (click)="colapsarPanel()"></div>
+          <div
+            class="scroll-thin scroll-with-end pointer-events-auto relative h-[85.926vh] overflow-y-auto rounded-b-xl bg-white p-4 shadow-md"
+          >
             <router-outlet name="MF_ResultadosConsulta"></router-outlet>
           </div>
+          <div
+            class="bg-chevronLeft absolute top-1/2 right-0 flex h-12 w-6 -translate-y-1/2 translate-x-5 cursor-pointer items-center justify-center rounded-r-xl border-none bg-white bg-center bg-no-repeat"
+            (click)="colapsarPanel()"
+          ></div>
         </div>
       </div>
-      }
-      @if(!mostrarPanel){
-      <div class="ml-[2.5vw] h-screen flex-shrink-0 flex h-[91.856vh] w-[4.84vw] flex-col gap-y-[1.48vh]">
+      } @if(!mostrarPanel){
+      <div
+        class="ml-[2.5vw] h-screen flex-shrink-0 flex h-[91.856vh] w-[4.84vw] flex-col gap-y-[1.18vh]"
+      >
         <div class="flex h-[5.1vh] items-center rounded-t-2xl bg-white px-4">
           <p>lupa</p>
         </div>
-        <div class="pointer-events-auto relative h-[85.4vh] rounded-b-xl bg-white p-4 shadow-md">
-          <div class="flex h-20 items-center justify-center rounded-xl border bg-white shadow-md">
+        <div
+          class="pointer-events-auto relative h-[85.4vh] rounded-b-xl bg-white p-4 shadow-md"
+        >
+          <div
+            class="flex h-20 items-center justify-center rounded-xl border bg-white shadow-md"
+          >
             <div class="bg-ubicacionCaja h-12 w-6 bg-center bg-no-repeat"></div>
             <span class="text-lg font-semibold">1</span>
           </div>
-          <div class="bg-chevronRight absolute top-1/2 right-0 flex h-12 w-6 -translate-y-1/2 translate-x-5 cursor-pointer items-center justify-center rounded-r-xl border-none bg-white bg-center bg-no-repeat pointer-events-auto" (click)="colapsarPanel()"></div>
+          <div
+            class="bg-chevronRight absolute top-1/2 right-0 flex h-12 w-6 -translate-y-1/2 translate-x-5 cursor-pointer items-center justify-center rounded-r-xl border-none bg-white bg-center bg-no-repeat pointer-events-auto"
+            (click)="colapsarPanel()"
+          ></div>
         </div>
       </div>
       }
@@ -95,19 +125,53 @@
         <div class="pointer-events-auto h-[21.4vh] rounded-2xl bg-white">
           <router-outlet name="MF_TrackingGrafico"></router-outlet>
         </div>
+
+        @if(esPreenvio){
+        <div class="bg-white text-center text-sm rounded-xl shadow px-4 py-2">
+          <div
+            class="px-px-[8vw] py-px-[24vw] mensaje-informativo bg-circuloInformativo bg-no-repeat rounded-2xl text-lg"
+          >
+            <span
+              >Recibimos tu envío en horario adicional, la fecha estimada de
+              entrega es</span
+            ><span>{{}fechaEstimadaEntrega| date:"dd/MM/yyyy"}</span>
+          </div>
+        </div>
+        }
+
         <ng-container *ngIf="MF_Mostrar">
           <ng-container *ngIf="MF_Mostrar === 'MF_ValidacionID'; else restoMF">
             <router-outlet name="MF_ValidacionID"></router-outlet>
           </ng-container>
           <ng-template #restoMF>
-            <div class="mt-[1.48vh] flex rounded-xl bg-white text-center text-sm" [ngClass]="[mfeSizeMap[MF_Mostrar]?.width || 'w-[72vw]', mfeSizeMap[MF_Mostrar]?.height || 'h-[68.8vh]']">
-              <div class="scroll-thin scroll-with-end hide-scrollbar pointer-events-auto flex-[2] items-center gap-2 overflow-y-auto">
+            <div
+              class="mt-[1.48vh] flex rounded-xl bg-white text-center text-sm"
+              [ngClass]="[mfeSizeMap[MF_Mostrar]?.width || 'w-[72vw]', mfeSizeMap[MF_Mostrar]?.height || 'h-[68.8vh]']"
+            >
+              <div
+                class="scroll-thin scroll-with-end hide-scrollbar pointer-events-auto flex-[2] items-center gap-2 overflow-y-auto"
+              >
                 <ng-container [ngSwitch]="MF_Mostrar">
-                  <router-outlet *ngSwitchDefault [name]="MF_Mostrar"></router-outlet>
-                  <mi-org-entrega-fallida *ngSwitchCase="'Entrega-Fallida'" class="relative flex-[2]"></mi-org-entrega-fallida>
-                  <mi-org-reclamo-oficina *ngSwitchCase="'Reclamo-Oficina'" class="relative flex-[2]"></mi-org-reclamo-oficina>
-                  <mi-org-devuelto-remitente *ngSwitchCase="'Devuelto-Remitente'" class="relative flex-[2]"></mi-org-devuelto-remitente>
-                  <mi-org-comprobante-envio *ngSwitchCase="'Comprobante_Envio'" class="relative flex-[2]"></mi-org-comprobante-envio>
+                  <router-outlet
+                    *ngSwitchDefault
+                    [name]="MF_Mostrar"
+                  ></router-outlet>
+                  <mi-org-entrega-fallida
+                    *ngSwitchCase="'Entrega-Fallida'"
+                    class="relative flex-[2]"
+                  ></mi-org-entrega-fallida>
+                  <mi-org-reclamo-oficina
+                    *ngSwitchCase="'Reclamo-Oficina'"
+                    class="relative flex-[2]"
+                  ></mi-org-reclamo-oficina>
+                  <mi-org-devuelto-remitente
+                    *ngSwitchCase="'Devuelto-Remitente'"
+                    class="relative flex-[2]"
+                  ></mi-org-devuelto-remitente>
+                  <mi-org-comprobante-envio
+                    *ngSwitchCase="'Comprobante_Envio'"
+                    class="relative flex-[2]"
+                  ></mi-org-comprobante-envio>
                 </ng-container>
               </div>
             </div>
@@ -116,7 +180,9 @@
       </div>
 
       <div class="flex flex-col space-y-4">
-        <div class="pointer-events-auto h-[21.4vh] w-[12.5vw] flex-shrink-0 overflow-hidden rounded-2xl bg-white">
+        <div
+          class="pointer-events-auto h-[21.4vh] w-[12.5vw] flex-shrink-0 overflow-hidden rounded-2xl bg-white"
+        >
           <div class="h-full w-full">
             <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
           </div>
