@@ -143,14 +143,15 @@
         </div>
 
         @if(esPreenvio){
-        <div class="bg-white text-center text-sm rounded-xl shadow px-4 py-2">
+        <div class="bg-white text-center text-sm rounded-xl shadow px-[2.5vw] py-[2.222vh] mt-[0.648vh]">
           <div
-            class="px-px-[8vw] py-px-[24vw] mensaje-informativo bg-circuloInformativo bg-no-repeat rounded-2xl text-lg"
+            class="w-[52.5vw] h-[4.444vh] px-[0.833vw] mensaje-informativo rounded-xl text-[1.667vh] inline-flex align-middle items-center font-ppMoriRegular"
           >
-            <span
+            <div class="bg-circuloInformativo bg-no-repeat bg-center w-[1.5vw] h-[3.222vh] mr-[0.521vw]"></div>
+            <span 
               >Recibimos tu envío en horario adicional, la fecha estimada de
               entrega es</span
-            ><span>{{}fechaEstimadaEntrega| date:"dd/MM/yyyy"}</span>
+            >&nbsp;<b>{{fechaEstimadaEntrega| date:"dd/MM/yyyy"}}</b>
           </div>
         </div>
         }
