@@ -99,7 +99,10 @@ export class TrackingTimeline implements OnInit {
           this.etapas?.some((e) => e.fecha)
         ) {
           this.ultimaEtapaConFechaIndex =
-            this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas, estado);
+            this.etapasService.obtenerIndiceUltimaEtapaConFecha(
+              this.etapas,
+              estado
+            );
           await this.ActivarContador();
           // valida null y undefined
           await this.bus.request<RespuestaDto>(
@@ -191,5 +194,12 @@ export class TrackingTimeline implements OnInit {
       'MF_EvidenciasNovedades:activarContador',
       { data: ActivarcontadorObj }
     );
+  }
+
+  esIntento(e: Etapa) {
+    return (
+      e.estado === this.etapaEstadoEnum.PrimerIntento ||
+      e.estado === this.etapaEstadoEnum.DevueltoRemitente
+    ); // agrega otros si aplica
   }
 }
