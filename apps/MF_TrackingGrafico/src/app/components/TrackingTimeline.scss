@@ -1,6 +1,8 @@
 /* ============================ MOBILE ============================ */
 @media (max-width: 1023px) {
-  .contenedor-envoltorio { @apply relative w-screen overflow-hidden; }
+  .contenedor-envoltorio {
+    @apply relative w-screen overflow-hidden;
+  }
 
   .contenedor {
     @apply relative overflow-x-auto bg-white w-full whitespace-nowrap;
@@ -25,92 +27,143 @@
     @apply absolute left-0 top-0 h-full bg-black rounded-full z-0 !ml-0 !absolute;
   }
 
-  .scroll-lateral { @apply w-max flex flex-col relative mx-[4.444vw]; }
-
-  .pasos-contenedor { @apply ml-[13vw] first:ml-[4.444vw]; }
-
-  .linea-tracking {
-    @apply flex text-center h-auto relative h-[0.625vh] bg-[#E0E0E0]
-           justify-around rounded-full mt-[1.406vh] ml-[6vw] mr-[6vw];
+  .scroll-lateral {
+    @apply w-max flex flex-col relative mx-[4.444vw];
   }
 
-  .linea-tracking :nth-child(2) { @apply ml-0; }
+  .pasos-contenedor {
+    @apply ml-[13vw] first:ml-[4.444vw];
+  }
 
-  .carrito { @apply hidden; }
+  .linea-tracking {
+    @apply flex text-center h-auto relative h-[0.625vh] bg-[#E0E0E0] justify-around rounded-full mt-[1.406vh] ml-[6vw] mr-[6vw];
+  }
 
-  .punto { @apply w-[0.5vh] h-[0.5vh] bg-[#FEFEFE] rounded-full; }
+  .linea-tracking :nth-child(2) {
+    @apply ml-0;
+  }
 
-  .etiquetas { @apply flex text-center h-auto relative; }
+  .carrito {
+    @apply hidden;
+  }
+
+  .punto {
+    @apply w-[0.5vh] h-[0.5vh] bg-[#FEFEFE] rounded-full;
+  }
+
+  .etiquetas {
+    @apply flex text-center h-auto relative;
+  }
 
   /* Título base en mobile (otros estados) */
   .etapas-titulo {
-    @apply text-[1.875vh] leading-[1.2] text-center font-ppMoriSemibold
-           break-words whitespace-normal;
+    @apply text-[1.875vh] leading-[1.2] text-center font-ppMoriSemibold break-words whitespace-normal;
   }
 
-  .etapas { @apply mt-[0.625vh] w-[28.611vw] mr-[12vw] first:ml-[4.444vw] last:mr-[4.444vw]; }
+  .etapas {
+    @apply mt-[0.625vh] w-[28.611vw] mr-[12vw] first:ml-[4.444vw] last:mr-[4.444vw];
+  }
 
   /* Fechas (Figma) */
-  .etapas-fecha > div {
+  .etapas-fecha>div {
     @apply text-[#9E9E9E] font-ppMoriRegular;
-    font-size: 15px; line-height: 1;
+    font-size: 15px;
+    line-height: 1;
   }
 
-  .historial { @apply hidden; }
+  .historial {
+    @apply hidden;
+  }
 }
 
 /* ============================ DESKTOP ============================ */
 @media (min-width: 1024px) {
-  .contenedor { @apply p-4 relative px-[2vw]; }
+  .contenedor {
+    @apply p-4 relative px-[2vw];
+  }
 
-  .desvanecer-izquierda, .desvanecer-derecha { @apply hidden; }
+  .desvanecer-izquierda,
+  .desvanecer-derecha {
+    @apply hidden;
+  }
 
   .progreso-llenado {
     @apply absolute left-0 top-0 h-full bg-black rounded-full z-0 !ml-0 !absolute;
   }
 
   .linea-tracking {
-    @apply relative h-[4px] bg-gray-300 mb-[1.85vh] mt-[5.37vh]
-           flex justify-between items-center rounded-full;
+    @apply relative h-[4px] bg-gray-300 mb-[1.85vh] mt-[5.37vh] flex justify-between items-center rounded-full;
   }
 
-  .linea-tracking > div { @apply flex justify-center relative px-[1vw]; }
-  .linea-tracking :nth-child(1) { @apply px-0; }
-  .linea-tracking :nth-child(3) { @apply ml-[3vw]; }
-  .linea-tracking :nth-child(5) { @apply mr-[3vw]; }
+  .linea-tracking>div {
+    @apply flex justify-center relative px-[1vw];
+  }
 
-  .carrito { @apply w-[2.76vw] h-[7.12vh] ml-[1vw] absolute -top-[6.55vh] box-border; }
+  .linea-tracking :nth-child(1) {
+    @apply px-0;
+  }
 
-  .punto { @apply w-1 h-1 bg-white border border-gray-400 rounded-full absolute -top-0.5 ml-[2vw]; }
-  .punto:not(:last-child) { @apply mr-[2vw]; }
+  .linea-tracking :nth-child(3) {
+    @apply ml-[3vw];
+  }
 
-  .etiquetas { @apply flex justify-between items-start text-center text-sm h-auto relative; }
+  .linea-tracking :nth-child(5) {
+    @apply mr-[3vw];
+  }
 
-  .etapas { @apply px-1 flex flex-col items-center; }
+  .carrito {
+    @apply w-[2.76vw] h-[7.12vh] ml-[1vw] absolute -top-[6.55vh] box-border;
+  }
+
+  .punto {
+    @apply w-1 h-1 bg-white border border-gray-400 rounded-full absolute -top-0.5 ml-[2vw];
+  }
+
+  .punto:not(:last-child) {
+    @apply mr-[2vw];
+  }
+
+  .etiquetas {
+    @apply flex justify-between items-start text-center text-sm h-auto relative;
+  }
+
+  .etapas {
+    @apply px-1 flex flex-col items-center;
+  }
 
   /* Título base en desktop (otros estados) */
   .etapas-titulo {
-    @apply font-ppMoriRegular font-semibold
-           text-[clamp(10px,0.8vw,15px)] leading-[1.2] text-center;
+    @apply font-ppMoriRegular font-semibold text-[clamp(10px, 0.8vw, 15px)] leading-[1.2] text-center;
   }
 
   /* Fechas (Figma) */
-  .etapas-fecha { @apply font-ppMoriRegular; }
-  .etapas-fecha > div {
+  .etapas-fecha {
+    @apply font-ppMoriRegular;
+  }
+
+  .etapas-fecha>div {
     @apply text-[#9E9E9E];
-    font-size: 15px; line-height: 1;
+    font-size: 15px;
+    line-height: 1;
   }
 
   .pendiente {
-    @apply text-gray-500 text-[clamp(10px,0.8vw,14px)] italic text-center font-ppMoriRegular;
+    @apply text-gray-500 text-[clamp(10px, 0.8vw, 14px)] italic text-center font-ppMoriRegular;
   }
 
-  .historial { @apply absolute top-[17.4vh] left-[0.8vw] w-1/5 pl-[2vw] flex flex-col items-baseline; }
-  .historial > a { @apply cursor-pointer text-[clamp(10px,0.8vw,16px)] font-ppMoriSemibold colorVerHistorial hover:underline; }
+  .historial {
+    @apply absolute top-[17.4vh] left-[0.8vw] w-1/5 pl-[2vw] flex flex-col items-baseline;
+  }
+
+  .historial>a {
+    @apply cursor-pointer text-[clamp(10px, 0.8vw, 16px)] font-ppMoriSemibold colorVerHistorial hover:underline;
+  }
 }
 
 /* ============================ UTILIDADES / COMÚN ============================ */
-.colorVerHistorial { color: #2569b3; }
+.colorVerHistorial {
+  color: #2569b3;
+}
 
 /* (antiguas utilidades, se mantienen por compatibilidad) */
 .etapa-alerta {
@@ -120,13 +173,22 @@
   align-items: center;
   gap: 4px;
 }
-.icono-alerta { color: #d32f2f; font-size: 1.2em; margin-right: 4px; }
+
+.icono-alerta {
+  color: #d32f2f;
+  font-size: 1.2em;
+  margin-right: 4px;
+}
 
 /* Contenedor del título: icono + texto en la misma línea */
-.etiquetas .etapas .etapas-titulo { @apply inline-flex items-center gap-1.5 text-center; }
+.etiquetas .etapas .etapas-titulo {
+  @apply inline-flex items-center gap-1.5 text-center;
+}
 
 /* Ícono 16×16 alineado al texto (comparten color con el texto vía currentColor en el SVG) */
-.icono-estado { @apply w-4 h-4 shrink-0 align-middle -mt-[1px]; }
+.icono-estado {
+  @apply w-4 h-4 shrink-0 align-middle -mt-[1px];
+}
 
 /* ============================ ESTADOS FIGMA ============================ */
 /* 1° intento de entrega (ámbar #B37700, Semibold 15px, line-height 1) */
@@ -136,6 +198,7 @@
     font-size: 15px;
   }
 }
+
 @media (min-width: 1024px) {
   .etiquetas .etapas .etapas-titulo.is-intento {
     @apply text-[#B37700] font-ppMoriSemibold leading-[1];
@@ -150,6 +213,7 @@
     font-size: 15px;
   }
 }
+
 @media (min-width: 1024px) {
   .etiquetas .etapas .etapas-titulo.is-devuelto {
     @apply text-[#A10303] font-ppMoriSemibold leading-[1];

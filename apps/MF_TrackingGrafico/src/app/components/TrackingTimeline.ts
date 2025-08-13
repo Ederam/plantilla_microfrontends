@@ -60,11 +60,6 @@ export class TrackingTimeline implements OnInit {
       this.preenvio = (payload as any).esPreenvio;
       this.fechaPreenvio = (payload as any).fechaPreenvio;
       console.log('Payload', payload);
-
-      console.log(
-        ` Es preenvio: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`
-      );
-
       this.obtenerTracking();
     });
   }
@@ -95,7 +90,7 @@ export class TrackingTimeline implements OnInit {
         if (!response.operacionExitosa || !response.resultado) return;
 
         this.resultadoRespuesta = response.resultado;
-        console.log('this.resultadoRespuesta::', this.resultadoRespuesta);
+
         // Si NO es preenvío, nos aseguramos de no “contaminar” con una fecha cualquiera
         this.resultadoRespuesta.porIniciar = this.preenvio
           ? this.fechaPreenvio
@@ -113,36 +108,12 @@ export class TrackingTimeline implements OnInit {
           this.resultadoRespuesta,
           { incluirPorIniciar: this.preenvio } // ← CLAVE: solo así se dibuja
         );
-        console.log('EstadoTracking:::', EstadoTracking);
-        console.log('EstadoTracking.EnCurso:::', EstadoTracking.EnCurso);
 
         this.ultimaEtapaConFechaIndex =
           this.etapasService.obtenerIndiceUltimaEtapaConFecha(
             this.etapas,
             estado
           );
-        /*if (
-          estado !== EstadoTracking.EnCurso &&
-          this.etapas?.some((e) => e.fecha)
-        ) {
-          this.ultimaEtapaConFechaIndex =
-            this.etapasService.obtenerIndiceUltimaEtapaConFecha(
-              this.etapas,
-              estado
-            );
-          await this.ActivarContador();
-          // valida null y undefined
-          await this.bus.request<RespuestaDto>(
-            'EntregaFallida:mostrarEntregaFallida',
-            {
-              data: {
-                guia: this.guiaRecibida,
-                estado: estado,
-                fechaIntento: this.etapas[this.ultimaEtapaConFechaIndex].fecha,
-              },
-            }
-          );
-        }*/
 
         this.bus.handle(
           'TrackingTimeLine:EmitirEstadoGuia',

@@ -32,6 +32,12 @@ export class TrackingEtapasService {
     );
   }
 
+  /**
+   * Función que devuelve la etapa donde se va a pintar el carrito
+   * @param etapas
+   * @param estadoTracking
+   * @returns
+   */
   obtenerIndiceUltimaEtapaConFecha(
     etapas: Etapa[],
     estadoTracking: string
@@ -67,10 +73,6 @@ export class TrackingEtapasService {
 
     // Fallback general: última con fecha (comportamiento anterior)
     const idxGeneral = findLastIndex(etapas, (e) => !!e.fecha);
-    return idxGeneral !== -1 ? idxGeneral : 0;    
+    return idxGeneral !== -1 ? idxGeneral : 0;
   }
-
-  // normaliza(s: string) {
-  //   return (s || '').toLowerCase().replace(/\s|_/g, '-'); // "En curso" -> "en-curso"
-  // }
 }
