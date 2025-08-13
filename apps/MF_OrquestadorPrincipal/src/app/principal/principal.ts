@@ -57,6 +57,8 @@ export class Principal implements OnInit, AfterViewInit {
   estadoTracking = '';
   mensajes: mensajesNovedades[] = [];
   fechaEstimadaEntrega: Map<boolean, string | null> = new Map();
+  estadoGlobal = ''
+  cantGuiasGlobal: number = 0;
 
   tabs: Tab[] = [
     { key: 'guia', label: 'Guía' },
@@ -72,8 +74,6 @@ export class Principal implements OnInit, AfterViewInit {
     return this._selectedTab;
   }
   set selectedTab(v: TabKey) {
-    console.log(v);
-
     if (v === this._selectedTab) return;
     this._selectedTab = v;
     this.accionResponsive(v);
@@ -171,13 +171,12 @@ export class Principal implements OnInit, AfterViewInit {
 
     this.bus.handle(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
-      async (payload) => {
+      async (payload) => {   
         this.guiaGlobal = (payload as any).guia;
-        this.validarPestaniasResponsive((payload as any).estado);
-        this.validarEsPreenvio(
-          (payload as any).esPreenvio,
-          (payload as any).fechaEstimadaEntrega
-        );
+        this.estadoGlobal = (payload as any).estado.toLocaleLowerCase();
+        this.cantGuiasGlobal = (payload as any).cantidadGuias;
+        this.validarEsPreenvio((payload as any).esPreenvio, (payload as any).fechaEstimadaEntrega);        
+        this.validarPestaniasResponsive(this.estadoGlobal);
         await this.obtenerEstadoDesdeTracking();
         return { ok: true };
       }
@@ -211,8 +210,8 @@ export class Principal implements OnInit, AfterViewInit {
     }
     this.mensajes = [];
   }
+
   validarPestaniasResponsive(estado: string): void {
-    estado = estado.toLocaleLowerCase();
     if (
       [
         'devuelto al remitente',

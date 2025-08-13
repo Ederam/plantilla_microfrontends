@@ -90,7 +90,6 @@ export class Principal {
       this.ActorValidacion = payload.data.actor;
       this.guiaGlobal = payload.data.guia;
       this.guidGlobal = payload.data.guid;
-      console.log(payload);
     });
     this.CargarInformacionGeneral();
   }
@@ -281,16 +280,12 @@ export class Principal {
         `${abreviatura} ${cambioDireccionForm.direccion} ${cambioDireccionForm.numero} ${cambioDireccionForm.orientacion}`.trim(),
       complemento: cambioDireccionForm.complemento,
     };
-
-    // Lógica real de guardado
-    console.log('Formulario válido, enviando datos:', this.payload);
   }
 
   GuardarCambios() {
     this._gestionCambiosService
       .GuardarCambioDireccion(this.payload)
       .subscribe((response) => {
-        console.log(response);
         this.cerrar();
       });
   }

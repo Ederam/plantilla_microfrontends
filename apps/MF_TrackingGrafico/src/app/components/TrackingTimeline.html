@@ -19,37 +19,19 @@
       <!-- Etiquetas -->
       <div class="etiquetas">
         <div class="etapas" *ngFor="let etapa of etapas">
-          <div class="etapas-titulo" [ngClass]="{
-    'etapa-alerta': etapa.estado === etapaEstadoEnum.DevueltoRemitente
-  }">
-            <ng-container *ngIf="etapa.estado === etapaEstadoEnum.DevueltoRemitente">
-              <!-- SVG Icono de X -->
-              <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg"
-                class="icono-alerta">
-                <g clip-path="url(#clip0_9953_4806)">
-                  <path
-                    d="M6.00008 10.5L10.0001 6.49996M10.0001 10.5L6.00008 6.49996M1.33341 8.49996C1.33341 4.81806 4.31818 1.83329 8.00008 1.83329C11.682 1.83329 14.6667 4.81806 14.6667 8.49996C14.6667 12.1819 11.682 15.1666 8.00008 15.1666C4.31818 15.1666 1.33341 12.1819 1.33341 8.49996Z"
-                    stroke="#A10303" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </g>
-                <defs>
-                  <clipPath id="clip0_9953_4806">
-                    <rect width="16" height="16" fill="white" transform="matrix(-1 0 0 -1 16 16.5)" />
-                  </clipPath>
-                </defs>
+          <div class="etapas-titulo" [class.is-intento]="esIntento(etapa)">
+
+            <!-- Icono X en círculo (hereda el color del texto) -->
+            <ng-container *ngIf="esIntento(etapa)">
+              <svg class="icono-intento" viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="2" fill="none" />
+                <path d="M5.2 5.2 L10.8 10.8 M10.8 5.2 L5.2 10.8" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" />
               </svg>
             </ng-container>
 
             {{ etapa.titulo }}
           </div>
-
-          <!-- <div class="etapas-titulo" [ngClass]="{
-                'etapa-alerta': etapa.estado === etapaEstadoEnum.DevueltoRemitente
-              }">
-            <ng-container *ngIf="etapa.estado === etapaEstadoEnum.DevueltoRemitente">
-              <span class="icono-alerta">✖</span>
-            </ng-container>
-            {{ etapa.titulo }}
-          </div> -->
 
           <ng-container *ngIf="etapa.estado !== etapaEstadoEnum.Pendiente; else pendienteTemplate">
             <div class="etapas-fecha">
@@ -62,23 +44,6 @@
             <div class="pendiente">Pendiente</div>
           </ng-template>
         </div>
-
-        <!-- <div class="etapas" *ngFor="let etapa of etapas">
-          <div class="etapas-titulo">{{ etapa.titulo }}</div>
-
-          <ng-container
-            *ngIf="etapa.estado !== etapaEstadoEnum.Pendiente; else pendienteTemplate"
-          >
-            <div class="etapas-fecha">
-              <div>{{ etapa.fecha | date:'dd/MM/yyyy' }}</div>
-              <div class="mt-[1px]">{{ etapa.fecha | date:'h:mm a' }}</div>
-            </div>
-          </ng-container>
-
-          <ng-template #pendienteTemplate>
-            <div class="pendiente">Pendiente</div>
-          </ng-template>
-        </div> -->
       </div>
     </div>
 

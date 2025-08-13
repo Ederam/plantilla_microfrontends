@@ -24,11 +24,8 @@ export class TrackingEtapasService {
     etapas: Etapa[],
     estadoTracking: string
   ): number {
-    console.log('estadoTracking en tracking-etapas.service.ts', estadoTracking);
     
-    //const isEnCurso = this.normaliza(estadoTracking) === 'En-Curso';
-    const isEnCurso = (estadoTracking === 'En-Curso');
-    console.log('validacion estado::: ', isEnCurso);
+const isEnCurso = (estadoTracking === 'En-Curso');
     
     // helper: último índice que cumpla el predicado
     const findLastIndex = (arr: Etapa[], pred: (e: Etapa) => boolean) => {
