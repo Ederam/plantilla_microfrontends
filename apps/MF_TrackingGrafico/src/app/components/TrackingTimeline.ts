@@ -56,7 +56,7 @@ export class TrackingTimeline implements OnInit {
    */
   ngOnInit(): void {
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
-      this.guiaRecibida = (payload as any).guia;      
+      this.guiaRecibida = (payload as any).guia;
       this.preenvio = (payload as any).esPreenvio;
       this.fechaPreenvio = (payload as any).fechaPreenvio;
       console.log('Payload', payload);
@@ -96,6 +96,10 @@ export class TrackingTimeline implements OnInit {
 
         this.resultadoRespuesta = response.resultado;
         console.log('this.resultadoRespuesta::', this.resultadoRespuesta);
+        // Si NO es preenvío, nos aseguramos de no “contaminar” con una fecha cualquiera
+        this.resultadoRespuesta.porIniciar = this.preenvio
+          ? this.fechaPreenvio
+          : null;
 
         if (this.preenvio) {
           this.resultadoRespuesta.porIniciar = this.fechaPreenvio;
@@ -106,13 +110,17 @@ export class TrackingTimeline implements OnInit {
 
         this.etapas = this.etapasService.construirEtapas(
           estado,
-          this.resultadoRespuesta
+          this.resultadoRespuesta,
+          { incluirPorIniciar: this.preenvio } // ← CLAVE: solo así se dibuja
         );
         console.log('EstadoTracking:::', EstadoTracking);
         console.log('EstadoTracking.EnCurso:::', EstadoTracking.EnCurso);
-        
+
         this.ultimaEtapaConFechaIndex =
-        this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas,estado);
+          this.etapasService.obtenerIndiceUltimaEtapaConFecha(
+            this.etapas,
+            estado
+          );
         /*if (
           estado !== EstadoTracking.EnCurso &&
           this.etapas?.some((e) => e.fecha)
@@ -213,8 +221,8 @@ export class TrackingTimeline implements OnInit {
 
   /**
    * valida para el estado intento de entrega y devuelto al remitente
-   * @param e 
-   * @returns 
+   * @param e
+   * @returns
    */
   esIntento(e: Etapa) {
     return (
@@ -225,8 +233,8 @@ export class TrackingTimeline implements OnInit {
 
   /**
    * Formatear hora ocmo en el figma
-   * @param fecha 
-   * @returns 
+   * @param fecha
+   * @returns
    */
   formatHora(fecha?: string | Date | null): string {
     if (!fecha) return '';
