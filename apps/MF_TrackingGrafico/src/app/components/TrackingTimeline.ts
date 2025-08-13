@@ -59,10 +59,6 @@ export class TrackingTimeline implements OnInit {
       this.guiaRecibida = (payload as any).guia;
       this.preenvio = (payload as any).esPreenvio;
       this.fechaPreenvio = (payload as any).fechaPreenvio;
-      console.log('Payload', payload);
-      
-      console.log(` Es preenvio: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);
-      
       this.obtenerTracking();
     });
   }
@@ -93,19 +89,17 @@ export class TrackingTimeline implements OnInit {
         if (!response.operacionExitosa || !response.resultado) return;
 
         this.resultadoRespuesta = response.resultado;
-        console.log('this.resultadoRespuesta::', this.resultadoRespuesta);
 
         if (this.preenvio) {
           this.resultadoRespuesta.porIniciar = this.fechaPreenvio;
         }
 
         const estado = this.resultadoRespuesta.estado as EstadoTracking;
-        console.log('Estado del tracking:', estado);
-        
         this.etapas = this.etapasService.construirEtapas(
           estado,
           this.resultadoRespuesta
         );
+        await this.ActivarContador();
         if (
           estado !== EstadoTracking.EnCurso &&
           this.etapas?.some((e) => e.fecha)
@@ -115,7 +109,6 @@ export class TrackingTimeline implements OnInit {
               this.etapas,
               estado
             );
-          await this.ActivarContador();
           // valida null y undefined
           await this.bus.request<RespuestaDto>(
             'EntregaFallida:mostrarEntregaFallida',

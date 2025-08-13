@@ -33,6 +33,7 @@ export class ListaGuiasComponent implements OnInit {
   guias: any[] = [];
   seleccionada = '';
   guidData: Resultado | undefined;
+  cantGuias: number = 0;
 
   @ViewChildren('guiaCard', { read: ElementRef })
   guiaCards!: QueryList<ElementRef>;
@@ -52,6 +53,7 @@ export class ListaGuiasComponent implements OnInit {
       .subscribe({
         next: (resp) => {
           if (resp && resp.resultado?.guias) {
+            this.cantGuias = resp.resultado.guias.length;
             this.guias = resp.resultado.guias.map((g: any) => ({
               numero: g.numeroGuia.toString(),
               estado: g.estadoGuia,
@@ -126,6 +128,7 @@ export class ListaGuiasComponent implements OnInit {
         estado: estado,
         esPreenvio: esPreenvio,
         fechaEstimadaEntrega: fechaEstimadaEntrega,
+        cantidadGuias: this.cantGuias
       }
     );
   }
@@ -163,8 +166,6 @@ export class ListaGuiasComponent implements OnInit {
     fechaEstimadaEntrega: string,
     fechaPreenvio: string
   ): void {
-    console.log('fechaPreenvio:::', fechaPreenvio);
-    
     this.seleccionada = numero;
     if (
       estado.toLowerCase() == '1º intento entrega' ||
