@@ -55,7 +55,8 @@ export class Principal implements OnInit, AfterViewInit {
   estadoTracking = ''; 
   esPreenvio:boolean = false;
   fechaEstimadaEntrega!:string;
-  
+  estadoGlobal = ''
+
   tabs: Tab[] = [
     { key: 'guia', label: 'Guía' },
     { key: 'ver', label: 'Ver' },
@@ -70,8 +71,6 @@ export class Principal implements OnInit, AfterViewInit {
     return this._selectedTab;
   }
   set selectedTab(v: TabKey) {
-    console.log(v);
-    
     if (v === this._selectedTab) return;
     this._selectedTab = v;
     this.accionResponsive(v);
@@ -133,7 +132,7 @@ export class Principal implements OnInit, AfterViewInit {
   validarEsPreenvio(esPreenvio:boolean, fechaEstimadaEntrega:string){
     this.esPreenvio = esPreenvio;    
     this.fechaEstimadaEntrega = fechaEstimadaEntrega;
-    }
+  }
 
   activarHandlers(guidUrl: string): void {
     this.bus.handle('MF_ResultadoConsulta:ready', async () => ({
@@ -143,11 +142,10 @@ export class Principal implements OnInit, AfterViewInit {
     this.bus.handle(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
       async (payload) => {   
-        console.log(payload);
-              
         this.guiaGlobal = (payload as any).guia;
-        this.validarPestaniasResponsive((payload as any).estado);         
+        this.estadoGlobal = (payload as any).estado.toLocaleLowerCase()
         this.validarEsPreenvio((payload as any).esPreenvio, (payload as any).fechaEstimadaEntrega);        
+        this.validarPestaniasResponsive(this.estadoGlobal);
         await this.obtenerEstadoDesdeTracking();
         return { ok: true };
       }
@@ -172,15 +170,19 @@ export class Principal implements OnInit, AfterViewInit {
     });
   }
 
-  validarPestaniasResponsive(estado: string): void{
-    console.log("estado: ", estado);
-    estado = estado.toLocaleLowerCase();
-    if (['devuelto al remitente', 'reclamar en oficina', 'por iniciar', 'entregado'].includes(estado)) {
-      this.tabsMostrar = this.tabs.filter(tab => tab.key !== 'cambios');
-    }else{
+  validarPestaniasResponsive(estado: string): void {
+    if (
+      [
+        'devuelto al remitente',
+        'reclamar en oficina',
+        'por iniciar',
+        'entregado',
+      ].includes(estado)
+    ) {
+      this.tabsMostrar = this.tabs.filter((tab) => tab.key !== 'cambios');
+    } else {
       this.tabsMostrar = this.tabs;
     }
-
   }
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;

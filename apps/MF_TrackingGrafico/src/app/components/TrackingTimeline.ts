@@ -44,6 +44,8 @@ export class TrackingTimeline implements OnInit {
   private bus = inject(MessageBusService);
   /** Número de guía recibido desde otro microfrontend */
   private guiaRecibida = '';
+  private preenvio = false;
+  private fechaPreenvio = '';
   mostrarDesvanecerIzquierda = false;
   mostrarDesvanecerDerecha = false;
 
@@ -55,6 +57,12 @@ export class TrackingTimeline implements OnInit {
   ngOnInit(): void {
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
       this.guiaRecibida = (payload as any).guia;
+      this.preenvio = (payload as any).esPreenvio;
+      this.fechaPreenvio = (payload as any).fechaPreenvio;
+      console.log('Payload', payload);
+      
+      console.log(` Es preenvio: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);
+      
       this.obtenerTracking();
     });
   }
@@ -82,14 +90,18 @@ export class TrackingTimeline implements OnInit {
   private obtenerTracking(): void {
     this.trackingService.obtenerTracking(this.guiaRecibida).subscribe({
       next: async (response) => {
-        console.log('Respuesta del tracking:', response);
-
         if (!response.operacionExitosa || !response.resultado) return;
 
         this.resultadoRespuesta = response.resultado;
+        console.log('this.resultadoRespuesta::', this.resultadoRespuesta);
+
+        if (this.preenvio) {
+          this.resultadoRespuesta.porIniciar = this.fechaPreenvio;
+        }
+
         const estado = this.resultadoRespuesta.estado as EstadoTracking;
         console.log('Estado del tracking:', estado);
-
+        
         this.etapas = this.etapasService.construirEtapas(
           estado,
           this.resultadoRespuesta
@@ -99,7 +111,10 @@ export class TrackingTimeline implements OnInit {
           this.etapas?.some((e) => e.fecha)
         ) {
           this.ultimaEtapaConFechaIndex =
-            this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas, estado);
+            this.etapasService.obtenerIndiceUltimaEtapaConFecha(
+              this.etapas,
+              estado
+            );
           await this.ActivarContador();
           // valida null y undefined
           await this.bus.request<RespuestaDto>(
@@ -117,10 +132,6 @@ export class TrackingTimeline implements OnInit {
         this.bus.handle(
           'TrackingTimeLine:EmitirEstadoGuia',
           async (payload: any) => {
-            console.log(
-              'Estado por emitir =>',
-              this.resultadoRespuesta?.estado
-            );
             return this.resultadoRespuesta?.estado;
           }
         );
@@ -191,5 +202,12 @@ export class TrackingTimeline implements OnInit {
       'MF_EvidenciasNovedades:activarContador',
       { data: ActivarcontadorObj }
     );
+  }
+
+  esIntento(e: Etapa) {
+    return (
+      e.estado === this.etapaEstadoEnum.PrimerIntento ||
+      e.estado === this.etapaEstadoEnum.DevueltoRemitente
+    ); // agrega otros si aplica
   }
 }

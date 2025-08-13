@@ -52,30 +52,14 @@
                   class="relative flex-[2]"
                 ></mi-org-comprobante-envio>
               </ng-container>
-              <router-outlet
-                *ngSwitchCase="'historicos'"
-                name="MF_HistorialDetallado"
-              ></router-outlet>
-              <router-outlet
-                *ngSwitchCase="'cambios'"
-                name="MF_GestionCambios"
-              ></router-outlet>
+              <router-outlet *ngSwitchCase="'historicos'" name="MF_HistorialDetallado"></router-outlet>
+              <router-outlet *ngSwitchCase="'cambios'" name="MF_GestionCambios"></router-outlet>
+              <mi-org-reclamo-oficina *ngSwitchCase="'EntregaOficina'"></mi-org-reclamo-oficina>
               <ng-container *ngSwitchCase="'IntentosEntrega'">
-                <mi-org-entrega-fallida
-                  *ngIf="MF_Mostrar == 'Comprobante_Envio'"
-                  class="relative flex-[2]"
-                ></mi-org-entrega-fallida>
-              </ng-container>
-              <mi-org-reclamo-oficina
-                *ngSwitchCase="'EntregaOficina'"
-              ></mi-org-reclamo-oficina>
-              <mi-org-devuelto-remitente
-                *ngSwitchCase="'DevueltoRemitente'"
-              ></mi-org-devuelto-remitente>
-              <ng-container *ngSwitchCase="'IntentosEntrega'">
-                <mi-org-entrega-fallida
-                  class="relative flex-[2]"
-                ></mi-org-entrega-fallida>
+                <mi-org-devuelto-remitente *ngIf="estadoGlobal == 'devuelto al remitente'" class="relative flex-[2]">
+                </mi-org-devuelto-remitente>
+                <mi-org-entrega-fallida *ngIf="estadoGlobal != 'devuelto al remitente'" class="relative flex-[2]">
+                </mi-org-entrega-fallida>
               </ng-container>
             </ng-container>
           </div>

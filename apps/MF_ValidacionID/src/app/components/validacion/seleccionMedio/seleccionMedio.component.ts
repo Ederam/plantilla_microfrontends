@@ -105,7 +105,6 @@ export class SeleccionMedioComponent implements OnInit {
         .GenerarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio)
         .subscribe({
           next: (resp: any) => {
-            console.log('Next called');
           },
           error: (err: any) => {
             console.error('Error generando OTP:', err);

@@ -74,7 +74,6 @@ export class ComprobanteEnvio implements OnInit, AfterViewInit {
     return this.sanitizer.bypassSecurityTrustResourceUrl(dataUrl);
   }
   cerrarModal() {
-    console.log('Cerrar modal de comprobante de envío');
   }
 
   cargarGuiaMock() {
