@@ -56,7 +56,7 @@ export class TrackingTimeline implements OnInit {
    */
   ngOnInit(): void {
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
-      this.guiaRecibida = (payload as any).guia;
+      this.guiaRecibida = (payload as any).guia;      
       this.preenvio = (payload as any).esPreenvio;
       this.fechaPreenvio = (payload as any).fechaPreenvio;
       console.log('Payload', payload);
@@ -108,7 +108,12 @@ export class TrackingTimeline implements OnInit {
           estado,
           this.resultadoRespuesta
         );
-        if (
+        console.log('EstadoTracking:::', EstadoTracking);
+        console.log('EstadoTracking.EnCurso:::', EstadoTracking.EnCurso);
+        
+        this.ultimaEtapaConFechaIndex =
+        this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas,estado);
+        /*if (
           estado !== EstadoTracking.EnCurso &&
           this.etapas?.some((e) => e.fecha)
         ) {
@@ -129,7 +134,7 @@ export class TrackingTimeline implements OnInit {
               },
             }
           );
-        }
+        }*/
 
         this.bus.handle(
           'TrackingTimeLine:EmitirEstadoGuia',

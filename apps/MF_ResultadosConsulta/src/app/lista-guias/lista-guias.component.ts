@@ -162,8 +162,7 @@ export class ListaGuiasComponent implements OnInit {
     esPreenvio: boolean,
     fechaEstimadaEntrega: string,
     fechaPreenvio: string
-  ): void {
-    console.log('fechaPreenvio:::', fechaPreenvio);
+  ): void {   
     
     this.seleccionada = numero;
     if (
