@@ -60,9 +60,11 @@ export class TrackingTimeline implements OnInit {
       this.preenvio = (payload as any).esPreenvio;
       this.fechaPreenvio = (payload as any).fechaPreenvio;
       console.log('Payload', payload);
-      
-      console.log(` Es preenvio: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);
-      
+
+      console.log(
+        ` Es preenvio: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`
+      );
+
       this.obtenerTracking();
     });
   }
@@ -101,7 +103,7 @@ export class TrackingTimeline implements OnInit {
 
         const estado = this.resultadoRespuesta.estado as EstadoTracking;
         console.log('Estado del tracking:', estado);
-        
+
         this.etapas = this.etapasService.construirEtapas(
           estado,
           this.resultadoRespuesta
@@ -204,10 +206,33 @@ export class TrackingTimeline implements OnInit {
     );
   }
 
+  /**
+   * valida para el estado intento de entrega y devuelto al remitente
+   * @param e 
+   * @returns 
+   */
   esIntento(e: Etapa) {
     return (
       e.estado === this.etapaEstadoEnum.PrimerIntento ||
       e.estado === this.etapaEstadoEnum.DevueltoRemitente
     ); // agrega otros si aplica
+  }
+
+  /**
+   * Formatear hora ocmo en el figma
+   * @param fecha 
+   * @returns 
+   */
+  formatHora(fecha?: string | Date | null): string {
+    if (!fecha) return '';
+    const d = new Date(fecha);
+    // 'es-CO' ya devuelve "06:00 a. m." / "06:00 p. m."
+    const s = d.toLocaleTimeString('es-CO', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+    // Normaliza a "a.m." / "p.m."
+    return s.replace('a. m.', 'a.m.').replace('p. m.', 'p.m.');
   }
 }

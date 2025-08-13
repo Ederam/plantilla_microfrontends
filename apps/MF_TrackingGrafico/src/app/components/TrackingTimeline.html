@@ -19,26 +19,30 @@
       <!-- Etiquetas -->
       <div class="etiquetas">
         <div class="etapas" *ngFor="let etapa of etapas">
-          <div class="etapas-titulo" [class.is-intento]="esIntento(etapa)">
+          <div class="etapas-titulo" [class.is-intento]="etapa.estado === etapaEstadoEnum.PrimerIntento"
+            [class.is-devuelto]="etapa.estado === etapaEstadoEnum.DevueltoRemitente">
 
-            <!-- Icono X en círculo (hereda el color del texto) -->
-            <ng-container *ngIf="esIntento(etapa)">
-              <svg class="icono-intento" viewBox="0 0 16 16" aria-hidden="true">
-                <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="2" fill="none" />
-                <path d="M5.2 5.2 L10.8 10.8 M10.8 5.2 L5.2 10.8" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" />
-              </svg>
-            </ng-container>
+            <img *ngIf="etapa.estado === etapaEstadoEnum.DevueltoRemitente" src="/assets/imagenes/alert-circle.svg"
+              alt="Intento fallido" class="icono-estado" />
 
             {{ etapa.titulo }}
           </div>
 
-          <ng-container *ngIf="etapa.estado !== etapaEstadoEnum.Pendiente; else pendienteTemplate">
+
+          <!-- Fechas -->
+          <div class="etapas-fecha" *ngIf="etapa.estado !== etapaEstadoEnum.Pendiente">
+            <div>{{ etapa.fecha | date:'dd/MM/yyyy' }}</div>
+            <div class="mt-[2px]">{{ formatHora(etapa.fecha) }}</div>
+          </div>
+
+
+
+          <!-- <ng-container *ngIf="etapa.estado !== etapaEstadoEnum.Pendiente; else pendienteTemplate">
             <div class="etapas-fecha">
               <div>{{ etapa.fecha | date: 'dd/MM/yyyy' }}</div>
               <div class="mt-[1px]">{{ etapa.fecha | date: 'h:mm a' }}</div>
             </div>
-          </ng-container>
+          </ng-container> -->
 
           <ng-template #pendienteTemplate>
             <div class="pendiente">Pendiente</div>

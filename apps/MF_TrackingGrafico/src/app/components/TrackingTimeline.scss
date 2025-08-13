@@ -188,3 +188,52 @@
   }
   .etiquetas .etapas .etapas-titulo .icono-intento { @apply w-4 h-4; }
 }
+
+/* ---------- Base para el contenedor del título (ya la tienes) ---------- */
+.etiquetas .etapas .etapas-titulo { @apply inline-flex items-center gap-1.5 text-center; }
+
+/* Ícono 16x16 alineado con el texto (sirve para cualquier estado con icono) */
+.icono-estado { @apply w-4 h-4 shrink-0 align-middle -mt-[1px]; }
+
+/* =====================  Devuelto al remitente (Figma)  ===================== */
+/* Mobile */
+@media (max-width: 1023px) {
+  .etiquetas .etapas .etapas-titulo.is-devuelto {
+    @apply text-[#A10303] font-ppMoriSemibold leading-[1];
+    font-size: 15px; /* Figma: 15px */
+  }
+  /* Fechas debajo en gris */
+  .etapas-fecha > div {
+    @apply text-[#9E9E9E] font-ppMoriRegular;
+    font-size: 15px; line-height: 1;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  /* Sobrescribe tu .etapas-titulo de escritorio */
+  .etiquetas .etapas .etapas-titulo.is-devuelto {
+    @apply text-[#A10303] font-ppMoriSemibold leading-[1];
+    font-size: 15px; /* Figma: 15px */
+  }
+  /* Fechas en gris */
+  .etapas-fecha > div {
+    @apply text-[#9E9E9E] font-ppMoriRegular;
+    font-size: 15px; line-height: 1;
+  }
+}
+
+/* (Opcional) Mantén tu estado de “1° intento…” en ámbar */
+@media (max-width: 1023px) {
+  .etiquetas .etapas .etapas-titulo.is-intento {
+    @apply text-[#B37700] font-ppMoriSemibold leading-[1];
+    font-size: 15px;
+  }
+}
+@media (min-width: 1024px) {
+  .etiquetas .etapas .etapas-titulo.is-intento {
+    @apply text-[#B37700] font-ppMoriSemibold leading-[1];
+    font-size: 15px;
+  }
+}
+
