@@ -56,6 +56,7 @@ export class Principal implements OnInit, AfterViewInit {
   esPreenvio:boolean = false;
   fechaEstimadaEntrega!:string;
   estadoGlobal = ''
+  cantGuiasGlobal: number = 0;
 
   tabs: Tab[] = [
     { key: 'guia', label: 'Guía' },
@@ -143,7 +144,8 @@ export class Principal implements OnInit, AfterViewInit {
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
       async (payload) => {   
         this.guiaGlobal = (payload as any).guia;
-        this.estadoGlobal = (payload as any).estado.toLocaleLowerCase()
+        this.estadoGlobal = (payload as any).estado.toLocaleLowerCase();
+        this.cantGuiasGlobal = (payload as any).cantidadGuias;
         this.validarEsPreenvio((payload as any).esPreenvio, (payload as any).fechaEstimadaEntrega);        
         this.validarPestaniasResponsive(this.estadoGlobal);
         await this.obtenerEstadoDesdeTracking();

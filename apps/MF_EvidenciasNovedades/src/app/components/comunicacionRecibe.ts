@@ -14,6 +14,7 @@ export class ComunicacionRecibe {
   @Input() guia: any;
   intervalId!: any;
   mostrarContador: boolean = false;
+  
 
   constructor(private bus: MessageBusService) {}
   ngOnInit(): void {
@@ -25,29 +26,42 @@ export class ComunicacionRecibe {
   }
 
   async recibirObjActivarContador() {
-    this.bus.handle('MF_EvidenciasNovedades:activarContador', async (payload) => {
-      const data = (payload as any).data;
-      if (data.accionInicioFecha != undefined && data.accionInicioFecha !== null) {
-        this.ValidarActivarContador(data.accionInicioFecha, data.guia, data.entregado,data.bandera);
+    this.bus.handle(
+      'MF_EvidenciasNovedades:activarContador',
+      async (payload) => {
+        const data = (payload as any).data;
+        this.guia = data.guia
+        if (
+          data.accionInicioFecha != undefined &&
+          data.accionInicioFecha !== null
+        ) {
+          this.ValidarActivarContador(
+            data.accionInicioFecha,
+            data.guia,
+            data.entregado,
+            data.bandera
+          );
+        } else {
+          this.mostrarContador = false;
+        }
       }
-      else{
-        this.mostrarContador = false;
-      }
-    });
+    );
   }
 
-    async recibirObjActivarContadorResponsive() {
-      this.bus.handle('MF_EvidenciasNovedades:ActivarContadorResponsive', async (payload) => {
+  async recibirObjActivarContadorResponsive() {
+    this.bus.handle(
+      'MF_EvidenciasNovedades:ActivarContadorResponsive',
+      async (payload) => {
         const data = (payload as any).data;
         this.mostrarContador = data.activar;
-      });
+      }
+    );
   }
 
   slides = [
     {
       title: 'Sabías que…',
-      content:
-        'Puedes realizar distintos cambios según el estado del envío',
+      content: 'Puedes realizar distintos cambios según el estado del envío',
       linkText: 'Hacer cambios',
     },
     {
@@ -58,8 +72,7 @@ export class ComunicacionRecibe {
     },
     {
       title: 'Ayuda disponible',
-      content:
-        'Nuestro equipo de soporte está disponible para ayudarte',
+      content: 'Nuestro equipo de soporte está disponible para ayudarte',
       linkText: 'Hacer cambios',
     },
   ];
@@ -81,8 +94,12 @@ export class ComunicacionRecibe {
   esSegundoIntentoEntrega: boolean = false;
   fechaConversion: Date = new Date();
 
-  ValidarActivarContador(accionInicioFecha: Date, guia: string, entregado: string, bandera: boolean) {
-
+  ValidarActivarContador(
+    accionInicioFecha: Date,
+    guia: string,
+    entregado: string,
+    bandera: boolean
+  ) {
     const date = new Date(accionInicioFecha);
     const resultado = date.toLocaleString('en-US', {
       month: 'short',
@@ -96,16 +113,19 @@ export class ComunicacionRecibe {
 
     accionInicioFecha = new Date(resultado);
     let tiempoFechaActual = accionInicioFecha.getTime();
-    
-    if (!accionInicioFecha != null && !accionInicioFecha != undefined && (entregado === '' || entregado === 'false')) {
+
+    if (
+      !accionInicioFecha != null &&
+      !accionInicioFecha != undefined &&
+      (entregado === '' || entregado === 'false')
+    ) {
       this.ActivarContador(tiempoFechaActual);
     }
   }
 
-ActivarContador(tiempoFechaActual: number) {
-
-      this.mostrarContador = true;
-      const x = setInterval(() => {
+  ActivarContador(tiempoFechaActual: number) {
+    this.mostrarContador = true;
+    const x = setInterval(() => {
       const now = new Date().getTime();
       const diff = tiempoFechaActual - now;
       if (diff <= 0) {
@@ -142,62 +162,5 @@ ActivarContador(tiempoFechaActual: number) {
       'MF_OrquestadorPrincipal:accionadorMF',
       { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
     );
-  }
-
-  async accionGuia(accionF: number): Promise<void> {
-    const params = new URLSearchParams(window.location.search);
-    const guidURL = params.get('emp') || '';
-
-    const objEnviar: { guia: string; guid: string; accion: string } = {
-      guia: String(this.guia),
-      guid: guidURL,
-      accion:
-        accionF === 1
-          ? 'Comprobante_Envio'
-          : accionF === 2
-          ? 'MF_GestionCambios'
-          : '',
-    };
-
-    try {
-      if (accionF === 1) {
-        // Flujo actual: validación ID antes de ver más
-        await this.bus.request<RespuestaDto>(
-          'MF_OrquestadorPrincipal:accionadorMF',
-          { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
-        );
-        return;
-      } else if (accionF === 2) {
-        // Mock de datos extra (lo dejé igual)
-        this.guia.validada = true;
-        this.guia.origen = {
-          ...this.guia.origen,
-          direccionRemitente:
-            'Av. El Dorado #69-76 Torre 1, Bogotá, Cundinamarca',
-          nombreRemitente: 'Camilo Andres Romero',
-        };
-        this.guia.destino = {
-          ...this.guia.destino,
-          direccionDestinatario:
-            'Calle 74 #48-10 Laureles, Medellín, Antioquia',
-          nombreDestinatario: 'Katherine Andrea Mosquera',
-        };
-
-        await this.bus.request<RespuestaDto>(
-          'MF_OrquestadorPrincipal:accionadorMF',
-          { accion: objEnviar.accion, data: objEnviar }
-        );
-      }
-    } catch (error) {
-      if ((error as Error).message === '401') {
-        console.warn('Guía requiere validación OTP');
-        await this.bus.request<RespuestaDto>(
-          'MF_OrquestadorPrincipal:accionadorMF',
-          { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
-        );
-      } else {
-        console.error('[GuiaCard] Error inesperado:', error);
-      }
-    }
   }
 }
