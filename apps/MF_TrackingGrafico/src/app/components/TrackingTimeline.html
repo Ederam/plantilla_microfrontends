@@ -18,13 +18,7 @@
 
       <!-- Etiquetas -->
       <div class="etiquetas">
-        <div class="etapas" *ngFor="let etapa of etapas">
-          <!-- <div class="etapas-titulo" [class.is-intento]="etapa.estado === etapaEstadoEnum.PrimerIntento"
-            [class.is-devuelto]="etapa.estado === etapaEstadoEnum.DevueltoRemitente">
-            <img *ngIf="etapa.estado === etapaEstadoEnum.DevueltoRemitente" src="/assets/imagenes/alert-circle.svg"
-              alt="Intento fallido" class="icono-estado" />
-            {{ etapa.titulo }}
-          </div> -->
+        <div class="etapas" *ngFor="let etapa of etapas">          
           <div class="etapas-titulo" [class.is-intento]="etapa.estado === etapaEstadoEnum.PrimerIntento"
             [class.is-devuelto]="etapa.estado === etapaEstadoEnum.DevueltoRemitente">
 
