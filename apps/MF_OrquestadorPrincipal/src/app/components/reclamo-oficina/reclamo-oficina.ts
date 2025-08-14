@@ -32,10 +32,19 @@ export class ReclamoOficina implements OnInit {
 
     // Handler para recibir guía desde el orquestador
     this.bus.handle('Reclamo-Oficina:validEstGuia', async (payload: any) => {
-      console.log("payload: ", payload);
-      const numeroGuia = payload?.data?.guia;
+      const numeroGuia = payload?.data?.guia ?? payload?.guia;
       if (numeroGuia) {
-        this.guia = numeroGuia;
+        this.guia = String(numeroGuia);
+        this.cargarDataEntrega(this.guia);
+      }
+      return { success: true };
+    });
+
+    // 👉 ADD: handler alterno por si te envían por este canal
+    this.bus.handle('MF_ValidacionID:validEstGuia', async (payload: any) => {
+      const numeroGuia = payload?.data?.guia ?? payload?.guia;
+      if (numeroGuia) {
+        this.guia = String(numeroGuia);
         this.cargarDataEntrega(this.guia);
       }
       return { success: true };
@@ -69,9 +78,7 @@ export class ReclamoOficina implements OnInit {
       next: (res) => {
         if (res.operacionExitosa) {
           this.dataEntrega = res.resultado;
-          console.log('Info de entrega actualizada:', this.dataEntrega);
         } else {
-          console.warn('Respuesta no exitosa:', res.mensaje);
         }
       },
       error: (err) => {

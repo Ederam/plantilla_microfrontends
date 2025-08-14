@@ -3,8 +3,7 @@ import { BehaviorSubject } from 'rxjs';
 import { GenerarOtpService } from '../services/generar-otp.service';
 import * as CryptoJS from 'crypto-js';
 import { ConfigService } from '../services/app.config.service';
-import { environment } from 'apps/MF_ValidacionID/src/environments/environment.development';
-
+import { environment } from '../../../environments/environment.development';
 @Injectable({
   providedIn: 'root',
 })

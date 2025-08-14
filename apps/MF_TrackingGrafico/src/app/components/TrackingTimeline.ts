@@ -44,6 +44,8 @@ export class TrackingTimeline implements OnInit {
   private bus = inject(MessageBusService);
   /** Número de guía recibido desde otro microfrontend */
   private guiaRecibida = '';
+  private preenvio = false;
+  private fechaPreenvio = '';
   mostrarDesvanecerIzquierda = false;
   mostrarDesvanecerDerecha = false;
 
@@ -55,6 +57,8 @@ export class TrackingTimeline implements OnInit {
   ngOnInit(): void {
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
       this.guiaRecibida = (payload as any).guia;
+      this.preenvio = (payload as any).esPreenvio;
+      this.fechaPreenvio = (payload as any).fechaPreenvio;
       this.obtenerTracking();
     });
   }
@@ -85,18 +89,26 @@ export class TrackingTimeline implements OnInit {
         if (!response.operacionExitosa || !response.resultado) return;
 
         this.resultadoRespuesta = response.resultado;
+
+        if (this.preenvio) {
+          this.resultadoRespuesta.porIniciar = this.fechaPreenvio;
+        }
+
         const estado = this.resultadoRespuesta.estado as EstadoTracking;
         this.etapas = this.etapasService.construirEtapas(
           estado,
           this.resultadoRespuesta
         );
+        await this.ActivarContador();
         if (
           estado !== EstadoTracking.EnCurso &&
           this.etapas?.some((e) => e.fecha)
         ) {
           this.ultimaEtapaConFechaIndex =
-            this.etapasService.obtenerIndiceUltimaEtapaConFecha(this.etapas);
-          await this.ActivarContador();
+            this.etapasService.obtenerIndiceUltimaEtapaConFecha(
+              this.etapas,
+              estado
+            );
           // valida null y undefined
           await this.bus.request<RespuestaDto>(
             'EntregaFallida:mostrarEntregaFallida',
@@ -113,10 +125,6 @@ export class TrackingTimeline implements OnInit {
         this.bus.handle(
           'TrackingTimeLine:EmitirEstadoGuia',
           async (payload: any) => {
-            console.log(
-              'Estado por emitir =>',
-              this.resultadoRespuesta?.estado
-            );
             return this.resultadoRespuesta?.estado;
           }
         );
@@ -133,7 +141,6 @@ export class TrackingTimeline implements OnInit {
   calcularAnchoProgreso(paso: number): string {
     const totalEtapas = this.etapas.length;
     if (totalEtapas <= 1) return '0%';
-
     let stepWidthPercentage;
     switch (paso) {
       case 1: {
@@ -188,5 +195,12 @@ export class TrackingTimeline implements OnInit {
       'MF_EvidenciasNovedades:activarContador',
       { data: ActivarcontadorObj }
     );
+  }
+
+  esIntento(e: Etapa) {
+    return (
+      e.estado === this.etapaEstadoEnum.PrimerIntento ||
+      e.estado === this.etapaEstadoEnum.DevueltoRemitente
+    ); // agrega otros si aplica
   }
 }

@@ -18,7 +18,7 @@
           <ul
             class="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 flex overflow-x-auto rounded-full bg-gray-100 p-1 px-4"
             role="tablist">
-            <li *ngFor="let t of tabs">
+            <li *ngFor="let t of tabsMostrar">
               <button (click)="selectedTab = t.key" [ngClass]="{
                   'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === t.key,
                   'text-gray-700': selectedTab !== t.key,
@@ -41,14 +41,12 @@
               </ng-container>
               <router-outlet *ngSwitchCase="'historicos'" name="MF_HistorialDetallado"></router-outlet>
               <router-outlet *ngSwitchCase="'cambios'" name="MF_GestionCambios"></router-outlet>
-              <ng-container *ngSwitchCase="'IntentosEntrega'">
-                <mi-org-entrega-fallida *ngIf="MF_Mostrar == 'Comprobante_Envio'"
-                  class="relative flex-[2]"></mi-org-entrega-fallida>
-              </ng-container>
               <mi-org-reclamo-oficina *ngSwitchCase="'EntregaOficina'"></mi-org-reclamo-oficina>
-              <mi-org-devuelto-remitente *ngSwitchCase="'DevueltoRemitente'"></mi-org-devuelto-remitente>
               <ng-container *ngSwitchCase="'IntentosEntrega'">
-                <mi-org-entrega-fallida class="relative flex-[2]"></mi-org-entrega-fallida>
+                <mi-org-devuelto-remitente *ngIf="estadoGlobal == 'devuelto al remitente'" class="relative flex-[2]">
+                </mi-org-devuelto-remitente>
+                <mi-org-entrega-fallida *ngIf="estadoGlobal != 'devuelto al remitente'" class="relative flex-[2]">
+                </mi-org-entrega-fallida>
               </ng-container>
             </ng-container>
           </div>
@@ -69,22 +67,30 @@
           <div class="flex h-[5.1vh] items-center rounded-t-2xl bg-white px-[1.25vw] pt-[0.74vh] pb-[0.73vh]">
             <router-outlet name="buscar_guias"></router-outlet>
           </div>
-          <div class="scroll-thin scroll-with-end pointer-events-auto relative h-[85.926vh] overflow-y-auto rounded-b-xl bg-white p-4 shadow-md">            
+          <div
+            class="scroll-thin scroll-with-end pointer-events-auto relative h-[85.926vh] overflow-y-auto rounded-b-xl bg-white p-4 shadow-md">
             <router-outlet name="MF_ResultadosConsulta"></router-outlet>
           </div>
-          <div class="bg-chevronLeft absolute top-1/2 right-0 flex h-12 w-6 -translate-y-1/2 translate-x-5 cursor-pointer items-center justify-center rounded-r-xl border-none bg-white bg-center bg-no-repeat" (click)="colapsarPanel()"></div>
+          <div
+            class="bg-chevronLeft absolute top-1/2 right-0 flex h-12 w-6 -translate-y-1/2 translate-x-5 cursor-pointer items-center justify-center rounded-r-xl border-none bg-white bg-center bg-no-repeat"
+            (click)="colapsarPanel()"></div>
         </div>
       </div>
-      }
-      @if(!mostrarPanel){
-      <div class="ml-[2.5vw] h-screen flex-shrink-0 flex h-[91.856vh] w-[4.84vw] flex-col gap-y-[1.18vh]">
-        <div class="flex h-[5.1vh] items-center rounded-t-2xl bg-white px-4">
-          <p>lupa</p>
+      } @if(!mostrarPanel){
+      <div class="pointer-events-auto ml-[2.5vw] flex-shrink-0 flex h-[91.856vh] w-[4.84vw] flex-col gap-y-[1.18vh]">
+        <div class="flex h-[5.1vh] items-center rounded-t-2xl bg-white">
+          <div (click)="mostrarPanel = true" class="text-gray-600 hover:text-gray-800 cursor-pointer m-auto">
+            <svg _ngcontent-ng-c3080648654="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2" class="h-6 w-6">
+              <path _ngcontent-ng-c3080648654="" stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-4.35-4.35m0 0a7 7 0 1 0-9.9-9.9 7 7 0 0 0 9.9 9.9z"></path>
+            </svg>
+          </div>
         </div>
-        <div class="pointer-events-auto relative h-[85.4vh] rounded-b-xl bg-white p-4 shadow-md">
-          <div class="flex h-20 items-center justify-center rounded-xl border bg-white shadow-md">
+        <div class="pointer-events-auto relative h-[85.4vh] rounded-b-xl bg-white shadow-md pt-4">
+          <div (click)="mostrarPanel = true" class="flex h-14 items-center justify-center rounded-xl border bg-white shadow-md cursor-pointer w-9/12 m-auto">
             <div class="bg-ubicacionCaja h-12 w-6 bg-center bg-no-repeat"></div>
-            <span class="text-lg font-semibold">1</span>
+            <span class="text-lg font-semibold">{{cantGuiasGlobal}}</span>
           </div>
           <div
             class="bg-chevronRight absolute top-1/2 right-0 flex h-12 w-6 -translate-y-1/2 translate-x-5 cursor-pointer items-center justify-center rounded-r-xl border-none bg-white bg-center bg-no-repeat pointer-events-auto"
@@ -97,6 +103,23 @@
         <div class="pointer-events-auto h-[21.4vh] rounded-2xl bg-white">
           <router-outlet name="MF_TrackingGrafico"></router-outlet>
         </div>
+
+        @for(mensaje of mensajes; track mensaje.mensaje){
+        <div
+          class="bg-white text-left text-sm rounded-xl shadow px-[2.5vw] py-[2.222vh] mt-[0.648vh]"
+        >
+          <div
+            class="h-[4.444vh] px-[0.833vw] mensaje-informativo rounded-xl text-[1.667vh] inline-flex align-middle items-center font-ppMoriRegular"
+          >
+            <div
+              class="bg-circuloInformativo bg-no-repeat bg-center w-[1.5vw] h-[3.222vh] mr-[0.521vw]"
+            ></div>
+            <span>{{mensaje.mensaje}} </span>
+            &nbsp;<b>{{mensaje.fechaEntrega| date:"dd/MM/yyyy"}}</b>
+          </div>
+        </div>
+        }
+
         <ng-container *ngIf="MF_Mostrar">
           <ng-container *ngIf="MF_Mostrar === 'MF_ValidacionID'; else restoMF">
             <router-outlet name="MF_ValidacionID"></router-outlet>

@@ -4,6 +4,7 @@ export interface Guia {
   ciudadDestino: string;
   fechaCreacion: string;
   fechaEstimadaEntrega: string;
+  fechaPreenvio: string;
   estadoGuia: string;
   emailRemitenteEnm: string;
   emailDestinatarioEnm: string;
@@ -16,6 +17,7 @@ export interface Guia {
   nombreRemitente: string;
   nombreDestinatario: string;
   validada: boolean;
+  preenvio: boolean;
   guid: string;
   descripcionCiudadOrigen: string;
   descripcionCiudadDestino: string;

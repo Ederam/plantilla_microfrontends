@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ValidacionService } from '../validacion.service';
 import { ConsultarMediosService } from '../../services/consultar-medios.service';
@@ -12,15 +12,13 @@ type Medio = 1 | 2;
   styleUrl: './seleccionMedio.component.scss',
 })
 export class SeleccionMedioComponent implements OnInit {
-  correo: string = 'Sin correo';
-  celular: string = 'Sin celular';
+  correo = 'Sin correo';
+  celular = 'Sin celular';
 
-  constructor(
-    private validacionService: ValidacionService,
-    private consultarMediosService: ConsultarMediosService,
-    private generarOtpService: GenerarOtpService,
-    private http: HttpClient
-  ) {}
+  private validacionService = inject(ValidacionService);
+  private consultarMediosService = inject(ConsultarMediosService);
+  private generarOtpService = inject(GenerarOtpService);
+  private http = inject(HttpClient);
 
   ngOnInit(): void {
     if (!this.tieneDatosBasicos()) {

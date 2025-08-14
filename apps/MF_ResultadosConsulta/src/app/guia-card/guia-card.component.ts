@@ -108,7 +108,7 @@ export class GuiaCardComponent implements OnInit {
       if (httpError.status === 401) {
         await this.validarOtp(objEnviar);
       } else {
-        console.error('Error inesperado:', error);
+        console.error('[GuiaCard] Error inesperado:', error);
       }
     }
   }
