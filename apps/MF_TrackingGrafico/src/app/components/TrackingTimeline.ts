@@ -95,9 +95,14 @@ export class TrackingTimeline implements OnInit {
         }
 
         const estado = this.resultadoRespuesta.estado as EstadoTracking;
-        this.etapas = this.etapasService.construirEtapas(
+        /*this.etapas = this.etapasService.construirEtapas(
           estado,
           this.resultadoRespuesta
+        );*/
+        this.etapas = this.etapasService.construirEtapas(
+          estado,
+          this.resultadoRespuesta,
+          this.preenvio // <-- solo muestra "Por iniciar" cuando es true
         );
 
         // Calcula SIEMPRE el índice correcto de la última etapa con fecha

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Etapa, TrackingResultado } from '../interfaces/tracking.interfaces';
 import { EstadoTracking } from '../enums/estado-tracking.enum';
 import { TRACKING_ETAPAS_MAP } from '../config/tracking-etapas.config';
+import { EtapaEstado } from '../enums/etapa.enum';
 
 @Injectable({ providedIn: 'root' })
 export class TrackingEtapasService {
@@ -22,10 +23,18 @@ export class TrackingEtapasService {
 
   construirEtapas(
     estado: EstadoTracking,
-    resultado: TrackingResultado
+    resultado: TrackingResultado,
+    mostrarPorIniciar = false
   ): Etapa[] {
     const config = TRACKING_ETAPAS_MAP[estado];
     if (!config) return [];
+
+    // Si NO es preenvío, ocultamos "Por iniciar"
+    const base = mostrarPorIniciar
+      ? config
+      : config.filter(c => c.titulo !== 'Por iniciar' && c.estado !== EtapaEstado.PorIniciar);
+
+
     return config.map((etapaConfig) => ({
       titulo: etapaConfig.titulo,
       fecha: resultado[etapaConfig.key] ?? null,
