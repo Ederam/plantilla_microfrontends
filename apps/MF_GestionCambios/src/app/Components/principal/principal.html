@@ -74,7 +74,16 @@
       {{TituloModal}}
     </p>
 
-    <div *ngIf="VerContenedor" class="border rounded-xl p-4 space-y-4">
+    <div *ngIf="VerContenedor" class="relative border rounded-xl p-4 space-y-4">
+      <!-- Overlay del spinner -->
+      <div
+        *ngIf="loading"
+        class="absolute inset-0 flex items-center justify-center bg-white bg-opacity-70 z-20 rounded-xl"
+      >
+        <div
+          class="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-blue-500"
+        ></div>
+      </div>
       <!-- Cambio Dirección -->
       <div
         *ngIf="VerCambioDireccion"
@@ -175,7 +184,7 @@
           >
           <input
             type="text"
-            formControlName="nombre"
+            formControlName="nombreVecino"
             placeholder="Ej: Don Pascual Rodriguez"
             class="w-full py-2 px-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-0"
           />
@@ -185,7 +194,7 @@
           <label class="block text-sm mb-1 text-gray-500">Ubicación</label>
           <input
             type="text"
-            formControlName="ubicacion"
+            formControlName="ubicacionVecino"
             placeholder="Ej: Calle 45 # 27-12, panadería de la esquina..."
             class="w-full py-2 px-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-0"
           />
@@ -281,7 +290,6 @@
         <div class="flex flex-col sm:flex-row justify-between mt-4 gap-2">
           <button
             (click)="resetearFormulario()"
-            formControlName="aceptarTerminos"
             type="button"
             class="w-full sm:w-auto px-4 py-2 border border-gray-400 rounded-md hover:bg-gray-50"
           >
