@@ -16,6 +16,11 @@ import { Resultado } from 'shared/src/lib/interfaces/resultado.interface';
 import { Router } from '@angular/router';
 import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
+import { consultarNovedadRutaService } from '../services/consultar-novedades-ruta';
+import { envoltorio } from '../Interfaces/envoltorio';
+import { HttpStatusCode } from '@angular/common/http';
+import { novedadesRuta } from '../Interfaces/novedades-ruta';
+import { environment } from '../../environments/environment';
 
 type TrackingResult = { ok: boolean; data?: any; mensaje?: string };
 
@@ -40,6 +45,7 @@ export class ListaGuiasComponent implements OnInit {
 
   private bus = inject(MessageBusService);
   private servicio = inject(ConsultarGuiasService);
+  private servicioNovedades = inject(consultarNovedadRutaService) ;
 
   async ngOnInit(): Promise<void> {
     this.guidData = await this.bus.request<Resultado>(
@@ -51,16 +57,19 @@ export class ListaGuiasComponent implements OnInit {
       .getGuias(this.guidData.GUID)
       .pipe(catchError(() => of(null)))
       .subscribe({
-        next: (resp) => {
+        next:async (resp) => {        
           if (resp && resp.resultado?.guias) {
-            this.cantGuias = resp.resultado.guias.length;
-            this.guias = resp.resultado.guias.map((g: any) => ({
+            this.cantGuias = resp.resultado.guias.length;            
+            this.guias = await Promise.all(
+            resp.resultado.guias.map(async (g: any) => {   
+              const estado = await this.tieneNovedadesEnRuta(g.numeroGuia, g.estadoGuia);
+              return{
               numero: g.numeroGuia.toString(),
-              estado: g.estadoGuia,
+              estado:estado,              
               preenvio: g.preenvio,
               fechaPreenvio: g.fechaPreenvio,
               fechaEstimadaEntrega: g.fechaEstimadaEntrega,
-              estadoClass: this.mapearEstadoAGuardilla(g.estadoGuia),
+              estadoClass: this.mapearEstadoAGuardilla(estado),
               origen: {
                 fecha: this.formatoFecha(g.fechaCreacion),
                 ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
@@ -81,11 +90,12 @@ export class ListaGuiasComponent implements OnInit {
                 direccion: g.direccionDestinatarioEnm,
                 destinatario: g.emailDestinatarioEnm,
               },
-            }));
+            }}));
 
             // Selecciona primera guía y sincroniza tracking
             this.seleccionada = this.guias[0]?.numero ?? '';
-            let datosGuia = resp.resultado.guias.find(
+            
+            const datosGuia = resp.resultado.guias.find(
               (guia) => guia.numeroGuia ?? '' === this.seleccionada
             );
             this.seleccionarGuia(
@@ -97,7 +107,7 @@ export class ListaGuiasComponent implements OnInit {
             );
             
             
-            //this.emitirGuiaTracking(this.seleccionada, this.guias[0]?.estado);
+            //this.emitirGuiaTracking(this.seleccionada, this.guias[0]?.estado);            
             this.actualizarEstadoDesdeTracking(this.seleccionada);
           } else {
             this.bus.request<RespuestaDto>('MF_Orquestador:irInicio', {});
@@ -106,6 +116,8 @@ export class ListaGuiasComponent implements OnInit {
         error: (err) => console.error('Error cargando guías:', err),
       });
   }
+
+
   async emitirGuiaTracking(
     guia: string,
     estado: string,
@@ -131,6 +143,37 @@ export class ListaGuiasComponent implements OnInit {
         cantidadGuias: this.cantGuias
       }
     );
+  }
+
+  /**
+   *  Verifica si la guia tiene alguna novedad 
+   *  Tener en cuenta que aunque el metodo no funcione no arroja errores
+   * @param guia 
+   * @param estadoGuia 
+   * @returns estado de la guia
+   */
+  async tieneNovedadesEnRuta(guia:string, estadoGuia:string):Promise<string>{    
+    try {            
+      const respuestaNovedades =  await this.servicioNovedades.getNovedadesRuta(guia);            
+        
+              
+      if(respuestaNovedades.statusCode != HttpStatusCode.Ok){        
+        return estadoGuia
+      }
+      
+      const novedades:novedadesRuta = JSON.parse(JSON.stringify(respuestaNovedades.resultado[0]))      
+      if(novedades.tieneNovedadRuta === false){return estadoGuia;}
+
+      await this.bus.request<TrackingResult>(
+        'MF_Mapa:RecibirNovedad',
+        { mensaje: novedades.descripcionNovedad }
+      );
+
+      
+      return environment.estados.estadoNovedad;
+    } catch (error) {            
+      return estadoGuia; 
+    }       
   }
 
   async verPantallaNueva(pantalla: number, guia: string) {
@@ -265,7 +308,8 @@ export class ListaGuiasComponent implements OnInit {
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '');
 
-    switch (estadoNormalizado) {
+    switch (estadoNormalizado) {      
+      
       // Verde = entregado
       case 'entregado':
         return 'bg-verdeInicial text-verde';
@@ -280,7 +324,7 @@ export class ListaGuiasComponent implements OnInit {
       case '2º intento de entrega':
       case '1º intento entrega':
       case '2º intento entrega':
-      case 'novedad':
+      case environment.estados.estadoNovedad.toLocaleLowerCase():
         return 'bg-ambarInicial text-ambar';
 
       // Azul = en proceso / sin problemas
