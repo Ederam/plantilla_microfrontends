@@ -99,29 +99,32 @@ export class TrackingTimeline implements OnInit {
           estado,
           this.resultadoRespuesta
         );
-        await this.ActivarContador();
-        if (
-          estado !== EstadoTracking.EnCurso &&
-          this.etapas?.some((e) => e.fecha)
-        ) {
+
+        // Calcula SIEMPRE el índice correcto de la última etapa con fecha
+        if (this.etapas?.some((e) => e.fecha)) {
           this.ultimaEtapaConFechaIndex =
             this.etapasService.obtenerIndiceUltimaEtapaConFecha(
               this.etapas,
               estado
             );
-          // valida null y undefined
-          await this.bus.request<RespuestaDto>(
-            'EntregaFallida:mostrarEntregaFallida',
-            {
-              data: {
-                guia: this.guiaRecibida,
-                estado: estado,
-                fechaIntento: this.etapas[this.ultimaEtapaConFechaIndex].fecha,
-              },
-            }
-          );
+
+          // Si necesitas no disparar la entrega fallida cuando está En-Curso, deja este if:
+          if (estado !== EstadoTracking.EnCurso) {
+            await this.bus.request<RespuestaDto>(
+              'EntregaFallida:mostrarEntregaFallida',
+              {
+                data: {
+                  guia: this.guiaRecibida,
+                  estado,
+                  fechaIntento:
+                    this.etapas[this.ultimaEtapaConFechaIndex].fecha,
+                },
+              }
+            );
+          }
         }
 
+        await this.ActivarContador();
         this.bus.handle(
           'TrackingTimeLine:EmitirEstadoGuia',
           async (payload: any) => {

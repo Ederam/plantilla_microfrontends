@@ -5,7 +5,7 @@ import { TRACKING_ETAPAS_MAP } from '../config/tracking-etapas.config';
 
 @Injectable({ providedIn: 'root' })
 export class TrackingEtapasService {
-  construirEtapas(
+  /*construirEtapas(
     estado: EstadoTracking,
     resultado: TrackingResultado
   ): Etapa[] {
@@ -18,22 +18,34 @@ export class TrackingEtapasService {
       estado: etapaConfig.estado,
       color: etapaConfig.color,
     }));
+  }*/
+
+  construirEtapas(
+    estado: EstadoTracking,
+    resultado: TrackingResultado
+  ): Etapa[] {
+    const config = TRACKING_ETAPAS_MAP[estado];
+    if (!config) return [];
+    return config.map((etapaConfig) => ({
+      titulo: etapaConfig.titulo,
+      fecha: resultado[etapaConfig.key] ?? null,
+      estado: etapaConfig.estado,
+      color: etapaConfig.color,
+    }));
   }
 
   obtenerIndiceUltimaEtapaConFecha(
     etapas: Etapa[],
     estadoTracking: string
   ): number {
-    
-const isEnCurso = (estadoTracking === 'En-Curso');
-    
+    const isEnCurso = estadoTracking === 'En-Curso';
+
     // helper: último índice que cumpla el predicado
     const findLastIndex = (arr: Etapa[], pred: (e: Etapa) => boolean) => {
       for (let i = arr.length - 1; i >= 0; i--) if (pred(arr[i])) return i;
       return -1;
     };
-    
-    
+
     if (isEnCurso) {
       // 1) si "Viajando/Transito" tiene fecha, devolver esa
       const idxViajando = findLastIndex(
