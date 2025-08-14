@@ -169,7 +169,6 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
             this.validacionService.actorSeleccionado === 1
               ? ActorTipo.Remitente
               : ActorTipo.Destinatario,
-          guid: this.validacionService.guid,
           IdActor: this.validacionService.actorSeleccionado,
         },
       }
