@@ -41,9 +41,13 @@ export interface TipoDireccion {
 }
 
 export interface CambioDireccionPayload {
-  guid: string;
-  numeroGuia: string;
-  tratamientoDatos: boolean;
-  direccionNueva: string;
-  complemento?: string;
+  Guid: string;
+  NumeroGuia: string;
+  TratamientoDatos: string;
+  TipoDireccion: string;
+  NumeroTipoDireccion: string;
+  Orientacion: string;
+  Numero: string;
+  Complemento?: string;
+  Barrio?: string;
 }
