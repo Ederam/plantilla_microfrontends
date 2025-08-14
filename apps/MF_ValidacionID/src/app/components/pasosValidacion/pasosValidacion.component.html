@@ -5,7 +5,7 @@
         <div class="relative w-full flex flex-col items-center">
           <button
             (click)="cerrar()"
-            class="cerrar absolute top-4 right-[-0.4rem] w-6 h-6 bg-cerrar bg-no-repeat cursor-pointer z-10"
+            class="cerrar absolute top-[-0.5rem] right-[-2rem] w-6 h-6 bg-cerrar bg-no-repeat cursor-pointer z-10"
             aria-label="Cerrar"
           ></button>
 
@@ -20,7 +20,7 @@
 
               <div class="progress-fill" [style.width.%]="progresoPx"></div>
 
-              <div class="relative flex justify-between items-center w-full top-[-1vh]">
+              <div class="relative flex justify-between items-center w-full top-0">
                 <ng-container *ngFor="let paso of pasos; let i = index">
                   <button
                     (click)="irAPaso(paso)"

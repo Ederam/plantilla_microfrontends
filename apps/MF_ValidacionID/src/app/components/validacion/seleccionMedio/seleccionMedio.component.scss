@@ -1,51 +1,50 @@
-@media (max-width: 1023px) {
-  .subtitulo-envio {
-    @apply absolute w-full left-0 h-[5%] text-center top-[40%] font-ppMoriRegular text-[2.5vh] text-grisOscuro mb-4;
-  }
-
-  .contenedor-botones-envio {
-    @apply absolute top-[67%] w-full;
-  }
-
-  .boton-envio {
-    @apply absolute w-[43%] h-[37px] border border-colorInter rounded-[8px]
-          text-colorInter font-ppMoriSemibold text-[2vh] bg-blancoInter
-          overflow-hidden text-ellipsis;
-    left: -47%;
-  }
-
-  .boton-envio.segunda {
-    left: 6%;
-  }
-
-  .boton-envio:disabled {
-    @apply opacity-50 cursor-not-allowed;
-  }
-
+.subtitulo-envio {
+  @apply absolute w-full left-0 h-[5%] text-center font-ppMoriRegular text-grisOscuro mb-4;
 }
 
-@media (min-width: 1024px) {
-  .subtitulo-envio {
-    @apply absolute h-[5%] w-full left-0 text-center top-[45%]
-          font-ppMoriRegular text-[1.6vh] text-grisOscuro mb-4;
-  }
+.contenedor-botones-envio {
+  @apply absolute top-[67%] w-full;
+}
 
-  .contenedor-botones-envio {
-    @apply absolute top-[67%] w-full;
+.boton-envio {
+  @apply absolute h-[37px] border border-colorInter rounded-[8px]
+        font-ppMoriSemibold text-colorInter bg-blancoInter
+        overflow-hidden text-ellipsis;
+}
+
+.boton-envio.segunda {
+  left: 6%;
+}
+
+.boton-envio:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* ===== Mobile / Tablet ===== */
+@media (max-width: 1023px) {
+  .subtitulo-envio {
+    top: 22.7vh;
+    font-size: 2.5vh;
   }
 
   .boton-envio {
-    @apply absolute w-[23%] h-[37px] border border-colorInter rounded-[8px]
-          font-ppMoriSemibold text-[1.4vh] text-colorInter bg-blancoInter
-          overflow-hidden text-clip text-center;
+    width: 43%;
+    font-size: 2vh;
+    left: -47%;
+  }
+}
+
+/* ===== Desktop ===== */
+@media (min-width: 1024px) {
+  .subtitulo-envio {
+    top: 45%;
+    font-size: 1.6vh;
+  }
+
+  .boton-envio {
+    width: 23%;
+    font-size: 1.4vh;
+    text-align: center; /* Antes estaba en el desktop */
     left: -28%;
-  }
-
-  .boton-envio.segunda {
-    left: 6%;
-  }
-
-  .boton-envio:disabled {
-    @apply opacity-50 cursor-not-allowed;
   }
 }

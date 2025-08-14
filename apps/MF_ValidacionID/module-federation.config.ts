@@ -4,6 +4,7 @@ const config: ModuleFederationConfig = {
   name: 'MF_ValidacionID',
   exposes: {
     './Routes': 'apps/MF_ValidacionID/src/app/remote-entry/entry.routes.ts',
+    './Config': 'apps/MF_ValidacionID/public/config.json',
   },
 };
 

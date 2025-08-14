@@ -21,15 +21,12 @@ export class EntregaFallidaService {
    */
   obtenerDetalle(guia: string): Observable<DetalleEntregaFallida> {
     const url = `${this.baseUrlImagenes}/entrega-fallida/${guia}`;
-    console.log('URL de detalle:', url);
-    
     // http://localhost:5250/Evidencias/api/v1/Imagenes?numeroGuia
     // url en servicio http://localhost:5250/Evidencias/api/v1/Imagenes/ObtenerImagen?numeroGuia=700012166938
     const urlObtenerImagenes = `${this.baseUrlImagenes}Imagenes?numeroGuia`;
 
     return this.http.get<ApiResponse<EvidenciaEntrega>>(url).pipe(
       map((response) => {
-        console.log('Respuesta del API:', response);
         
         if (!response.operacionExitosa || !response.resultado) {
           throw new Error(response.mensaje || 'No se pudo obtener el detalle');
@@ -74,7 +71,6 @@ export class EntregaFallidaService {
     // url en servicio http://localhost:5250/Evidencias/api/v1/Imagenes/ObtenerImagen?numeroGuia=700012166938
   getImagen(guia: string): Observable<Blob> {
     const url = `${this.baseUrlImagenes}Imagenes/ObtenerImagen?numeroGuia=${guia}`;
-    console.log('URL de la imagen:', url);
     return this.http.get(url, {
       responseType: 'blob',
     });

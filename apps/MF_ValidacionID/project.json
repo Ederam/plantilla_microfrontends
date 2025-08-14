@@ -18,7 +18,8 @@
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/MF_ValidacionID/public"
+            "input": "apps/MF_ValidacionID/public",
+            "output": "public"
           }
         ],
         "styles": ["apps/MF_ValidacionID/src/styles.css","shared/src/lib/assets/fonts.css"],

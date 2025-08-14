@@ -2,6 +2,7 @@ import { AfterViewInit, Component, ElementRef, inject, OnInit, ViewChild } from 
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser'; 
 import * as pdfjsLib from 'pdfjs-dist'; 
+import { MessageBusService } from '@sigue-tu-envio/event-bus';
 
 @Component({
   selector: 'mi-org-comprobante-envio',
@@ -12,14 +13,25 @@ import * as pdfjsLib from 'pdfjs-dist';
   styles: ['canvas { width: 100%; height: auto; }'],
 })
 export class ComprobanteEnvio implements OnInit, AfterViewInit {
+  private bus = inject(MessageBusService);
 
   @ViewChild('canvas', {static: false}) canvasRef!: ElementRef<HTMLCanvasElement>;
 
   guiaBase64 = '';
+  guiaGlobal = '';
+  guidGlobal = '';
+  actorValidacion = '';
   imagenBase64: SafeResourceUrl = '';
   sanitizer = inject(DomSanitizer);
 
   ngOnInit() {
+    this.bus.handle('Comprobante_Envio:recibirGuia', async (payload: any) => {
+      this.actorValidacion = payload.data.actor;
+      this.guiaGlobal = payload.data.guia;
+      this.guidGlobal = payload.data.guid;
+    });
+    console.log(this.actorValidacion);
+
     this.cargarGuiaMock();
     // Si tienes el base64, conviértelo en imagen al iniciar
     if (this.guiaBase64) {
@@ -29,18 +41,21 @@ export class ComprobanteEnvio implements OnInit, AfterViewInit {
 
   ngAfterViewInit() {
     // Configurar el worker de PDF.js
-    (pdfjsLib as any).GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    (pdfjsLib as any).GlobalWorkerOptions.workerSrc = 
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
     const pdfData = atob(this.guiaBase64);
     const loadingTask = pdfjsLib.getDocument({data: pdfData});
+
     loadingTask.promise.then((pdf: any) => {
       pdf.getPage(1).then((page: any) => {
         if (!this.canvasRef || !this.canvasRef.nativeElement) {
           console.error('El canvas no está disponible');
           return;
         }
+
         const canvas = this.canvasRef.nativeElement;
-        const context = canvas.getContext('2d');
+        const context = canvas.getContext('2d', { willReadFrequently: true });
 
         if (!context) {
           throw new Error('No se pudo obtener el contexto del canvas');
@@ -74,7 +89,6 @@ export class ComprobanteEnvio implements OnInit, AfterViewInit {
     return this.sanitizer.bypassSecurityTrustResourceUrl(dataUrl);
   }
   cerrarModal() {
-    console.log('Cerrar modal de comprobante de envío');
   }
 
   cargarGuiaMock() {

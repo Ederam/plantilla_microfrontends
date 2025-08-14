@@ -419,11 +419,11 @@ export class Principal {
   /**
    * Guarda los cambios de dirección llamando al servicio correspondiente.
    */
-  GuardarCambios() {
+    GuardarCambios() {
     this._gestionCambiosService.GuardarCambioDireccion(this.payload).subscribe({
       next: (response) => this.procesarRespuestaGuardado(response),
       error: (err) => {
-        console.error('Error al guardar cambio de dirección:', err);
+        console.error('Error al guardar cambio de direcci�n:', err);
         Swal.fire({
           icon: 'error',
           text: err.error.mensaje,
@@ -578,23 +578,23 @@ export class Principal {
    * @param id - ID del tipo de dirección seleccionado (en formato string).
    */
   onTipoDireccionChange(id: string) {
-    // 1️ Convertir el id recibido a número para hacer comparaciones
+    // 1︝ Convertir el id recibido a número para hacer comparaciones
     const idNumero = +id;
 
-    // 2️ Buscar en la lista el tipo de dirección que coincida con el id seleccionado
+    // 2︝ Buscar en la lista el tipo de dirección que coincida con el id seleccionado
     const tipo = this.tiposDireccion.find(
       (t) => t.idTipoDireccion === idNumero
     );
 
     if (tipo) {
-      // 3️ Si se encontró el tipo, decidir si mostrar el input de número
+      // 3︝ Si se encontró el tipo, decidir si mostrar el input de número
       //    "ocultarInputPara" es una lista de IDs donde no se muestra el campo número
       this.mostrarInputNumero = !this.ocultarInputPara.includes(idNumero);
 
-      // 4️ Cambiar el texto de la etiqueta al nombre/descripcion del tipo de dirección
+      // 4︝ Cambiar el texto de la etiqueta al nombre/descripcion del tipo de dirección
       this.textolabel = tipo.descripcion;
     } else {
-      // 5️ Si no se encontró, usar valores por defecto
+      // 5︝ Si no se encontró, usar valores por defecto
       this.mostrarInputNumero = false;
       this.textolabel = 'Dirección';
     }
@@ -607,12 +607,12 @@ export class Principal {
    * @returns {boolean} - `true` si el botón debe estar deshabilitado, `false` si está habilitado.
    */
   isBotonGuardarDeshabilitado(): boolean {
-    // 1️ Si no se ha seleccionado ninguna acción
+    // 1︝ Si no se ha seleccionado ninguna acción
     if (this.form.get('accion')?.value === '0') {
       return true;
     }
 
-    // 2️ Cambio de Dirección
+    // 2︝ Cambio de Dirección
     if (this.VerCambioDireccion) {
       const invalido = this.form.get('cambioDireccion')?.invalid ?? true;
 
@@ -629,17 +629,17 @@ export class Principal {
       return invalido || sinCambios;
     }
 
-    // 3️ Entrega a Vecino
+    // 3︝ Entrega a Vecino
     if (this.VerEntregaVecino) {
       return this.form.get('entregaVecino')?.invalid ?? true;
     }
 
-    // 4️ Rechazo
+    // 4︝ Rechazo
     if (this.VerRechazo) {
       return this.form.get('rechazo')?.invalid ?? true;
     }
 
-    // 5️ Nuevo Intento de Entrega
+    // 5︝ Nuevo Intento de Entrega
     if (this.VerNuevoIntentoEntrega) {
       return this.form.get('aceptarTerminos')?.invalid ?? true;
     }

@@ -2,12 +2,14 @@ import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { GenerarOtpService } from '../services/generar-otp.service';
 import * as CryptoJS from 'crypto-js';
-
+import { ConfigService } from '../services/app.config.service';
+import { environment } from '../../../environments/environment.development';
 @Injectable({
   providedIn: 'root',
 })
 export class ValidacionService {
   private generarOtpService = inject(GenerarOtpService);
+  private configService = inject(ConfigService);
 
   numeroGuia = '';
   guid = '';
@@ -18,6 +20,19 @@ export class ValidacionService {
   datosContacto!: { correo?: string; celular?: string };
   modalBloqueoCerrado = false;
   accionSiguiente = '';
+
+  private obtenerSecreto(): string {
+    return environment.UrlMicroServicioValidacion;
+  }
+
+  private getStorage() : Storage | null {
+    try {
+      return localStorage;
+    } catch (e) {
+      console.error('Error accediendo a localStorage:', e);
+      return null;
+    }
+  }
 
   //Establece los datos iniciales para el componente de validación
   setNumeroGuia(numero: string, guid: string) {
@@ -48,26 +63,21 @@ export class ValidacionService {
   //Valida si debe mostrar aun el bloqueo por cantidad de intentos con el actor seleccionado
   //Se guarda la llave bloqueo_guia_guid_actor en el localStorage con hash
   debeMostrarModalBloqueo(actor: number): boolean {
-    const secreto = 'MF_ValidacionID';
+    // Use secret from environment configuration, not hard-coded
+    const secreto = this.obtenerSecreto();
     const key = `bloqueo_${this.numeroGuia}_${this.guid}_${actor}`;
-    const stored = localStorage.getItem(key);
+    const stored = this.getStorage()?.getItem(key);
     if (!stored) return false;
 
     try {
       const { encriptado, firma } = JSON.parse(stored);
       const firmaEsperada = CryptoJS.SHA256(encriptado + secreto).toString();
-
-      if (firma !== firmaEsperada) {
-        console.warn('⚠️ ¡La firma fue manipulada!');
-        return false;
-      }
+      if (firma !== firmaEsperada) return false;
 
       const bytes = CryptoJS.AES.decrypt(encriptado, secreto);
       const desbloqueoEnStr = bytes.toString(CryptoJS.enc.Utf8);
-      const desbloqueoEn = Number(desbloqueoEnStr);
-      return Date.now() < Number(desbloqueoEn);
-    } catch (e) {
-      console.error('Error verificando modal bloqueo', e);
+      return Date.now() < Number(desbloqueoEnStr);
+    } catch {
       return false;
     }
   }
@@ -88,44 +98,39 @@ export class ValidacionService {
 
   //Crea en el localstorage la llave bloqueo_guia_guid_actor con hash del tiempo de desbloqueo
   bloquearIntento(): void {
-    const secreto = 'MF_ValidacionID';
+    const secreto = this.obtenerSecreto();
     const key = `bloqueo_${this.numeroGuia}_${this.guid}_${this.actorSeleccionado}`;
     const desbloqueoEn = (Date.now() + 10 * 60 * 1000).toString();
-    const encriptado = CryptoJS.AES.encrypt(
-      desbloqueoEn.toString(),
-      secreto
-    ).toString();
 
+    const encriptado = CryptoJS.AES.encrypt(desbloqueoEn, secreto).toString();
     const firma = CryptoJS.SHA256(encriptado + secreto).toString();
-    localStorage.setItem(key, JSON.stringify({ encriptado, firma }));
+
+    this.getStorage()?.setItem(key, JSON.stringify({ encriptado, firma }));
   }
 
   //Valida si aun esta bloqueado
   estaBloqueado(): boolean {
-    const secreto = 'MF_ValidacionID';
+    const secreto = this.obtenerSecreto();
     const key = `bloqueo_${this.numeroGuia}_${this.guid}_${this.actorSeleccionado}`;
-    const desbloqueoStr = localStorage.getItem(key);
+    const desbloqueoStr = this.getStorage()?.getItem(key);
     if (!desbloqueoStr) return false;
 
     try {
       const { encriptado, firma } = JSON.parse(desbloqueoStr);
       const firmaEsperada = CryptoJS.SHA256(encriptado + secreto).toString();
-
       if (firma !== firmaEsperada) return false;
+
       const bytes = CryptoJS.AES.decrypt(encriptado, secreto);
       const desbloqueoEnStr = bytes.toString(CryptoJS.enc.Utf8);
-
       const desbloqueoEn = Number(desbloqueoEnStr);
-      const ahora = Date.now();
 
-      if (ahora >= desbloqueoEn) {
-        localStorage.removeItem(key);
+      if (Date.now() >= desbloqueoEn) {
+        this.getStorage()?.removeItem(key);
         return false;
       }
 
       return true;
-    } catch (e) {
-      console.error('Error al verificar bloqueo en', e);
+    } catch {
       return false;
     }
   }
@@ -146,27 +151,19 @@ export class ValidacionService {
       throw new Error('Medio no definido');
     }
 
-    if (datos.guid && datos.numeroGuia && datos.actor && datos.medio) {
-      this.generarOtpService
-        .GenerarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio)
-        .subscribe({
-          next: () => {
-            console.log('Next called');
-          },
-          error: (err) => {
-            console.error('Error generando OTP:', err);
-          },
-        });
-    } else {
-      console.error('Faltan datos para generar OTP');
-    }
+    this.generarOtpService
+      .GenerarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio)
+      .subscribe({
+        next: () => console.log('Next called'),
+        error: (err) => console.error('Error generando OTP:', err),
+      });
   }
 
   //Valida el tiempo restante para desbloquear el intento
   tiempoRestante(): number {
-    const secreto = 'MF_ValidacionID';
+    const secreto = this.obtenerSecreto();
     const key = `bloqueo_${this.numeroGuia}_${this.guid}_${this.actorSeleccionado}`;
-    const item = localStorage.getItem(key);
+    const item = this.getStorage()?.getItem(key);
     if (!item) return 0;
 
     try {

@@ -11,9 +11,10 @@ import { RespuestaDto } from '../modelos/modelosEvidenciasNovedades';
   styleUrls: ['./comunicacionRecibe.css'],
 })
 export class ComunicacionRecibe {
-  @Input() guia: string = '';
+  @Input() guia: any;
   intervalId!: any;
   mostrarContador: boolean = false;
+  
 
   constructor(private bus: MessageBusService) {}
   ngOnInit(): void {
@@ -25,31 +26,42 @@ export class ComunicacionRecibe {
   }
 
   async recibirObjActivarContador() {
-    this.bus.handle('MF_EvidenciasNovedades:activarContador', async (payload) => {
-      const data = (payload as any).data;
-      if (data.accionInicioFecha != undefined && data.accionInicioFecha !== null) {
-        this.ValidarActivarContador(data.accionInicioFecha, data.guia, data.entregado,data.bandera);
+    this.bus.handle(
+      'MF_EvidenciasNovedades:activarContador',
+      async (payload) => {
+        const data = (payload as any).data;
+        this.guia = data.guia
+        if (
+          data.accionInicioFecha != undefined &&
+          data.accionInicioFecha !== null
+        ) {
+          this.ValidarActivarContador(
+            data.accionInicioFecha,
+            data.guia,
+            data.entregado,
+            data.bandera
+          );
+        } else {
+          this.mostrarContador = false;
+        }
       }
-      else{
-        this.mostrarContador = false;
-      }
-    });
+    );
   }
 
-    async recibirObjActivarContadorResponsive() {
-      console.log('Recibiendo objeto para activar contador responsive');
-      this.bus.handle('MF_EvidenciasNovedades:ActivarContadorResponsive', async (payload) => {
+  async recibirObjActivarContadorResponsive() {
+    this.bus.handle(
+      'MF_EvidenciasNovedades:ActivarContadorResponsive',
+      async (payload) => {
         const data = (payload as any).data;
-        console.log('MF_EvidenciasNovedades:ActivarContadorResponsive',data);
         this.mostrarContador = data.activar;
-      });
+      }
+    );
   }
 
   slides = [
     {
       title: 'Sabías que…',
-      content:
-        'Puedes realizar distintos cambios según el estado del envío',
+      content: 'Puedes realizar distintos cambios según el estado del envío',
       linkText: 'Hacer cambios',
     },
     {
@@ -60,8 +72,7 @@ export class ComunicacionRecibe {
     },
     {
       title: 'Ayuda disponible',
-      content:
-        'Nuestro equipo de soporte está disponible para ayudarte',
+      content: 'Nuestro equipo de soporte está disponible para ayudarte',
       linkText: 'Hacer cambios',
     },
   ];
@@ -83,8 +94,12 @@ export class ComunicacionRecibe {
   esSegundoIntentoEntrega: boolean = false;
   fechaConversion: Date = new Date();
 
-  ValidarActivarContador(accionInicioFecha: Date, guia: string, entregado: string, bandera: boolean) {
-
+  ValidarActivarContador(
+    accionInicioFecha: Date,
+    guia: string,
+    entregado: string,
+    bandera: boolean
+  ) {
     const date = new Date(accionInicioFecha);
     const resultado = date.toLocaleString('en-US', {
       month: 'short',
@@ -98,16 +113,19 @@ export class ComunicacionRecibe {
 
     accionInicioFecha = new Date(resultado);
     let tiempoFechaActual = accionInicioFecha.getTime();
-    
-    if (!accionInicioFecha != null && !accionInicioFecha != undefined && (entregado === '' || entregado === 'false')) {
+
+    if (
+      !accionInicioFecha != null &&
+      !accionInicioFecha != undefined &&
+      (entregado === '' || entregado === 'false')
+    ) {
       this.ActivarContador(tiempoFechaActual);
     }
   }
 
-ActivarContador(tiempoFechaActual: number) {
-
-      this.mostrarContador = true;
-      const x = setInterval(() => {
+  ActivarContador(tiempoFechaActual: number) {
+    this.mostrarContador = true;
+    const x = setInterval(() => {
       const now = new Date().getTime();
       const diff = tiempoFechaActual - now;
       if (diff <= 0) {
@@ -145,6 +163,4 @@ ActivarContador(tiempoFechaActual: number) {
       { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
     );
   }
-
-
 }

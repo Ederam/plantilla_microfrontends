@@ -33,6 +33,7 @@ export class ListaGuiasComponent implements OnInit {
   guias: any[] = [];
   seleccionada = '';
   guidData: Resultado | undefined;
+  cantGuias = 0;
 
   @ViewChildren('guiaCard', { read: ElementRef })
   guiaCards!: QueryList<ElementRef>;
@@ -51,45 +52,50 @@ export class ListaGuiasComponent implements OnInit {
       .pipe(catchError(() => of(null)))
       .subscribe({
         next: (resp) => {
-          if (resp && resp.resultado?.guias) {
-            this.guias = resp.resultado.guias.map((g: any) => ({
-              numero: g.numeroGuia.toString(),
-              estado: g.estadoGuia,
-              preenvio: g.preenvio,
-              fechaEstimadaEntrega:g.fechaEstimadaEntrega,
-              estadoClass: this.mapearEstadoAGuardilla(g.estadoGuia),
-              origen: {
-                fecha: this.formatoFecha(g.fechaCreacion),
-                ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
-                departamento: this.capitalizarPrimeraLetra(
-                  g.departamentoOrigen
-                ),
-                direccion: g.direccionRemitenteEnm,
-                remitente: g.emailRemitenteEnm,
-              },
-              destino: {
-                fecha: this.formatoFecha(g.fechaEstimadaEntrega),
-                ciudad: this.capitalizarPrimeraLetra(
-                  g.descripcionCiudadDestino
-                ),
-                departamento: this.capitalizarPrimeraLetra(
-                  g.departamentoDestino
-                ),
-                direccion: g.direccionDestinatarioEnm,
-                destinatario: g.emailDestinatarioEnm,
-              },
-            }));
-            
-            
+          if (resp && resp.resultado && resp.resultado.guias) {
+            this.guias = resp.resultado.guias.map((g) => {
+              const estadoFinal = g.preenvio ? 'Por iniciar' : g.estadoGuia;
+              console.log('Estado de la guía:', estadoFinal);
+
+              return {
+                numero: g.numeroGuia.toString(),
+                estado: estadoFinal,
+                estadoClass: this.mapearEstadoAGuardilla(estadoFinal),
+                origen: {
+                  fecha: this.formatoFecha(g.fechaCreacion),
+                  ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
+                  departamento: this.capitalizarPrimeraLetra(
+                    g.departamentoOrigen
+                  ),
+                  direccion: g.direccionRemitenteEnm,
+                  remitente: g.emailRemitenteEnm,
+                },
+                destino: {
+                  fecha: this.formatoFecha(g.fechaEstimadaEntrega),
+                  ciudad: this.capitalizarPrimeraLetra(
+                    g.descripcionCiudadDestino
+                  ),
+                  departamento: this.capitalizarPrimeraLetra(
+                    g.departamentoDestino
+                  ),
+                  direccion: g.direccionDestinatarioEnm,
+                  destinatario: g.emailDestinatarioEnm,
+                },
+              };
+            });
+
             // Selecciona primera guía y sincroniza tracking
             this.seleccionada = this.guias[0]?.numero ?? '';
-            let datosGuia =  resp.resultado.guias.find(guia => guia.numeroGuia ?? '' === this.seleccionada);            
+            const datosGuia = resp.resultado.guias.find(
+              (guia) => guia.numeroGuia ?? '' === this.seleccionada
+            );
             this.seleccionarGuia(
               this.seleccionada,
               this.guias[0]?.estado ?? '',
               datosGuia?.preenvio ?? false,
-              datosGuia?.fechaEstimadaEntrega ?? ''
-            );            
+              datosGuia?.fechaEstimadaEntrega ?? '',
+              datosGuia?.fechaPreenvio ?? ''
+            );
             
             
             //this.emitirGuiaTracking(this.seleccionada, this.guias[0]?.estado);
@@ -101,17 +107,29 @@ export class ListaGuiasComponent implements OnInit {
         error: (err) => console.error('Error cargando guías:', err),
       });
   }
-  async emitirGuiaTracking(guia: string, estado: string, esPreenvio:boolean, fechaEstimadaEntrega:string) {
+  async emitirGuiaTracking(
+    guia: string,
+    estado: string,
+    esPreenvio: boolean,
+    fechaEstimadaEntrega: string,
+    fechaPreenvio: string
+  ) {
+    
+    
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
       guia,
+      esPreenvio,
+      fechaPreenvio,
     });
+    
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
       {
         guia: guia,
         estado: estado,
         esPreenvio: esPreenvio,
-        fechaEstimadaEntrega: fechaEstimadaEntrega
+        fechaEstimadaEntrega: fechaEstimadaEntrega,
+        cantidadGuias: this.cantGuias
       }
     );
   }
@@ -142,18 +160,34 @@ export class ListaGuiasComponent implements OnInit {
     );
   }
 
-  seleccionarGuia(numero: string, estado: string, esPreenvio:boolean, fechaEstimadaEntrega:string): void {
+  seleccionarGuia(
+    numero: string,
+    estado: string,
+    esPreenvio: boolean,
+    fechaEstimadaEntrega: string,
+    fechaPreenvio: string
+  ): void {
     this.seleccionada = numero;
-    if (estado.toLowerCase() == '1º intento entrega' || estado.toLowerCase() == '2º intento entrega') {
+    if (
+      estado.toLowerCase() == '1º intento entrega' ||
+      estado.toLowerCase() == '2º intento entrega'
+    ) {
       this.verPantallaNueva(1, numero);
     } else if (estado.toLowerCase() == 'reclamar en oficina') {
       this.verPantallaNueva(2, numero);
-    }else if (estado.toLowerCase() == 'devuelto al remitente') {
+    } else if (estado.toLowerCase() == 'devuelto al remitente') {
       this.verPantallaNueva(3, numero);
     } else {
       this.cerrarModal();
     }
-    this.emitirGuiaTracking(this.seleccionada, estado, esPreenvio,fechaEstimadaEntrega);
+    
+    this.emitirGuiaTracking(
+      this.seleccionada,
+      estado,
+      esPreenvio,
+      fechaEstimadaEntrega,
+      fechaPreenvio
+    );
     this.guias = [
       this.guias.find((g) => g.numero === numero)!,
       ...this.guias.filter((g) => g.numero !== numero),
@@ -238,16 +272,16 @@ export class ListaGuiasComponent implements OnInit {
         return 'bg-verdeInicial text-verde';
 
       //Rojo = problemas / fallos / devoluciones
-       case 'devuelto al remitente':
+      case 'devuelto al remitente':
         return 'bg-rojoInicial text-rojo';
 
       // Ámbar
       case 'intento de entrega':
       case '1º intento de entrega':
       case '2º intento de entrega':
-      case '1º intento entrega':            
+      case '1º intento entrega':
       case '2º intento entrega':
-      case 'novedad': 
+      case 'novedad':
         return 'bg-ambarInicial text-ambar';
 
       // Azul = en proceso / sin problemas
