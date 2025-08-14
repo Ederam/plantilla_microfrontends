@@ -1,9 +1,10 @@
-import { Component, OnInit, inject} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ValidacionService } from '../validacion.service';
 import { ConsultarMediosService } from '../../services/consultar-medios.service';
 import { GenerarOtpService } from '../../services/generar-otp.service';
 
+type Medio = 1 | 2;
 
 @Component({
   selector: 'app-seleccion-medio',
@@ -11,37 +12,34 @@ import { GenerarOtpService } from '../../services/generar-otp.service';
   styleUrl: './seleccionMedio.component.scss',
 })
 export class SeleccionMedioComponent implements OnInit {
+  correo: string = 'Sin correo';
+  celular: string = 'Sin celular';
 
-  correo: string | undefined;
-  celular: string | undefined;
+  constructor(
+    private validacionService: ValidacionService,
+    private consultarMediosService: ConsultarMediosService,
+    private generarOtpService: GenerarOtpService,
+    private http: HttpClient
+  ) {}
 
-  validacionService = inject(ValidacionService);
-  consultarMediosService = inject(ConsultarMediosService);
-  generarOtpService = inject(GenerarOtpService);
-  http = inject(HttpClient);
-
-  ngOnInit() {
-    //Inicializa las variables necesarias
-    const actor = this.validacionService.actorSeleccionado;
-    const numeroGuia = this.validacionService.numeroGuia;
-    const guid = this.validacionService.guid;
-
-    //Si aun no se han diligenciado lo devuelve a seleccionar Remitente / Destinatario
-    if (!actor || !numeroGuia || !guid) {
-      //Faltan datos básicos
+  ngOnInit(): void {
+    if (!this.tieneDatosBasicos()) {
       this.validacionService.setPaso(1);
       return;
     }
 
-    //Devuelve el correo y el celular enmascarado, en caso que no llegue se coloca un texto genérico para no dejar vacío el botón
+    const { actorSeleccionado, numeroGuia, guid } = this.validacionService;
+
+    console.debug('Actor seleccionado:', actorSeleccionado);
+    console.debug('Número de guía:', numeroGuia);
+    console.debug('GUID:', guid);
+
     this.consultarMediosService
-      .ConsultarMedios(guid, numeroGuia, actor)
+      .ConsultarMedios(guid!, numeroGuia!, actorSeleccionado!)
       .subscribe({
         next: (resp: any) => {
-          this.correo =
-            this.recortarTexto(resp.resultado.correoEnmascarado) ||
-            'Sin correo';
-          this.celular = resp.resultado.celularEnmascarado || 'Sin celular';
+          this.correo = this.recortarTexto(resp.resultado.correoEnmascarado || this.correo);
+          this.celular = resp.resultado.celularEnmascarado || this.celular;
 
           this.validacionService.setDatosContacto({
             correo: this.correo,
@@ -50,26 +48,22 @@ export class SeleccionMedioComponent implements OnInit {
         },
         error: (err: any) => {
           console.error('Error al consultar datos de contacto', err);
-          this.correo = 'Sin correo';
-          this.celular = 'Sin celular';
         },
       });
   }
 
-  //Recorta los textos de los botones si esta muy largo
-  recortarTexto(textoInicial: string): string {
-    const tamañoMaximo = 10;
-    const inicio = textoInicial[0];
-    const final = textoInicial[textoInicial.length - 1];
-
-    const tamañoMedio = Math.min(tamañoMaximo - 2, textoInicial.length - 2);
-    const medio = '*'.repeat(tamañoMedio);
-
-    return `${inicio}${medio}${final}`;
+  private tieneDatosBasicos(): boolean {
+    const { actorSeleccionado, numeroGuia, guid } = this.validacionService;
+    return !!(actorSeleccionado && numeroGuia && guid);
   }
 
-  //Dependiendo de la elección Genera y Envía el OTP al medio seleccionado y establece el paso al ingreso del OTP por parte del usuario
-  seleccionar(medio: 1 | 2) {
+  recortarTexto(texto: string): string {
+    const max = 10;
+    if (texto.length <= max) return texto;
+    return `${texto[0]}${'*'.repeat(max - 2)}${texto[texto.length - 1]}`;
+  }
+
+  seleccionar(medio: Medio): void {
     this.validacionService.setMedio(medio);
     this.generarYEnviarOtp();
     this.validacionService.setPaso(3);
@@ -84,32 +78,18 @@ export class SeleccionMedioComponent implements OnInit {
     };
   }
 
-  //Llama a API que genera y envía OTP
-  generarYEnviarOtp() {
-    const datos = {
-      guid: this.validacionService.guid,
-      numeroGuia: this.validacionService.numeroGuia,
-      actor: this.validacionService.actorSeleccionado,
-      medio: this.validacionService.medioSeleccionado,
-    };
-    if (datos.actor === undefined) {
-      throw new Error('Actor no definido');
-    }
+  generarYEnviarOtp(): void {
+    const { guid, numeroGuia, actorSeleccionado, medioSeleccionado } = this.validacionService;
 
-    if (datos.medio === undefined) {
-      throw new Error('Medio no definido');
-    }
+    if (actorSeleccionado === undefined) throw new Error('Actor no definido');
+    if (medioSeleccionado === undefined) throw new Error('Medio no definido');
 
-    if (datos.guid && datos.numeroGuia && datos.actor && datos.medio) {
+    if (guid && numeroGuia && actorSeleccionado && medioSeleccionado) {
       this.generarOtpService
-        .GenerarOtp(datos.guid, datos.numeroGuia, datos.actor, datos.medio)
+        .GenerarOtp(guid, numeroGuia, actorSeleccionado, medioSeleccionado)
         .subscribe({
-          next: (resp: any) => {
-            console.log('Next called');
-          },
-          error: (err: any) => {
-            console.error('Error generando OTP:', err);
-          },
+          next: () => console.debug('OTP generado y enviado'),
+          error: (err: any) => console.error('Error generando OTP:', err),
         });
     } else {
       console.error('Faltan datos para generar OTP');

@@ -1,10 +1,17 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
-import { HttpClient } from '@angular/common/http';
-import { catchError } from 'rxjs/operators';
-import { of, throwError, firstValueFrom } from 'rxjs';
 import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
+import { ConsultarGuiasDetalleService } from '../services/consultar-guias-detalle-service';
+import { firstValueFrom } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
+
+interface ObjEnviar {
+  guia: string;
+  guid: string;
+  accion: string;
+  actor: string;
+}
 
 @Component({
   selector: 'app-guia-card',
@@ -13,79 +20,119 @@ import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
   templateUrl: './guia-card.component.html',
   styleUrls: ['./guia-card.component.scss'],
 })
-export class GuiaCardComponent {
+export class GuiaCardComponent implements OnInit {
   private bus = inject(MessageBusService);
-  private http = inject(HttpClient);
-  @Input() guia: any;
+  private consultarGuiasDetalleService = inject(ConsultarGuiasDetalleService);
+
+  @Input() guia: any = { origen: {}, destino: {} };
   @Input() expandida = false;
 
-  async accionGuia(accionF: number, numGuia: string): Promise<void> {
-    const params = new URLSearchParams(window.location.search);
-    const guidURL = params.get('emp') || '';
+  ngOnInit(): void {
+    const self = this;
+    this.bus.handle(
+      'MF_OrquestadorPrincipal:mostrarDatosPosValidacion',
+      async (payload) => {
+        const objEnviar = {
+          guia: (payload as any).data.guia,
+          guid: (payload as any).data.guid,
+          accion: (payload as any).data.accion,
+          actor: (payload as any).data.actor,
+        };
+        console.log('this.guia dentro de handler:', self.guia);
 
-    const objEnviar: { guia: string; guid: string; accion: string } = {
+        await this.consultarDetalleGuia(objEnviar);
+
+        return objEnviar;
+      }
+    );
+  }
+
+  async accionGuia(accionF: number, numGuia: string): Promise<void> {
+    const guidURL =
+      new URLSearchParams(window.location.search).get('emp') || '';
+
+    const objEnviar: ObjEnviar = {
       guia: numGuia,
       guid: guidURL,
+      actor: 'Remitente',
       accion:
-        accionF == 1
+        accionF === 1
           ? 'Comprobante_Envio'
-          : accionF == 2
+          : accionF === 2
           ? 'MF_GestionCambios'
           : '',
     };
 
+    if (accionF === 2) {
+      await this.consultarDetalleGuia(objEnviar);
+    } else if (accionF === 1) {
+      await this.validarOtp(objEnviar);
+    }
+  }
+
+  private async consultarDetalleGuia(objEnviar: ObjEnviar) {
     try {
-      // TODO: Reemplazar con llamado real a back cuando esté disponible.
-      // const respuesta = await firstValueFrom(
-      //   this.http.post('/api/comprobante-envio', objEnviar).pipe(
-      //     catchError((error) => {
-      //       if (error.status === 401) {
-      //         return throwError(() => new Error('401'));
-      //       }
-      //       return of(null);
-      //     })
-      //   )
-      // );
+      // 🔧 MOCK: Simulación de datos
+      const detalle = await firstValueFrom(
+        this.consultarGuiasDetalleService.getGuiasDetalle(
+          objEnviar.guid,
+          objEnviar.guia
+        )
+      );
 
-      // 🔧 MOCK: Simulamos que la guía ya fue validada con datos completos
+      console.log('Detalle de la guía:', detalle);
 
-      if (accionF === 1) {
-        await this.bus.request<RespuestaDto>(
-          'MF_OrquestadorPrincipal:accionadorMF',
-          { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
-        );
-        return;
-      } else if (accionF === 2) {
-        this.guia.validada = true;
-        this.guia.origen = {
-          ...this.guia.origen,
-          direccionRemitente:
-            'Av. El Dorado #69-76 Torre 1, Bogotá, Cundinamarca',
-          nombreRemitente: 'Camilo Andres Romero',
+      if (detalle?.resultado?.guia) {
+        this.guia = {
+          ...this.guia,
+          validada: true,
+          origen: {
+            ...(this.guia.origen || {}),
+            direccionRemitente: detalle.resultado.guia.direccionRemitente,
+            nombreRemitente: detalle.resultado.guia.nombreRemitente,
+          },
+          destino: {
+            ...(this.guia.destino || {}),
+            direccionDestinatario:
+              detalle?.resultado.guia.direccionDestinatario,
+            nombreDestinatario: detalle?.resultado.guia.nombreDestinatario,
+          },
         };
-        this.guia.destino = {
-          ...this.guia.destino,
-          direccionDestinatario:
-            'Calle 74 #48-10 Laureles, Medellín, Antioquia',
-          nombreDestinatario: 'Katherine Andrea Mosquera',
-        };
-
-        // Seguimos con la navegación normal
-        await this.bus.request<RespuestaDto>(
-          'MF_OrquestadorPrincipal:accionadorMF',
-          { accion: objEnviar.accion, data: objEnviar }
-        );
       }
+
+      await this.llamadoAccionadorMF(objEnviar);
     } catch (error) {
-      if ((error as Error).message === '401') {
-        console.warn('Guía requiere validación OTP');
-        await this.bus.request<RespuestaDto>(
-          'MF_OrquestadorPrincipal:accionadorMF',
-          { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
-        );
+      console.error('Error al consultar detalle de la guía:', error);
+
+      const httpError = error as HttpErrorResponse;
+      if (httpError.status === 401) {
+        await this.validarOtp(objEnviar);
       } else {
         console.error('Error inesperado:', error);
       }
     }
+  }
+
+  private async validarOtp(
+    objEnviar: Pick<ObjEnviar, 'guia' | 'guid' | 'accion'>
+  ) {
+    await this.bus.request<RespuestaDto>(
+      'MF_OrquestadorPrincipal:accionadorMF',
+      {
+        accion: 'MF_ValidacionID:validEstGuia',
+        data: objEnviar,
+      }
+    );
+  }
+
+  private async llamadoAccionadorMF(objEnviar: ObjEnviar) {
+    await this.bus.request<RespuestaDto>(
+      'MF_OrquestadorPrincipal:accionadorMF',
+      {
+        accion: `${objEnviar.accion}:recibirGuia`,
+        data: objEnviar,
+        actor: objEnviar.actor,
+      }
+    );
   }
 }

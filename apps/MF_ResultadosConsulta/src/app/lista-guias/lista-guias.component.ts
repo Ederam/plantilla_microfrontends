@@ -51,31 +51,36 @@ export class ListaGuiasComponent implements OnInit {
       .subscribe({
         next: (resp) => {
           if (resp && resp.resultado && resp.resultado.guias) {
-            this.guias = resp.resultado.guias.map((g) => ({
-              numero: g.numeroGuia.toString(),
-              estado: g.estadoGuia,
-              estadoClass: this.mapearEstadoAGuardilla(g.estadoGuia),
-              origen: {
-                fecha: this.formatoFecha(g.fechaCreacion),
-                ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
-                departamento: this.capitalizarPrimeraLetra(
-                  g.departamentoOrigen
-                ),
-                direccion: g.direccionRemitenteEnm,
-                remitente: g.emailRemitenteEnm,
-              },
-              destino: {
-                fecha: this.formatoFecha(g.fechaEstimadaEntrega),
-                ciudad: this.capitalizarPrimeraLetra(
-                  g.descripcionCiudadDestino
-                ),
-                departamento: this.capitalizarPrimeraLetra(
-                  g.departamentoDestino
-                ),
-                direccion: g.direccionDestinatarioEnm,
-                destinatario: g.emailDestinatarioEnm,
-              },
-            }));
+            this.guias = resp.resultado.guias.map((g) => {
+              const estadoFinal = g.preenvio ? 'Por iniciar' : g.estadoGuia;
+              console.log('Estado de la guía:', estadoFinal);
+
+              return {
+                numero: g.numeroGuia.toString(),
+                estado: estadoFinal,
+                estadoClass: this.mapearEstadoAGuardilla(estadoFinal),
+                origen: {
+                  fecha: this.formatoFecha(g.fechaCreacion),
+                  ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
+                  departamento: this.capitalizarPrimeraLetra(
+                    g.departamentoOrigen
+                  ),
+                  direccion: g.direccionRemitenteEnm,
+                  remitente: g.emailRemitenteEnm,
+                },
+                destino: {
+                  fecha: this.formatoFecha(g.fechaEstimadaEntrega),
+                  ciudad: this.capitalizarPrimeraLetra(
+                    g.descripcionCiudadDestino
+                  ),
+                  departamento: this.capitalizarPrimeraLetra(
+                    g.departamentoDestino
+                  ),
+                  direccion: g.direccionDestinatarioEnm,
+                  destinatario: g.emailDestinatarioEnm,
+                },
+              };
+            });
 
             console.log("this.guias: ", this.guias);
             this.seleccionada = this.guias[0]?.numero ?? '';

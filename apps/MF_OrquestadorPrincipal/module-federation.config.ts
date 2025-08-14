@@ -20,7 +20,7 @@ const config: ModuleFederationConfig = {
     'MF_TrackingGrafico',
     'MF_HistorialDetallado',
     'MF_GestionCambios',
-    'MF_ValidacionID',
+    ['MF_ValidacionID', 'http://localhost:4207'],
     'MF_EvidenciasNovedades',
     'MF_Mapa'
   ],
