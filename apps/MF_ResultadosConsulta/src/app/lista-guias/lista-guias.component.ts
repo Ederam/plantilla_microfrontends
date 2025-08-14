@@ -33,7 +33,7 @@ export class ListaGuiasComponent implements OnInit {
   guias: any[] = [];
   seleccionada = '';
   guidData: Resultado | undefined;
-  cantGuias: number = 0;
+  cantGuias = 0;
 
   @ViewChildren('guiaCard', { read: ElementRef })
   guiaCards!: QueryList<ElementRef>;
@@ -52,40 +52,41 @@ export class ListaGuiasComponent implements OnInit {
       .pipe(catchError(() => of(null)))
       .subscribe({
         next: (resp) => {
-          if (resp && resp.resultado?.guias) {
-            this.cantGuias = resp.resultado.guias.length;
-            this.guias = resp.resultado.guias.map((g: any) => ({
-              numero: g.numeroGuia.toString(),
-              estado: g.estadoGuia,
-              preenvio: g.preenvio,
-              fechaPreenvio: g.fechaPreenvio,
-              fechaEstimadaEntrega: g.fechaEstimadaEntrega,
-              estadoClass: this.mapearEstadoAGuardilla(g.estadoGuia),
-              origen: {
-                fecha: this.formatoFecha(g.fechaCreacion),
-                ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
-                departamento: this.capitalizarPrimeraLetra(
-                  g.departamentoOrigen
-                ),
-                direccion: g.direccionRemitenteEnm,
-                remitente: g.emailRemitenteEnm,
-              },
-              destino: {
-                fecha: this.formatoFecha(g.fechaEstimadaEntrega),
-                ciudad: this.capitalizarPrimeraLetra(
-                  g.descripcionCiudadDestino
-                ),
-                departamento: this.capitalizarPrimeraLetra(
-                  g.departamentoDestino
-                ),
-                direccion: g.direccionDestinatarioEnm,
-                destinatario: g.emailDestinatarioEnm,
-              },
-            }));
+          if (resp && resp.resultado && resp.resultado.guias) {
+            this.guias = resp.resultado.guias.map((g) => {
+              const estadoFinal = g.preenvio ? 'Por iniciar' : g.estadoGuia;
+              console.log('Estado de la guía:', estadoFinal);
+
+              return {
+                numero: g.numeroGuia.toString(),
+                estado: estadoFinal,
+                estadoClass: this.mapearEstadoAGuardilla(estadoFinal),
+                origen: {
+                  fecha: this.formatoFecha(g.fechaCreacion),
+                  ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
+                  departamento: this.capitalizarPrimeraLetra(
+                    g.departamentoOrigen
+                  ),
+                  direccion: g.direccionRemitenteEnm,
+                  remitente: g.emailRemitenteEnm,
+                },
+                destino: {
+                  fecha: this.formatoFecha(g.fechaEstimadaEntrega),
+                  ciudad: this.capitalizarPrimeraLetra(
+                    g.descripcionCiudadDestino
+                  ),
+                  departamento: this.capitalizarPrimeraLetra(
+                    g.departamentoDestino
+                  ),
+                  direccion: g.direccionDestinatarioEnm,
+                  destinatario: g.emailDestinatarioEnm,
+                },
+              };
+            });
 
             // Selecciona primera guía y sincroniza tracking
             this.seleccionada = this.guias[0]?.numero ?? '';
-            let datosGuia = resp.resultado.guias.find(
+            const datosGuia = resp.resultado.guias.find(
               (guia) => guia.numeroGuia ?? '' === this.seleccionada
             );
             this.seleccionarGuia(

@@ -1,18 +1,18 @@
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import {
   Input,
   Output,
   OnInit,
+  OnDestroy,
   EventEmitter,
   Component,
-  inject,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { ValidacionService } from '../validacion.service';
 import { ValidarOtpService } from '../../services/validar-otp.service';
+import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { ValidarOtpResponse } from '../../modelos/validar-otp-response.model';
 import { RespuestaDto } from '../../../modelos/modelosValidacionID';
-import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { ActorTipo } from '../../modelos/EnumActores';
 
 @Component({
@@ -22,16 +22,11 @@ import { ActorTipo } from '../../modelos/EnumActores';
   templateUrl: './ingresoOtp.component.html',
   styleUrl: './ingresoOtp.component.scss',
 })
-export class IngresoOtpComponent implements OnInit {
+export class IngresoOtpComponent implements OnInit, OnDestroy {
   @Input() length = 6;
   @Output() otpVerified = new EventEmitter<string>();
 
-  private validacionService = inject(ValidacionService);
-  private validarOtpService = inject(ValidarOtpService);
-  private bus = inject(MessageBusService);
-
   contador = 120;
-  intervalId: ReturnType<typeof setInterval> | null = null;
   mostrarReenviar = false;
   codigoInvalido = false;
   digitos: string[] = [];
@@ -39,13 +34,41 @@ export class IngresoOtpComponent implements OnInit {
   intentosFallidos = 0;
   maxIntentos = 3;
 
-  //Desde el constructor vacía el arreglo de digitos
-  constructor() {
+  private intervalId: ReturnType<typeof setInterval> | null = null;
+  private readonly teclasPermitidas = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight'];
+
+  constructor(
+    private validacionService: ValidacionService,
+    private validarOtpService: ValidarOtpService,
+    private bus: MessageBusService
+  ) {
     this.digitos = new Array(this.length).fill('');
   }
 
-  //Si la cantidad de intentos ya es la permitida se activa el bloqueo, se fuerza a mostrar la modal de bloqueo y se devuelve al paso inicial
-  verificarIntentos() {
+  ngOnInit() {
+    this.iniciarContador();
+  }
+
+  ngOnDestroy() {
+    this.clearInterval();
+  }
+
+  private clearInterval() {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+      this.intervalId = null;
+    }
+  }
+
+  private focusNext(input: HTMLInputElement) {
+    (input.nextElementSibling as HTMLInputElement)?.focus();
+  }
+
+  private focusPrev(input: HTMLInputElement) {
+    (input.previousElementSibling as HTMLInputElement)?.focus();
+  }
+
+  private verificarIntentos() {
     if (this.intentosFallidos >= this.maxIntentos) {
       this.validacionService.bloquearIntento();
       this.validacionService.forzarMostrarModalBloqueo();
@@ -53,13 +76,8 @@ export class IngresoOtpComponent implements OnInit {
     }
   }
 
-  //Inicializa el contador que registra cuanto tiempo tiene para generar otro código
-  ngOnInit() {
-    this.iniciarContador();
-  }
-
-  //Administra el contador, arranca desde el inicio o desde cuando vuelvan a generar otro código OTP
-  iniciarContador() {
+  private iniciarContador() {
+    this.clearInterval();
     this.contador = 5;
     this.mostrarReenviar = false;
 
@@ -67,92 +85,52 @@ export class IngresoOtpComponent implements OnInit {
       this.contador--;
       if (this.contador <= 0) {
         this.mostrarReenviar = true;
-        if (this.intervalId) {
-          clearInterval(this.intervalId);
-        }
+        this.clearInterval();
       }
     }, 1000);
   }
 
-  //Debido a que el llenado del código es el que dispara la validación se tiene la lógica para llamar el validar
-  //además se valida que las teclas solo sean numeros, tab, backspace o las flechas izquierda y derecha
   onKeyDown(event: KeyboardEvent, index: number) {
     const tecla = event.key;
     const input = event.target as HTMLInputElement;
-
-    const teclasPermitidas = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight'];
     const esNumero = /^[0-9]$/.test(tecla);
 
-    if (!esNumero && !teclasPermitidas.includes(tecla)) {
+    if (!esNumero && !this.teclasPermitidas.includes(tecla)) {
       event.preventDefault();
       return;
     }
 
     if (esNumero) {
       this.digitos[index] = tecla;
-
-      if (index < this.length - 1) {
-        const proximaEntrada = input.nextElementSibling as HTMLInputElement;
-        if (proximaEntrada) proximaEntrada.focus();
-      }
-
+      if (index < this.length - 1) this.focusNext(input);
       event.preventDefault();
     }
 
     if (tecla === 'Backspace') {
-      if (this.digitos[index] !== '') {
+      if (this.digitos[index]) {
         this.digitos[index] = '';
       } else if (index > 0) {
-        const entradaAnterior =
-          input.previousElementSibling as HTMLInputElement;
-        if (entradaAnterior) entradaAnterior.focus();
+        this.focusPrev(input);
       }
-
       event.preventDefault();
     }
 
-    if (tecla === 'ArrowRight' && index < this.length - 1) {
-      const proximaEntrada = input.nextElementSibling as HTMLInputElement;
-      if (proximaEntrada) proximaEntrada.focus();
-    }
+    if (tecla === 'ArrowRight' && index < this.length - 1) this.focusNext(input);
+    if (tecla === 'ArrowLeft' && index > 0) this.focusPrev(input);
 
-    if (tecla === 'ArrowLeft' && index > 0) {
-      const entradaAnterior = input.previousElementSibling as HTMLInputElement;
-      if (entradaAnterior) entradaAnterior.focus();
-    }
-
-    //Si el código ya está completo se valida el OTP
-    if (this.codigoCompleto) {
-      //this.irAlPasoSiguiente();
-      this.enviarCodigo();
-    }
+    if (this.codigoCompleto) this.enviarCodigo();
   }
 
-  //Realiza el llamado al validador, verifica la cantidad de intentos, si es correcto llama al paso siguiente (Ver más o Modificar)
-  enviarCodigo() {
+  private enviarCodigo() {
     const codigo = this.digitos.join('');
+    const { guid, numeroGuia, actorSeleccionado, medioSeleccionado } = this.validacionService;
 
-    const datos = {
-      guid: this.validacionService.guid,
-      numeroGuia: this.validacionService.numeroGuia,
-      actor: this.validacionService.actorSeleccionado,
-      medio: this.validacionService.medioSeleccionado,
-    };
+    if (actorSeleccionado === undefined) throw new Error('Actor no definido');
+    if (medioSeleccionado === undefined) throw new Error('Medio no definido');
 
-    if (datos.actor === undefined) throw new Error('Actor no definido');
-
-    if (datos.medio === undefined) throw new Error('Medio no definido');
-
-    if (datos.guid && datos.numeroGuia && datos.actor && datos.medio) {
-      //Llamada al back
+    if (guid && numeroGuia && actorSeleccionado && medioSeleccionado) {
       this.validarOtpService
-        .ValidarOtp(
-          datos.guid,
-          datos.numeroGuia,
-          datos.actor,
-          datos.medio,
-          codigo
-        )
+        .ValidarOtp(guid, numeroGuia, actorSeleccionado, medioSeleccionado, codigo)
         .subscribe({
           next: (resp: ValidarOtpResponse) => {
             if (resp.resultado?.validacionExitosa) {
@@ -174,46 +152,40 @@ export class IngresoOtpComponent implements OnInit {
     }
   }
 
-  //Si se vence el código da la opción de volverlo a generar y reiniciar el contador
   reenviarCodigo() {
     this.iniciarContador();
     this.enviarCodigo();
   }
 
-  //Continua con el proceso (Ver Más o Modificar)
-  async irAlPasoSiguiente() {
-    await this.bus.request<RespuestaDto>(
-      'MF_OrquestadorPrincipal:accionadorMF',
+  private irAlPasoSiguiente() {
+    this.bus.request<RespuestaDto>(
+      'MF_OrquestadorPrincipal:mostrarDatosPosValidacion',
       {
-        accion: `${this.validacionService.accionSiguiente}:recibirGuia`,
         data: {
           guia: this.validacionService.numeroGuia,
+          guid: this.validacionService.guid,
+          accion: this.validacionService.accionSiguiente,
           actor:
             this.validacionService.actorSeleccionado === 1
               ? ActorTipo.Remitente
               : ActorTipo.Destinatario,
+          guid: this.validacionService.guid,
+          IdActor: this.validacionService.actorSeleccionado,
         },
       }
     );
   }
 
-  //Evalua que ninguno de los digitos este vacío
   get codigoCompleto(): boolean {
     return this.digitos.every((d) => d !== '');
   }
 
-  //Verifica si el código se está digitando, esta completo y es válido o es inválido
   getEstadoDigito() {
-    if (this.codigoInvalido) {
-      return 'invalido';
-    }
-    if (this.codigoCompleto) {
-      return 'valido';
-    }
+    if (this.codigoInvalido) return 'invalido';
+    if (this.codigoCompleto) return 'valido';
     return 'digitando';
   }
 
-  //Verifica digito por digito si ya se diligenció
   esDigitoLleno(index: number): boolean {
     return !!this.digitos[index]?.trim();
   }

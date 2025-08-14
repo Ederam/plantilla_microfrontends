@@ -59,6 +59,7 @@
     "webpack": "^5.100.2"
   },
   "dependencies": {
+    "@angular-architects/module-federation": "^20.0.0",
     "@angular/common": "~20.0.0",
     "@angular/compiler": "~20.0.0",
     "@angular/core": "~20.0.0",
