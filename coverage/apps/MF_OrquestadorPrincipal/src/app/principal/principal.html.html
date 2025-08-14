@@ -3,15 +3,15 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for src/app/principal/principal.html</title>
+    <title>Code coverage report for apps/MF_OrquestadorPrincipal/src/app/principal/principal.html</title>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="../../../prettify.css" />
-    <link rel="stylesheet" href="../../../base.css" />
-    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
+    <link rel="stylesheet" href="../../../../../prettify.css" />
+    <link rel="stylesheet" href="../../../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style type='text/css'>
         .coverage-summary .sorter {
-            background-image: url(../../../sort-arrow-sprite.png);
+            background-image: url(../../../../../sort-arrow-sprite.png);
         }
     </style>
 </head>
@@ -19,7 +19,7 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../../index.html">All files</a> / <a href="index.html">src/app/principal</a> principal.html</h1>
+        <h1><a href="../../../../../index.html">All files</a> / <a href="index.html">apps/MF_OrquestadorPrincipal/src/app/principal</a> principal.html</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
@@ -200,7 +200,47 @@
 <a name='L135'></a><a href='#L135'>135</a>
 <a name='L136'></a><a href='#L136'>136</a>
 <a name='L137'></a><a href='#L137'>137</a>
-<a name='L138'></a><a href='#L138'>138</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -357,7 +397,7 @@
           &lt;ul
             class="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 flex overflow-x-auto rounded-full bg-gray-100 p-1 px-4"
             role="tablist"&gt;
-            &lt;li *ngFor="let t of tabs"&gt;
+            &lt;li *ngFor="let t of tabsMostrar"&gt;
               &lt;button (click)="selectedTab = t.key" [ngClass]="{
                   'bg-white text-gray-900 font-semibold shadow-sm': selectedTab === t.key,
                   'text-gray-700': selectedTab !== t.key,
@@ -380,14 +420,12 @@
               &lt;/ng-container&gt;
               &lt;router-outlet *ngSwitchCase="'historicos'" name="MF_HistorialDetallado"&gt;&lt;/router-outlet&gt;
               &lt;router-outlet *ngSwitchCase="'cambios'" name="MF_GestionCambios"&gt;&lt;/router-outlet&gt;
-              &lt;ng-container *ngSwitchCase="'IntentosEntrega'"&gt;
-                &lt;mi-org-entrega-fallida *ngIf="MF_Mostrar == 'Comprobante_Envio'"
-                  class="relative flex-[2]"&gt;&lt;/mi-org-entrega-fallida&gt;
-              &lt;/ng-container&gt;
               &lt;mi-org-reclamo-oficina *ngSwitchCase="'EntregaOficina'"&gt;&lt;/mi-org-reclamo-oficina&gt;
-              &lt;mi-org-devuelto-remitente *ngSwitchCase="'DevueltoRemitente'"&gt;&lt;/mi-org-devuelto-remitente&gt;
               &lt;ng-container *ngSwitchCase="'IntentosEntrega'"&gt;
-                &lt;mi-org-entrega-fallida class="relative flex-[2]"&gt;&lt;/mi-org-entrega-fallida&gt;
+                &lt;mi-org-devuelto-remitente *ngIf="estadoGlobal == 'devuelto al remitente'" class="relative flex-[2]"&gt;
+                &lt;/mi-org-devuelto-remitente&gt;
+                &lt;mi-org-entrega-fallida *ngIf="estadoGlobal != 'devuelto al remitente'" class="relative flex-[2]"&gt;
+                &lt;/mi-org-entrega-fallida&gt;
               &lt;/ng-container&gt;
             &lt;/ng-container&gt;
           &lt;/div&gt;
@@ -404,29 +442,34 @@
     &lt;div class="absolute top-[3.7vh] z-10 flex h-full w-full gap-x-[1.48vw] px-6 pointer-events-none sm:p-0"&gt;
       @if(mostrarPanel){
       &lt;div class="ml-[2.5vw] flex justify-center sm:justify-start"&gt;
-        &lt;div class="pointer-events-auto relative flex h-[91.856vh] w-[21.25vw] flex-col gap-y-[1.48vh] flex-shrink-0"&gt;
+        &lt;div class="pointer-events-auto relative flex h-[91.856vh] w-[21.25vw] flex-col gap-y-[1.18vh] flex-shrink-0"&gt;
           &lt;div class="flex h-[5.1vh] items-center rounded-t-2xl bg-white px-[1.25vw] pt-[0.74vh] pb-[0.73vh]"&gt;
             &lt;router-outlet name="buscar_guias"&gt;&lt;/router-outlet&gt;
           &lt;/div&gt;
           &lt;div
             class="scroll-thin scroll-with-end pointer-events-auto relative h-[85.926vh] overflow-y-auto rounded-b-xl bg-white p-4 shadow-md"&gt;
-            &lt;div
-              class="bg-chevronLeft absolute top-1/2 right-0 flex h-12 w-6 -translate-y-1/2 translate-x-5 cursor-pointer items-center justify-center rounded-r-xl border-none bg-white bg-center bg-no-repeat"
-              (click)="colapsarPanel()"&gt;&lt;/div&gt;
             &lt;router-outlet name="MF_ResultadosConsulta"&gt;&lt;/router-outlet&gt;
           &lt;/div&gt;
+          &lt;div
+            class="bg-chevronLeft absolute top-1/2 right-0 flex h-12 w-6 -translate-y-1/2 translate-x-5 cursor-pointer items-center justify-center rounded-r-xl border-none bg-white bg-center bg-no-repeat"
+            (click)="colapsarPanel()"&gt;&lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
-      }
-      @if(!mostrarPanel){
-      &lt;div class="ml-[2.5vw] h-screen flex-shrink-0 flex h-[91.856vh] w-[4.84vw] flex-col gap-y-[1.48vh]"&gt;
-        &lt;div class="flex h-[5.1vh] items-center rounded-t-2xl bg-white px-4"&gt;
-          &lt;p&gt;lupa&lt;/p&gt;
+      } @if(!mostrarPanel){
+      &lt;div class="pointer-events-auto ml-[2.5vw] flex-shrink-0 flex h-[91.856vh] w-[4.84vw] flex-col gap-y-[1.18vh]"&gt;
+        &lt;div class="flex h-[5.1vh] items-center rounded-t-2xl bg-white"&gt;
+          &lt;div (click)="mostrarPanel = true" class="text-gray-600 hover:text-gray-800 cursor-pointer m-auto"&gt;
+            &lt;svg _ngcontent-ng-c3080648654="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2" class="h-6 w-6"&gt;
+              &lt;path _ngcontent-ng-c3080648654="" stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-4.35-4.35m0 0a7 7 0 1 0-9.9-9.9 7 7 0 0 0 9.9 9.9z"&gt;&lt;/path&gt;
+            &lt;/svg&gt;
+          &lt;/div&gt;
         &lt;/div&gt;
-        &lt;div class="pointer-events-auto relative h-[85.4vh] rounded-b-xl bg-white p-4 shadow-md"&gt;
-          &lt;div class="flex h-20 items-center justify-center rounded-xl border bg-white shadow-md"&gt;
+        &lt;div class="pointer-events-auto relative h-[85.4vh] rounded-b-xl bg-white shadow-md pt-4"&gt;
+          &lt;div (click)="mostrarPanel = true" class="flex h-14 items-center justify-center rounded-xl border bg-white shadow-md cursor-pointer w-9/12 m-auto"&gt;
             &lt;div class="bg-ubicacionCaja h-12 w-6 bg-center bg-no-repeat"&gt;&lt;/div&gt;
-            &lt;span class="text-lg font-semibold"&gt;1&lt;/span&gt;
+            &lt;span class="text-lg font-semibold"&gt;{{cantGuiasGlobal}}&lt;/span&gt;
           &lt;/div&gt;
           &lt;div
             class="bg-chevronRight absolute top-1/2 right-0 flex h-12 w-6 -translate-y-1/2 translate-x-5 cursor-pointer items-center justify-center rounded-r-xl border-none bg-white bg-center bg-no-repeat pointer-events-auto"
@@ -439,6 +482,23 @@
         &lt;div class="pointer-events-auto h-[21.4vh] rounded-2xl bg-white"&gt;
           &lt;router-outlet name="MF_TrackingGrafico"&gt;&lt;/router-outlet&gt;
         &lt;/div&gt;
+&nbsp;
+        @for(mensaje of mensajes; track mensaje.mensaje){
+        &lt;div
+          class="bg-white text-left text-sm rounded-xl shadow px-[2.5vw] py-[2.222vh] mt-[0.648vh]"
+        &gt;
+          &lt;div
+            class="h-[4.444vh] px-[0.833vw] mensaje-informativo rounded-xl text-[1.667vh] inline-flex align-middle items-center font-ppMoriRegular"
+          &gt;
+            &lt;div
+              class="bg-circuloInformativo bg-no-repeat bg-center w-[1.5vw] h-[3.222vh] mr-[0.521vw]"
+            &gt;&lt;/div&gt;
+            &lt;span&gt;{{mensaje.mensaje}} &lt;/span&gt;
+            &amp;nbsp;&lt;b&gt;{{mensaje.fechaEntrega| date:"dd/MM/yyyy"}}&lt;/b&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        }
+&nbsp;
         &lt;ng-container *ngIf="MF_Mostrar"&gt;
           &lt;ng-container *ngIf="MF_Mostrar === 'MF_ValidacionID'; else restoMF"&gt;
             &lt;router-outlet name="MF_ValidacionID"&gt;&lt;/router-outlet&gt;
@@ -481,16 +541,16 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-08-12T12:55:06.875Z
+                at 2025-08-14T20:16:35.918Z
             </div>
-        <script src="../../../prettify.js"></script>
+        <script src="../../../../../prettify.js"></script>
         <script>
             window.onload = function () {
                 prettyPrint();
             };
         </script>
-        <script src="../../../sorter.js"></script>
-        <script src="../../../block-navigation.js"></script>
+        <script src="../../../../../sorter.js"></script>
+        <script src="../../../../../block-navigation.js"></script>
     </body>
 </html>
     
