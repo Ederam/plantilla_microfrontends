@@ -213,6 +213,7 @@ export class ListaGuiasComponent implements OnInit {
     fechaEstimadaEntrega: string,
     fechaPreenvio: string
   ): void {
+    console.log('fechaPreenvio:::', fechaPreenvio);
     this.seleccionada = numero;
     if (
       estado.toLowerCase() == '1º intento entrega' ||

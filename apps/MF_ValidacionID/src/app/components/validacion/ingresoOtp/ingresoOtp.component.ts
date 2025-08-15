@@ -7,14 +7,13 @@ import {
   OnDestroy,
   EventEmitter,
   Component,
-  inject,
 } from '@angular/core';
 import { ValidacionService } from '../validacion.service';
 import { ValidarOtpService } from '../../services/validar-otp.service';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { ValidarOtpResponse } from '../../modelos/validar-otp-response.model';
 import { RespuestaDto } from '../../../modelos/modelosValidacionID';
-import { ActorTipo } from '../../modelos/EnumActores';
+import { ActorTipo } from '../../../../../../MF_ResultadosConsulta/src/app/modelos/EnumActores';
 
 @Component({
   selector: 'app-ingreso-otp',
@@ -43,11 +42,11 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
     'ArrowRight',
   ];
 
-  private validacionService = inject(ValidacionService);
-  private validarOtpService = inject(ValidarOtpService);
-  private bus = inject(MessageBusService);
-
-  constructor() {
+  constructor(
+    private validacionService: ValidacionService,
+    private validarOtpService: ValidarOtpService,
+    private bus: MessageBusService
+  ) {
     this.digitos = new Array(this.length).fill('');
   }
 
@@ -178,12 +177,7 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
         data: {
           guia: this.validacionService.numeroGuia,
           guid: this.validacionService.guid,
-          accion: this.validacionService.accionSiguiente,
-          actor:
-            this.validacionService.actorSeleccionado === 1
-              ? ActorTipo.Remitente
-              : ActorTipo.Destinatario,
-          IdActor: this.validacionService.actorSeleccionado,
+          accion: this.validacionService.accionSiguiente
         },
       }
     );
