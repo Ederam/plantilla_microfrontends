@@ -5,14 +5,8 @@ import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
 import { ConsultarGuiasDetalleService } from '../services/consultar-guias-detalle-service';
 import { firstValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
-
-interface ObjEnviar {
-  guia: string;
-  guid: string;
-  accion: string;
-  actor: string;
-}
-
+import { ParametrosValidacionToken } from 'shared/src/lib/interfaces/parametros-validacion-token.interface';
+import { ActorTipo } from '../modelos/EnumActores';
 @Component({
   selector: 'app-guia-card',
   standalone: true,
@@ -23,26 +17,25 @@ interface ObjEnviar {
 export class GuiaCardComponent implements OnInit {
   private bus = inject(MessageBusService);
   private consultarGuiasDetalleService = inject(ConsultarGuiasDetalleService);
+  private objEnviar!: ParametrosValidacionToken;
 
   @Input() guia: any = { origen: {}, destino: {} };
   @Input() expandida = false;
 
   ngOnInit(): void {
-    const self = this;
     this.bus.handle(
       'MF_OrquestadorPrincipal:mostrarDatosPosValidacion',
       async (payload) => {
-        const objEnviar = {
+        this.objEnviar = {
           guia: (payload as any).data.guia,
           guid: (payload as any).data.guid,
           accion: (payload as any).data.accion,
-          actor: (payload as any).data.actor,
         };
-        console.log('this.guia dentro de handler:', self.guia);
+        console.log('this.guia dentro de handler:', this.guia);
 
-        await this.consultarDetalleGuia(objEnviar);
+        await this.consultarDetalleGuia(this.objEnviar);
 
-        return objEnviar;
+        return this.objEnviar;
       }
     );
   }
@@ -51,7 +44,7 @@ export class GuiaCardComponent implements OnInit {
     const guidURL =
       new URLSearchParams(window.location.search).get('emp') || '';
 
-    const objEnviar: ObjEnviar = {
+    this.objEnviar = {
       guia: numGuia,
       guid: guidURL,
       actor: 'Remitente',
@@ -64,13 +57,13 @@ export class GuiaCardComponent implements OnInit {
     };
 
     if (accionF === 2) {
-      await this.consultarDetalleGuia(objEnviar);
+      await this.consultarDetalleGuia(this.objEnviar);
     } else if (accionF === 1) {
-      await this.validarOtp(objEnviar);
+      await this.validarOtp(this.objEnviar);
     }
   }
 
-  private async consultarDetalleGuia(objEnviar: ObjEnviar) {
+  private async consultarDetalleGuia(objEnviar: ParametrosValidacionToken) {
     try {
       // 🔧 MOCK: Simulación de datos
       const detalle = await firstValueFrom(
@@ -98,7 +91,15 @@ export class GuiaCardComponent implements OnInit {
             nombreDestinatario: detalle?.resultado.guia.nombreDestinatario,
           },
         };
+        objEnviar.idActor = detalle.resultado.guia.tipoUsuario || 1;
+        objEnviar.actor =
+          objEnviar.idActor === 1
+            ? ActorTipo.Remitente
+            : objEnviar.idActor === 2
+            ? ActorTipo.Destinatario
+            : ActorTipo.Remitente; // Default to Remitente if not specified
       }
+      console.log('objEnviar después de consultar detalle:', objEnviar);
 
       await this.llamadoAccionadorMF(objEnviar);
     } catch (error) {
@@ -114,7 +115,7 @@ export class GuiaCardComponent implements OnInit {
   }
 
   private async validarOtp(
-    objEnviar: Pick<ObjEnviar, 'guia' | 'guid' | 'accion'>
+    objEnviar: Pick<ParametrosValidacionToken, 'guia' | 'guid' | 'accion'>
   ) {
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
@@ -125,13 +126,13 @@ export class GuiaCardComponent implements OnInit {
     );
   }
 
-  private async llamadoAccionadorMF(objEnviar: ObjEnviar) {
+  private async llamadoAccionadorMF(objEnviar: ParametrosValidacionToken) {
+    console.log('Llamando a accionadorMF con objEnviar:', objEnviar);
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
       {
         accion: `${objEnviar.accion}:recibirGuia`,
         data: objEnviar,
-        actor: objEnviar.actor,
       }
     );
   }

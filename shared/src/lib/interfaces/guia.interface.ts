@@ -23,4 +23,5 @@ export interface Guia {
   descripcionCiudadDestino: string;
   departamentoOrigen: string;
   departamentoDestino: string;
+  tipoUsuario: number;
   }
