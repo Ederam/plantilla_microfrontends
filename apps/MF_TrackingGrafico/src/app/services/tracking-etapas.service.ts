@@ -6,21 +6,11 @@ import { EtapaEstado } from '../enums/etapa.enum';
 
 @Injectable({ providedIn: 'root' })
 export class TrackingEtapasService {
-  /*construirEtapas(
-    estado: EstadoTracking,
-    resultado: TrackingResultado
-  ): Etapa[] {
-    const config = TRACKING_ETAPAS_MAP[estado];
-    if (!config) return [];
-
-    return config.map((etapaConfig) => ({
-      titulo: etapaConfig.titulo,
-      fecha: resultado[etapaConfig.key] ?? null,
-      estado: etapaConfig.estado,
-      color: etapaConfig.color,
-    }));
-  }*/
-
+  /**
+   * Construye la lista de etapas a partir del estado y el resultado.
+   * - Si `mostrarPorIniciar` = false, se oculta la etapa "Por iniciar" (por título o por enum).
+   * - Si `mostrarPorIniciar` = true, se incluye normalmente.
+   */
   construirEtapas(
     estado: EstadoTracking,
     resultado: TrackingResultado,
@@ -29,65 +19,73 @@ export class TrackingEtapasService {
     const config = TRACKING_ETAPAS_MAP[estado];
     if (!config) return [];
 
-    // Si NO es preenvío, ocultamos "Por iniciar"
+    // Normalizador defensivo para no depender del texto exacto del título
+    const normaliza = (s: string) => (s || '').toLowerCase().replace(/\s|_/g, '-');
+
+    // Si NO es preenvío, filtramos "Por iniciar" por título o por enum
     const base = mostrarPorIniciar
       ? config
-      : config.filter(c => c.titulo !== 'Por iniciar' && c.estado !== EtapaEstado.PorIniciar);
+      : config.filter(c =>
+          !(c.estado === EtapaEstado.PorIniciar || normaliza(c.titulo) === 'por-iniciar')
+        );
 
-
-    return config.map((etapaConfig) => ({
+    // OJO: aquí mapeamos sobre "base" (no sobre "config")
+    return base.map((etapaConfig) => ({
       titulo: etapaConfig.titulo,
-      fecha: resultado[etapaConfig.key] ?? null,
+      fecha: (resultado as any)[etapaConfig.key] ?? null,
       estado: etapaConfig.estado,
       color: etapaConfig.color,
     }));
   }
 
+  /**
+   * Regresa el índice de la última etapa con fecha.
+   * - Si el estado es En-Curso:
+   *   1) Prioriza la etapa de tránsito (Transito/Viajando) si tiene fecha.
+   *   2) Si no, toma la última con fecha ignorando "Entrega estimada".
+   * - Fallback: última con fecha.
+   */
   obtenerIndiceUltimaEtapaConFecha(
     etapas: Etapa[],
-    estadoTracking: string
+    estadoTracking: EstadoTracking | string
   ): number {
-    const isEnCurso = estadoTracking === 'En-Curso';
+    if (!etapas?.length) return 0;
 
-    // helper: último índice que cumpla el predicado
+    const asEnum = String(estadoTracking) as EstadoTracking;
     const findLastIndex = (arr: Etapa[], pred: (e: Etapa) => boolean) => {
       for (let i = arr.length - 1; i >= 0; i--) if (pred(arr[i])) return i;
       return -1;
     };
 
-    if (isEnCurso) {
-      // 1) si "Viajando/Transito" tiene fecha, devolver esa
-      const idxViajando = findLastIndex(
+    const esEnCurso =
+      asEnum === EstadoTracking.EnCurso || String(estadoTracking) === 'En-Curso';
+
+    if (esEnCurso) {
+      // 1) Preferimos tránsito si existe fecha
+      const idxTransito = findLastIndex(
         etapas,
         (e) =>
           !!e.fecha &&
-          (e.titulo === 'Viajando' ||
-            e.estado === 'Transito') /* o EtapaEstado.Transito */
+          (
+            e.estado === EtapaEstado.Transito ||
+            e.titulo === 'Viajando' // por compatibilidad si aún usas el texto
+          )
       );
-      if (idxViajando !== -1) return idxViajando;
+      if (idxTransito !== -1) return idxTransito;
 
-      // 2) si no, tomar la última con fecha pero
-      //    **ignorando "Entrega estimada"**
+      // 2) Última con fecha ignorando "Entrega estimada"
       const idxSinEstimado = findLastIndex(
         etapas,
-        (e) => !!e.fecha && e.titulo !== 'Entrega estimada'
-        /* o e.estado !== EtapaEstado.EntregaEstimada */
+        (e) =>
+          !!e.fecha &&
+          e.estado !== EtapaEstado.Estimada &&
+          e.titulo !== 'Entrega estimada'
       );
       if (idxSinEstimado !== -1) return idxSinEstimado;
     }
 
-    // Fallback general: última con fecha (comportamiento anterior)
+    // Fallback: última con fecha
     const idxGeneral = findLastIndex(etapas, (e) => !!e.fecha);
     return idxGeneral !== -1 ? idxGeneral : 0;
-    // return (
-    //   [...etapas]
-    //     .map((e, idx) => (e.fecha ? idx : -1))
-    //     .filter((idx) => idx !== -1)
-    //     .pop() ?? 0
-    // );
-  }
-
-  normaliza(s: string) {
-    return (s || '').toLowerCase().replace(/\s|_/g, '-'); // "En curso" -> "en-curso"
   }
 }

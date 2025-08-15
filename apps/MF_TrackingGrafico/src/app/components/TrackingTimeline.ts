@@ -58,8 +58,8 @@ export class TrackingTimeline implements OnInit {
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
       this.guiaRecibida = (payload as any).guia;
       this.preenvio = (payload as any).esPreenvio;
-      this.fechaPreenvio = (payload as any).fechaPreenvio;
-      console.log(` Es preenvio: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);
+      this.fechaPreenvio = (payload as any).fechaPreenvio;  
+      console.log(` Es preenvio linea 62: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);    
       this.obtenerTracking();
     });
   }
@@ -90,7 +90,8 @@ export class TrackingTimeline implements OnInit {
         if (!response.operacionExitosa || !response.resultado) return;
 
         this.resultadoRespuesta = response.resultado;
-
+        //this.preenvio=true;
+        console.log(` Es preenvio 92: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);
         if (this.preenvio) {
           this.resultadoRespuesta.porIniciar = this.fechaPreenvio;
         }
