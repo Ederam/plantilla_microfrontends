@@ -13,24 +13,26 @@ export class GestionCambiosService {
 
   obtenerOpciones(): Observable<OpcionAccion[]> {
     return this.http.get<OpcionAccion[]>(
-      `${this.baseUrl}${'ConsultarTiposDevolucion'}`
+      `${this.baseUrl}${'Cambios/ConsultarTiposDevolucion'}`
     );
   }
 
   ObtenerTipoDireccion(): Observable<TipoDireccion[]> {
-    return this.http.get<any>(`${this.baseUrl}${'ConsultarTipoDireccion'}`);
+    return this.http.get<any>(
+      `${this.baseUrl}${'Cambios/ConsultarTipoDireccion'}`
+    );
   }
 
   ValidarMotivoPrimerIntento(ObjetoMotivo: any): Observable<any> {
     return this.http.post<any>(
-      `${this.baseUrl}${'ConsultarConfiguracionPorMotivo'}`,
+      `${this.baseUrl}${'Cambios/ConsultarConfiguracionPorMotivo'}`,
       ObjetoMotivo
     );
   }
 
   GuardarCambioDireccion(ObjetoCambios: any): Observable<any> {
     return this.http.post<any>(
-      `${this.baseUrl}${'GestionarCambioDireccion'}`,
+      `${this.baseUrl}${'Cambios/GestionarCambioDireccion'}`,
       ObjetoCambios
     );
   }
@@ -39,7 +41,14 @@ export class GestionCambiosService {
     return this.http.get<any>(
       `${
         this.baseUrl
-      }${'ConsultarDirecciones?guid='}${guid}&numeroguia=${numeroguia}`
+      }${'Cambios/ConsultarDirecciones?guid='}${guid}&numeroguia=${numeroguia}`
+    );
+  }
+
+  GuardarCambioVecino(ObjetoEntregaVecino: any): Observable<any> {
+    return this.http.post<any>(
+      `${this.baseUrl}${'CambiosVecino/CambiosEntregaVecino'}`,
+      ObjetoEntregaVecino
     );
   }
 }

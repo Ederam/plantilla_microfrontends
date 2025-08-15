@@ -408,37 +408,43 @@ export class Principal {
   private construirPayloadEntregaVecino() {
     const cambioDireccionForm = this.form.get('entregaVecino')?.value;
     return {
-      Guid: this.guidGlobal ?? '',
+      IdConsulta: this.guidGlobal ?? '',
       NumeroGuia: this.guiaGlobal ?? '',
-      nombreVecino: cambioDireccionForm.nombreVecino,
-      direccionVecino: cambioDireccionForm.ubicacionVecino,
+      NombresApellidos: cambioDireccionForm.nombreVecino,
+      Ubicacion: cambioDireccionForm.ubicacionVecino,
       TratamientoDatos: this.form.get('aceptarTerminos')?.value ?? false,
+      TipoUsuario: 1 /*Aca va el id del tipo de usuario remitente o destinatario*/,
     };
   }
 
   /**
    * Guarda los cambios de dirección llamando al servicio correspondiente.
    */
-    GuardarCambios() {
-    this._gestionCambiosService.GuardarCambioDireccion(this.payload).subscribe({
-      next: (response) => this.procesarRespuestaGuardado(response),
-      error: (err) => {
-        console.error('Error al guardar cambio de direcci�n:', err);
-        Swal.fire({
-          icon: 'error',
-          text: err.error.mensaje,
-          confirmButtonText: 'Confirmar',
-          customClass: {
-            popup: 'rounded-xl p-4',
-            confirmButton:
-              'bg-black text-white px-4 py-2 rounded focus:outline-none',
-          },
-          allowEscapeKey: false,
-          allowOutsideClick: false,
-          allowEnterKey: false,
-        });
-      },
-    });
+  GuardarCambios() {
+    const accion = this.form.get('accion')?.value;
+    const servicioConsumo =
+      accion == 1 ? 'GuardarCambioDireccion' : 'GuardarCambioVecino';
+
+    (this._gestionCambiosService as any)
+      [servicioConsumo](this.payload)
+      .subscribe({
+        next: (response: any) => this.procesarRespuestaGuardado(response),
+        error: (err: any) => {
+          Swal.fire({
+            icon: 'error',
+            text: err.error.mensaje,
+            confirmButtonText: 'Confirmar',
+            customClass: {
+              popup: 'rounded-xl p-4',
+              confirmButton:
+                'bg-black text-white px-4 py-2 rounded focus:outline-none',
+            },
+            allowEscapeKey: false,
+            allowOutsideClick: false,
+            allowEnterKey: false,
+          });
+        },
+      });
   }
 
   /**
@@ -447,7 +453,6 @@ export class Principal {
    */
   private procesarRespuestaGuardado(response: any) {
     if (response.operacionExitosa) {
-      console.log('Cambio de dirección guardado correctamente:', response);
       this.cerrar(); // Cierra el modal o ventana actual
     } else {
       Swal.fire({
