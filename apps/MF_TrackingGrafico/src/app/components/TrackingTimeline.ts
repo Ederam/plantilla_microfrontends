@@ -59,6 +59,7 @@ export class TrackingTimeline implements OnInit {
       this.guiaRecibida = (payload as any).guia;
       this.preenvio = (payload as any).esPreenvio;
       this.fechaPreenvio = (payload as any).fechaPreenvio;
+      console.log(` Es preenvio: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);
       this.obtenerTracking();
     });
   }

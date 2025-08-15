@@ -60,6 +60,8 @@ export class ListaGuiasComponent implements OnInit {
               return {
                 numero: g.numeroGuia.toString(),
                 estado: estadoFinal,
+                preenvio: g.preenvio,
+                fechaPreenvio: g.fechaPreenvio,
                 estadoClass: this.mapearEstadoAGuardilla(estadoFinal),
                 origen: {
                   fecha: this.formatoFecha(g.fechaCreacion),
@@ -167,6 +169,7 @@ export class ListaGuiasComponent implements OnInit {
     fechaEstimadaEntrega: string,
     fechaPreenvio: string
   ): void {
+    console.log('fechaPreenvio:::', fechaPreenvio);
     this.seleccionada = numero;
     if (
       estado.toLowerCase() == '1º intento entrega' ||
