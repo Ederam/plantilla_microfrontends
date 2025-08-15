@@ -22,7 +22,13 @@ import { HttpStatusCode } from '@angular/common/http';
 import { novedadesRuta } from '../Interfaces/novedades-ruta';
 import { environment } from '../../environments/environment';
 
-type TrackingResult = { ok: boolean; data?: any; mensaje?: string };
+type TrackingData = {
+  estadoActual?: { nombre?: string };
+  estado?: string;
+  // Agrega aquí otras propiedades si las necesitas
+};
+
+type TrackingResult = { ok: boolean; data?: TrackingData; mensaje?: string };
 
 @Component({
   selector: 'app-lista-guias',
@@ -38,7 +44,7 @@ export class ListaGuiasComponent implements OnInit {
   guias: any[] = [];
   seleccionada = '';
   guidData: Resultado | undefined;
-  cantGuias: number = 0;
+  cantGuias = 0;
 
   @ViewChildren('guiaCard', { read: ElementRef })
   guiaCards!: QueryList<ElementRef>;
@@ -62,13 +68,11 @@ export class ListaGuiasComponent implements OnInit {
             this.cantGuias = resp.resultado.guias.length;            
             this.guias = await Promise.all(
             resp.resultado.guias.map(async (g: any) => {   
-              const estado = await this.tieneNovedadesEnRuta(g.numeroGuia, g.estadoGuia);
+              const estado = g.preenvio ? 'Por iniciar' : await this.tieneNovedadesEnRuta(g.numeroGuia, g.estadoGuia);
               return{
               numero: g.numeroGuia.toString(),
               estado:estado,              
-              preenvio: g.preenvio,
-              fechaPreenvio: g.fechaPreenvio,
-              fechaEstimadaEntrega: g.fechaEstimadaEntrega,
+              preenvio: g.preenvio,              
               estadoClass: this.mapearEstadoAGuardilla(estado),
               origen: {
                 fecha: this.formatoFecha(g.fechaCreacion),
@@ -230,10 +234,11 @@ export class ListaGuiasComponent implements OnInit {
       fechaEstimadaEntrega,
       fechaPreenvio
     );
-    this.guias = [
-      this.guias.find((g) => g.numero === numero)!,
-      ...this.guias.filter((g) => g.numero !== numero),
-    ];
+
+    const guiaEncontrada = this.guias.find((g) => g.numero === numero);
+    this.guias = guiaEncontrada
+      ? [guiaEncontrada, ...this.guias.filter((g) => g.numero !== numero)]
+      : this.guias;
 
     setTimeout(() => {
       this.cdr.detectChanges();

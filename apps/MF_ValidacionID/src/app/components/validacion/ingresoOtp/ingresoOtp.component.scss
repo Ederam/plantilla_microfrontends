@@ -1,6 +1,51 @@
+/* === ESTILOS COMUNES === */
+.estado-digitando {
+  @apply border-grisMedio text-azulInter;
+}
+
+.estado-valido {
+  @apply border-azulInter text-azulInter;
+}
+
+.estado-invalido {
+  @apply border-rojo text-colorInter;
+}
+
+.mensaje-error {
+  @apply w-full inline-flex items-start justify-center text-center gap-1 mt-2;
+}
+
+.icono-error {
+  @apply w-4 h-4 bg-invalido bg-no-repeat bg-center bg-contain;
+}
+
+.texto-error {
+  @apply font-ppMoriRegular text-rojo m-0;
+}
+
+.contador {
+  @apply w-full text-center font-ppMoriRegular text-ambar mt-5;
+}
+
+.contador-negrita {
+  @apply font-ppMoriSemibold;
+}
+
+.texto-reenvio {
+  @apply w-full text-center text-black font-ppMoriRegular;
+}
+
+.boton-reenviar {
+  @apply w-full text-center font-ppMoriSemibold text-azulInter mb-1 pb-3;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* === MÓVIL === */
 @media (max-width: 1023px) {
   .subtitulo-otp {
-    @apply absolute w-full left-0 h-[5%] text-center top-[35%] font-ppMoriRegular text-[2.5vh] text-grisOscuro mb-4;
+    @apply absolute w-full left-0 h-[5%] text-center top-[17.7vh] font-ppMoriRegular text-[2.5vh] text-grisOscuro mb-4;
   }
 
   .contenedor-casillas {
@@ -11,53 +56,27 @@
     @apply w-[12.8vw] h-[10vh] aspect-square border rounded-[10px] text-[3.5rem] text-center leading-none pt-[2%] font-ppMoriRegular transition-colors duration-200 text-azulInter;
   }
 
-  .estado-digitando {
-    @apply border-grisMedio text-azulInter;
-  }
-
-  .estado-valido {
-    @apply border-azulInter text-azulInter;
-  }
-
-  .estado-invalido {
-    @apply border-rojo text-colorInter;
-  }
-
-  .mensaje-error {
-    @apply w-full inline-flex items-start justify-center text-center gap-1 mt-2;
+  .texto-error {
+    @apply text-[2.3vh];
   }
 
   .icono-error {
-    @apply w-4 h-4 bg-invalido bg-no-repeat bg-center bg-contain mt-[0.5vh];
-  }
-
-  .texto-error {
-    @apply font-ppMoriRegular text-rojo text-[2.3vh] m-0;
+    @apply mt-[0.5vh];
   }
 
   .contador {
-    @apply w-full text-center text-[2.3vh] font-ppMoriRegular text-ambar mt-5;
-  }
-
-  .contador-negrita {
-    @apply font-ppMoriSemibold;
+    @apply text-[2.3vh];
   }
 
   .texto-reenvio {
-    @apply w-full text-center text-[2.3vh] text-black font-ppMoriRegular mt-5;
-  }
-
-  .boton-reenviar {
-    @apply w-full text-center text-[2.3vh] font-ppMoriSemibold text-azulInter mb-1 pb-3;
-    background: none;
-    border: none;
-    cursor: pointer;
+    @apply text-[2.3vh] mt-3;
   }
 }
 
+/* === DESKTOP === */
 @media (min-width: 1024px) {
   .subtitulo-otp {
-    @apply absolute w-full left-0 h-[5%] text-center top-[40%] font-ppMoriRegular text-[1.6vh] text-grisOscuro mb-4;
+    @apply absolute w-full left-0 h-[5%] text-center mt-2 font-ppMoriRegular text-[1.6vh] text-grisOscuro mb-4;
   }
 
   .contenedor-casillas {
@@ -68,46 +87,15 @@
     @apply w-[2.8vw] h-[6vh] aspect-square border rounded-[10px] text-[2.8rem] text-center leading-none pt-[2%] font-ppMoriRegular transition-colors duration-200 text-azulInter;
   }
 
-  .estado-digitando {
-    @apply border-grisMedio text-azulInter;
-  }
-
-  .estado-valido {
-    @apply border-azulInter text-azulInter;
-  }
-
-  .estado-invalido {
-    @apply border-rojo text-colorInter;
-  }
-
-  .mensaje-error {
-    @apply w-full inline-flex items-start justify-center text-center gap-1 mt-2;
-  }
-
-  .icono-error {
-    @apply w-4 h-4 bg-invalido bg-no-repeat bg-center bg-contain;
-  }
-
   .texto-error {
-    @apply font-ppMoriRegular text-rojo text-[1.3vh] m-0;
+    @apply text-[1.3vh];
   }
 
   .contador {
-    @apply w-full text-center text-[1.2vh] font-ppMoriRegular text-ambar mt-5;
-  }
-
-  .contador-negrita {
-    @apply font-ppMoriSemibold;
+    @apply text-[1.2vh];
   }
 
   .texto-reenvio {
-    @apply w-full text-center text-[1.3vh] text-black font-ppMoriRegular mt-5;
-  }
-
-  .boton-reenviar {
-    @apply w-full text-center text-[1.3vh] font-ppMoriSemibold text-azulInter mb-1 pb-3;
-    background: none;
-    border: none;
-    cursor: pointer;
+    @apply text-[1.3vh] mt-2;
   }
 }
