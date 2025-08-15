@@ -17,7 +17,13 @@ import { Router } from '@angular/router';
 import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 
-type TrackingResult = { ok: boolean; data?: any; mensaje?: string };
+type TrackingData = {
+  estadoActual?: { nombre?: string };
+  estado?: string;
+  // Agrega aquí otras propiedades si las necesitas
+};
+
+type TrackingResult = { ok: boolean; data?: TrackingData; mensaje?: string };
 
 @Component({
   selector: 'app-lista-guias',
@@ -191,10 +197,11 @@ export class ListaGuiasComponent implements OnInit {
       fechaEstimadaEntrega,
       fechaPreenvio
     );
-    this.guias = [
-      this.guias.find((g) => g.numero === numero)!,
-      ...this.guias.filter((g) => g.numero !== numero),
-    ];
+
+    const guiaEncontrada = this.guias.find((g) => g.numero === numero);
+    this.guias = guiaEncontrada
+      ? [guiaEncontrada, ...this.guias.filter((g) => g.numero !== numero)]
+      : this.guias;
 
     setTimeout(() => {
       this.cdr.detectChanges();

@@ -2,14 +2,14 @@ import { inject, Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { GenerarOtpService } from '../services/generar-otp.service';
 import * as CryptoJS from 'crypto-js';
-import { ConfigService } from '../services/app.config.service';
+import { AppConfigService } from '../services/app.config.service';
 import { environment } from '../../../environments/environment.development';
 @Injectable({
   providedIn: 'root',
 })
 export class ValidacionService {
   private generarOtpService = inject(GenerarOtpService);
-  private configService = inject(ConfigService);
+  private configService = inject(AppConfigService);
 
   numeroGuia = '';
   guid = '';
