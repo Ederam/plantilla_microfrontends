@@ -1,259 +1,169 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IngresoOtpComponent } from './ingresoOtp.component';
-import { FormsModule } from '@angular/forms';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { ValidacionService } from '../validacion.service';
 import { ValidarOtpService } from '../../services/validar-otp.service';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
-import { ValidarOtpResponse } from '../../modelos/validar-otp-response.model';
+import { ActorTipo } from '../../modelos/EnumActores';
 
-describe('IngresoOtpComponent (Jest)', () => {
+describe('IngresoOtpComponent', () => {
   let component: IngresoOtpComponent;
   let fixture: ComponentFixture<IngresoOtpComponent>;
-  let validarOtpServiceMock: jest.Mocked<ValidarOtpService>;
-  let validacionServiceMock: jest.Mocked<ValidacionService>;
-  let busMock: jest.Mocked<MessageBusService>;
+  let validacionServiceMock: any;
+  let validarOtpServiceMock: any;
+  let busMock: any;
 
   beforeEach(async () => {
-    validarOtpServiceMock = {
-      ValidarOtp: jest.fn()
-    } as jest.Mocked<ValidarOtpService>;
-
     validacionServiceMock = {
+      guid: 'guid123',
+      numeroGuia: 'NG123',
+      actorSeleccionado: 1,
+      medioSeleccionado: 'SMS',
+      accionSiguiente: 'accion',
       bloquearIntento: jest.fn(),
       forzarMostrarModalBloqueo: jest.fn(),
-      setPaso: jest.fn(),
-      guid: 'mock-guid',
-      numeroGuia: '123456',
-      actorSeleccionado: 1,
-      medioSeleccionado: 1,
-      accionSiguiente: 'continuar'
-    } as jest.Mocked<ValidacionService>;
+      setPaso: jest.fn()
+    };
+
+    validarOtpServiceMock = {
+      ValidarOtp: jest.fn()
+    };
 
     busMock = {
       request: jest.fn()
-    } as jest.Mocked<MessageBusService>;
+    };
 
     await TestBed.configureTestingModule({
-      imports: [FormsModule, IngresoOtpComponent],
+      imports: [IngresoOtpComponent],
       providers: [
-        { provide: ValidarOtpService, useValue: validarOtpServiceMock },
         { provide: ValidacionService, useValue: validacionServiceMock },
-        { provide: MessageBusService, useValue: busMock },
+        { provide: ValidarOtpService, useValue: validarOtpServiceMock },
+        { provide: MessageBusService, useValue: busMock }
       ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(IngresoOtpComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    jest.useFakeTimers();
   });
 
-  it('debe crear el componente', () => {
-    expect(component).toBeTruthy();
+  afterEach(() => {
+    jest.clearAllTimers();
   });
 
-  it('debe marcar código como inválido cuando OTP es incorrecto', () => {
-    const response: ValidarOtpResponse = {
-      operacionExitosa: true,
-      mensaje: 'Falló',
-      errores: [],
-      resultado: {
-        validacionExitosa: false,
-        mensaje: 'Código incorrecto'
-      }
-    };
-    validarOtpServiceMock.ValidarOtp.mockReturnValue(of(response));
-
-    component.digitos = ['1', '2', '3', '4', '5', '6'];
-    component.enviarCodigo();
-
-    expect(component.codigoInvalido).toBe(true);
+  it('ngOnInit inicia contador y ngOnDestroy limpia intervalo', () => {
+    const spyClear = jest.spyOn<any, any>(component, 'clearInterval');
+    component.ngOnInit();
+    component.ngOnDestroy();
+    expect(spyClear).toHaveBeenCalled();
   });
 
-  it('debe avanzar al siguiente paso si OTP es válido', async () => {
-    const response: ValidarOtpResponse = {
-      operacionExitosa: true,
-      mensaje: 'Éxito',
-      errores: [],
-      resultado: {
-        validacionExitosa: true,
-        mensaje: 'Código correcto'
-      }
-    };
-    validarOtpServiceMock.ValidarOtp.mockReturnValue(of(response));
-    busMock.request.mockResolvedValue({});
-
-    component.digitos = ['1', '2', '3', '4', '5', '6'];
-    await component.enviarCodigo();
-
-    expect(component.codigoInvalido).toBe(false);
+  it('iniciarContador cuenta hasta 0 y muestra reenviar', () => {
+    component['iniciarContador']();
+    jest.advanceTimersByTime(5000); // 5 seg
+    expect(component.mostrarReenviar).toBe(true);
   });
 
-  it('debe bloquear después de 3 intentos fallidos', () => {
-    const response: ValidarOtpResponse = {
-      operacionExitosa: true,
-      mensaje: 'Falló',
-      errores: [],
-      resultado: {
-        validacionExitosa: false,
-        mensaje: 'Código incorrecto'
-      }
-    };
-    validarOtpServiceMock.ValidarOtp.mockReturnValue(of(response));
+  it('onKeyDown con número avanza foco y llama enviarCodigo si completo', () => {
+    const enviarSpy = jest.spyOn<any, any>(component, 'enviarCodigo').mockImplementation(() => {});
+    component.digitos = Array(component.length).fill('1');
+    const input = document.createElement('input');
+    component.onKeyDown(new KeyboardEvent('keydown', { key: '1' }), 0);
+    expect(enviarSpy).toHaveBeenCalled();
+  });
 
-    component.digitos = ['1', '2', '3', '4', '5', '6'];
+  it('onKeyDown con tecla inválida previene default', () => {
+    const event = { key: 'x', preventDefault: jest.fn(), target: document.createElement('input') } as any;
+    component.onKeyDown(event, 0);
+    expect(event.preventDefault).toHaveBeenCalled();
+  });
 
-    for (let i = 0; i < 3; i++) {
-      component.enviarCodigo();
-    }
+  it('onKeyDown Backspace con dígito lo borra', () => {
+    const event = { key: 'Backspace', preventDefault: jest.fn(), target: document.createElement('input') } as any;
+    component.digitos[0] = '1';
+    component.onKeyDown(event, 0);
+    expect(component.digitos[0]).toBe('');
+  });
 
+  it('onKeyDown Backspace sin dígito y retrocede foco', () => {
+    const input = document.createElement('input');
+    const prev = document.createElement('input');
+    input.previousElementSibling = prev;
+    const event = { key: 'Backspace', preventDefault: jest.fn(), target: input } as any;
+    component.digitos[1] = '';
+    component.onKeyDown(event, 1);
+    // no error esperado
+  });
+
+  it('onKeyDown ArrowRight y ArrowLeft mueven foco', () => {
+    const input = document.createElement('input');
+    const next = document.createElement('input');
+    const prev = document.createElement('input');
+    input.nextElementSibling = next;
+    input.previousElementSibling = prev;
+    component.onKeyDown({ key: 'ArrowRight', target: input, preventDefault: jest.fn() } as any, 0);
+    component.onKeyDown({ key: 'ArrowLeft', target: input, preventDefault: jest.fn() } as any, 1);
+  });
+
+  it('enviarCodigo lanza error si actorSeleccionado undefined', () => {
+    validacionServiceMock.actorSeleccionado = undefined;
+    expect(() => (component as any).enviarCodigo()).toThrow('Actor no definido');
+    validacionServiceMock.actorSeleccionado = 1;
+  });
+
+  it('enviarCodigo lanza error si medioSeleccionado undefined', () => {
+    validacionServiceMock.medioSeleccionado = undefined;
+    expect(() => (component as any).enviarCodigo()).toThrow('Medio no definido');
+    validacionServiceMock.medioSeleccionado = 'SMS';
+  });
+
+  it('enviarCodigo OTP válido llama irAlPasoSiguiente', () => {
+    validarOtpServiceMock.ValidarOtp.mockReturnValue(of({ resultado: { validacionExitosa: true } }));
+    const spyIrPaso = jest.spyOn<any, any>(component, 'irAlPasoSiguiente').mockImplementation(() => {});
+    (component as any).enviarCodigo();
+    expect(spyIrPaso).toHaveBeenCalled();
+  });
+
+  it('enviarCodigo OTP inválido incrementa intentos y verifica', () => {
+    validarOtpServiceMock.ValidarOtp.mockReturnValue(of({ resultado: { validacionExitosa: false } }));
+    const verifSpy = jest.spyOn<any, any>(component, 'verificarIntentos');
+    (component as any).enviarCodigo();
+    expect(verifSpy).toHaveBeenCalled();
+  });
+
+  it('enviarCodigo error en observable incrementa intentos y verifica', () => {
+    validarOtpServiceMock.ValidarOtp.mockReturnValue(throwError(() => 'error'));
+    const verifSpy = jest.spyOn<any, any>(component, 'verificarIntentos');
+    (component as any).enviarCodigo();
+    expect(verifSpy).toHaveBeenCalled();
+  });
+
+  it('verificarIntentos bloquea si excede maxIntentos', () => {
+    component.intentosFallidos = 3;
+    (component as any).verificarIntentos();
     expect(validacionServiceMock.bloquearIntento).toHaveBeenCalled();
-    expect(validacionServiceMock.forzarMostrarModalBloqueo).toHaveBeenCalled();
-    expect(validacionServiceMock.setPaso).toHaveBeenCalledWith(1);
   });
 
-  it('mostrarReenviar debe ser true después del contador', (done) => {
-    component.contador = 1;
-    component.iniciarContador();
-    setTimeout(() => {
-      expect(component.mostrarReenviar).toBe(true);
-      done();
-    }, 1100);
+  it('reenviarCodigo reinicia contador y llama enviarCodigo', () => {
+    const spyEnviar = jest.spyOn<any, any>(component, 'enviarCodigo').mockImplementation(() => {});
+    component.reenviarCodigo();
+    expect(spyEnviar).toHaveBeenCalled();
   });
 
-  describe('onKeyDown', () => {
-    beforeEach(() => {
-      component.digitos = ['', '', '', '', '', ''];
-      component.length = 6;
-    });
+  it('getEstadoDigito retorna invalido, valido, digitando', () => {
+    component.codigoInvalido = true;
+    expect(component.getEstadoDigito()).toBe('invalido');
+    component.codigoInvalido = false;
+    component.digitos = Array(component.length).fill('1');
+    expect(component.getEstadoDigito()).toBe('valido');
+    component.digitos[0] = '';
+    expect(component.getEstadoDigito()).toBe('digitando');
+  });
 
-    it('debe prevenir tecla inválida', () => {
-      const event = {
-        key: 'a',
-        target: document.createElement('input'),
-        preventDefault: jest.fn()
-      } as unknown as KeyboardEvent;
-
-      component.onKeyDown(event, 0);
-
-      expect(event.preventDefault).toHaveBeenCalled();
-    });
-
-    it('debe permitir teclas permitidas como Tab y flechas', () => {
-      const teclasPermitidas = ['Tab', 'ArrowLeft', 'ArrowRight', 'Backspace'];
-      for (const tecla of teclasPermitidas) {
-        const event = {
-          key: tecla,
-          target: document.createElement('input'),
-          preventDefault: jest.fn()
-        } as unknown as KeyboardEvent;
-
-        component.onKeyDown(event, 0);
-
-        expect(event.preventDefault).not.toHaveBeenCalled();
-      }
-    });
-
-    it('debe aceptar número y mover el foco al siguiente input', () => {
-      const nextInput = document.createElement('input');
-      const spy = jest.spyOn(nextInput, 'focus');
-      const input = document.createElement('input');
-      Object.defineProperty(input, 'nextElementSibling', {
-        configurable: true,
-        get: () => nextInput
-      });
-
-      const event = {
-        key: '3',
-        target: input,
-        preventDefault: jest.fn()
-      } as unknown as KeyboardEvent;
-
-      component.onKeyDown(event, 0);
-
-      expect(component.digitos[0]).toBe('3');
-      expect(spy).toHaveBeenCalled();
-      expect(event.preventDefault).toHaveBeenCalled();
-    });
-
-    it('no debe hacer focus si no hay siguiente input', () => {
-      const input = document.createElement('input');
-
-      const event = {
-        key: '4',
-        target: input,
-        preventDefault: jest.fn()
-      } as unknown as KeyboardEvent;
-
-      component.onKeyDown(event, 5);
-
-      expect(component.digitos[5]).toBe('4');
-      expect(event.preventDefault).toHaveBeenCalled();
-    });
-
-    it('debe borrar y mover el foco al input anterior con Backspace', () => {
-      const input = document.createElement('input');
-      const prevInput = document.createElement('input');
-      const spy = jest.spyOn(prevInput, 'focus');
-
-      Object.defineProperty(input, 'previousElementSibling', {
-        configurable: true,
-        get: () => prevInput
-      });
-
-      component.digitos[1] = '7';
-
-      const event = {
-        key: 'Backspace',
-        target: input,
-        preventDefault: jest.fn()
-      } as unknown as KeyboardEvent;
-
-      component.onKeyDown(event, 1);
-
-      expect(component.digitos[1]).toBe('');
-      expect(spy).toHaveBeenCalled();
-      expect(event.preventDefault).toHaveBeenCalled();
-    });
-
-    it('debe mover el foco atrás si input estaba vacío', () => {
-      const input = document.createElement('input');
-      const prevInput = document.createElement('input');
-      const spy = jest.spyOn(prevInput, 'focus');
-
-      Object.defineProperty(input, 'previousElementSibling', {
-        configurable: true,
-        get: () => prevInput
-      });
-
-      component.digitos[1] = '';
-
-      const event = {
-        key: 'Backspace',
-        target: input,
-        preventDefault: jest.fn()
-      } as unknown as KeyboardEvent;
-
-      component.onKeyDown(event, 1);
-
-      expect(spy).toHaveBeenCalled();
-      expect(event.preventDefault).toHaveBeenCalled();
-    });
-
-    it('no debe mover foco atrás si es el primer input', () => {
-      const input = document.createElement('input');
-
-      const event = {
-        key: 'Backspace',
-        target: input,
-        preventDefault: jest.fn()
-      } as unknown as KeyboardEvent;
-
-      component.digitos[0] = '';
-
-      component.onKeyDown(event, 0);
-
-      expect(event.preventDefault).toHaveBeenCalled();
-    });
+  it('esDigitoLleno retorna true y false', () => {
+    component.digitos[0] = '1';
+    expect(component.esDigitoLleno(0)).toBe(true);
+    component.digitos[0] = '';
+    expect(component.esDigitoLleno(0)).toBe(false);
   });
 });

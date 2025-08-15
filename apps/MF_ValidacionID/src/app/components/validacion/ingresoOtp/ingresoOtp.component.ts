@@ -13,7 +13,7 @@ import { ValidarOtpService } from '../../services/validar-otp.service';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { ValidarOtpResponse } from '../../modelos/validar-otp-response.model';
 import { RespuestaDto } from '../../../modelos/modelosValidacionID';
-import { ActorTipo } from '../../modelos/EnumActores';
+import { ActorTipo } from '../../../../../../MF_ResultadosConsulta/src/app/modelos/EnumActores';
 
 @Component({
   selector: 'app-ingreso-otp',
@@ -35,7 +35,12 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
   maxIntentos = 3;
 
   private intervalId: ReturnType<typeof setInterval> | null = null;
-  private readonly teclasPermitidas = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight'];
+  private readonly teclasPermitidas = [
+    'Backspace',
+    'Tab',
+    'ArrowLeft',
+    'ArrowRight',
+  ];
 
   constructor(
     private validacionService: ValidacionService,
@@ -115,7 +120,8 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
       event.preventDefault();
     }
 
-    if (tecla === 'ArrowRight' && index < this.length - 1) this.focusNext(input);
+    if (tecla === 'ArrowRight' && index < this.length - 1)
+      this.focusNext(input);
     if (tecla === 'ArrowLeft' && index > 0) this.focusPrev(input);
 
     if (this.codigoCompleto) this.enviarCodigo();
@@ -123,14 +129,21 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
 
   private enviarCodigo() {
     const codigo = this.digitos.join('');
-    const { guid, numeroGuia, actorSeleccionado, medioSeleccionado } = this.validacionService;
+    const { guid, numeroGuia, actorSeleccionado, medioSeleccionado } =
+      this.validacionService;
 
     if (actorSeleccionado === undefined) throw new Error('Actor no definido');
     if (medioSeleccionado === undefined) throw new Error('Medio no definido');
 
     if (guid && numeroGuia && actorSeleccionado && medioSeleccionado) {
       this.validarOtpService
-        .ValidarOtp(guid, numeroGuia, actorSeleccionado, medioSeleccionado, codigo)
+        .ValidarOtp(
+          guid,
+          numeroGuia,
+          actorSeleccionado,
+          medioSeleccionado,
+          codigo
+        )
         .subscribe({
           next: (resp: ValidarOtpResponse) => {
             if (resp.resultado?.validacionExitosa) {
@@ -164,12 +177,7 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
         data: {
           guia: this.validacionService.numeroGuia,
           guid: this.validacionService.guid,
-          accion: this.validacionService.accionSiguiente,
-          actor:
-            this.validacionService.actorSeleccionado === 1
-              ? ActorTipo.Remitente
-              : ActorTipo.Destinatario,
-          IdActor: this.validacionService.actorSeleccionado,
+          accion: this.validacionService.accionSiguiente
         },
       }
     );
