@@ -28,11 +28,8 @@ export class GuiaCardComponent implements OnInit {
       async (payload) => {
         this.objEnviar = {
           guia: (payload as any).data.guia,
-          guid: (payload as any).data.guid,
-          accion: (payload as any).data.accion,
+          guid: (payload as any).data.guid
         };
-        console.log('this.guia dentro de handler:', this.guia);
-
         await this.consultarDetalleGuia(this.objEnviar);
 
         return this.objEnviar;
@@ -56,11 +53,7 @@ export class GuiaCardComponent implements OnInit {
           : '',
     };
 
-    if (accionF === 2) {
-      await this.consultarDetalleGuia(this.objEnviar);
-    } else if (accionF === 1) {
-      await this.validarOtp(this.objEnviar);
-    }
+    await this.consultarDetalleGuia(this.objEnviar);
   }
 
   private async consultarDetalleGuia(objEnviar: ParametrosValidacionToken) {
@@ -115,7 +108,7 @@ export class GuiaCardComponent implements OnInit {
   }
 
   private async validarOtp(
-    objEnviar: Pick<ParametrosValidacionToken, 'guia' | 'guid' | 'accion'>
+    objEnviar: Pick<ParametrosValidacionToken, 'guia' | 'guid'>
   ) {
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
