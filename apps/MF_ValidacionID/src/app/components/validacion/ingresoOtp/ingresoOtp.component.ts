@@ -7,7 +7,6 @@ import {
   OnDestroy,
   EventEmitter,
   Component,
-  inject,
 } from '@angular/core';
 import { ValidacionService } from '../validacion.service';
 import { ValidarOtpService } from '../../services/validar-otp.service';
@@ -43,11 +42,11 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
     'ArrowRight',
   ];
 
-  private validacionService = inject(ValidacionService);
-  private validarOtpService = inject(ValidarOtpService);
-  private bus = inject(MessageBusService);
-
-  constructor() {
+  constructor(
+    private validacionService: ValidacionService,
+    private validarOtpService: ValidarOtpService,
+    private bus: MessageBusService
+  ) {
     this.digitos = new Array(this.length).fill('');
   }
 
