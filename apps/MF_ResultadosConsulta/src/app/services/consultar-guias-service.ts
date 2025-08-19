@@ -11,9 +11,14 @@ import { ResponseGuias } from 'shared/src/lib/interfaces/response-guias.interfac
 
 export class ConsultarGuiasService {
   private http = inject(HttpClient)
-  private baseUrl = `${environment.baseUrlConsultaGuias}`;
+  private baseUrl = `${environment.url.baseUrlConsultaGuias}${environment.path.obtenerConsultaGuiasPath}`;
 
   getGuias(idConsulta: string): Observable<ResponseGuias> {
-  const url = `${this.baseUrl}/ResultadoConsulta/ConsultarGuias`;
-  return this.http.post<ResponseGuias>(url, { idConsulta });
+  const url = `${this.baseUrl}${environment.subPath.consultaGuias}`;  
+  let response =  this.http.post<ResponseGuias>(url, { idConsulta });
+  response.subscribe(resp => {console.log(resp);})
+  
+  return response
+  
+  
 }};
