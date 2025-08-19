@@ -59,16 +59,20 @@ export class ListaGuiasComponent implements OnInit {
       []
     );
 
-    this.servicio
+   this.servicio
       .getGuias(this.guidData.GUID)
       .pipe(catchError(() => of(null)))
       .subscribe({
         next:async (resp) => {        
           if (resp && resp.resultado?.guias) {
             this.cantGuias = resp.resultado.guias.length;            
+            
+            
             this.guias = await Promise.all(
-            resp.resultado.guias.map(async (g: any) => {   
+            resp.resultado.guias.map(async (g: any) => {                 
               const estado = g.preenvio ? 'Por iniciar' : await this.tieneNovedadesEnRuta(g.numeroGuia, g.estadoGuia);
+              console.log(estado);
+              
               return{
               numero: g.numeroGuia.toString(),
               estado:estado,              
@@ -158,26 +162,40 @@ export class ListaGuiasComponent implements OnInit {
    */
   async tieneNovedadesEnRuta(guia:string, estadoGuia:string):Promise<string>{    
     try {            
+      
+      
       const respuestaNovedades =  await this.servicioNovedades.getNovedadesRuta(guia);            
-        
+      
               
       if(respuestaNovedades.statusCode != HttpStatusCode.Ok){        
         return estadoGuia
       }
       
       const novedades:novedadesRuta = JSON.parse(JSON.stringify(respuestaNovedades.resultado[0]))      
+      
+      
       if(novedades.tieneNovedadRuta === false){return estadoGuia;}
 
-      await this.bus.request<TrackingResult>(
-        'MF_Mapa:RecibirNovedad',
-        { mensaje: novedades.descripcionNovedad }
-      );
-
+      await this.enviarDatosMapa(novedades);
+      console.log('paso a enviarmapa');
       
       return environment.estados.estadoNovedad;
     } catch (error) {            
       return estadoGuia; 
     }       
+  }
+
+
+  async enviarDatosMapa(novedades:novedadesRuta){   
+    try {
+       await this.bus.request<TrackingResult>(
+        'MF_Mapa:RecibirNovedad',
+        { mensaje: novedades.descripcionNovedad }
+      );    
+    } catch (error) {
+      return;
+    } 
+      
   }
 
   async verPantallaNueva(pantalla: number, guia: string) {

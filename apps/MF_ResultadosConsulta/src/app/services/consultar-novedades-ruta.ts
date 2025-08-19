@@ -12,9 +12,9 @@ export class consultarNovedadRutaService {
     private http = inject(HttpClient)
 
     async getNovedadesRuta(guia:string):Promise<envoltorio>{
-        const urlRequest = `${environment.url.baseUrlConsultaTracking}${environment.path.obtenerConsultaTrackingPath}${environment.subPath.novedadesRuta}${environment.query.obtenerNovedadesRutaQuery}${guia}`;        
+        const urlRequest = `${environment.url.baseUrlConsultaTracking}${environment.path.obtenerConsultaTrackingPath}${environment.subPath.novedadesRuta}`;        
         return await lastValueFrom(
-            this.http.get<envoltorio>(urlRequest)
+            this.http.post<envoltorio>(urlRequest, {"numeroGuia":guia})
         )        
     }
 }

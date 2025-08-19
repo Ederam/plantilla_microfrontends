@@ -8,7 +8,7 @@ export const environment =
     preguia:{
         preGuiaMensajeInicial: 'La guía que generaste está pendiente de validación, iniciaremos el proceso cuando el envío sea admitido por nuestro sistema.',
         preGuiaMensajeFecha:'Recibimos tu envío en horario adicional, la fecha estimada de entrega es',
-        preGuiaValidacionHora:17
+        preGuiaValidacionHora:16
     }
 
 
