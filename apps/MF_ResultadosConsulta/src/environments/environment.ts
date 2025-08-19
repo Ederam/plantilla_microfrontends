@@ -16,7 +16,8 @@ export const environment =
         obtenerNovedadesRutaQuery:'?NumeroGuia='
     },
     estados:{
-        estadoNovedad: 'Novedad'
+        estadoNovedad: 'Novedad',
+        estadoViajando: 'Viajando'
     }
     
 };

@@ -1,7 +1,7 @@
 <div class="contenedor-envoltorio">
   <div class="desvanecer-izquierda" *ngIf="mostrarDesvanecerIzquierda"></div>
   <div class="desvanecer-derecha" *ngIf="mostrarDesvanecerDerecha"></div>
-  <div class="contenedor" #contenedor (scroll)="alScroll(contenedor)">
+  <div class="contenedor hide-scrollbar" #contenedor (scroll)="alScroll(contenedor)">
 
     <div class="scroll-lateral">
       <!-- Línea de progreso -->

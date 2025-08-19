@@ -16,5 +16,6 @@ export const environment = {
   },
   estados: {
     estadoNovedad: 'Novedad',
+    estadoViajando: 'Viajando'
   },
 };
