@@ -9,7 +9,7 @@ import { ResponseGuiasDetalle } from 'shared/src/lib/interfaces/response-guia-de
 })
 export class ConsultarGuiasDetalleService {
   private http = inject(HttpClient);
-  private baseUrl = `${environment.url.baseUrlConsultaGuias}`;
+  private baseUrl = `${environment.url.baseUrlConsultaGuias}${environment.path.obtenerConsultaGuiasPath}`;
 
   getGuiasDetalle(
     idConsulta: string,
