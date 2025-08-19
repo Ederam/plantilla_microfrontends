@@ -1,17 +1,34 @@
 /// <reference types="google.maps" />
 
-import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  inject,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { Loader } from '@googlemaps/js-api-loader';
 import { constantesMapa } from 'apps/MF_Mapa/src/constantes/constantesMapa';
 import { environment } from 'apps/MF_Mapa/src/enviroments/environment.development';
+import { MessageBusService } from '@sigue-tu-envio/event-bus';
 
 @Component({
   selector: 'app-mapa',
   standalone: true,
   templateUrl: './Mapa.html',
 })
-export class Mapa implements AfterViewInit {
+export class Mapa implements AfterViewInit, OnInit {
   @ViewChild('mapa', { static: false }) mapaEl!: ElementRef;
+  private bus = inject(MessageBusService);
+  mensajeNovedad = '';
+
+  ngOnInit(): void {
+        this.bus.handle('MF_Mapa:RecibirNovedad', async (payload) => {
+      this.mensajeNovedad = (payload as any).mensaje;
+      console.log('this.mensajeNovedad', this.mensajeNovedad);
+    });
+  }
 
   ngAfterViewInit(): void {
     const loader = new Loader({
@@ -49,6 +66,7 @@ export class Mapa implements AfterViewInit {
 
         const origen = { lat: 4.60971, lng: -74.08175 }; // Bogotá
         const destino = { lat: 6.2442, lng: -75.58121 }; // Medellín
+        const novedad = { lat: 5.877, lng: -74.9 };
 
         directionsService
           .route({
@@ -73,10 +91,11 @@ export class Mapa implements AfterViewInit {
                 position: puntoMedio,
                 map,
                 icon: {
-                  url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`${constantesMapa.SvgCarro}`),
+                  url:
+                    'data:image/svg+xml;charset=UTF-8,' +
+                    encodeURIComponent(`${constantesMapa.SvgCarro}`),
                   scaledSize: new google.maps.Size(120, 120),
-                  anchor: new google.maps.Point(59, 40)
-
+                  anchor: new google.maps.Point(59, 40),
                 },
                 title: 'Carro de Inter Rapidisimo 🚗',
               });
@@ -101,6 +120,24 @@ export class Mapa implements AfterViewInit {
           content: constantesMapa.HtmlContEtiquetaInfoA,
         });
         infoA.open(map, markerA);
+
+        console.log(this.mensajeNovedad);
+        const Novedad = new google.maps.Marker({
+          position: novedad,
+          map,
+          icon: {
+            url:
+              'data:image/svg+xml;charset=UTF-8' +
+              encodeURIComponent(`${constantesMapa.SvgNovedad}`),
+            scaledSize: new google.maps.Size(40, 50),
+          },
+        });
+        
+        const infoNovedad = new google.maps.InfoWindow({
+          content:  `<span style="color: orange;">Novedad</span><br><strong>Motivo:</strong><span>${this.mensajeNovedad}</br>la fecha estimada de entrega podría cambiar</span>`,
+        });
+
+        infoNovedad.open(map, Novedad);
 
         // Marcador B (Medellín)
         const markerB = new google.maps.Marker({
