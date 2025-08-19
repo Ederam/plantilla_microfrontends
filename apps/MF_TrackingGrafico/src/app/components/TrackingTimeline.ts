@@ -56,9 +56,12 @@ export class TrackingTimeline implements OnInit {
    */
   ngOnInit(): void {
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
+      console.log(`Payload reicibido en Tracking: ${payload}`);
+      
       this.guiaRecibida = (payload as any).guia;
       this.preenvio = (payload as any).esPreenvio;
       this.fechaPreenvio = (payload as any).fechaPreenvio;  
+      this.fechaPreenvio ='2020-06-23T17:28:42'// Simulación de fecha para pruebas
       console.log(` Es preenvio linea 62: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);    
       this.obtenerTracking();
     });
