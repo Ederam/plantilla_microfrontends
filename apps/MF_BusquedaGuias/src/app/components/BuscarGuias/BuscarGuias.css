@@ -4,3 +4,8 @@
     flex-direction: column;
     width: 100%;
 }
+
+input:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}

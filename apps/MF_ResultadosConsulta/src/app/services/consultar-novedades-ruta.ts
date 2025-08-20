@@ -3,6 +3,7 @@ import { inject, Injectable } from "@angular/core";
 import { envoltorio } from "../Interfaces/envoltorio";
 import { lastValueFrom } from "rxjs";
 import { environment } from "../../environments/environment";
+import { novedadesRuta } from "../Interfaces/novedades-ruta";
 
 @Injectable({
   providedIn: 'root'
@@ -11,10 +12,10 @@ import { environment } from "../../environments/environment";
 export class consultarNovedadRutaService {
     private http = inject(HttpClient)
 
-    async getNovedadesRuta(guia:string):Promise<envoltorio>{
-        const urlRequest = `${environment.url.baseUrlConsultaTracking}${environment.path.obtenerConsultaTrackingPath}${environment.subPath.novedadesRuta}${environment.query.obtenerNovedadesRutaQuery}${guia}`;        
+    async getNovedadesRuta(guia:string):Promise<envoltorio<Array<novedadesRuta>>>{
+        const urlRequest = `${environment.url.baseUrlConsultaTracking}${environment.path.obtenerConsultaTrackingPath}${environment.subPath.novedadesRuta}`;        
         return await lastValueFrom(
-            this.http.get<envoltorio>(urlRequest)
+            this.http.post<envoltorio<Array<novedadesRuta>>>(urlRequest, {"numeroGuia":guia})
         )        
     }
 }

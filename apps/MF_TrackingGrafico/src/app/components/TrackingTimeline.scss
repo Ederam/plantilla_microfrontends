@@ -5,8 +5,17 @@
   .contenedor {
     @apply relative;
     @apply overflow-x-auto bg-white w-full;
-    @apply whitespace-nowrap;
+    @apply whitespace-nowrap pb-[6px];
   }
+  .hide-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
 
   .desvanecer-izquierda,
   .desvanecer-derecha {

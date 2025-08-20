@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import {
   FormBuilder,
-  FormControl,
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
@@ -11,7 +10,6 @@ import {
 } from '@angular/forms';
 import { GestionCambiosService } from '../../Service/Gestion-cambios.service';
 import {
-  CambioDireccionPayload,
   OpcionAccion,
   RespuestaDto,
   SeleccionConfig,
@@ -116,22 +114,17 @@ export class Principal {
   /**
    * Consulta y actualiza el estado recibido desde TrackingTimeLine
    */
-  private async refrescarEstado(): Promise<void> {
-    try {
-      this.EstadoRecibidoTracking =
-        (await this.bus.request<string>('TrackingTimeLine:EmitirEstadoGuia', {
-          data: {},
-        })) ?? '';
-    } catch (error) {
-      console.error('Error al refrescar estado:', error);
-      this.EstadoRecibidoTracking = '';
-    }
+  async refrescarEstado(): Promise<void> {
+    this.EstadoRecibidoTracking =
+      (await this.bus.request<string>('TrackingTimeLine:EmitirEstadoGuia', {
+        data: {},
+      })) ?? '';
   }
 
   /**
    * Obtiene los tipos de dirección y filtra las opciones según el estado actual
    */
-  private CargarTiposDireccion(): void {
+  CargarTiposDireccion(): void {
     this._gestionCambiosService.ObtenerTipoDireccion().subscribe({
       next: (data: any) => {
         this.tiposDireccion = data.resultado.tiposDireccion;
@@ -153,7 +146,7 @@ export class Principal {
   /**
    * Lógica especial para el estado "Primer-Intento"
    */
-  private ValidarEstadoPrimerIntento(): void {
+  ValidarEstadoPrimerIntento(): void {
     this.bus
       .request<string>('MF_EntregaFallida:obtenerMotivoPrimerIntento', {
         idGuia: this.guiaGlobal,
@@ -170,7 +163,7 @@ export class Principal {
   /**
    * Filtra las opciones según la configuración del motivo recibido
    */
-  private consultarConfigMotivo(): void {
+  consultarConfigMotivo(): void {
     this._gestionCambiosService
       .ValidarMotivoPrimerIntento(this.ObjetoMotivo)
       .subscribe({
@@ -556,14 +549,15 @@ export class Principal {
       title: `<p class="text-2xl font-ppMoriSemibold">${titulo}</p>`,
       html: contenidoHtml,
       showCancelButton: true,
-      cancelButtonText: 'Cancelar',
       confirmButtonText: 'Confirmar',
+      cancelButtonText: 'Cancelar',
+      reverseButtons: true,
       customClass: {
         popup: 'rounded-xl p-4',
         confirmButton:
-          'bg-black text-white px-4 py-2 rounded focus:outline-none',
+          'bg-black text-white px-4 py-2 rounded-lg focus:outline-none',
         cancelButton:
-          'bg-white border border-black text-gray-700 px-4 py-2 rounded hover:bg-gray-100 focus:outline-none ml-3',
+          'bg-white border border-black text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-100 focus:outline-none mr-4 font-ppMoriSemibold',
       },
       buttonsStyling: false,
       allowEscapeKey: false,

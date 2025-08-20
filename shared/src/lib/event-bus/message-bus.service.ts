@@ -1,5 +1,5 @@
-import { Injectable } from "@angular/core";
-import { filter, map, Observable, Subject, Subscription, take } from "rxjs";
+import { Injectable } from '@angular/core';
+import { filter, map, Observable, Subject, Subscription, take } from 'rxjs';
 interface BusEvent<T = any> {
   type: string;
   payload: T;
@@ -24,16 +24,30 @@ export class MessageBusService {
     );
   }
 
-  request<TRes>(type: string, data: object | object[]): Promise<TRes> {
-    const requestId = `${Date.now()}-${Math.random().toString(36).substring(2)}`;
+  request<TRes>(
+    type: string,
+    data: object | object[],
+    timeoutMs = 500
+  ): Promise<TRes> {
+    const requestId = `${Date.now()}-${Math.random()
+      .toString(36)
+      .substring(2)}`;
 
-    return new Promise<TRes>((resolve) => {
-      this.on<any>(
+    return new Promise<TRes>((resolve, reject) => {
+      const sub = this.on<any>(
         type,
         (res) => res.requestId === requestId && res.__isResponse === true
       )
         .pipe(take(1))
-        .subscribe((res) => resolve(res.data as TRes));
+        .subscribe((res) => {
+          clearTimeout(timer);
+          resolve(res.data as TRes);
+        });
+
+      const timer = setTimeout(() => {
+        sub.unsubscribe();
+        reject(new Error(`No handler responded for ${type}`));
+      }, timeoutMs);
 
       this.emit(type, {
         ...data,

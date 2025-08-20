@@ -59,7 +59,7 @@ export class TrackingTimeline implements OnInit {
       this.guiaRecibida = (payload as any).guia;
       this.preenvio = (payload as any).esPreenvio;
       this.fechaPreenvio = (payload as any).fechaPreenvio;  
-      console.log(` Es preenvio linea 62: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);    
+      console.log(` Es preenvio linea 62: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);          
       this.obtenerTracking();
     });
   }
@@ -74,7 +74,7 @@ export class TrackingTimeline implements OnInit {
    */
   alScroll(contenedor: HTMLElement): void {
     const scrollIzquierda = contenedor.scrollLeft;
-    const scrollAncho = contenedor.scrollWidth;
+    const scrollAncho = contenedor.scrollWidth + 1;
     const clientAncho = contenedor.clientWidth;
 
     this.mostrarDesvanecerIzquierda = scrollIzquierda > 0;
