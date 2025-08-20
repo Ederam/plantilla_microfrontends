@@ -67,6 +67,11 @@ export class HistorialDetallado {
 
     window.location.assign(`${this.rutaInicio}?emp=${resp.resultado.guid}`);
   }
+  
+  toNombrePropio(texto: string) {
+  if (!texto) return "";
+    return texto.charAt(0).toUpperCase() + texto.slice(1).toLowerCase();
+  }
 
   async descargar() {
     const container = document.getElementById('historialDetallado');

@@ -17,6 +17,8 @@
       }"
       [(ngModel)]="digitos[$index]"
       (keydown)="onKeyDown($event, $index)"
+      (paste)="onPasteAll($event)"
+      (input)="onInput($event, $index)"
     />
   }
 </div>
@@ -40,3 +42,11 @@
 <button *ngIf="mostrarReenviar" (click)="reenviarCodigo()" class="boton-reenviar">
   Reenviar
 </button>
+
+<!-- Loading Overlay -->
+<div
+  *ngIf="loading"
+  class="absolute inset-0 bg-white/70 flex items-center justify-center z-20"
+>
+  <div class="custom-spinner"></div>
+</div>

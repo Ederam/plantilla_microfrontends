@@ -3,6 +3,28 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .custom-spinner {
+    @apply rounded-full;
+    width: 72px;
+    height: 72px;
+
+    background: conic-gradient(rgba(146, 146, 146, 0.55), #6E52E1);
+
+    -webkit-mask: radial-gradient(circle 26px, transparent 0 26px, black 27px);
+    mask: radial-gradient(circle 26px, transparent 0 26px, black 27px);
+
+    animation: spin 1.2s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+
 .my-button {
   @apply w-36 px-6 py-2 border border-black rounded-md;
 }

@@ -1,4 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ValidacionService } from '../validacion.service';
 import { ConsultarMediosService } from '../../services/consultar-medios.service';
@@ -8,12 +9,15 @@ type Medio = 1 | 2;
 
 @Component({
   selector: 'app-seleccion-medio',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './seleccionMedio.component.html',
   styleUrl: './seleccionMedio.component.scss',
 })
 export class SeleccionMedioComponent implements OnInit {
   correo = 'Sin correo';
   celular = 'Sin celular';
+  loading = true;
 
   private validacionService = inject(ValidacionService);
   private consultarMediosService = inject(ConsultarMediosService);
@@ -38,13 +42,15 @@ export class SeleccionMedioComponent implements OnInit {
         next: (resp: any) => {
           this.correo = this.recortarTexto(resp.resultado.correoEnmascarado || this.correo);
           this.celular = resp.resultado.celularEnmascarado || this.celular;
+          this.loading = false;
 
           this.validacionService.setDatosContacto({
             correo: this.correo,
             celular: this.celular,
-          });
+         });
         },
         error: (err: any) => {
+          this.loading = false;
           console.error('Error al consultar datos de contacto', err);
         },
       });

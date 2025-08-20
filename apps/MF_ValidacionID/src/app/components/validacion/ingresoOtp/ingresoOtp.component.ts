@@ -20,7 +20,7 @@ import { RespuestaDto } from '../../../modelos/modelosValidacionID';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './ingresoOtp.component.html',
-  styleUrl: './ingresoOtp.component.scss',
+  styleUrls: ['./ingresoOtp.component.scss'],
 })
 export class IngresoOtpComponent implements OnInit, OnDestroy {
   @Input() length = 6;
@@ -30,6 +30,7 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
   mostrarReenviar = false;
   codigoInvalido = false;
   digitos: string[] = [];
+  loading = false;
 
   intentosFallidos = 0;
   maxIntentos = 3;
@@ -83,7 +84,7 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
 
   private iniciarContador() {
     this.clearInterval();
-    this.contador = 5;
+    this.contador = 120;
     this.mostrarReenviar = false;
 
     this.intervalId = setInterval(() => {
@@ -136,6 +137,7 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
     if (medioSeleccionado === undefined) throw new Error('Medio no definido');
 
     if (guid && numeroGuia && actorSeleccionado && medioSeleccionado) {
+      this.loading = true;
       this.validarOtpService
         .ValidarOtp(
           guid,
@@ -148,16 +150,19 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
           next: (resp: ValidarOtpResponse) => {
             if (resp.resultado?.validacionExitosa) {
               this.codigoInvalido = false;
+              this.loading = false;
               this.irAlPasoSiguiente();
             } else {
               this.codigoInvalido = true;
               this.intentosFallidos++;
+              this.loading = false;
               this.verificarIntentos();
             }
           },
           error: (err) => {
             console.error('Error validando OTP', err);
             this.codigoInvalido = true;
+            this.loading = false;
             this.intentosFallidos++;
             this.verificarIntentos();
           },
@@ -172,11 +177,12 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
 
   private irAlPasoSiguiente() {
     this.bus.request<RespuestaDto>(
-      'MF_OrquestadorPrincipal:mostrarDatosPosValidacion',
+      'MF_ResultadosConsulta:mostrarDatosPosValidacion',
       {
         data: {
           guia: this.validacionService.numeroGuia,
-          guid: this.validacionService.guid
+          guid: this.validacionService.guid,
+          accion: this.validacionService.accionSiguiente,
         },
       }
     );
@@ -194,5 +200,62 @@ export class IngresoOtpComponent implements OnInit, OnDestroy {
 
   esDigitoLleno(index: number): boolean {
     return !!this.digitos[index]?.trim();
+  }
+
+  onPaste(event: ClipboardEvent, index: number) {
+    event.preventDefault();
+    const textoPegado = event.clipboardData?.getData('text') || '';
+    const numerosPegados = textoPegado.replace(/\D/g, '').split('');
+
+    if (numerosPegados.length === 0) return;
+
+    for (let i = 0; i < numerosPegados.length && index + i < this.length; i++) {
+      if (i + index < this.length) {
+        this.digitos[index + i] = numerosPegados[i];
+      }
+    }
+
+    if (this.codigoCompleto) {
+      this.enviarCodigo();
+    }
+  }
+
+  onPasteAll(event: ClipboardEvent) {
+    event.preventDefault();
+    const textoPegado = event.clipboardData?.getData('text') || '';
+    const numerosPegados = textoPegado.replace(/\D/g, '').split('');
+
+    if (numerosPegados.length === 0) return;
+
+    for (let i = 0; i < numerosPegados.length && i < this.length; i++) {
+      this.digitos[i] = numerosPegados[i];
+    }
+
+    if (this.codigoCompleto) {
+      this.enviarCodigo();
+    }
+  }
+
+  onInput(event: Event, index: number) {
+    const input = event.target as HTMLInputElement;
+    const value = input.value.replace(/\D/g, ''); // solo números
+
+    if (!value) return;
+
+    // Si pega varios dígitos de golpe (Ctrl+V o clic derecho)
+    if (value.length > 1) {
+      for (let i = 0; i < value.length && index + i < this.length; i++) {
+        this.digitos[index + i] = value[i];
+      }
+    } else {
+      this.digitos[index] = value;
+    }
+
+    // Evitar que queden todos en el mismo input
+    input.value = this.digitos[index];
+
+    if (this.codigoCompleto) {
+      this.enviarCodigo();
+    }
   }
 }

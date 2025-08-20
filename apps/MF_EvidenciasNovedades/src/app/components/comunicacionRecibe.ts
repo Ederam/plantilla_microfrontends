@@ -14,7 +14,6 @@ export class ComunicacionRecibe {
   @Input() guia: any;
   intervalId!: any;
   mostrarContador: boolean = false;
-  
 
   constructor(private bus: MessageBusService) {}
   ngOnInit(): void {
@@ -30,7 +29,7 @@ export class ComunicacionRecibe {
       'MF_EvidenciasNovedades:activarContador',
       async (payload) => {
         const data = (payload as any).data;
-        this.guia = data.guia
+        this.guia = data.guia;
         if (
           data.accionInicioFecha != undefined &&
           data.accionInicioFecha !== null
@@ -158,9 +157,12 @@ export class ComunicacionRecibe {
       guid: emp,
       accion: 'MF_GestionCambios',
     };
+
     await this.bus.request<RespuestaDto>(
-      'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
+      'MF_ResultadosConsulta:mostrarDatosPosValidacion',
+      {
+        data: objEnviar,
+      }
     );
   }
 }
