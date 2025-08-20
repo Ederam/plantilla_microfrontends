@@ -38,6 +38,13 @@ type TrackingResult = { ok: boolean; data?: TrackingData; mensaje?: string };
   styleUrls: ['./lista-guias.component.scss'],
 })
 export class ListaGuiasComponent implements OnInit {
+  private Destino = '';
+  // private Ciudad = '';
+  // private Fecha = '';
+  // private Departamento = '';
+  // private Direccion = '';
+  // private Destinatario = '';
+
   router = inject(Router);
   cdr = inject(ChangeDetectorRef);
 
@@ -51,7 +58,7 @@ export class ListaGuiasComponent implements OnInit {
 
   private bus = inject(MessageBusService);
   private servicio = inject(ConsultarGuiasService);
-  private servicioNovedades = inject(consultarNovedadRutaService) ;
+  private servicioNovedades = inject(consultarNovedadRutaService);
 
   async ngOnInit(): Promise<void> {
     this.guidData = await this.bus.request<Resultado>(
@@ -59,50 +66,73 @@ export class ListaGuiasComponent implements OnInit {
       []
     );
 
-   this.servicio
+    this.servicio
       .getGuias(this.guidData.GUID)
       .pipe(catchError(() => of(null)))
       .subscribe({
-        next:async (resp) => {        
-          if (resp && resp.resultado?.guias) {
-            this.cantGuias = resp.resultado.guias.length;            
-            
-            
-            this.guias = await Promise.all(
-            resp.resultado.guias.map(async (g: any) => {                 
-              const estado = g.preenvio ? 'Por iniciar' : await this.tieneNovedadesEnRuta(g.numeroGuia, g.estadoGuia);
-              console.log(estado);
-              
-              return{
-              numero: g.numeroGuia.toString(),
-              estado:estado,              
-              preenvio: g.preenvio,              
-              estadoClass: this.mapearEstadoAGuardilla(estado),
-              origen: {
-                fecha: this.formatoFecha(g.fechaCreacion),
-                ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
-                departamento: this.capitalizarPrimeraLetra(
-                  g.departamentoOrigen
-                ),
-                direccion: g.direccionRemitenteEnm,
-                remitente: g.emailRemitenteEnm,
-              },
-              destino: {
-                fecha: this.formatoFecha(g.fechaEstimadaEntrega),
-                ciudad: this.capitalizarPrimeraLetra(
-                  g.descripcionCiudadDestino
-                ),
-                departamento: this.capitalizarPrimeraLetra(
-                  g.departamentoDestino
-                ),
-                direccion: g.direccionDestinatarioEnm,
-                destinatario: g.emailDestinatarioEnm,
-              },
-            }}));
+        next: async (resp) => {
+          console.log('Respuesta de guías:', resp);
 
-            // Selecciona primera guía y sincroniza tracking
+          if (resp && resp.resultado?.guias) {
+            this.cantGuias = resp.resultado.guias.length;
+
+            this.guias = await Promise.all(
+              resp.resultado.guias.map(async (g: any) => {
+                const estado = g.preenvio
+                  ? 'Por iniciar'
+                  : await this.tieneNovedadesEnRuta(g.numeroGuia, g.estadoGuia);
+                console.log(estado);
+
+                this.Destino =
+                  this.capitalizarPrimeraLetra(g.descripcionCiudadDestino) +
+                  ', ' +
+                  this.capitalizarPrimeraLetra(g.departamentoDestino);
+                // console.log('Destino Armado en Lista guias:', this.Destino);
+                
+                return {
+                  numero: g.numeroGuia.toString(),
+                  estado: estado,
+                  preenvio: g.preenvio,
+                  estadoClass: this.mapearEstadoAGuardilla(estado),
+                  origen: {
+                    fecha: this.formatoFecha(g.fechaCreacion),
+                    ciudad: this.capitalizarPrimeraLetra(
+                      g.descripcionCiudadOrigen
+                    ),
+                    departamento: this.capitalizarPrimeraLetra(
+                      g.departamentoOrigen
+                    ),
+                    direccion: g.direccionRemitenteEnm,
+                    remitente: g.emailRemitenteEnm,
+                  },
+                  destino: {
+                    fecha: this.formatoFecha(g.fechaEstimadaEntrega),
+                    ciudad: this.capitalizarPrimeraLetra(
+                      g.descripcionCiudadDestino
+                    ),
+                    departamento: this.capitalizarPrimeraLetra(
+                      g.departamentoDestino
+                    ),
+                    direccion: g.direccionDestinatarioEnm,
+                    destinatario: g.emailDestinatarioEnm,
+                  },
+                };
+              })
+            );
+
+            // // justo después de construir this.guias
+            // console.log('Destino (primera guía):', this.guias[0]?.destino);
+
+            // // Selecciona primera guía y sincroniza tracking
             this.seleccionada = this.guias[0]?.numero ?? '';
-            
+            // console.log('Guía seleccionada inicialmente:', this.seleccionada);
+
+            // // si quieres el destino de la guía seleccionada:
+            // const guiaSel = this.guias.find(
+            //   (g) => g.numero === this.seleccionada
+            // );
+            // console.log('Destino de seleccionada:', guiaSel?.destino);
+
             const datosGuia = resp.resultado.guias.find(
               (guia) => guia.numeroGuia ?? '' === this.seleccionada
             );
@@ -111,11 +141,11 @@ export class ListaGuiasComponent implements OnInit {
               this.guias[0]?.estado ?? '',
               datosGuia?.preenvio ?? false,
               datosGuia?.fechaEstimadaEntrega ?? '',
-              datosGuia?.fechaPreenvio ?? ''
+              datosGuia?.fechaPreenvio ?? '',
+              this.Destino ?? '',
             );
-            
-            
-            //this.emitirGuiaTracking(this.seleccionada, this.guias[0]?.estado);            
+
+            //this.emitirGuiaTracking(this.seleccionada, this.guias[0]?.estado);
             this.actualizarEstadoDesdeTracking(this.seleccionada);
           } else {
             this.bus.request<RespuestaDto>('MF_Orquestador:irInicio', {});
@@ -125,22 +155,21 @@ export class ListaGuiasComponent implements OnInit {
       });
   }
 
-
   async emitirGuiaTracking(
     guia: string,
     estado: string,
     esPreenvio: boolean,
     fechaEstimadaEntrega: string,
-    fechaPreenvio: string
+    fechaPreenvio: string, 
+    destino: string
   ) {
-    
-    
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
       guia,
       esPreenvio,
       fechaPreenvio,
+      destino,
     });
-    
+
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
       {
@@ -148,54 +177,56 @@ export class ListaGuiasComponent implements OnInit {
         estado: estado,
         esPreenvio: esPreenvio,
         fechaEstimadaEntrega: fechaEstimadaEntrega,
-        cantidadGuias: this.cantGuias
+        cantidadGuias: this.cantGuias,
       }
     );
   }
 
   /**
-   *  Verifica si la guia tiene alguna novedad 
+   *  Verifica si la guia tiene alguna novedad
    *  Tener en cuenta que aunque el metodo no funcione no arroja errores
-   * @param guia 
-   * @param estadoGuia 
+   * @param guia
+   * @param estadoGuia
    * @returns estado de la guia
    */
-  async tieneNovedadesEnRuta(guia:string, estadoGuia:string):Promise<string>{    
-    try {            
-      
-      
-      const respuestaNovedades =  await this.servicioNovedades.getNovedadesRuta(guia);            
-      
-              
-      if(respuestaNovedades.statusCode != HttpStatusCode.Ok){        
-        return estadoGuia
+  async tieneNovedadesEnRuta(
+    guia: string,
+    estadoGuia: string
+  ): Promise<string> {
+    try {
+      const respuestaNovedades = await this.servicioNovedades.getNovedadesRuta(
+        guia
+      );
+
+      if (respuestaNovedades.statusCode != HttpStatusCode.Ok) {
+        return estadoGuia;
       }
-      
-      const novedades:novedadesRuta = JSON.parse(JSON.stringify(respuestaNovedades.resultado[0]))      
-      
-      
-      if(novedades.tieneNovedadRuta === false){return estadoGuia;}
+
+      const novedades: novedadesRuta = JSON.parse(
+        JSON.stringify(respuestaNovedades.resultado[0])
+      );
+
+      if (novedades.tieneNovedadRuta === false) {
+        return estadoGuia;
+      }
 
       await this.enviarDatosMapa(novedades);
       console.log('paso a enviarmapa');
-      
+
       return environment.estados.estadoNovedad;
-    } catch (error) {            
-      return estadoGuia; 
-    }       
+    } catch (error) {
+      return estadoGuia;
+    }
   }
 
-
-  async enviarDatosMapa(novedades:novedadesRuta){   
+  async enviarDatosMapa(novedades: novedadesRuta) {
     try {
-       await this.bus.request<TrackingResult>(
-        'MF_Mapa:RecibirNovedad',
-        { mensaje: novedades.descripcionNovedad }
-      );    
+      await this.bus.request<TrackingResult>('MF_Mapa:RecibirNovedad', {
+        mensaje: novedades.descripcionNovedad,
+      });
     } catch (error) {
       return;
-    } 
-      
+    }
   }
 
   async verPantallaNueva(pantalla: number, guia: string) {
@@ -229,7 +260,8 @@ export class ListaGuiasComponent implements OnInit {
     estado: string,
     esPreenvio: boolean,
     fechaEstimadaEntrega: string,
-    fechaPreenvio: string
+    fechaPreenvio: string,
+    destino: string
   ): void {
     console.log('fechaPreenvio:::', fechaPreenvio);
     this.seleccionada = numero;
@@ -251,7 +283,8 @@ export class ListaGuiasComponent implements OnInit {
       estado,
       esPreenvio,
       fechaEstimadaEntrega,
-      fechaPreenvio
+      fechaPreenvio,
+      destino
     );
 
     const guiaEncontrada = this.guias.find((g) => g.numero === numero);
@@ -332,8 +365,7 @@ export class ListaGuiasComponent implements OnInit {
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '');
 
-    switch (estadoNormalizado) {      
-      
+    switch (estadoNormalizado) {
       // Verde = entregado
       case 'entregado':
         return 'bg-verdeInicial text-verde';
