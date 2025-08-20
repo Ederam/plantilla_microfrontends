@@ -17,7 +17,7 @@ export class MessageBusService {
   on<T = any>(
     type: string,
     filterFn: (payload: T) => boolean = () => true
-  ): Observable<T> {
+  ): Observable<T> {        
     return this.channel$.asObservable().pipe(
       filter((event) => event.type === type && filterFn(event.payload)),
       map((event) => event.payload)
@@ -27,13 +27,14 @@ export class MessageBusService {
   request<TRes>(
     type: string,
     data: object | object[],
-    timeoutMs = 500
+    timeoutMs = 1000
   ): Promise<TRes> {
     const requestId = `${Date.now()}-${Math.random()
       .toString(36)
       .substring(2)}`;
-
-    return new Promise<TRes>((resolve, reject) => {
+      
+      
+    return new Promise<TRes>((resolve, reject) => {      
       const sub = this.on<any>(
         type,
         (res) => res.requestId === requestId && res.__isResponse === true
@@ -42,8 +43,8 @@ export class MessageBusService {
         .subscribe((res) => {
           clearTimeout(timer);
           resolve(res.data as TRes);
-        });
-
+        });        
+        
       const timer = setTimeout(() => {
         sub.unsubscribe();
         reject(new Error(`No handler responded for ${type}`));

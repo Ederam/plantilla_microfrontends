@@ -165,7 +165,9 @@ export class ListaGuiasComponent implements OnInit {
     guia: string,
     estadoGuia: string
   ): Promise<string> {
-    if(estadoGuia != environment.estados.estadoViajando){return estadoGuia;}    
+    if (estadoGuia != environment.estados.estadoViajando) {
+      return estadoGuia;
+    }
     try {
       const respuestaNovedades = await this.servicioNovedades.getNovedadesRuta(
         guia
@@ -274,18 +276,20 @@ export class ListaGuiasComponent implements OnInit {
     setTimeout(() => {
       this.cdr.detectChanges();
       const elemento = document.getElementById(`guia-${numero}`);
-      elemento?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (elemento) {
+        this.scrollConCompensacion(elemento, -80);
+      }
     }, 100);
   }
 
   // === Integración con MF_TrackingGrafico ===
   private async actualizarEstadoDesdeTracking(numero: string) {
-    try {
+    try {            
       const trackingResp = await this.bus.request<TrackingResult>(
         'MF_TrackingGrafico:getEstadoGuia',
         { numeroGuia: String(numero) }
-      );
-
+      );        
+        
       if (!trackingResp?.ok || !trackingResp.data) {
         console.warn(
           '[ListaGuias] Tracking no disponible:',
@@ -375,5 +379,60 @@ export class ListaGuiasComponent implements OnInit {
       default:
         return 'bg-gray-200 text-gray-700';
     }
+  }
+
+  /**
+   * obtiene la posicion del objeto referencia en el DOM y le resta la compensacion
+   * @param target referencia del elemento al cual se le va a hacer scroll
+   * @param compensacion parametro de compensacion en la parte superior que se le va a aplicar
+   */
+  scrollConCompensacion(target: Element, compensacion = -50) {
+    const scroller = this.ScrollablePadre(target);
+
+    const tRect = target.getBoundingClientRect();
+    const sRect =
+      scroller === document
+        ? { top: 0 }
+        : (scroller as HTMLElement).getBoundingClientRect();
+
+    const currentScrollTop =
+      scroller === document
+        ? window.pageYOffset
+        : (scroller as HTMLElement).scrollTop;
+
+    const top = currentScrollTop + (tRect.top - sRect.top) + compensacion;
+
+    if (scroller === document) {
+      window.scrollTo({ top, behavior: 'smooth' });
+    } else {
+      (scroller as HTMLElement).scrollTo({ top, behavior: 'smooth' });
+    }
+  }
+
+  /**
+   * busca por medio de html el componente padre que contiene el elemento seleccionado
+   * @param el es el elemento seleccionado
+   * @returns 
+   */
+  ScrollablePadre(el: Element | null): HTMLElement | Document {
+    let node: any = el;
+    while (node) {      
+      if (node instanceof ShadowRoot) node = node.host;
+
+      if (node instanceof HTMLElement) {
+        const style = getComputedStyle(node);
+        const canScrollY = /(auto|scroll)/.test(style.overflowY);
+        if (canScrollY && node.scrollHeight > node.clientHeight) {
+          return node; // este es el contenedor que scrollea
+        }
+        node = node.parentNode || (node.getRootNode() as ShadowRoot);
+        continue;
+      }
+      
+      if (node === document || node === document.documentElement) break;
+
+      node = node.parentNode || null;
+    }
+    return document;
   }
 }
