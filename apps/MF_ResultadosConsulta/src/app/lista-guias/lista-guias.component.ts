@@ -64,46 +64,39 @@ export class ListaGuiasComponent implements OnInit {
       .getGuias(this.guidData.GUID)
       .pipe(catchError(() => of(null)))
       .subscribe({
-        next: async (resp) => {
-          if (resp && resp.resultado?.guias) {
+        next: (resp) => {
+          if (resp && resp.resultado && resp.resultado.guias) {
             this.cantGuias = resp.resultado.guias.length;
-
-            this.guias = await Promise.all(
-              resp.resultado.guias.map(async (g: any) => {
-                const estado = g.preenvio
-                  ? 'Por iniciar'
-                  : await this.tieneNovedadesEnRuta(g.numeroGuia, g.estadoGuia);
-
-                return {
-                  numero: g.numeroGuia.toString(),
-                  estado: estado,
-                  preenvio: g.preenvio,
-                  estadoClass: this.mapearEstadoAGuardilla(estado),
-                  origen: {
-                    fecha: this.formatoFecha(g.fechaCreacion),
-                    ciudad: this.capitalizarPrimeraLetra(
-                      g.descripcionCiudadOrigen
-                    ),
-                    departamento: this.capitalizarPrimeraLetra(
-                      g.departamentoOrigen
-                    ),
-                    direccion: g.direccionRemitenteEnm,
-                    remitente: g.emailRemitenteEnm,
-                  },
-                  destino: {
-                    fecha: this.formatoFecha(g.fechaEstimadaEntrega),
-                    ciudad: this.capitalizarPrimeraLetra(
-                      g.descripcionCiudadDestino
-                    ),
-                    departamento: this.capitalizarPrimeraLetra(
-                      g.departamentoDestino
-                    ),
-                    direccion: g.direccionDestinatarioEnm,
-                    destinatario: g.emailDestinatarioEnm,
-                  },
-                };
-              })
-            );
+            this.guias = resp.resultado.guias.map((g) => {
+              const estadoFinal = g.preenvio ? 'Por iniciar' : g.estadoGuia;
+              return {
+                numero: g.numeroGuia.toString(),
+                estado: estadoFinal,
+                preenvio: g.preenvio,
+                fechaPreenvio: g.fechaPreenvio,
+                estadoClass: this.mapearEstadoAGuardilla(estadoFinal),
+                origen: {
+                  fecha: this.formatoFecha(g.fechaCreacion),
+                  ciudad: this.capitalizarPrimeraLetra(g.descripcionCiudadOrigen),
+                  departamento: this.capitalizarPrimeraLetra(
+                    g.departamentoOrigen
+                  ),
+                  direccion: g.direccionRemitenteEnm,
+                  remitente: g.emailRemitenteEnm,
+                },
+                destino: {
+                  fecha: this.formatoFecha(g.fechaEstimadaEntrega),
+                  ciudad: this.capitalizarPrimeraLetra(
+                    g.descripcionCiudadDestino
+                  ),
+                  departamento: this.capitalizarPrimeraLetra(
+                    g.departamentoDestino
+                  ),
+                  direccion: g.direccionDestinatarioEnm,
+                  destinatario: g.emailDestinatarioEnm,
+                },
+              };
+            });
 
             // Selecciona primera guía y sincroniza tracking
             this.seleccionada = this.guias[0]?.numero ?? '';
