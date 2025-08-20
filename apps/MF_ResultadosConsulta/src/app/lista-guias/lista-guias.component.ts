@@ -88,7 +88,7 @@ export class ListaGuiasComponent implements OnInit {
                   ', ' +
                   this.capitalizarPrimeraLetra(g.departamentoDestino);
                 // console.log('Destino Armado en Lista guias:', this.Destino);
-                
+
                 return {
                   numero: g.numeroGuia.toString(),
                   estado: estado,
@@ -142,7 +142,7 @@ export class ListaGuiasComponent implements OnInit {
               datosGuia?.preenvio ?? false,
               datosGuia?.fechaEstimadaEntrega ?? '',
               datosGuia?.fechaPreenvio ?? '',
-              this.Destino ?? '',
+              this.Destino ?? ''
             );
 
             //this.emitirGuiaTracking(this.seleccionada, this.guias[0]?.estado);
@@ -160,7 +160,7 @@ export class ListaGuiasComponent implements OnInit {
     estado: string,
     esPreenvio: boolean,
     fechaEstimadaEntrega: string,
-    fechaPreenvio: string, 
+    fechaPreenvio: string,
     destino: string
   ) {
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
@@ -169,6 +169,40 @@ export class ListaGuiasComponent implements OnInit {
       fechaPreenvio,
       destino,
     });
+
+    console.log(
+      'Emitir guía para Tracking en lista guias:',
+      guia,
+      estado,
+      esPreenvio,
+      fechaEstimadaEntrega,
+      fechaPreenvio,
+      destino
+    );
+    // Emitir el destino actual de la guía para el componente de entrega fallida
+    // await this.bus.request<RespuestaDto>(
+    //   'MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal',
+    //   {
+    //     guia: guia,
+    //     destino: this.Destino,
+    //   }
+    // );
+
+    // 2) ping MF EntregaFallida para evitar disparar a vacío
+    await this.bus
+      .request('MF_Orquestador_EntregaFallida:ready', {}, 375)
+      .catch(() => {
+        console.warn(
+          '[emitirGuiaTracking] MF_Orquestador_EntregaFallida no está listo'
+        );
+      });
+
+    // 3) enviar destino
+    await this.bus.request<RespuestaDto>(
+      'MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal',
+      { guia, destino },
+      4000
+    );
 
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
@@ -277,7 +311,7 @@ export class ListaGuiasComponent implements OnInit {
     } else {
       this.cerrarModal();
     }
-    
+
     this.emitirGuiaTracking(
       this.seleccionada,
       estado,

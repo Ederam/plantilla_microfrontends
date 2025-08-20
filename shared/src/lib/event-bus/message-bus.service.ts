@@ -1,5 +1,5 @@
-import { Injectable } from "@angular/core";
-import { filter, map, Observable, Subject, Subscription, take } from "rxjs";
+import { Injectable } from '@angular/core';
+import { filter, map, Observable, Subject, Subscription, take } from 'rxjs';
 interface BusEvent<T = any> {
   type: string;
   payload: T;
@@ -24,8 +24,37 @@ export class MessageBusService {
     );
   }
 
-  request<TRes>(type: string, data: object | object[], timeoutMs = 3000): Promise<TRes> {
-    const requestId = `${Date.now()}-${Math.random().toString(36).substring(2)}`;
+  // request<TRes>(type: string, data: object | object[], timeoutMs = 3000): Promise<TRes> {
+  //   const requestId = `${Date.now()}-${Math.random().toString(36).substring(2)}`;
+
+  //   // return new Promise<TRes>((resolve, reject) => {
+
+  //    return new Promise<TRes>((resolve) => {
+  //     this.on<any>(
+  //       type,
+  //       (res) => res.requestId === requestId && res.__isResponse === true
+  //     )
+  //       .pipe(take(1))
+  //       .subscribe((res) => resolve(res.data as TRes));
+
+  //     this.emit(type, {
+  //       ...data,
+  //       requestId,
+  //       __isRequest: true,
+  //     });
+  //   });
+
+  // }
+
+  request<TRes>(
+    type: string,
+    data: object | object[],
+    timeoutMs = 3000
+  ): Promise<TRes> {
+    const requestId = `${Date.now()}-${Math.random()
+      .toString(36)
+      .substring(2)}`;
+    console.debug(`[bus →] ${type}`, { ...data, requestId });
 
     return new Promise<TRes>((resolve, reject) => {
       const sub = this.on<any>(
@@ -33,16 +62,26 @@ export class MessageBusService {
         (res) => res.requestId === requestId && res.__isResponse === true
       )
         .pipe(take(1))
-        .subscribe((res) =>{ 
-          clearTimeout(timer);
-          resolve(res.data as TRes)
+        .subscribe({
+          next: (res) => {
+            console.debug(`[bus ←] ${type}`, res);
+            resolve(res.data as TRes);
+          },
+          error: (err) => {
+            console.error(`[bus ✖] ${type}`, err);
+            reject(err);
+          },
         });
 
-            const timer = setTimeout(() => {
-      sub.unsubscribe();
-      reject(new Error(`No handler responded for ${type}`));
-    }, timeoutMs);
-        
+      const to = setTimeout(() => {
+        sub.unsubscribe();
+        const err = new Error(
+          `Timeout en "${type}" tras ${timeoutMs}ms (requestId=${requestId})`
+        );
+        console.error(`[bus ⏱] ${type}`, err);
+        reject(err);
+      }, timeoutMs);
+
       this.emit(type, {
         ...data,
         requestId,

@@ -8,6 +8,8 @@ import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { TrackingService } from 'apps/MF_TrackingGrafico/src/app/services/tracking.service';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 import { RespuestaDto } from '../../modelos/modelosOrquestador';
+import { EntregaFallidaBusGateway } from '../../Services/entrega-fallida-bus.gateway'; 
+
 
 @Component({
   selector: 'mi-org-entrega-fallida',
@@ -17,6 +19,12 @@ import { RespuestaDto } from '../../modelos/modelosOrquestador';
   styleUrl: './entrega-fallida.css',
 })
 export class EntregaFallida implements OnInit {
+
+  constructor(
+    // ...
+    private gateway: EntregaFallidaBusGateway
+  ) {}
+
   private entregaFallidaService = inject(EntregaFallidaService);
   private trackingService = inject(TrackingService);
 
@@ -40,7 +48,7 @@ export class EntregaFallida implements OnInit {
   mostrarTrackingMobile = false;
   mostrarTrackingDesktop = false;
   mostrarImagenes = false;
-
+  private Destino = '';
   private bus = inject(MessageBusService);
 
   ngOnInit(): void {
@@ -86,6 +94,63 @@ export class EntregaFallida implements OnInit {
         }
       }
     );
+
+    // Obtner desde Card el Destino 'MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal',
+    // this.bus.handle(
+    //   'MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal',
+    //   async (payload: any) => {
+    //     console.log('Payload en Entrega Fallida desde Lista de guias:', payload.data);        
+    //     console.log('Destino recibido en Entrega Fallida desde Lista de guias:', payload.data.destino);
+        
+    //     this.guiaRecibida = payload.data.guia;
+    //     this.Destino = payload.data.Destino || '';
+
+    //     /*
+    //     //ajustar y separa fecha de hora
+    //     // Si viene en formato ISO: "2017-03-23T16:32:14.907"
+    //     if (this.fechaIntento) {
+    //       const { fecha, hora } = this.formatearFechaHora(this.fechaIntento);
+    //       this.soloFecha = fecha;
+    //       this.soloHora = hora;
+    //     }
+
+    //     if (this.guiaRecibida) {
+    //       this.detalle = {
+    //         guia: this.guiaRecibida,
+    //         motivo: payload.data.motivo || '',
+    //         destino: payload.data.destino || '',
+    //         origen: payload.data.origen || '',
+    //         fechaCreacion: payload.data.fechaCreacion || '',
+    //         fechaEstimada: payload.data.fechaEstimada || '',
+    //         fechaIntento: this.soloFecha,
+    //         hora: this.soloHora,
+    //         evidenciaUrl: '',
+    //       };
+
+    //       // Cargar la imagen
+    //       this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
+    //         next: (blob) => {
+    //           this.imagenBlobUrl = URL.createObjectURL(blob);
+    //         },
+    //         error: (err) => {
+    //           console.error('Error cargando imagen:', err);
+    //         },
+    //       });
+
+    //       // Cargar Motivo y Destino de servicio de Tracking
+    //       this.obtenerMotivoPrimerIntento();
+    //     }*/
+    //   }
+    // );
+
+    this.gateway.destinoSeleccionado$.subscribe((info) => {
+      if (!info) return;
+      console.log('[EntregaFallida] Destino recibido via gateway:', info);
+      this.guiaRecibida = info.guia;
+      this.detalle.destino = info.destino;
+      // aquí ya puedes seguir con tu lógica (cargar imagen, etc.)
+    });
+
   }
 
   @HostListener('window:resize', [])
