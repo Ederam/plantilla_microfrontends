@@ -12,8 +12,9 @@
 /* lista-guias.component.scss */
 .responsive-lista {
   @apply flex flex-col gap-4 overflow-y-auto hide-scrollbar
-         px-7       /* 28px lat. */
-         pt-4       /* 16px espacio arriba en móvil */;
+         px-4       /* 28px lat. */
+         pt-4       /* 16px espacio arriba en móvil */
+         leading-[3vh];
   @screen sm {
     @apply px-4 pt-2;  /* 16px lat. y 8px arriba en ≥640px */
   }

@@ -31,7 +31,7 @@
           <ng-container *ngIf="MF_Mostrar === 'MF_ValidacionID'">
             <router-outlet name="MF_ValidacionID"></router-outlet>
           </ng-container>
-          <div class="mt-4 overflow-y-auto px-4" [ngClass]="{'max-h-[300px]': selectedTab == 'guia'}">
+          <div class="overflow-y-auto px-1" [ngClass]="{'max-h-[34vh]': selectedTab == 'guia'}">
             <ng-container [ngSwitch]="selectedTab">
               <router-outlet *ngSwitchCase="'guia'" name="MF_ResultadosConsulta"></router-outlet>
               <ng-container *ngSwitchCase="'ver'">
@@ -63,7 +63,7 @@
       @if(mostrarPanel){
       <div class="ml-[2.5vw] flex justify-center sm:justify-start">
         <div class="pointer-events-auto relative flex h-[91.856vh] w-[21.25vw] flex-col gap-y-[1.18vh] flex-shrink-0">
-          <div class="flex h-[5.1vh] items-center rounded-t-2xl bg-white px-[1.25vw] pt-[0.74vh] pb-[0.73vh]">
+          <div class="flex h-[5.1vh] items-center rounded-t-2xl bg-white pt-[0.74vh] pb-[0.73vh]">
             <router-outlet name="buscar_guias"></router-outlet>
           </div>
           <div

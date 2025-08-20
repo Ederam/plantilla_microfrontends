@@ -70,7 +70,7 @@ export class EntregaFallida implements OnInit {
             hora: this.soloHora,
             evidenciaUrl: '',
           };
-
+console.log('entrega fallida');
           // Cargar la imagen
           this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
             next: (blob) => {
@@ -80,7 +80,8 @@ export class EntregaFallida implements OnInit {
               console.error('Error cargando imagen:', err);
             },
           });
-
+          
+          
           // Cargar Motivo y Destino de servicio de Tracking
           this.obtenerMotivoPrimerIntento();
         }
