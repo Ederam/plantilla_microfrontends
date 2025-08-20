@@ -38,11 +38,15 @@ export class ComprobanteEnvio implements OnInit, AfterViewInit {
   ngOnInit(): void {
     this.bus.handle(
       'Comprobante_Envio:recibirGuia',
-      async (payload: unknown) => {
-        const data = payload as ParametrosValidacionToken;
-        this.actorValidacion = data.actor || '';
-        this.guiaGlobal = data.guia;
-        this.guidGlobal = data.guid;
+      async (payload: any) => {
+        
+        const datos:ParametrosValidacionToken = payload.data as ParametrosValidacionToken;
+        console.log('ComprobanteEnvio initialized', datos.guia,datos.actor,datos.guid);
+        this.actorValidacion = datos.actor || '';
+        this.guiaGlobal = datos.guia;
+        this.guidGlobal = datos.guid;
+        // console.log('ComprobanteEnvio actor', this.actorValidacion);
+
       }
     );
 

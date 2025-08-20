@@ -33,13 +33,14 @@
 /* ===== Desktop ===== */
 @media (min-width: 1024px) {
   .subtitulo-seleccion {
-    top: 45%;
-    font-size: 1.6vh;
+    font-size: clamp(0.9rem, 1.7vh, 2.5vh);
+
+    @apply lg:top-[45%] top-[22.7vh];
   }
 
   .boton-opcion {
     width: 23%;
-    font-size: 1.4vh;
+    font-size: clamp(0.8rem, 1.5vh, 2.5vh);
     left: -28%;
   }
 }

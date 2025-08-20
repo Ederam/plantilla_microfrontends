@@ -104,11 +104,11 @@
   }
 
   .modal-title {
-    @apply mt-[3%] text-[2vh];
+    font-size: clamp(1rem, 1.9vh, 2.2vh);
   }
 
   .progress-container {
-    @apply mt-[5%];
+    @apply mt-[2vh];
   }
 
   .progress-line,

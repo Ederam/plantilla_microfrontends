@@ -1,23 +1,31 @@
-<!-- Subtítulo -->
-<div class="subtitulo-envio">
-  ¿A dónde enviamos el código de seguridad?
+<div *ngIf="!loading">
+  <!-- Subtítulo -->
+  <div class="subtitulo-envio">¿A dónde enviamos el código de seguridad?</div>
+
+  <!-- Botones -->
+  <div class="contenedor-botones-envio">
+    <button
+      (click)="seleccionar(1)"
+      [disabled]="!correo || correo === 'Sin correo'"
+      class="boton-envio"
+    >
+      {{ correo }}
+    </button>
+
+    <button
+      (click)="seleccionar(2)"
+      [disabled]="!celular || celular === 'Sin celular'"
+      class="boton-envio segunda"
+    >
+      {{ celular }}
+    </button>
+  </div>
 </div>
 
-<!-- Botones -->
-<div class="contenedor-botones-envio">
-  <button
-    (click)="seleccionar(1)"
-    [disabled]="!correo || correo === 'Sin correo'"
-    class="boton-envio"
-  >
-    {{ correo }}
-  </button>
-
-  <button
-    (click)="seleccionar(2)"
-    [disabled]="!celular || celular === 'Sin celular'"
-    class="boton-envio segunda"
-  >
-    {{ celular }}
-  </button>
+<!-- Loading Overlay -->
+<div
+  *ngIf="loading"
+  class="absolute inset-0 bg-white/70 flex items-center justify-center z-20"
+>
+  <div class="custom-spinner"></div>
 </div>
