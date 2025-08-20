@@ -31,7 +31,7 @@
           <ng-container *ngIf="MF_Mostrar === 'MF_ValidacionID'">
             <router-outlet name="MF_ValidacionID"></router-outlet>
           </ng-container>
-          <div class="mt-4 overflow-y-auto px-4" [ngClass]="{'max-h-[300px]': selectedTab == 'guia'}">
+          <div class="mt-4 overflow-y-auto md:px-4" [ngClass]="{'max-h-[300px]': selectedTab == 'guia'}">
             <ng-container [ngSwitch]="selectedTab">
               <router-outlet *ngSwitchCase="'guia'" name="MF_ResultadosConsulta"></router-outlet>
               <ng-container *ngSwitchCase="'ver'">

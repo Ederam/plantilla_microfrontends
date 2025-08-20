@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
@@ -20,6 +20,7 @@ export class GuiaCardComponent implements OnInit {
   private consultarGuiasDetalleService = inject(ConsultarGuiasDetalleService);
   private objEnviar!: ParametrosValidacionToken;
   private cdr = inject(ChangeDetectorRef);
+  private ngZone = inject(NgZone);
 
   @Input() guia: any = { origen: {}, destino: {} };
   @Input() expandida = false;
@@ -72,22 +73,27 @@ export class GuiaCardComponent implements OnInit {
       //console.log('Detalle de la guía:', detalle);
 
       if (detalle?.resultado?.guia) {
-        console.log('Detalle de la guía recibido:', detalle.resultado.guia.tipoUsuario);
-        this.guia = {
-          ...this.guia,
-          validada: true,
-          origen: {
-            ...(this.guia.origen || {}),
-            direccionRemitente: detalle.resultado.guia.direccionRemitente,
-            nombreRemitente: detalle.resultado.guia.nombreRemitente,
-          },
-          destino: {
-            ...(this.guia.destino || {}),
-            direccionDestinatario:
-              detalle?.resultado.guia.direccionDestinatario,
-            nombreDestinatario: detalle?.resultado.guia.nombreDestinatario,
-          },
-        };
+        console.log(
+          'Detalle de la guía recibido:',
+          detalle.resultado.guia.tipoUsuario
+        );
+        this.ngZone.run(() => {
+          this.guia = {
+            ...this.guia,
+            validada: true,
+            origen: {
+              ...(this.guia.origen || {}),
+              direccionRemitente: detalle.resultado.guia.direccionRemitente,
+              nombreRemitente: detalle.resultado.guia.nombreRemitente,
+            },
+            destino: {
+              ...(this.guia.destino || {}),
+              direccionDestinatario:
+                detalle?.resultado.guia.direccionDestinatario,
+              nombreDestinatario: detalle?.resultado.guia.nombreDestinatario,
+            },
+          };
+        });
 
         console.log('Guía actualizada:', this.guia);
         objEnviar.idActor = Number(detalle.resultado.guia.tipoUsuario) || 1;
@@ -106,7 +112,6 @@ export class GuiaCardComponent implements OnInit {
 
         this.cdr.detectChanges(); // Asegura que los cambios se reflejen en la vista
       }
-
 
       await this.llamadoAccionadorMF(objEnviar);
     } catch (error) {

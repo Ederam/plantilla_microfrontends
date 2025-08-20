@@ -6,27 +6,27 @@
     <!-- Botón de cerrar (esquina superior derecha) -->
     <button
       (click)="cerrarModal()"
-      class="absolute top-4 right-4 text-gray-700 hover:text-black text-xl w-6 h-6 bg-cerrar bg-no-repeat cursor-pointer z-10"
+      class="absolute top-4 right-4 text-gray-700 hover:text-black text-xl w-6 h-6 bg-cerrar bg-no-repeat cursor-pointer z-10 hidden md:block"
       aria-label="Cerrar"
     ></button>
 
     <!-- Título -->
-    <div class="w-full text-left text-[1.5rem] font-ppMoriSemibold py-4">
+    <div class="w-full text-left text-lg md:text-[1.5rem] font-ppMoriSemibold py-0 md:py-4">
       Datos del envío
-      <span class="font-ppMoriRegular text-[1rem]"
+      <span class="font-ppMoriRegular text-sm md:text-[1rem]"
         >/ {{ actorValidacion }}</span
       >
     </div>
 
     <!-- Contenido PDF embebido -->
     <div
-      class="relative flex justify-center items-center w-full py-8 min-h-[300px]"
+      class="relative flex justify-center items-center w-full py-0 md:py-8 min-h-[250px] md:min-h-[300px]"
     >
       <img
         *ngIf="imagenBase64 && !loading"
         [src]="imagenBase64"
         alt="Comprobante de envío"
-        class="block h-auto max-w-[500px] max-h-[600px] object-contain"
+        class="comprobante-img block h-auto max-w-full md:max-w-[500px] max-h-[500px] md:max-h-[600px] object-contain"
       />
 
       <!-- Loading Overlay -->

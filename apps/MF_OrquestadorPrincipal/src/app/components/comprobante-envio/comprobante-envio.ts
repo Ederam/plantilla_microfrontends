@@ -11,13 +11,17 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import * as pdfjsLib from 'pdfjs-dist';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { ParametrosValidacionToken } from 'shared/src/lib/interfaces/parametros-validacion-token.interface';
+import {
+  RespuestaDto,
+} from '../../modelos/modelosOrquestador';
+
 
 @Component({
   selector: 'mi-org-comprobante-envio',
   imports: [CommonModule],
   // ...existing code...
   templateUrl: './comprobante-envio.html',
-  styleUrl: './comprobante-envio.css',
+  styleUrl: './comprobante-envio.scss',
   styles: ['canvas { width: 100%; height: auto; }'],
 })
 export class ComprobanteEnvio implements OnInit, AfterViewInit {
@@ -36,19 +40,20 @@ export class ComprobanteEnvio implements OnInit, AfterViewInit {
   loading = false;
 
   ngOnInit(): void {
-    this.bus.handle(
-      'Comprobante_Envio:recibirGuia',
-      async (payload: any) => {
-        
-        const datos:ParametrosValidacionToken = payload.data as ParametrosValidacionToken;
-        console.log('ComprobanteEnvio initialized', datos.guia,datos.actor,datos.guid);
-        this.actorValidacion = datos.actor || '';
-        this.guiaGlobal = datos.guia;
-        this.guidGlobal = datos.guid;
-        // console.log('ComprobanteEnvio actor', this.actorValidacion);
-
-      }
-    );
+    this.bus.handle('Comprobante_Envio:recibirGuia', async (payload: any) => {
+      const datos: ParametrosValidacionToken =
+        payload.data as ParametrosValidacionToken;
+      console.log(
+        'ComprobanteEnvio initialized',
+        datos.guia,
+        datos.actor,
+        datos.guid
+      );
+      this.actorValidacion = datos.actor || '';
+      this.guiaGlobal = datos.guia;
+      this.guidGlobal = datos.guid;
+      // console.log('ComprobanteEnvio actor', this.actorValidacion);
+    });
 
     this.cargarGuiaMock();
 
@@ -131,7 +136,10 @@ export class ComprobanteEnvio implements OnInit, AfterViewInit {
   }
 
   cerrarModal() {
-    // Intencionalmente vacío: se implementará más adelante o lo maneja el template
+    this.bus.request<RespuestaDto>(
+      'MF_OrquestadorPrincipal:accionadorMF',
+      { accion: '' /*Se deja en blanco para cerrarlo*/, data: {} }
+    );
   }
 
   cargarGuiaMock() {
