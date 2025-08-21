@@ -17,7 +17,6 @@ import { EtapaEstado } from '../enums/etapa.enum';
 // 👇 **IMPORTA TU GATEWAY** (el que creaste en 1.1)
 import { TrackingGatewayService } from '../services/tracking-gateway.service';
 
-
 /**
  * Componente que representa la línea de tiempo del tracking de un envío.
  *
@@ -54,6 +53,7 @@ export class TrackingTimeline implements OnInit {
   /** Número de guía recibido desde otro microfrontend */
   private guiaRecibida = '';
   private estadoParaFiltrarCarousel = '';
+  private estadoGuiaEnTracking = '';
   private preenvio = false;
   private fechaPreenvio = '';
   mostrarDesvanecerIzquierda = false;
@@ -79,12 +79,14 @@ export class TrackingTimeline implements OnInit {
   ngOnInit(): void {
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
       console.log('Payload reicibido en Tracking:', payload);
-      
+
       this.guiaRecibida = (payload as any).guia;
       this.preenvio = (payload as any).esPreenvio;
-      this.fechaPreenvio = (payload as any).fechaPreenvio;  
+      this.fechaPreenvio = (payload as any).fechaPreenvio;
       //this.fechaPreenvio ='2020-06-23T17:28:42'// Simulación de fecha para pruebas
-      console.log(` Es preenvio linea 62: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);    
+      console.log(
+        ` Es preenvio linea 62: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`
+      );
       this.obtenerTracking();
     });
   }
@@ -116,14 +118,15 @@ export class TrackingTimeline implements OnInit {
 
         this.resultadoRespuesta = response.resultado;
         //this.preenvio=true;
-        console.log(` Es preenvio: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);
+        console.log(
+          ` Es preenvio: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`
+        );
         if (this.preenvio) {
           this.resultadoRespuesta.porIniciar = this.fechaPreenvio;
         }
-        
-        
+
         const estado = this.resultadoRespuesta.estado as EstadoTracking;
-        this.estadoParaFiltrarCarousel = this.preenvio ? 'pre-envio': estado;        
+        this.estadoParaFiltrarCarousel = this.preenvio ? 'pre-envio' : estado;
         /*this.etapas = this.etapasService.construirEtapas(
           estado,
           this.resultadoRespuesta
@@ -132,8 +135,7 @@ export class TrackingTimeline implements OnInit {
           estado,
           this.resultadoRespuesta,
           this.preenvio // <-- solo muestra "Por iniciar" cuando es true
-        );        
-        
+        );
 
         // Calcula SIEMPRE el índice correcto de la última etapa con fecha
         if (this.etapas?.some((e) => e.fecha)) {
@@ -142,20 +144,30 @@ export class TrackingTimeline implements OnInit {
               this.etapas,
               estado
             );
+          console.log(
+            'this.ultimaEtapaConFechaIndex:',
+            this.ultimaEtapaConFechaIndex
+          );
+          console.log(
+            'this.etapas[this.ultimaEtapaConFechaIndex].titulo:',
+            this.etapas[this.ultimaEtapaConFechaIndex].titulo
+          );
+          this.estadoGuiaEnTracking =
+            this.etapas[this.ultimaEtapaConFechaIndex].titulo;
 
           // Si necesitas no disparar la entrega fallida cuando está En-Curso, deja este if:
-          if (estado !== EstadoTracking.EnCurso) {            
-            await this.bus.request<RespuestaDto>(
-              'EntregaFallida:mostrarEntregaFallida',
-              {
+          if (estado !== EstadoTracking.EnCurso) {
+            await this.bus
+              .request<RespuestaDto>('EntregaFallida:mostrarEntregaFallida', {
                 data: {
-                  guia: this.guiaRecibida,                  
+                  guia: this.guiaRecibida,
                   fechaIntento:
                     this.etapas[this.ultimaEtapaConFechaIndex].fecha,
                 },
-              }
-            ).catch(error=>{console.log(error);
-            })
+              })
+              .catch((error) => {
+                console.log(error);
+              });
           }
           // // ⚠️ Este canal es de otro MF. Antes del request, valida readiness.
           // //    Si en tu proyecto el canal correcto es 'MF_EntregaFallida:mostrarEntregaFallida',
@@ -181,7 +193,17 @@ export class TrackingTimeline implements OnInit {
         this.bus.handle(
           'TrackingTimeLine:EmitirEstadoGuia',
           async (payload: any) => {
+            console.log('this.resultadoRespuesta?.estado:', this.resultadoRespuesta?.estado);
             return this.resultadoRespuesta?.estado;
+          }
+        );
+
+        // Emitir el estado de la guía al bus
+        this.bus.handle(
+          'TrackingTimeLine:EmitirEtapaGuia',
+          async (payload: any) => {
+            console.log('etapa emitida desde tracking:', this.estadoGuiaEnTracking);
+            return this.estadoGuiaEnTracking;
           }
         );
       },
@@ -249,18 +271,17 @@ export class TrackingTimeline implements OnInit {
     // );
   }
 
-  async ActivarContador() {    
-    
+  async ActivarContador() {
     const ActivarcontadorObj: {
       guia: string;
       accionInicioFecha: string | undefined;
       entregado: string;
-      estado:string;
+      estado: string;
     } = {
       guia: this.guiaRecibida,
       accionInicioFecha: this.resultadoRespuesta?.primerIntento ?? undefined,
       entregado: this.resultadoRespuesta?.entregado ?? 'false',
-      estado: this.estadoParaFiltrarCarousel
+      estado: this.estadoParaFiltrarCarousel,
     };
     // await this.bus.request<RespuestaDto>(
     //   'MF_EvidenciasNovedades:activarContador',

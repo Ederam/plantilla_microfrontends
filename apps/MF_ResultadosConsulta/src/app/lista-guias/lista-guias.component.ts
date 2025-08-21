@@ -43,7 +43,7 @@ export class ListaGuiasComponent implements OnInit {
   // private Fecha = '';
   // private Departamento = '';
   // private Direccion = '';
-  // private Destinatario = '';
+  private EstadoGuia = '';
 
   router = inject(Router);
   cdr = inject(ChangeDetectorRef);
@@ -82,7 +82,16 @@ export class ListaGuiasComponent implements OnInit {
                 const estado = g.preenvio
                   ? 'Por iniciar'
                   : await this.tieneNovedadesEnRuta(g.numeroGuia, g.estadoGuia);
-                console.log(estado);
+
+                this.bus.handle(
+                  'TrackingTimeLine:EmitirEtapaGuia',
+                  async () => {
+                    return this.EstadoGuia || '';
+                  }
+                );
+                console.log('this.EstadoGuia:', this.EstadoGuia);
+                console.log('ESTADO EN LISTA GUIAS:', estado);
+                this.EstadoGuia = estado;
 
                 // this.Destino =
                 //   this.capitalizarPrimeraLetra(g.descripcionCiudadDestino) +
@@ -142,7 +151,7 @@ export class ListaGuiasComponent implements OnInit {
               this.guias[0]?.estado ?? '',
               datosGuia?.preenvio ?? false,
               datosGuia?.fechaEstimadaEntrega ?? '',
-              datosGuia?.fechaPreenvio ?? '',
+              datosGuia?.fechaPreenvio ?? ''
               //this.Destino ?? ''
             );
 
@@ -171,7 +180,6 @@ export class ListaGuiasComponent implements OnInit {
       destino: destinoTexto,
     });
 
-    
     // Emitir el destino actual de la guía para el componente de entrega fallida
     // await this.bus.request<RespuestaDto>(
     //   'MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal',
@@ -190,12 +198,12 @@ export class ListaGuiasComponent implements OnInit {
         );
       });
 
-      // envía SIEMPRE el destino actual
-  await this.bus.request<RespuestaDto>(
-    'MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal',
-    { guia, destino: destinoTexto },
-    4000
-  );
+    // envía SIEMPRE el destino actual
+    await this.bus.request<RespuestaDto>(
+      'MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal',
+      { guia, destino: destinoTexto },
+      4000
+    );
 
     // console.log('ENTREGA FALLIDA ANTES DE EMITIR destino :::', destino);
     // // 3) enviar destino
@@ -295,10 +303,9 @@ export class ListaGuiasComponent implements OnInit {
     estado: string,
     esPreenvio: boolean,
     fechaEstimadaEntrega: string,
-    fechaPreenvio: string,
+    fechaPreenvio: string
     //destino: string
   ): void {
-    
     this.seleccionada = numero;
     if (
       estado.toLowerCase() == '1º intento entrega' ||
@@ -312,14 +319,16 @@ export class ListaGuiasComponent implements OnInit {
     } else {
       this.cerrarModal();
     }
-    
-      // 👉 OBTÉN el destino de la guía seleccionada (NO uses variables globales)
+
+    // 👉 OBTÉN el destino de la guía seleccionada (NO uses variables globales)
     const guiaSel = this.guias.find((g) => g.numero === numero);
-     // arma el texto como quieres mostrarlo en Entrega Fallida: "Departamento, Ciudad"
+    // arma el texto como quieres mostrarlo en Entrega Fallida: "Departamento, Ciudad"
     const destinoTexto =
-    guiaSel && guiaSel.destino
-      ? `${this.capitalizarPrimeraLetra(guiaSel.destino.departamento)}, ${this.capitalizarPrimeraLetra(guiaSel.destino.ciudad)}`
-      : '';
+      guiaSel && guiaSel.destino
+        ? `${this.capitalizarPrimeraLetra(
+            guiaSel.destino.departamento
+          )}, ${this.capitalizarPrimeraLetra(guiaSel.destino.ciudad)}`
+        : '';
 
     this.emitirGuiaTracking(
       this.seleccionada,
@@ -346,12 +355,12 @@ export class ListaGuiasComponent implements OnInit {
 
   // === Integración con MF_TrackingGrafico ===
   private async actualizarEstadoDesdeTracking(numero: string) {
-    try {            
+    try {
       const trackingResp = await this.bus.request<TrackingResult>(
         'MF_TrackingGrafico:getEstadoGuia',
         { numeroGuia: String(numero) }
-      );        
-        
+      );
+
       if (!trackingResp?.ok || !trackingResp.data) {
         console.warn(
           '[ListaGuias] Tracking no disponible:',
@@ -474,11 +483,11 @@ export class ListaGuiasComponent implements OnInit {
   /**
    * busca por medio de html el componente padre que contiene el elemento seleccionado
    * @param el es el elemento seleccionado
-   * @returns 
+   * @returns
    */
   ScrollablePadre(el: Element | null): HTMLElement | Document {
     let node: any = el;
-    while (node) {      
+    while (node) {
       if (node instanceof ShadowRoot) node = node.host;
 
       if (node instanceof HTMLElement) {
@@ -490,7 +499,7 @@ export class ListaGuiasComponent implements OnInit {
         node = node.parentNode || (node.getRootNode() as ShadowRoot);
         continue;
       }
-      
+
       if (node === document || node === document.documentElement) break;
 
       node = node.parentNode || null;
