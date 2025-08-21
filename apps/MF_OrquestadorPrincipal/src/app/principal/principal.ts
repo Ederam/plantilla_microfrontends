@@ -134,12 +134,12 @@ export class Principal implements OnInit, AfterViewInit {
 
   validarEsPreenvio(esPreenvio: boolean, fechaEstimadaEntrega: string | null) {
     if (!esPreenvio) {
-      this.fechaEstimadaEntrega = new Map();      
-      
+      this.fechaEstimadaEntrega = new Map();            
       this.mensajes = [];
       return;
     }
-    this.fechaEstimadaEntrega.set(esPreenvio, fechaEstimadaEntrega);    
+    this.fechaEstimadaEntrega.set(esPreenvio, fechaEstimadaEntrega);        
+    
     if (
       fechaEstimadaEntrega != null &&
        new Date(fechaEstimadaEntrega).getHours() >
@@ -155,7 +155,7 @@ export class Principal implements OnInit, AfterViewInit {
           mensaje: environment.preguia.preGuiaMensajeFecha,
           fechaEntrega: fechaEstimadaEntrega,
         }
-      );
+      );          
       return;
     }
 
@@ -206,8 +206,8 @@ export class Principal implements OnInit, AfterViewInit {
     });
   }
 
-  validarMostrarPreenvio() {    
-    if (this.mensajes.length === 0) {
+  validarMostrarPreenvio() {        
+    if (this.mensajes.length === 0) {      
       const [firstKey, firstValue] = this.fechaEstimadaEntrega.entries().next().value ?? [false, null];
       this.validarEsPreenvio(firstKey, firstValue);
       return;
