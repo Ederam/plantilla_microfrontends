@@ -38,7 +38,7 @@ type TrackingResult = { ok: boolean; data?: TrackingData; mensaje?: string };
   styleUrls: ['./lista-guias.component.scss'],
 })
 export class ListaGuiasComponent implements OnInit {
-  private Destino = '';
+  //private Destino = '';
   // private Ciudad = '';
   // private Fecha = '';
   // private Departamento = '';
@@ -83,10 +83,10 @@ export class ListaGuiasComponent implements OnInit {
                   : await this.tieneNovedadesEnRuta(g.numeroGuia, g.estadoGuia);
                 console.log(estado);
 
-                this.Destino =
-                  this.capitalizarPrimeraLetra(g.descripcionCiudadDestino) +
-                  ', ' +
-                  this.capitalizarPrimeraLetra(g.departamentoDestino);
+                // this.Destino =
+                //   this.capitalizarPrimeraLetra(g.descripcionCiudadDestino) +
+                //   ', ' +
+                //   this.capitalizarPrimeraLetra(g.departamentoDestino);
                 // console.log('Destino Armado en Lista guias:', this.Destino);
 
                 return {
@@ -142,7 +142,7 @@ export class ListaGuiasComponent implements OnInit {
               datosGuia?.preenvio ?? false,
               datosGuia?.fechaEstimadaEntrega ?? '',
               datosGuia?.fechaPreenvio ?? '',
-              this.Destino ?? ''
+              //this.Destino ?? ''
             );
 
             //this.emitirGuiaTracking(this.seleccionada, this.guias[0]?.estado);
@@ -161,13 +161,13 @@ export class ListaGuiasComponent implements OnInit {
     esPreenvio: boolean,
     fechaEstimadaEntrega: string,
     fechaPreenvio: string,
-    destino: string
+    destinoTexto: string
   ) {
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
       guia,
       esPreenvio,
       fechaPreenvio,
-      destino,
+      destino: destinoTexto,
     });
 
     
@@ -189,13 +189,20 @@ export class ListaGuiasComponent implements OnInit {
         );
       });
 
-    console.log('ENTREGA FALLIDA ANTES DE EMITIR destino :::', destino);
-    // 3) enviar destino
-    await this.bus.request<RespuestaDto>(
-      'MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal',
-      { guia, destino },
-      4000
-    );
+      // envía SIEMPRE el destino actual
+  await this.bus.request<RespuestaDto>(
+    'MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal',
+    { guia, destino: destinoTexto },
+    4000
+  );
+
+    // console.log('ENTREGA FALLIDA ANTES DE EMITIR destino :::', destino);
+    // // 3) enviar destino
+    // await this.bus.request<RespuestaDto>(
+    //   'MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal',
+    //   { guia, destino },
+    //   4000
+    // );
 
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
@@ -288,7 +295,7 @@ export class ListaGuiasComponent implements OnInit {
     esPreenvio: boolean,
     fechaEstimadaEntrega: string,
     fechaPreenvio: string,
-    destino: string
+    //destino: string
   ): void {
     
     this.seleccionada = numero;
@@ -305,13 +312,21 @@ export class ListaGuiasComponent implements OnInit {
       this.cerrarModal();
     }
     
+      // 👉 OBTÉN el destino de la guía seleccionada (NO uses variables globales)
+    const guiaSel = this.guias.find((g) => g.numero === numero);
+     // arma el texto como quieres mostrarlo en Entrega Fallida: "Departamento, Ciudad"
+    const destinoTexto =
+    guiaSel && guiaSel.destino
+      ? `${this.capitalizarPrimeraLetra(guiaSel.destino.departamento)}, ${this.capitalizarPrimeraLetra(guiaSel.destino.ciudad)}`
+      : '';
+
     this.emitirGuiaTracking(
       this.seleccionada,
       estado,
       esPreenvio,
       fechaEstimadaEntrega,
       fechaPreenvio,
-      destino
+      destinoTexto
     );
 
     const guiaEncontrada = this.guias.find((g) => g.numero === numero);

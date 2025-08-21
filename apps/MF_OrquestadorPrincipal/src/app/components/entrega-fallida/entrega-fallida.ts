@@ -1,42 +1,31 @@
-import { Component, HostListener, inject, OnInit } from '@angular/core';
+import { Component, HostListener, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EntregaFallidaService } from '../../Services/entrega-fallida.service';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { TrackingService } from 'apps/MF_TrackingGrafico/src/app/services/tracking.service';
 import { RouterOutlet } from '@angular/router';
 import { RespuestaDto } from '../../modelos/modelosOrquestador';
-//import { EntregaFallidaBusGateway } from '../../Services/entrega-fallida-bus.gateway';
-import { Logger } from 'html2canvas/dist/types/core/logger';
-import { ChangeDetectorRef } from '@angular/core';
-import { distinctUntilChanged, filter } from 'rxjs/operators';
+import { filter } from 'rxjs/operators';
 import { EntregaFallidaBusGateway } from '../../Services/entrega-fallida-bus.gateway';
 
-
-//#region Modelos locales (VM y tipos auxiliares)
-// Objeto real que esperamos para "destino"
+// === Modelos locales ===
 interface Destino {
   departamento: string;
   ciudad: string;
-  destinatario?: string | undefined;
-  direccion?: string | undefined;
-  fecha?: string | undefined;
+  destinatario?: string;
+  direccion?: string;
+  fecha?: string;
 }
-
-// Payload que puede emitir el gateway (a veces viene como objeto, a veces como string)
 interface InfoDestinoSeleccionado {
   guia: string;
   destino: Destino | string;
   requestId?: string;
   __isRequest?: boolean;
 }
-
-// ViewModel para la vista (lo que pintas en HTML)
 interface DetalleEntregaFallidaVM {
   guia: string;
-  // Texto listo para mostrar: "Choco, Quibdo"
-  destinoTexto: string;
-  // Objeto destino normalizado (si se requiere en otras partes)
-  destino: Destino | null;
+  destinoTexto: string;       // "Departamento, Ciudad"
+  destino: Destino | null;    // objeto normalizado
   motivo: string;
   fechaIntento: string;
   hora: string;
@@ -45,7 +34,6 @@ interface DetalleEntregaFallidaVM {
   fechaEstimada: string;
   fechaCreacion: string;
 }
-//#endregion
 
 @Component({
   selector: 'mi-org-entrega-fallida',
@@ -55,9 +43,7 @@ interface DetalleEntregaFallidaVM {
   styleUrl: './entrega-fallida.css',
 })
 export class EntregaFallida implements OnInit {
-  //constructor(private gateway: EntregaFallidaBusGateway) {}
   constructor(private gateway: EntregaFallidaBusGateway, private cdr: ChangeDetectorRef) {}
-
 
   private entregaFallidaService = inject(EntregaFallidaService);
   private trackingService = inject(TrackingService);
@@ -78,225 +64,198 @@ export class EntregaFallida implements OnInit {
 
   imagenBlobUrl = '';
   private guiaRecibida = '';
-  private fechaIntento = '';
   private soloFecha = '';
   private soloHora = '';
+  private ultimaGuiaProcesada = ''; // evita recargas duplicadas (imagen/motivo)
+
   isMobile = false;
   mostrarTrackingMobile = false;
   mostrarTrackingDesktop = false;
   mostrarImagenes = false;
 
   ngOnInit(): void {
-    // Evento del orquestador para abrir "Entrega Fallida"
-    this.bus.handle(
-      'EntregaFallida:mostrarEntregaFallida',
-      async (payload: any) => {
-        this.guiaRecibida = payload.data.guia;
-        this.fechaIntento = payload.data.fechaIntento || '';
-
-        // Ajustar fecha/hora si viene ISO
-        if (this.fechaIntento) {
-          const { fecha, hora } = this.formatearFechaHora(this.fechaIntento);
-          this.soloFecha = fecha;
-          this.soloHora = hora;
-        }
-
-        if (this.guiaRecibida) {
-          // Normaliza destino (puede llegar como string u objeto)
-          const destinoNorm = this.toDestino(payload.data.destino);
-          const destinoTxt = this.formatDestinoText(destinoNorm);
-
-          this.detalle = {
-            guia: this.guiaRecibida,
-            motivo: payload.data.motivo || '',
-            destinoTexto: destinoTxt,
-            destino: destinoNorm,
-            origen: payload.data.origen || '',
-            fechaCreacion: payload.data.fechaCreacion || '',
-            fechaEstimada: payload.data.fechaEstimada || '',
-            fechaIntento: this.soloFecha,
-            hora: this.soloHora,
-            evidenciaUrl: '',
-          };
-
-          // Cargar la imagen
-          this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
-            next: (blob) => (this.imagenBlobUrl = URL.createObjectURL(blob)),
-            error: (err) => console.error('Error cargando imagen:', err),
-          });
-
-          // Complementar con motivo/fecha del MF_TrackingGrafico
-          this.obtenerMotivoPrimerIntento();
-        }
+    // 1) Orquestador abre la pantalla
+    this.bus.handle('EntregaFallida:mostrarEntregaFallida', async (payload: any) => {
+      this.guiaRecibida = payload?.data?.guia ?? '';
+      const fechaIntento = payload?.data?.fechaIntento || '';
+      if (fechaIntento) {
+        const { fecha, hora } = this.formatearFechaHora(fechaIntento);
+        this.soloFecha = fecha;
+        this.soloHora = hora;
       }
-    );
 
-     // 👇 MUY IMPORTANTE: usar BehaviorSubject (+ distinct) garantiza que al volver re-pinte
+      // 👉 Rellena el resto SIN borrar destino si no viene en payload
+      this.detalle.guia = this.guiaRecibida;
+      this.detalle.motivo = payload?.data?.motivo || this.detalle.motivo;
+      this.detalle.origen = payload?.data?.origen || this.detalle.origen;
+      this.detalle.fechaCreacion = payload?.data?.fechaCreacion || this.detalle.fechaCreacion;
+      this.detalle.fechaEstimada = payload?.data?.fechaEstimada || this.detalle.fechaEstimada;
+      this.detalle.fechaIntento = this.soloFecha || this.detalle.fechaIntento;
+      this.detalle.hora = this.soloHora || this.detalle.hora;
+
+      // 🚫 No borres destino si payload no lo trae
+      const updated = this.trySetDestinoFromAny(payload?.data?.destino);
+      if (!updated) {
+        // Si no vino destino, pídele al gateway el último
+        await this.tryGetLastDestinoAndApply();
+      }
+
+      // Cargar datos de la guía (imagen/motivo)
+      this.actualizarDatosPorGuia(this.guiaRecibida);
+      this.cdr.detectChanges();
+      return { ok: true };
+    });
+
+    // 2) Gateway: cuando emite destino (BehaviorSubject), aplícalo
     this.gateway.destinoSeleccionado$
-      .pipe(
-        filter((x): x is InfoDestinoSeleccionado => !!x),
-        distinctUntilChanged((a, b) => a.guia === b.guia && JSON.stringify(a.destino) === JSON.stringify(b.destino))
-      )
+      .pipe(filter((x): x is InfoDestinoSeleccionado => !!x))
       .subscribe((info) => {
         this.guiaRecibida = info.guia ?? this.guiaRecibida;
         this.detalle.guia = this.guiaRecibida;
 
-        const destinoNorm = this.toDestino(info.destino);
-        this.detalle.destino = destinoNorm;
-        this.detalle.destinoTexto = this.formatDestinoText(destinoNorm);
+        // 👉 SÓLO actualiza si el valor tiene datos; no borres si viene vacío
+        this.trySetDestinoFromAny(info.destino);
 
-        this.cdr.detectChanges(); // por si el componente se montó después del evento
+        // Actualiza datos (imagen/motivo) si cambia de guía
+        this.actualizarDatosPorGuia(this.guiaRecibida);
+        this.cdr.detectChanges();
       });
 
-    // Ajustes responsive iniciales
-    this.checkScreenSize();
-    this.updateFlags();
-    console.log('INICIO DE ONINIT  this.detalle.destino', this.detalle.destino);
-    console.log('INICIO DE ONINIT  this.detalle.destinoTexto', this.detalle.destinoTexto);
-     
+    // 3) Al montar, intenta recuperar el último destino emitido
+    this.tryGetLastDestinoAndApply();
 
-    console.log('FIN DE ONINIT  [EntregaFallida] Componente inicializado, handlers registrados');
-    
-  }
-
-  @HostListener('window:resize', [])
-  onResize() {
     this.checkScreenSize();
     this.updateFlags();
   }
 
-  /**
-   * Obtiene el motivo del primer intento desde Tracking
-   */
+  // ====== Carga de datos por guía (imagen + motivo) ======
+  private actualizarDatosPorGuia(guia: string) {
+    if (!guia) return;
+    if (guia === this.ultimaGuiaProcesada) return;
+    this.ultimaGuiaProcesada = guia;
+
+    this.cargarImagen(guia);
+    this.obtenerMotivoPrimerIntento();
+  }
+
+  private cargarImagen(guia: string) {
+    this.entregaFallidaService.getImagen(guia).subscribe({
+      next: (blob) => {
+        this.imagenBlobUrl = URL.createObjectURL(blob);
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error cargando imagen:', err);
+        this.imagenBlobUrl = '';
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
   private obtenerMotivoPrimerIntento(): void {
-    this.trackingService
-      .obtenerMotivoPrimerIntento(this.guiaRecibida)
-      .subscribe({
-        next: (response) => {
-          if (!response?.operacionExitosa || !response.resultado) return;
+    this.trackingService.obtenerMotivoPrimerIntento(this.guiaRecibida).subscribe({
+      next: (response) => {
+        if (!response?.operacionExitosa || !response.resultado) return;
+        const resultado = response.resultado;
 
-          const resultado = response.resultado;
+        // Si otros MFs lo requieren:
+        this.bus.handle('MF_EntregaFallida:obtenerMotivoPrimerIntento', async () => resultado.idMotivoGuia);
 
-          // Publica motivo en el bus (si otros MFs lo requieren)
-          this.bus.handle(
-            'MF_EntregaFallida:obtenerMotivoPrimerIntento',
-            async () => {
-              const motivo = resultado.idMotivoGuia;
-              return motivo;
-            }
-          );
+        this.detalle.motivo = resultado.motivoIntento ?? this.detalle.motivo;
 
-          // Completa el VM
-          this.detalle.motivo = resultado.motivoIntento ?? this.detalle.motivo;
-
-          // Si viene fechaIntento y aún no la teníamos, formatear
-          if (!this.detalle.fechaIntento && resultado.fechaIntento) {
-            const fechaObj = new Date(resultado.fechaIntento);
-            this.detalle.fechaIntento = fechaObj.toLocaleDateString('es-CO');
-            this.detalle.hora = fechaObj.toLocaleTimeString('es-CO', {
-              hour: '2-digit',
-              minute: '2-digit',
-            });
-          }
-
-          // Si el servicio te trae "ciudadDestino" como texto y quieres usarlo:
-          // const destinoDesdeTracking = this.toDestino(resultado.ciudadDestino);
-          // if (destinoDesdeTracking && !this.detalle.destino) {
-          //   this.detalle.destino = destinoDesdeTracking;
-          //   this.detalle.destinoTexto = this.formatDestinoText(destinoDesdeTracking);
-          // }
-        },
-        error: (err) =>
-          console.error('Error al obtener motivo del intento:', err),
-      });
+        if (!this.detalle.fechaIntento && resultado.fechaIntento) {
+          const fechaObj = new Date(resultado.fechaIntento);
+          this.detalle.fechaIntento = fechaObj.toLocaleDateString('es-CO');
+          this.detalle.hora = fechaObj.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Error al obtener motivo del intento:', err),
+    });
   }
 
-  private extraerNombreArchivo(url: string): string {
-    return url.split('/').pop() ?? '';
+  // ====== Utilidades de destino (NO borrar si viene vacío) ======
+  private isDestino(v: any): v is Destino {
+    return v && typeof v === 'object' && 'departamento' in v && 'ciudad' in v;
   }
 
-  private formatearFechaHora(fechaISO: string): {
-    fecha: string;
-    hora: string;
-  } {
+  /** Intenta aplicar un valor de destino (objeto o string).
+   *  Devuelve true si actualizó, false si lo ignoró por estar vacío. */
+  private trySetDestinoFromAny(v: Destino | string | undefined | null): boolean {
+    if (!v) return false;
+
+    let nuevo: Destino | null = null;
+
+    if (this.isDestino(v)) {
+      const dep = (v.departamento ?? '').trim();
+      const ciu = (v.ciudad ?? '').trim();
+      if (!dep && !ciu) return false;
+      nuevo = { departamento: dep, ciudad: ciu };
+    } else if (typeof v === 'string') {
+      // Soporta "Departamento, Ciudad" ó "Departamento - Ciudad"
+      const partes = v.split(/[-,]/);
+      const dep = (partes[0] ?? '').trim();
+      const ciu = (partes[1] ?? '').trim();
+      if (!dep && !ciu) return false;
+      nuevo = { departamento: dep, ciudad: ciu };
+    }
+
+    if (!nuevo) return false;
+
+    this.detalle.destino = nuevo;
+    this.detalle.destinoTexto = this.formatDestinoText(nuevo);
+    return true;
+  }
+
+  private async tryGetLastDestinoAndApply() {
+    try {
+      const res = await this.bus.request<{ ok: boolean; data?: InfoDestinoSeleccionado }>(
+        'MF_Orquestador_EntregaFallida:getLastDestino',
+        {}
+      );
+      if (res?.ok && res.data) {
+        this.trySetDestinoFromAny(res.data.destino);
+        this.cdr.detectChanges();
+      }
+    } catch {
+      // silencioso
+    }
+  }
+
+  private formatDestinoText(d: Destino | null): string {
+    return d ? [d.departamento, d.ciudad].filter(Boolean).join(', ') : '';
+  }
+
+  // ====== Fecha/Hora y responsive ======
+  private formatearFechaHora(fechaISO: string): { fecha: string; hora: string } {
     const fechaObj = new Date(fechaISO);
     return {
       fecha: fechaObj.toLocaleDateString('es-CO'),
-      hora: fechaObj.toLocaleTimeString('es-CO', {
-        hour: '2-digit',
-        minute: '2-digit',
-      }),
+      hora: fechaObj.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }),
     };
   }
 
+  @HostListener('window:resize', [])
+  onResize() { this.checkScreenSize(); this.updateFlags(); }
+
   private checkScreenSize() {
-    // Tailwind md breakpoint = 768px
     const width = window.innerWidth;
     this.isMobile = width < 768;
     this.mostrarTrackingMobile = this.isMobile;
     this.mostrarTrackingDesktop = !this.isMobile;
     if (this.isMobile) this.activarContadorResponsive();
   }
+  updateFlags() { this.isMobile = window.innerWidth <= 768; }
 
-  updateFlags() {
-    const width = window.innerWidth;
-    this.isMobile = width <= 768;
+  async activarContadorResponsive() {
+    const ActivarcontadorObj = { guia: this.guiaRecibida, accionInicioFecha: 'accionInicioFecha', entregado: 'false' };
+    await this.bus.request<RespuestaDto>('MF_EvidenciasNovedades:ActivarContadorResponsive', { data: ActivarcontadorObj });
   }
 
   AbrirPopUp() {
     const urlParams = new URLSearchParams(window.location.search);
     const emp = urlParams.get('emp') ?? '';
-    const objEnviar: { guia: string; guid: string; accion: string } = {
-      guia: '1234567',
-      guid: emp,
-      accion: 'MF_GestionCambios',
-    };
-    // Lógica que necesites con objEnviar...
+    const objEnviar = { guia: '1234567', guid: emp, accion: 'MF_GestionCambios' };
+    // ...
   }
-
-  async activarContadorResponsive() {
-    const ActivarcontadorObj: {
-      guia: string;
-      accionInicioFecha: string | undefined;
-      entregado: string;
-    } = {
-      guia: this.guiaRecibida,
-      accionInicioFecha: 'accionInicioFecha',
-      entregado: 'false',
-    };
-    await this.bus.request<RespuestaDto>(
-      'MF_EvidenciasNovedades:ActivarContadorResponsive',
-      {
-        data: ActivarcontadorObj,
-      }
-    );
-  }
-
-  //#region Normalización de destino (core del fix)
-  // Type guard: verifica si el valor tiene forma de Destino
-  private isDestino(v: any): v is Destino {
-    return v && typeof v === 'object' && 'departamento' in v && 'ciudad' in v;
-  }
-
-  // Si llega string lo intentamos parsear "Depto - Ciudad" / "Depto, Ciudad"
-  private toDestino(v: Destino | string | undefined | null): Destino | null {
-    if (!v) return null;
-    if (this.isDestino(v)) return v;
-
-    if (typeof v === 'string') {
-      // Acepta separadores "-" o ","
-      const partes = v.split(/[-,]/);
-      const departamento = partes[0]?.trim() ?? '';
-      const ciudad = partes[1]?.trim() ?? '';
-      if (departamento || ciudad) {
-        return { departamento, ciudad };
-      }
-    }
-    return null;
-  }
-
-  private formatDestinoText(d: Destino | null): string {
-    return d ? [d.departamento, d.ciudad].filter(Boolean).join(', ') : '';
-  }
-  //#endregion
 }

@@ -18,22 +18,22 @@ export interface InfoDestinoSeleccionado {
 @Injectable({ providedIn: 'root' })
 export class EntregaFallidaBusGateway {
   private bus = inject(MessageBusService);
-
-  // 👇 Repite el último valor para nuevos suscriptores
   private _destinoSeleccionado$ = new BehaviorSubject<InfoDestinoSeleccionado | null>(null);
   destinoSeleccionado$ = this._destinoSeleccionado$.asObservable();
 
   constructor() {
-    // Responder siempre al ping de "ready" aunque el componente aún no exista
     this.bus.handle('MF_Orquestador_EntregaFallida:ready', async () => ({ ok: true }));
 
-    // Recibir el destino desde la Lista y difundirlo + responder a request()
     this.bus.handle('MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal', async (payload: any) => {
-      const info: InfoDestinoSeleccionado = { guia: String(payload.guia), destino: payload.destino };
+      const info = { guia: String(payload.guia), destino: payload.destino } as InfoDestinoSeleccionado;
       this._destinoSeleccionado$.next(info);
       return { ok: true };
     });
-  }
 
-  clear() { this._destinoSeleccionado$.next(null); }
+    this.bus.handle('MF_Orquestador_EntregaFallida:getLastDestino', async () => {
+      const v = this._destinoSeleccionado$.value;
+      return v ? { ok: true, data: v } : { ok: false };
+    });
+  }
 }
+
