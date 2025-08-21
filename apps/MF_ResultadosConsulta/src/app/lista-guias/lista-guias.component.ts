@@ -170,15 +170,7 @@ export class ListaGuiasComponent implements OnInit {
       destino,
     });
 
-    console.log(
-      'Emitir guía para Tracking en lista guias:',
-      guia,
-      estado,
-      esPreenvio,
-      fechaEstimadaEntrega,
-      fechaPreenvio,
-      destino
-    );
+    
     // Emitir el destino actual de la guía para el componente de entrega fallida
     // await this.bus.request<RespuestaDto>(
     //   'MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal',
@@ -197,6 +189,7 @@ export class ListaGuiasComponent implements OnInit {
         );
       });
 
+    console.log('ENTREGA FALLIDA ANTES DE EMITIR destino :::', destino);
     // 3) enviar destino
     await this.bus.request<RespuestaDto>(
       'MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal',
@@ -297,7 +290,7 @@ export class ListaGuiasComponent implements OnInit {
     fechaPreenvio: string,
     destino: string
   ): void {
-    console.log('fechaPreenvio:::', fechaPreenvio);
+    
     this.seleccionada = numero;
     if (
       estado.toLowerCase() == '1º intento entrega' ||
@@ -311,7 +304,7 @@ export class ListaGuiasComponent implements OnInit {
     } else {
       this.cerrarModal();
     }
-
+    
     this.emitirGuiaTracking(
       this.seleccionada,
       estado,

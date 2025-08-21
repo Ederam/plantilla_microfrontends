@@ -1,34 +1,39 @@
-// entrega-fallida-bus.gateway.ts
+// Services/entrega-fallida-bus.gateway.ts
 import { Injectable, inject } from '@angular/core';
-import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { BehaviorSubject } from 'rxjs';
+import { MessageBusService } from '@sigue-tu-envio/event-bus';
 
-export interface DestinoPayload {
+interface Destino {
+  departamento: string;
+  ciudad: string;
+  destinatario?: string;
+  direccion?: string;
+  fecha?: string;
+}
+export interface InfoDestinoSeleccionado {
   guia: string;
-  destino: string; // si luego quieres objeto, tipa aquí
+  destino: Destino | string;
 }
 
 @Injectable({ providedIn: 'root' })
 export class EntregaFallidaBusGateway {
   private bus = inject(MessageBusService);
 
-  // estado compartido para componentes
-  private destinoSel$ = new BehaviorSubject<DestinoPayload | null>(null);
-  readonly destinoSeleccionado$ = this.destinoSel$.asObservable();
+  // 👇 Repite el último valor para nuevos suscriptores
+  private _destinoSeleccionado$ = new BehaviorSubject<InfoDestinoSeleccionado | null>(null);
+  destinoSeleccionado$ = this._destinoSeleccionado$.asObservable();
 
   constructor() {
-    // Registrar handlers una sola vez (lifetime del MF)
-    this.bus.handle('MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal', async (payload: any) => {
-      console.log('[handle] destinoGuiaCardGlobal payload:', payload);
-      const data: DestinoPayload = {
-        guia: payload.guia ?? payload.data?.guia ?? '',
-        destino: payload.destino ?? payload.data?.destino ?? '',
-      };
-      this.destinoSel$.next(data);
-      return { ok: true }; // importante: responder algo
-    });
-
-    // opcional: “estoy listo”
+    // Responder siempre al ping de "ready" aunque el componente aún no exista
     this.bus.handle('MF_Orquestador_EntregaFallida:ready', async () => ({ ok: true }));
+
+    // Recibir el destino desde la Lista y difundirlo + responder a request()
+    this.bus.handle('MF_Orquestador_EntregaFallida:destinoGuiaCardGlobal', async (payload: any) => {
+      const info: InfoDestinoSeleccionado = { guia: String(payload.guia), destino: payload.destino };
+      this._destinoSeleccionado$.next(info);
+      return { ok: true };
+    });
   }
+
+  clear() { this._destinoSeleccionado$.next(null); }
 }

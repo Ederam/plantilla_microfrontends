@@ -14,6 +14,10 @@ import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosTracking';
 import { EtapaEstado } from '../enums/etapa.enum';
 
+// 👇 **IMPORTA TU GATEWAY** (el que creaste en 1.1)
+import { TrackingGatewayService } from '../services/tracking-gateway.service';
+
+
 /**
  * Componente que representa la línea de tiempo del tracking de un envío.
  *
@@ -42,6 +46,11 @@ export class TrackingTimeline implements OnInit {
   private etapasService = inject(TrackingEtapasService);
   /** Bus de mensajes para comunicación entre microfrontends */
   private bus = inject(MessageBusService);
+
+  // ✅ **INYECCIÓN SOLO PARA FORZAR CONSTRUCCIÓN DEL GATEWAY**
+  //    Con esto, los handlers (incluido :ready) se registran al iniciar el MF.
+  private _gw = inject(TrackingGatewayService);
+
   /** Número de guía recibido desde otro microfrontend */
   private guiaRecibida = '';
   private preenvio = false;
@@ -50,6 +59,18 @@ export class TrackingTimeline implements OnInit {
   mostrarDesvanecerDerecha = false;
 
   resultadoRespuesta: TrackingResultado | undefined;
+  // === Helper de readiness para evitar requests a vacío ===
+  private async ensureReady(channel: string, ms = 1500): Promise<boolean> {
+    try {
+      await this.bus.request(`${channel}:ready`, {}, ms);
+      console.debug(`[ready] ${channel} OK`);
+      return true;
+    } catch (e) {
+      console.warn(`[ready] ${channel} NO LISTO`, e);
+      return false;
+    }
+  }
+
   /**
    * Suscribe a eventos del bus para recibir la guía
    * y dispara la obtención de datos de tracking.
@@ -132,6 +153,24 @@ export class TrackingTimeline implements OnInit {
               }
             );
           }
+          // // ⚠️ Este canal es de otro MF. Antes del request, valida readiness.
+          // //    Si en tu proyecto el canal correcto es 'MF_EntregaFallida:mostrarEntregaFallida',
+          // //    ajusta el prefijo aquí *y* crea su handler :ready en ese MF.
+          // const ok = await this.ensureReady('EntregaFallida');
+          // if (ok && estado !== EstadoTracking.EnCurso) {
+          //   await this.bus.request<RespuestaDto>(
+          //     'EntregaFallida:mostrarEntregaFallida',
+          //     {
+          //       data: {
+          //         guia: this.guiaRecibida,
+          //         estado,
+          //         fechaIntento:
+          //           this.etapas[this.ultimaEtapaConFechaIndex].fecha,
+          //       },
+          //     },
+          //     4000
+          //   );
+          // }
         }
 
         await this.ActivarContador();
@@ -192,6 +231,18 @@ export class TrackingTimeline implements OnInit {
         data: { guia: this.guiaRecibida },
       }
     );
+    // // ⚠️ Es otro MF: valida readiness antes
+    // const ok = await this.ensureReady('MF_OrquestadorPrincipal');
+    // if (!ok) return;
+
+    // await this.bus.request<RespuestaDto>(
+    //   'MF_OrquestadorPrincipal:accionadorMF',
+    //   {
+    //     accion: 'MF_HistorialDetallado:BuscarHistorial',
+    //     data: { guia: this.guiaRecibida },
+    //   },
+    //   4000
+    // );
   }
 
   async ActivarContador() {
@@ -204,9 +255,18 @@ export class TrackingTimeline implements OnInit {
       accionInicioFecha: this.resultadoRespuesta?.primerIntento ?? undefined,
       entregado: this.resultadoRespuesta?.entregado ?? 'false',
     };
+    // await this.bus.request<RespuestaDto>(
+    //   'MF_EvidenciasNovedades:activarContador',
+    //   { data: ActivarcontadorObj }
+    // );
+    // ⚠️ Es otro MF: valida readiness antes
+    const ok = await this.ensureReady('MF_EvidenciasNovedades');
+    if (!ok) return;
+
     await this.bus.request<RespuestaDto>(
       'MF_EvidenciasNovedades:activarContador',
-      { data: ActivarcontadorObj }
+      { data: ActivarcontadorObj },
+      4000
     );
   }
 
