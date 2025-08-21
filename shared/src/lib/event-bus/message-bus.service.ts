@@ -17,7 +17,7 @@ export class MessageBusService {
   on<T = any>(
     type: string,
     filterFn: (payload: T) => boolean = () => true
-  ): Observable<T> {
+  ): Observable<T> {        
     return this.channel$.asObservable().pipe(
       filter((event) => event.type === type && filterFn(event.payload)),
       map((event) => event.payload)

@@ -188,9 +188,12 @@ export class Principal implements OnInit, AfterViewInit {
 
     this.bus.handle('MF_OrquestadorPrincipal:accionadorMF', async (payload) => {
       this.validarMostrarPreenvio();
-      const accion = (payload as any).accion.split(':')[0];      
+      const accion = (payload as any).accion.split(':')[0];
       const data = (payload as any).data;
       this.MF_Mostrar = accion;
+      if(accion == ''){
+        this.selectedTab = 'guia';
+      }
       setTimeout(async () => {
         await this.bus.request<RespuestaDto>((payload as any).accion, { data });
       }, 0);
@@ -212,6 +215,7 @@ export class Principal implements OnInit, AfterViewInit {
   }
 
   validarPestaniasResponsive(estado: string): void {
+    
     if (
       [
         'devuelto al remitente',
@@ -220,8 +224,10 @@ export class Principal implements OnInit, AfterViewInit {
         'entregado',
       ].includes(estado)
     ) {
-      this.tabsMostrar = this.tabs.filter((tab) => tab.key !== 'cambios');
-    } else {
+      this.tabsMostrar = this.tabs.filter((tab) => !['cambios', 'IntentosEntrega'].includes(tab.key));
+    } else if(estado != '1º intento entrega'){
+      this.tabsMostrar = this.tabs.filter((tab) => tab.key !== 'IntentosEntrega');
+    }else {
       this.tabsMostrar = this.tabs;
     }
   }

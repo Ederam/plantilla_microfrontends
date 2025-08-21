@@ -1,7 +1,7 @@
 <form
   (ngSubmit)="ConfirmarCambios()"
   [formGroup]="form"
-  class="bg-white text-gray-900 flex flex-col items-center py-10 px-4 rounded-xl"
+  class="bg-white text-gray-900 flex flex-col items-center py-10 px-4 rounded-xl max-h-[calc(103vh-200px)]"
 >
   <div class="w-full max-w-4xl mx-auto">
     <!-- Encabezado -->
@@ -17,7 +17,7 @@
         </span>
       </h1>
       <button
-        class="text-gray-400 hover:text-black text-2xl font-bold self-end sm:self-auto"
+        class="text-gray-400 hover:text-black text-2xl font-bold self-end sm:self-auto max-lg:hidden"
         (click)="cerrar()"
       >
         &times;
@@ -291,7 +291,12 @@
           <button
             (click)="resetearFormulario()"
             type="button"
-            class="w-full sm:w-auto px-4 py-2 border border-gray-400 rounded-md hover:bg-gray-50"
+            [ngClass]="{
+    'bg-gray-300 text-gray-500 cursor-not-allowed': isBotonGuardarDeshabilitado(),
+    'bg-white text-gray-700 hover:opacity-90': !isBotonGuardarDeshabilitado()
+  }"
+            [disabled]="isBotonGuardarDeshabilitado()"
+            class="w-full sm:w-auto px-4 py-2 border border-gray-400 rounded-md"
           >
             Borrar
           </button>

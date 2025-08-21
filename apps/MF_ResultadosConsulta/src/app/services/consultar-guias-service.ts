@@ -15,9 +15,7 @@ export class ConsultarGuiasService {
 
   getGuias(idConsulta: string): Observable<ResponseGuias> {
   const url = `${this.baseUrl}${environment.subPath.consultaGuias}`;  
-  let response =  this.http.post<ResponseGuias>(url, { idConsulta });
-  response.subscribe(resp => {console.log(resp);})
-  
+  const response =  this.http.post<ResponseGuias>(url, { idConsulta });  
   return response
   
   

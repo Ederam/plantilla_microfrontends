@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, inject } from '@angular/core';
+import { Component, Input, OnInit, inject, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosResultadoConsulta';
@@ -7,6 +7,7 @@ import { firstValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ParametrosValidacionToken } from 'shared/src/lib/interfaces/parametros-validacion-token.interface';
 import { ActorTipo } from '../modelos/EnumActores';
+import { ChangeDetectorRef } from '@angular/core';
 @Component({
   selector: 'app-guia-card',
   standalone: true,
@@ -18,17 +19,20 @@ export class GuiaCardComponent implements OnInit {
   private bus = inject(MessageBusService);
   private consultarGuiasDetalleService = inject(ConsultarGuiasDetalleService);
   private objEnviar!: ParametrosValidacionToken;
+  private cdr = inject(ChangeDetectorRef);
+  private ngZone = inject(NgZone);
 
   @Input() guia: any = { origen: {}, destino: {} };
   @Input() expandida = false;
 
   ngOnInit(): void {
     this.bus.handle(
-      'MF_OrquestadorPrincipal:mostrarDatosPosValidacion',
+      'MF_ResultadosConsulta:mostrarDatosPosValidacion',
       async (payload) => {
         this.objEnviar = {
           guia: (payload as any).data.guia,
-          guid: (payload as any).data.guid
+          guid: (payload as any).data.guid,
+          accion: (payload as any).data.accion,
         };
         await this.consultarDetalleGuia(this.objEnviar);
 
@@ -66,33 +70,48 @@ export class GuiaCardComponent implements OnInit {
         )
       );
 
-      console.log('Detalle de la guía:', detalle);
+      //console.log('Detalle de la guía:', detalle);
 
       if (detalle?.resultado?.guia) {
-        this.guia = {
-          ...this.guia,
-          validada: true,
-          origen: {
-            ...(this.guia.origen || {}),
-            direccionRemitente: detalle.resultado.guia.direccionRemitente,
-            nombreRemitente: detalle.resultado.guia.nombreRemitente,
-          },
-          destino: {
-            ...(this.guia.destino || {}),
-            direccionDestinatario:
-              detalle?.resultado.guia.direccionDestinatario,
-            nombreDestinatario: detalle?.resultado.guia.nombreDestinatario,
-          },
-        };
-        objEnviar.idActor = detalle.resultado.guia.tipoUsuario || 1;
-        objEnviar.actor =
-          objEnviar.idActor === 1
-            ? ActorTipo.Remitente
-            : objEnviar.idActor === 2
-            ? ActorTipo.Destinatario
-            : ActorTipo.Remitente; // Default to Remitente if not specified
+        console.log(
+          'Detalle de la guía recibido:',
+          detalle.resultado.guia.tipoUsuario
+        );
+        this.ngZone.run(() => {
+          this.guia = {
+            ...this.guia,
+            validada: true,
+            origen: {
+              ...(this.guia.origen || {}),
+              direccionRemitente: detalle.resultado.guia.direccionRemitente,
+              nombreRemitente: detalle.resultado.guia.nombreRemitente,
+            },
+            destino: {
+              ...(this.guia.destino || {}),
+              direccionDestinatario:
+                detalle?.resultado.guia.direccionDestinatario,
+              nombreDestinatario: detalle?.resultado.guia.nombreDestinatario,
+            },
+          };
+        });
+
+        console.log('Guía actualizada:', this.guia);
+        objEnviar.idActor = Number(detalle.resultado.guia.tipoUsuario) || 1;
+
+        switch (objEnviar.idActor) {
+          case 1:
+            objEnviar.actor = ActorTipo.Remitente;
+            break;
+          case 2:
+            objEnviar.actor = ActorTipo.Destinatario;
+            break;
+          default:
+            objEnviar.actor = ActorTipo.Remitente; // Default to Remitente if not specified
+            break;
+        }
+
+        this.cdr.detectChanges(); // Asegura que los cambios se reflejen en la vista
       }
-      console.log('objEnviar después de consultar detalle:', objEnviar);
 
       await this.llamadoAccionadorMF(objEnviar);
     } catch (error) {
@@ -120,7 +139,6 @@ export class GuiaCardComponent implements OnInit {
   }
 
   private async llamadoAccionadorMF(objEnviar: ParametrosValidacionToken) {
-    console.log('Llamando a accionadorMF con objEnviar:', objEnviar);
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
       {

@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../modelos/modelosEvidenciasNovedades';
+import { environment } from '../environments/environment.development';
 
 @Component({
   selector: 'app-comunicacion-recibe',
@@ -14,23 +15,30 @@ export class ComunicacionRecibe {
   @Input() guia: any;
   intervalId!: any;
   mostrarContador: boolean = false;
-  
+  mostrarHacerCambios= false;
 
   constructor(private bus: MessageBusService) {}
   ngOnInit(): void {
     this.recibirObjActivarContadorResponsive();
-    this.recibirObjActivarContador();
+    this.recibirObjActivarContador();    
     this.intervalId = setInterval(() => {
       this.current = (this.current + 1) % this.slides.length;
     }, 6000); // se cambia el slide cada 6 segundos
   }
 
   async recibirObjActivarContador() {
+    const estadosFiltrar:string[] = environment.filtros.estados.split(',');
     this.bus.handle(
       'MF_EvidenciasNovedades:activarContador',
       async (payload) => {
-        const data = (payload as any).data;
-        this.guia = data.guia
+        const data = (payload as any).data;                
+        this.guia = data.guia;
+        console.log(data.estado);
+        console.log(!estadosFiltrar.includes(data.estado));
+        
+        this.mostrarHacerCambios = !estadosFiltrar.includes(data.estado)
+        
+        
         if (
           data.accionInicioFecha != undefined &&
           data.accionInicioFecha !== null
@@ -46,6 +54,7 @@ export class ComunicacionRecibe {
         }
       }
     );
+    console.log('carousel',this.guia);
   }
 
   async recibirObjActivarContadorResponsive() {
@@ -157,10 +166,13 @@ export class ComunicacionRecibe {
       guia: this.guia,
       guid: emp,
       accion: 'MF_GestionCambios',
-    };
+    };    
+    
     await this.bus.request<RespuestaDto>(
-      'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: 'MF_ValidacionID:validEstGuia', data: objEnviar }
+      'MF_ResultadosConsulta:mostrarDatosPosValidacion',
+      {
+        data: objEnviar,
+      }
     );
   }
 }
