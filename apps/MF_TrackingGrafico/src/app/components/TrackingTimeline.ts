@@ -78,7 +78,7 @@ export class TrackingTimeline implements OnInit {
    */
   ngOnInit(): void {
     this.bus.handle('MF_TrackingGrafico:guiaConsultar', async (payload) => {
-      console.log(`Payload reicibido en Tracking: ${payload}`);
+      console.log('Payload reicibido en Tracking:', payload);
       
       this.guiaRecibida = (payload as any).guia;
       this.preenvio = (payload as any).esPreenvio;
@@ -116,7 +116,7 @@ export class TrackingTimeline implements OnInit {
 
         this.resultadoRespuesta = response.resultado;
         //this.preenvio=true;
-        console.log(` Es preenvio 92: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);
+        console.log(` Es preenvio: ${this.preenvio} y su fecha es: ${this.fechaPreenvio}`);
         if (this.preenvio) {
           this.resultadoRespuesta.porIniciar = this.fechaPreenvio;
         }
