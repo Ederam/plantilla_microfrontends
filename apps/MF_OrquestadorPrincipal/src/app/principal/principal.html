@@ -31,7 +31,7 @@
           <ng-container *ngIf="MF_Mostrar === 'MF_ValidacionID'">
             <router-outlet name="MF_ValidacionID"></router-outlet>
           </ng-container>
-          <div class="overflow-y-auto px-1" [ngClass]="{'max-h-[34vh]': selectedTab == 'guia'}">
+          <div class="overflow-y-auto px-1" [ngClass]="{'max-h-[33vh]': selectedTab == 'guia'}">
             <ng-container [ngSwitch]="selectedTab">
               <router-outlet *ngSwitchCase="'guia'" name="MF_ResultadosConsulta"></router-outlet>
               <ng-container *ngSwitchCase="'ver'">
@@ -105,7 +105,7 @@
 
         @for(mensaje of mensajes; track mensaje.mensaje){
         <div
-          class="bg-white text-left text-sm rounded-xl shadow px-[2.5vw] py-[2.222vh] mt-[0.648vh]"
+          class="bg-white text-left text-sm rounded-xl shadow px-[2.5vw] py-[2.222vh] mt-[0.648vh] w-fit"
         >
           <div
             class="h-[4.444vh] px-[0.833vw] mensaje-informativo rounded-xl text-[1.667vh] inline-flex align-middle items-center font-ppMoriRegular"

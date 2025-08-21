@@ -2,7 +2,8 @@
    Estilos Base (comunes)
    ======================= */
 .modal-container {
-  @apply fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center;
+  @apply fixed inset-0 bg-[#575757]/55 backdrop-opacity-55 backdrop-blur-sm z-50 flex items-center justify-center;
+  pointer-events: auto;
 }
 
 .modal-box {

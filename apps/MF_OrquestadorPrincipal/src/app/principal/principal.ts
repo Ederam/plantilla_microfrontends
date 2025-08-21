@@ -145,6 +145,7 @@ export class Principal implements OnInit, AfterViewInit {
        new Date(fechaEstimadaEntrega).getHours() >
       environment.preguia.preGuiaValidacionHora
     ) {
+      this.mensajes = [];
       this.mensajes.push(
         {
           mensaje: environment.preguia.preGuiaMensajeInicial,
@@ -205,7 +206,7 @@ export class Principal implements OnInit, AfterViewInit {
     });
   }
 
-  validarMostrarPreenvio() {
+  validarMostrarPreenvio() {    
     if (this.mensajes.length === 0) {
       const [firstKey, firstValue] = this.fechaEstimadaEntrega.entries().next().value ?? [false, null];
       this.validarEsPreenvio(firstKey, firstValue);
