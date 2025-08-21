@@ -1,0 +1,8 @@
+.comprobante-img {
+  @apply block h-auto object-contain;
+
+  // Tailwind ya da max-w-[500px], max-h-[600px], pero aquí controlamos responsive
+  @media (max-width: 768px) {
+    @apply max-w-full max-h-none;
+  }
+}
