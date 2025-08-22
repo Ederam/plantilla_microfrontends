@@ -44,11 +44,9 @@ export class EntregaFallida implements OnInit {
   private bus = inject(MessageBusService);
 
   ngOnInit(): void {
-    alert('inicia componente entrega fallida');
     this.bus.handle(
       'EntregaFallida:mostrarEntregaFallida',
       async (payload: any) => {
-        console.log("payload: ", payload);
         this.guiaRecibida = payload.data.guia;
         this.fechaIntento = payload.data.fechaIntento || '';
 
@@ -72,7 +70,6 @@ export class EntregaFallida implements OnInit {
             hora: this.soloHora,
             evidenciaUrl: '',
           };
-console.log('entrega fallida');
           // Cargar la imagen
           this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
             next: (blob) => {
@@ -144,7 +141,6 @@ console.log('entrega fallida');
             async (payload: any) => {
               const idGuia = this.guiaRecibida;
               const motivo = resultado.idMotivoGuia;
-              console.log('Motivo', resultado.idMotivoGuia);
               return motivo;
             }
           );

@@ -166,9 +166,9 @@ export class ListaGuiasComponent implements OnInit {
     guia: string,
     estadoGuia: string
   ): Promise<string> {
-    /*if (estadoGuia != environment.estados.estadoViajando) {
+    if (estadoGuia != environment.estados.estadoViajando) {
       return estadoGuia;
-    }*/
+    }
     try {
       const respuestaNovedades = await this.servicioNovedades.getNovedadesRuta(
         guia
@@ -224,7 +224,7 @@ export class ListaGuiasComponent implements OnInit {
             ? 'Entrega-Fallida'
             : pantalla == 2
             ? 'Reclamo-Oficina:validEstGuia'
-            : 'Devuelto-Remitente',
+            : 'Devuelto-Remitente:obtenerGuia',
         data: objEnviar,
       }
     );

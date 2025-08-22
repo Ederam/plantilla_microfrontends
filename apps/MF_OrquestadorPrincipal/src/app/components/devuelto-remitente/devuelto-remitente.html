@@ -1,4 +1,8 @@
 <div class="p-6 bg-white rounded-2xl w-full h-full overflow-y-auto hide-scrollbar">
+  <!-- Estados -->
+  <div *ngIf="cargando" class="text-[1.3vh] text-gray-500 mb-[1vh]">Cargando… 🏃‍♀️</div>
+  <div *ngIf="error" class="text-[1.3vh] text-red-600 mb-[1vh]">{{ error }}</div>
+
   <!-- Título -->
   <h2 class="text-left text-[1.85vh] font-ppMoriSemibold mb-[1.5vh]">
     Detalles del intento
@@ -11,9 +15,9 @@
       <p class="font-ppMoriSemibold text-ambar mb-2">
         1° intento de entrega fallido
       </p>
-      <p><strong>Fecha:</strong> {{ intento1.fecha }}</p>
-      <p><strong>Motivo:</strong> {{ intento1.motivo }}</p>
-      <p><strong>Hora:</strong> {{ intento1.hora }}</p>
+      <p><strong>Fecha:</strong> {{ intento1.fecha || '—' }}</p>
+      <p *ngIf="intento1.motivo"><strong>Motivo:</strong> {{ intento1.motivo }}</p>
+      <p><strong>Hora:</strong> {{ intento1.hora || '—' }}</p>
     </div>
 
     <!-- 2° intento -->
@@ -21,9 +25,9 @@
       <p class="font-ppMoriSemibold text-ambar mb-2">
         2° intento de entrega fallido
       </p>
-      <p><strong>Fecha:</strong> {{ intento2.fecha }}</p>
-      <p><strong>Motivo:</strong> {{ intento2.motivo }}</p>
-      <p><strong>Hora:</strong> {{ intento2.hora }}</p>
+      <p><strong>Fecha:</strong> {{ intento2.fecha || '—' }}</p>
+      <p *ngIf="intento2.motivo"><strong>Motivo:</strong> {{ intento2.motivo }}</p>
+      <p><strong>Hora:</strong> {{ intento2.hora || '—' }}</p>
     </div>
 
     <!-- Devolución -->
@@ -31,18 +35,21 @@
       <p class="font-ppMoriSemibold text-rojo mb-2">
         Devolución al origen del envío
       </p>
-      <p><strong>Fecha:</strong> {{ devolucion.fecha }}</p>
-      <p><strong>Hora:</strong> {{ devolucion.hora }}</p>
+      <p><strong>Fecha:</strong> {{ devolucion.fecha || '—' }}</p>
+      <p><strong>Hora:</strong> {{ devolucion.hora || '—' }}</p>
       <p>
         <strong>Guía de la devolución:</strong>
-        <a href="#" class="text-azulAcento hover:underline">{{ devolucion.guia }}</a>
+        <a [href]="devolucion.guia ? '#' : null" class="text-azulAcento hover:underline">
+          {{ devolucion.guia || '—' }}
+        </a>
       </p>
     </div>
   </div>
 
   <!-- Imagen centrada -->
   <div class="flex justify-center mt-[2vh] px-[1.5vw]">
-    <img [src]="evidenciaUrl" alt="Foto de entrega" class="rounded-md shadow-md object-cover max-h-[45vh] w-auto" />
+    <img [src]="evidenciaUrl || '/assets/imagenes/placeholder-foto-entrega.svg'" alt="Foto de entrega"
+      class="rounded-md shadow-md object-cover max-h-[45vh] w-auto" />
   </div>
 
   <!-- Pie de foto -->
