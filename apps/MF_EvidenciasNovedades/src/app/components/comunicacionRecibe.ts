@@ -16,6 +16,7 @@ export class ComunicacionRecibe {
   intervalId!: any;
   mostrarContador: boolean = false;
   mostrarHacerCambios= false;
+  isMobile: boolean = false;
 
   constructor(private bus: MessageBusService) {}
   ngOnInit(): void {
@@ -63,6 +64,10 @@ export class ComunicacionRecibe {
       async (payload) => {
         const data = (payload as any).data;
         this.mostrarContador = data.activar;
+        console.log('activar contador responsive', data);
+        debugger;
+        data.fecha = new Date(data.fecha).toLocaleDateString('es-ES');
+        this.ValidarActivarContador(data.fecha, data.guia, data.entregado, data.activar);
       }
     );
   }

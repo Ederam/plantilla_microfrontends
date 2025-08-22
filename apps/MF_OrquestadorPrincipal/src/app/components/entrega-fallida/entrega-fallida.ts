@@ -1,9 +1,6 @@
 import { Component, HostListener, inject, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  EntregaFallidaService,
-  DetalleEntregaFallida,
-} from '../../Services/entrega-fallida.service';
+import {EntregaFallidaService,DetalleEntregaFallida} from '../../Services/entrega-fallida.service';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { TrackingService } from 'apps/MF_TrackingGrafico/src/app/services/tracking.service';
 import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
@@ -40,11 +37,11 @@ export class EntregaFallida implements OnInit {
   mostrarTrackingMobile = false;
   mostrarTrackingDesktop = false;
   mostrarImagenes = false;
+  
 
   private bus = inject(MessageBusService);
 
   ngOnInit(): void {
-    alert('inicia componente entrega fallida');
     this.bus.handle(
       'EntregaFallida:mostrarEntregaFallida',
       async (payload: any) => {
@@ -72,7 +69,6 @@ export class EntregaFallida implements OnInit {
             hora: this.soloHora,
             evidenciaUrl: '',
           };
-console.log('entrega fallida');
           // Cargar la imagen
           this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
             next: (blob) => {
@@ -241,12 +237,15 @@ console.log('entrega fallida');
     //       'MF_OrquestadorPrincipal:accionadorMF',
     //       { accion: 'MF_EvidenciasNovedades:ActivarContadorResponsive', data: objEnviar }
     //     );
-      const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string} =
+      const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string, activar: boolean, fecha: string} =
         {
           guia: this.guiaRecibida,
           accionInicioFecha: 'accionInicioFecha',
           entregado: 'false',
+          activar: true,
+          fecha: this.detalle.fechaIntento
         }
+        console.log('activar contador entrega fallida', ActivarcontadorObj);
         await this.bus.request<RespuestaDto>(
           'MF_EvidenciasNovedades:ActivarContadorResponsive',
           { data: ActivarcontadorObj }
