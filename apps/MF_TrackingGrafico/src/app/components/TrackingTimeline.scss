@@ -1,32 +1,21 @@
 @media (max-width: 1023px) {
-  .contenedor-envoltorio {
-    @apply relative w-screen overflow-hidden;
-  }
+  .contenedor-envoltorio { @apply relative w-screen overflow-hidden; }
+
   .contenedor {
-    @apply relative;
-    @apply overflow-x-auto bg-white w-full;
-    @apply whitespace-nowrap pb-[6px];
+    @apply relative overflow-x-auto bg-white w-full whitespace-nowrap pb-[6px];
   }
-  .hide-scrollbar {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE 10+ */
-}
 
-.hide-scrollbar::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
-}
-
+  .hide-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
 
   .desvanecer-izquierda,
   .desvanecer-derecha {
     @apply absolute top-0 h-full w-[24px] z-30 pointer-events-none;
   }
-
   .desvanecer-izquierda {
     @apply left-0;
     background: linear-gradient(to right, white 0%, transparent 100%);
   }
-
   .desvanecer-derecha {
     @apply right-0;
     background: linear-gradient(to left, white 0%, transparent 100%);
@@ -36,126 +25,116 @@
     @apply absolute left-0 top-0 h-full bg-black rounded-full z-0 !ml-0 !absolute;
   }
 
-  .scroll-lateral {
-    @apply w-max flex flex-col relative mx-[4.444vw];
-  }
+  .scroll-lateral { @apply w-max flex flex-col relative mx-[4.444vw]; }
 
-  .pasos-contenedor {    
-    @apply  ml-[13vw] first:ml-[4.444vw] ;
-  }
-
+  /* --- Barra --- */
   .linea-tracking {
-    @apply flex text-center h-auto relative h-[0.625vh] bg-[#E0E0E0] justify-around rounded-full mt-[1.406vh] ml-[6vw] mr-[6vw];
+    @apply relative flex items-center justify-between rounded-full
+           h-[0.625vh] bg-[#E0E0E0] mt-[1.406vh] ml-[6vw] mr-[6vw];
   }
 
-  .linea-tracking :nth-child(2){
-    @apply ml-0;
-  }
-  .carrito {
-    @apply hidden;
-  }
-
-  .punto {
-    @apply w-[0.5vh] h-[0.5vh] bg-[#FEFEFE] rounded-full;
+  /* Cada “slot” se alinea al centro en su celda */
+  .pasos-contenedor {
+    @apply flex items-center justify-center relative;
+    flex: 1 1 0%; /* <-- quita offsets para alinear 1:1 con etiquetas */
   }
 
-  .etiquetas {
-    @apply flex text-center h-auto relative;
+  .carrito { @apply hidden; }
+
+  .punto { @apply w-[0.5vh] h-[0.5vh] bg-[#FEFEFE] rounded-full; }
+
+  /* --- Etiquetas --- */
+  .etiquetas { @apply flex text-center h-auto relative ml-[6vw] mr-[6vw]; }
+
+  /* Cada etapa ocupa la misma “celda” que su punto */
+  .etapas {
+    @apply flex flex-col items-center justify-start text-center mt-[0.625vh];
+    flex: 1 1 0%;
+    /* Quitar anchos/márgenes fijos que desalineaban:
+       w-[28.611vw] mr-[12vw] first:ml-[4.444vw] last:mr-[4.444vw] */
   }
 
   .etapas-titulo {
     @apply text-[1.875vh] leading-[1.2] text-center font-ppMoriSemibold break-words whitespace-normal;
   }
 
-  .etapas {
-    @apply mt-[0.625vh] w-[28.611vw] mr-[12vw] first:ml-[4.444vw] last:mr-[4.444vw];
-  }
-
   .etapas-fecha > div {
     @apply text-[#727272] text-[1.875vh] leading-[1.2] text-center font-ppMoriRegular;
   }
 
-  .historial {
-    @apply hidden;
-  }
+  .historial { @apply hidden; }
 }
 
-@media (min-width: 1024px) {
-  .contenedor {
-    @apply p-4 relative px-[2vw];
-  }
 
-.desvanecer-izquierda,
-  .desvanecer-derecha {
-    @apply hidden;
-  }
-  
-    .progreso-llenado {
+@media (min-width: 1024px) {
+  .contenedor { @apply p-4 relative px-[2vw]; }
+
+  .desvanecer-izquierda,
+  .desvanecer-derecha { @apply hidden; }
+
+  .progreso-llenado {
     @apply absolute left-0 top-0 h-full bg-black rounded-full z-0 !ml-0 !absolute;
   }
 
-
+  /* --- Barra --- */
   .linea-tracking {
-    @apply relative h-[4px] bg-gray-300 mb-[1.85vh] mt-[5.37vh] flex justify-between items-center rounded-full;
+    @apply relative flex items-center justify-between rounded-full
+           h-[4px] bg-gray-300 mb-[1.85vh] mt-[5.37vh] ml-[2vw] mr-[2vw];
   }
 
-  .linea-tracking > div {
-    @apply  flex justify-center relative px-[1vw];
-  }
-
-  .linea-tracking :nth-child(1){
-    @apply px-[0];
-  }
-
-  .linea-tracking :nth-child(3){
-    @apply ml-[3vw];
-  }
-
-  .linea-tracking :nth-child(5){
-    @apply mr-[3vw];
+  /* Cada “slot” (antes era > div con padding/offsets) */
+  .linea-tracking > div { /* pasos-contenedor */
+    @apply flex items-center justify-center relative;
+    flex: 1 1 0%;
+    /* QUITADO: px-[1vw] y :nth-child(...) con márgenes */
   }
 
   .carrito {
-    @apply w-[2.76vw] h-[7.12vh] ml-[1vw] absolute -top-[6.55vh] box-border; 
+    @apply w-[2.76vw] h-[7.12vh] absolute -top-[6.55vh] box-border;
+    left: 50%;
+    transform: translateX(-50%);
+    /* QUITADO: ml-[1vw] */
   }
-  
 
   .punto {
-    @apply w-1 h-1 bg-white border border-gray-400 rounded-full absolute -top-0.5 ml-[2vw] ;
-  }
-  
-  .punto:not(:last-child){
-    @apply mr-[2vw];
+    @apply w-1 h-1 bg-white border border-gray-400 rounded-full;
+    /* QUITADO: absolute -top-0.5 ml-[2vw] y :not(:last-child){mr} */
   }
 
+  /* --- Etiquetas --- */
   .etiquetas {
-    @apply flex justify-between items-start text-center text-sm h-auto relative;
+    @apply flex items-start text-center text-sm h-auto relative ml-[2vw] mr-[2vw];
   }
 
   .etapas {
     @apply px-1 flex flex-col items-center;
+    flex: 1 1 0%;
   }
 
   .etapas-titulo {
-    @apply font-semibold text-[clamp(10px,0.8vw,15px)] leading-[1.2] text-center font-ppMoriRegular;
+    @apply font-semibold leading-[1.2] text-center font-ppMoriRegular;
+    font-size: clamp(10px, 0.8vw, 15px); /* fuera de @apply */
   }
 
   .etapas-fecha {
-    @apply text-gray-800 text-[clamp(10px,0.8vw,14px)] leading-[1.2] text-center font-ppMoriRegular;
+    @apply text-gray-800 leading-[1.2] text-center font-ppMoriRegular;
+    font-size: clamp(10px, 0.8vw, 14px);
   }
 
   .pendiente {
-    @apply text-gray-500 text-[clamp(10px,0.8vw,14px)] italic text-center font-ppMoriRegular;
+    @apply text-gray-500 italic text-center font-ppMoriRegular;
+    font-size: clamp(10px, 0.8vw, 14px);
   }
 
   .historial {
     @apply absolute top-[17.4vh] left-[0.8vw] w-1/5 pl-[2vw] flex flex-col items-baseline;
   }
-
   .historial > a {
-    @apply cursor-pointer text-[clamp(10px,0.8vw,16px)] font-ppMoriSemibold colorVerHistorial hover:underline;
+    @apply cursor-pointer font-ppMoriSemibold colorVerHistorial hover:underline;
+    font-size: clamp(10px, 0.8vw, 16px);
   }
 }
+
 
 .colorVerHistorial {
   color: #2569b3;
