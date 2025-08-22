@@ -100,6 +100,24 @@ export class Principal implements OnInit, AfterViewInit {
           data: { guia: this.guiaGlobal },
         }
       );
+    } else if (tab === 'EntregaOficina') {
+      const objEnviar = { guia: this.guiaGlobal };
+      await this.bus.request<RespuestaDto>(
+        'MF_OrquestadorPrincipal:accionadorMF',
+        {
+          accion:'Reclamo-Oficina:validEstGuia',
+          data: objEnviar,
+        }
+      );
+    }else if (tab === 'IntentosEntrega') {
+      const objEnviar = { guia: this.guiaGlobal };
+      await this.bus.request<RespuestaDto>(
+        'MF_OrquestadorPrincipal:accionadorMF',
+        {
+          accion:'Entrega-Fallida',
+          data: objEnviar,
+        }
+      );
     }
   }
 
