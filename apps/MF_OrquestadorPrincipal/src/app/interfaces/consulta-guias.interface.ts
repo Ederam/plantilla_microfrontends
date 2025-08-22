@@ -11,3 +11,13 @@ export interface RespuestaConsultaGuias {
     guias: GuiaResultado[];
   };
 }
+
+export interface RespuestaGenerarEtiqueta {
+  operacionExitosa: boolean;
+  mensaje: string | null;
+  errores: string[] | null;
+  resultado: {
+    idConsulta: string;
+    etiquetaGuia: string; // Base64 de la etiqueta generada
+  };
+}

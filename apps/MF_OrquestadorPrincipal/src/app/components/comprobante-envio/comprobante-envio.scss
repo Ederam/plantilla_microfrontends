@@ -6,3 +6,13 @@
     @apply max-w-full max-h-none;
   }
 }
+
+canvas {
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  canvas {
+    width: 100%;
+  }
+}
