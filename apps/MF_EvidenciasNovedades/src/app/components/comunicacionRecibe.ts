@@ -33,7 +33,7 @@ export class ComunicacionRecibe {
       async (payload) => {
         const data = (payload as any).data;                
         this.guia = data.guia;
-        this.mostrarHacerCambios = !estadosFiltrar.includes(data.estado)
+        //this.mostrarHacerCambios = !estadosFiltrar.includes(data.estado)
         if (
           data.accionInicioFecha != undefined &&
           data.accionInicioFecha !== null

@@ -65,7 +65,7 @@ export class Principal implements OnInit, AfterViewInit {
     { key: 'guia', label: 'Guía' },
     { key: 'ver', label: 'Ver' },
     { key: 'historicos', label: 'Históricos' },
-    { key: 'cambios', label: 'Cambios' },
+    //{ key: 'cambios', label: 'Cambios' },
     { key: 'EntregaOficina', label: 'Entrega en Oficina' },
     { key: 'IntentosEntrega', label: 'Intentos de Entrega' },
   ];
