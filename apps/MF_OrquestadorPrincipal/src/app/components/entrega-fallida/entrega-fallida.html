@@ -1,9 +1,7 @@
 <ng-container *ngIf="isMobile; else desktopView">
   <!-- Versión Móvil -->
   <div class="w-full flex flex-col px-4">
-    <!-- Contenedor de columnas con separador -->
     <div class="flex justify-start items-start gap-4">
-      <!-- Columna izquierda -->
       <div class="text-left max-w-[45%]">
         <h2 class="text-[2vh] font-ppMoriSemibold mb-2">Detalles del intento</h2>
         <div class="flex flex-col justify-start text-left space-y-[0.5vh]">
@@ -13,10 +11,8 @@
         </div>
       </div>
 
-      <!-- Línea separadora -->
       <div class="border-l border-gray-300" style="height: 4.5rem;"></div>
 
-      <!-- Columna derecha -->
       <div class="text-left max-w-[45%]">
         <p class="font-bold PP-Mori text-[1.852vh] text-[#B37700] mb-2">1° intento de entrega fallido</p>
         <p>
@@ -25,15 +21,18 @@
         </p>
       </div>
     </div>
-
-    <!-- Enlace "Ver foto de entrega" -->
+    
     <div class="pt-4 text-center">
       <a (click)="AbrirPopUp()" class="text-[#0057D7] font-ppMoriMedium underline">
         Ver foto de entrega
       </a>
     </div>
+    <br>
+    <br>
+    <div id="prueba" class="w-full min-h-[40vh] flex justify-center items-center">
+      <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
+    </div>
 
-    <router-outlet name="MF_EvidenciasNovedades"></router-outlet>
 
     @if(mostrarImagenes){
     <div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center">
@@ -60,7 +59,7 @@
                   fill="black" />
               </svg>
             </div>
-            &nbsp;Foto: Sitio Oficina
+            Foto: Sitio Oficina
           </div>
         </div>
       </div>
@@ -98,7 +97,7 @@
       </div>
 
       <!-- este tamaño deberia funcionar para la imagen cuando se encuentre en la ruta de BD -->
-       <!-- con este codigo la imagen por defecto se ve recortada -->
+      <!-- con este codigo la imagen por defecto se ve recortada -->
       <!-- <div class="flex justify-center mt-[3vh]">      
          <img *ngIf="imagenBlobUrl" [src]="imagenBlobUrl" alt="Foto de entrega"
         class="rounded-md shadow-md object-cover

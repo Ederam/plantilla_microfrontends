@@ -15,7 +15,7 @@ import { environment } from 'apps/MF_HistorialDetallado/src/enviroments/environm
   selector: 'app-historial-detallado',
   imports: [CommonModule, RouterModule, HttpClientModule],
   templateUrl: './HistorialDetallado.html',
-  styleUrl: './HistorialDetallado.css',
+  styleUrl: './HistorialDetallado.scss',
   standalone: true,
 })
 export class HistorialDetallado {
