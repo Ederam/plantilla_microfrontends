@@ -21,10 +21,6 @@
     background: linear-gradient(to left, white 0%, transparent 100%);
   }
 
-  .progreso-llenado {
-    @apply absolute left-0 top-0 h-full bg-black rounded-full z-0 !ml-0 !absolute;
-  }
-
   .scroll-lateral { @apply w-max flex flex-col relative mx-[4.444vw]; }
 
   /* --- Barra --- */
@@ -33,15 +29,25 @@
            h-[0.625vh] bg-[#E0E0E0] mt-[1.406vh] ml-[6vw] mr-[6vw];
   }
 
+  .progreso-llenado {
+    @apply absolute left-0 top-0 h-full bg-black rounded-full !ml-0;
+    z-index: 0;
+  }
+
   /* Cada “slot” se alinea al centro en su celda */
   .pasos-contenedor {
     @apply flex items-center justify-center relative;
-    flex: 1 1 0%; /* <-- quita offsets para alinear 1:1 con etiquetas */
+    flex: 1 1 0%;
+    z-index: 1; /* por encima del progreso */
   }
 
   .carrito { @apply hidden; }
 
-  .punto { @apply w-[0.5vh] h-[0.5vh] bg-[#FEFEFE] rounded-full; }
+  .punto {
+    @apply bg-[#FEFEFE] rounded-full;
+    width: 0.5vh; height: 0.5vh;
+    z-index: 1;
+  }
 
   /* --- Etiquetas --- */
   .etiquetas { @apply flex text-center h-auto relative ml-[6vw] mr-[6vw]; }
@@ -50,8 +56,6 @@
   .etapas {
     @apply flex flex-col items-center justify-start text-center mt-[0.625vh];
     flex: 1 1 0%;
-    /* Quitar anchos/márgenes fijos que desalineaban:
-       w-[28.611vw] mr-[12vw] first:ml-[4.444vw] last:mr-[4.444vw] */
   }
 
   .etapas-titulo {
@@ -65,16 +69,10 @@
   .historial { @apply hidden; }
 }
 
-
 @media (min-width: 1024px) {
   .contenedor { @apply p-4 relative px-[2vw]; }
 
-  .desvanecer-izquierda,
-  .desvanecer-derecha { @apply hidden; }
-
-  .progreso-llenado {
-    @apply absolute left-0 top-0 h-full bg-black rounded-full z-0 !ml-0 !absolute;
-  }
+  .desvanecer-izquierda, .desvanecer-derecha { @apply hidden; }
 
   /* --- Barra --- */
   .linea-tracking {
@@ -82,23 +80,27 @@
            h-[4px] bg-gray-300 mb-[1.85vh] mt-[5.37vh] ml-[2vw] mr-[2vw];
   }
 
-  /* Cada “slot” (antes era > div con padding/offsets) */
-  .linea-tracking > div { /* pasos-contenedor */
+  .progreso-llenado {
+    @apply absolute left-0 top-0 h-full bg-black rounded-full !ml-0;
+    z-index: 0;
+  }
+
+  /* SOLO los slots, no el progreso */
+  .linea-tracking .pasos-contenedor {
     @apply flex items-center justify-center relative;
     flex: 1 1 0%;
-    /* QUITADO: px-[1vw] y :nth-child(...) con márgenes */
+    z-index: 1;
   }
 
   .carrito {
     @apply w-[2.76vw] h-[7.12vh] absolute -top-[6.55vh] box-border;
     left: 50%;
     transform: translateX(-50%);
-    /* QUITADO: ml-[1vw] */
   }
 
   .punto {
     @apply w-1 h-1 bg-white border border-gray-400 rounded-full;
-    /* QUITADO: absolute -top-0.5 ml-[2vw] y :not(:last-child){mr} */
+    z-index: 1;
   }
 
   /* --- Etiquetas --- */
@@ -135,81 +137,30 @@
   }
 }
 
+/* Colores/enlaces */
+.colorVerHistorial { color: #2569b3; }
 
-.colorVerHistorial {
-  color: #2569b3;
-}
-
+/* Alertas (sin cambios funcionales) */
 .etapa-alerta {
-  color: #d32f2f; // rojo fuerte
+  color: #d32f2f;
   font-weight: bold;
   display: flex;
   align-items: center;
   gap: 4px;
 }
+.icono-alerta { color: #d32f2f; font-size: 1.2em; margin-right: 4px; }
 
-.icono-alerta {
-  color: #d32f2f;
-  font-size: 1.2em;
-  margin-right: 4px;
-}
+/* Título con ícono */
+.etiquetas .etapas .etapas-titulo { @apply inline-flex items-center gap-1.5 text-center; }
 
-/* Común */
-.etiquetas .etapas .etapas-titulo {
-  @apply inline-flex items-center gap-1.5 text-center;
-}
-
-/* Mobile */
-@media (max-width: 1023px) {
-  .etiquetas .etapas .etapas-titulo.is-intento {
-    @apply text-[#B37700] font-ppMoriSemibold leading-[1];
-    font-size: 15px; /* Figma: 15px */
-  }
-  .etiquetas .etapas .etapas-titulo .icono-intento { @apply w-4 h-4; }
-}
-
-/* Desktop */
-@media (min-width: 1024px) {
-  .etiquetas .etapas .etapas-titulo.is-intento {
-    @apply text-[#B37700] font-ppMoriSemibold leading-[1];
-    font-size: 15px; /* Figma: 15px */
-  }
-  .etiquetas .etapas .etapas-titulo .icono-intento { @apply w-4 h-4; }
-}
-
-/** * AJuste para iconos y estados
- */
-
- /* Asegura layout de título con icono */
-.etiquetas .etapas .etapas-titulo {
-  @apply inline-flex items-center gap-1.5 text-center;
-}
-
-/* Estilo especial para "Primer intento" / "Devuelto al remitente" sin cambiar el tamaño */
+/* Estados de intento — tamaño del texto heredado */
 .etiquetas .etapas .etapas-titulo.is-intento {
   @apply text-[#B37700] font-ppMoriSemibold leading-[1];
-  font-size: inherit; /* hereda el tamaño de .etapas-titulo (mobile y desktop) */
+  font-size: inherit;
 }
 
-/* Ícono de intento (círculo con X) del mismo tamaño que el texto */
+/* Ícono X del tamaño del texto */
 .etiquetas .etapas .etapas-titulo .icono-intento {
-  width: 1em;   /* igual al alto de la fuente actual */
-  height: 1em;
-  display: inline-block;
-  vertical-align: middle;
-  transform: translateY(1px); /* opcional: leve ajuste de centrado vertical */
+  width: 1em; height: 1em; display: inline-block; vertical-align: middle;
+  transform: translateY(1px);
 }
-
-/* Si quisieras microajustes por breakpoint, descomenta:
-
-@media (max-width: 1023px) {
-  .etiquetas .etapas .etapas-titulo .icono-intento {
-    transform: translateY(0.5px);
-  }
-}
-@media (min-width: 1024px) {
-  .etiquetas .etapas .etapas-titulo .icono-intento {
-    transform: translateY(1px);
-  }
-}
-*/
