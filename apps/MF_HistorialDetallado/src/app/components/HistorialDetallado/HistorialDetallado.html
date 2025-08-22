@@ -15,7 +15,9 @@
     <div *ngFor="let hist of historico" class="max-w-4xl font-ppMoriRegular mx-auto border-t border-gray-300 pt-4 p-6">
       <p class="font-[600] text-black mb-4 font-ppMoriSemibold">{{toNombrePropio(hist.fechaFormateada)}}</p>
       <div class="relative">
-        <div class="absolute left-[15px] top-0 bottom-0 w-px bg-black"></div>
+        <!-- <div class="absolute left-[15px] top-0 bottom-0 w-px bg-black"></div> -->
+        <div class="absolute left-[15px] top-4 bottom-0 w-px bg-black"></div>
+
         <div *ngFor="let histDetalle of hist.registrosDelDia" class="flex flex-wrap mb-6 relative items-end ">
           <div class="w-[30px] flex flex-col items-center relative z-10">
             <div class="w-3 h-3 border-[1.5px] border-black bg-white rounded-full"></div>

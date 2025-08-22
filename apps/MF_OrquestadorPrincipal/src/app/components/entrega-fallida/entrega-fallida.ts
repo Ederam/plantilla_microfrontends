@@ -44,9 +44,11 @@ export class EntregaFallida implements OnInit {
   private bus = inject(MessageBusService);
 
   ngOnInit(): void {
+    alert('inicia componente entrega fallida');
     this.bus.handle(
       'EntregaFallida:mostrarEntregaFallida',
       async (payload: any) => {
+        console.log("payload: ", payload);
         this.guiaRecibida = payload.data.guia;
         this.fechaIntento = payload.data.fechaIntento || '';
 

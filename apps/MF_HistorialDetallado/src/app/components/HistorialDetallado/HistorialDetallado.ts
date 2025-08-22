@@ -181,8 +181,10 @@ export class HistorialDetallado {
       const drawW = imgW * scale;
       const drawH = imgH * scale;
 
-      const x = CONTENT_BOX_LEFT + (boxW - drawW) / 2;
-      const y = CONTENT_BOX_BOTTOM + (boxH - drawH) / 2;
+      // CAMBIO PRINCIPAL: Posicionar desde la parte superior con un pequeño margen
+      const MARGIN_TOP = 15; // Margen adicional para evitar que la línea se salga
+      const x = CONTENT_BOX_LEFT + (boxW - drawW) / 2; // mantener centrado horizontalmente
+      const y = pdfH - CONTENT_BOX_TOP - drawH - MARGIN_TOP; // posicionar desde arriba con margen (restando para bajar)
 
       page.drawImage(png, { x, y, width: drawW, height: drawH });
       finalPdf.addPage(page);
