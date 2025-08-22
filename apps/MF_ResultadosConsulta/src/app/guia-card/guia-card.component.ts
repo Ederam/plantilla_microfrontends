@@ -73,10 +73,6 @@ export class GuiaCardComponent implements OnInit {
       //console.log('Detalle de la guía:', detalle);
 
       if (detalle?.resultado?.guia) {
-        console.log(
-          'Detalle de la guía recibido:',
-          detalle.resultado.guia.tipoUsuario
-        );
         this.ngZone.run(() => {
           this.guia = {
             ...this.guia,
@@ -94,8 +90,6 @@ export class GuiaCardComponent implements OnInit {
             },
           };
         });
-
-        console.log('Guía actualizada:', this.guia);
         objEnviar.idActor = Number(detalle.resultado.guia.tipoUsuario) || 1;
 
         switch (objEnviar.idActor) {

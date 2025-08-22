@@ -339,8 +339,6 @@ export class Principal {
       //  Construir el objeto payload para entrega a un vecino
       this.payload = this.construirPayloadEntregaVecino();
     }
-    console.log('Formulario válido, enviando datos:', this.payload);
-
     // ✅ Abrir ventana de confirmación
     this.ventanaConfirmacion(accion);
   }
