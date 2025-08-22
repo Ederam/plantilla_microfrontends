@@ -34,12 +34,7 @@ export class ComunicacionRecibe {
       async (payload) => {
         const data = (payload as any).data;                
         this.guia = data.guia;
-        console.log(data.estado);
-        console.log(!estadosFiltrar.includes(data.estado));
-        
-        this.mostrarHacerCambios = !estadosFiltrar.includes(data.estado)
-        
-        
+        //this.mostrarHacerCambios = !estadosFiltrar.includes(data.estado)
         if (
           data.accionInicioFecha != undefined &&
           data.accionInicioFecha !== null
@@ -55,7 +50,6 @@ export class ComunicacionRecibe {
         }
       }
     );
-    console.log('carousel',this.guia);
   }
 
   async recibirObjActivarContadorResponsive() {

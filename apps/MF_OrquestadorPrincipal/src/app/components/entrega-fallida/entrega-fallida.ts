@@ -45,7 +45,6 @@ export class EntregaFallida implements OnInit {
     this.bus.handle(
       'EntregaFallida:mostrarEntregaFallida',
       async (payload: any) => {
-        console.log("payload: ", payload);
         this.guiaRecibida = payload.data.guia;
         this.fechaIntento = payload.data.fechaIntento || '';
 
@@ -140,7 +139,6 @@ export class EntregaFallida implements OnInit {
             async (payload: any) => {
               const idGuia = this.guiaRecibida;
               const motivo = resultado.idMotivoGuia;
-              console.log('Motivo', resultado.idMotivoGuia);
               return motivo;
             }
           );

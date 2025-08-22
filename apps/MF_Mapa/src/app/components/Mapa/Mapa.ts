@@ -26,7 +26,6 @@ export class Mapa implements AfterViewInit, OnInit {
   ngOnInit(): void {
         this.bus.handle('MF_Mapa:RecibirNovedad', async (payload) => {
       this.mensajeNovedad = (payload as any).mensaje;
-      console.log('this.mensajeNovedad', this.mensajeNovedad);
     });
   }
 
@@ -120,8 +119,6 @@ export class Mapa implements AfterViewInit, OnInit {
           content: constantesMapa.HtmlContEtiquetaInfoA,
         });
         infoA.open(map, markerA);
-
-        console.log(this.mensajeNovedad);
         const Novedad = new google.maps.Marker({
           position: novedad,
           map,

@@ -15,7 +15,7 @@ import { environment } from 'apps/MF_HistorialDetallado/src/enviroments/environm
   selector: 'app-historial-detallado',
   imports: [CommonModule, RouterModule, HttpClientModule],
   templateUrl: './HistorialDetallado.html',
-  styleUrl: './HistorialDetallado.css',
+  styleUrl: './HistorialDetallado.scss',
   standalone: true,
 })
 export class HistorialDetallado {
@@ -24,6 +24,8 @@ export class HistorialDetallado {
   private readonly _ConsultarGuias = inject(ConsultarGuiasService);
   private rutaInicio = `${environment.rutaInicio}`;
   historico: any = [];
+  loading = true;
+
   ngOnInit(): void {
     this.bus.handle(
       'MF_HistorialDetallado:BuscarHistorial',
@@ -42,6 +44,7 @@ export class HistorialDetallado {
       .subscribe((data: any) => {
         if ((data as any).operacionExitosa) {
           this.historico = data.resultado.historialAgrupadoPorDia;
+          this.loading = false;
         }
       });
   }
@@ -74,6 +77,7 @@ export class HistorialDetallado {
   }
 
   async descargar() {
+    this.loading = true;
     const container = document.getElementById('historialDetallado');
     if (!container) return;
 
@@ -193,5 +197,6 @@ export class HistorialDetallado {
     link.href = URL.createObjectURL(blob);
     link.download = 'Histórico sigue tu envío.pdf';
     link.click();
+    this.loading = false
   }
 }

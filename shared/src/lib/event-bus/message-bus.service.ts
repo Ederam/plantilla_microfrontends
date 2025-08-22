@@ -40,13 +40,14 @@ export class MessageBusService {
         (res) => res.requestId === requestId && res.__isResponse === true
       )
         .pipe(take(1))
-        .subscribe((res) => {
+        .subscribe((res) => {                    
           clearTimeout(timer);
           resolve(res.data as TRes);
         });        
         
       const timer = setTimeout(() => {
         sub.unsubscribe();
+        return;
         reject(new Error(`No handler responded for ${type}`));
       }, timeoutMs);
 

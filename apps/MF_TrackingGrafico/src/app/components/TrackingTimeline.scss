@@ -1,199 +1,170 @@
 @media (max-width: 1023px) {
-  .contenedor-envoltorio {
-    @apply relative w-screen overflow-hidden;
-  }
+  .contenedor-envoltorio { @apply relative w-screen overflow-hidden; }
+
   .contenedor {
-    @apply relative;
-    @apply overflow-x-auto bg-white w-full;
-    @apply whitespace-nowrap pb-[6px];
+    @apply relative overflow-x-auto bg-white w-full whitespace-nowrap pb-[6px];
   }
-  .hide-scrollbar {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE 10+ */
-}
 
-.hide-scrollbar::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
-}
-
+  .hide-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
 
   .desvanecer-izquierda,
   .desvanecer-derecha {
     @apply absolute top-0 h-full w-[24px] z-30 pointer-events-none;
   }
-
   .desvanecer-izquierda {
     @apply left-0;
     background: linear-gradient(to right, white 0%, transparent 100%);
   }
-
   .desvanecer-derecha {
     @apply right-0;
     background: linear-gradient(to left, white 0%, transparent 100%);
   }
 
-  .progreso-llenado {
-    @apply absolute left-0 top-0 h-full bg-black rounded-full z-0 !ml-0 !absolute;
-  }
+  .scroll-lateral { @apply w-max flex flex-col relative mx-[4.444vw]; }
 
-  .scroll-lateral {
-    @apply w-max flex flex-col relative mx-[4.444vw];
-  }
-
-  .pasos-contenedor {    
-    @apply  ml-[13vw] first:ml-[4.444vw] ;
-  }
-
+  /* --- Barra --- */
   .linea-tracking {
-    @apply flex text-center h-auto relative h-[0.625vh] bg-[#E0E0E0] justify-around rounded-full mt-[1.406vh] ml-[6vw] mr-[6vw];
+    @apply relative flex items-center justify-between rounded-full
+           h-[0.625vh] bg-[#E0E0E0] mt-[1.406vh] ml-[6vw] mr-[6vw];
   }
 
-  .linea-tracking :nth-child(2){
-    @apply ml-0;
+  .progreso-llenado {
+    @apply absolute left-0 top-0 h-full bg-black rounded-full !ml-0;
+    z-index: 0;
   }
-  .carrito {
-    @apply hidden;
+
+  /* Cada “slot” se alinea al centro en su celda */
+  .pasos-contenedor {
+    @apply flex items-center justify-center relative;
+    flex: 1 1 0%;
+    z-index: 1; /* por encima del progreso */
   }
+
+  .carrito { @apply hidden; }
 
   .punto {
-    @apply w-[0.5vh] h-[0.5vh] bg-[#FEFEFE] rounded-full;
+    @apply bg-[#FEFEFE] rounded-full;
+    width: 0.5vh; height: 0.5vh;
+    z-index: 1;
   }
 
-  .etiquetas {
-    @apply flex text-center h-auto relative;
+  /* --- Etiquetas --- */
+  .etiquetas { @apply flex text-center h-auto relative ml-[6vw] mr-[6vw]; }
+
+  /* Cada etapa ocupa la misma “celda” que su punto */
+  .etapas {
+    @apply flex flex-col items-center justify-start text-center mt-[0.625vh];
+    flex: 1 1 0%;
   }
 
   .etapas-titulo {
     @apply text-[1.875vh] leading-[1.2] text-center font-ppMoriSemibold break-words whitespace-normal;
   }
 
-  .etapas {
-    @apply mt-[0.625vh] w-[28.611vw] mr-[12vw] first:ml-[4.444vw] last:mr-[4.444vw];
-  }
-
   .etapas-fecha > div {
     @apply text-[#727272] text-[1.875vh] leading-[1.2] text-center font-ppMoriRegular;
   }
 
-  .historial {
-    @apply hidden;
-  }
+  .historial { @apply hidden; }
 }
 
 @media (min-width: 1024px) {
-  .contenedor {
-    @apply p-4 relative px-[2vw];
-  }
+  .contenedor { @apply p-4 relative px-[2vw]; }
 
-.desvanecer-izquierda,
-  .desvanecer-derecha {
-    @apply hidden;
-  }
-  
-    .progreso-llenado {
-    @apply absolute left-0 top-0 h-full bg-black rounded-full z-0 !ml-0 !absolute;
-  }
+  .desvanecer-izquierda, .desvanecer-derecha { @apply hidden; }
 
-
+  /* --- Barra --- */
   .linea-tracking {
-    @apply relative h-[4px] bg-gray-300 mb-[1.85vh] mt-[5.37vh] flex justify-between items-center rounded-full;
+    @apply relative flex items-center justify-between rounded-full
+           h-[4px] bg-gray-300 mb-[1.85vh] mt-[5.37vh] ml-[2vw] mr-[2vw];
   }
 
-  .linea-tracking > div {
-    @apply  flex justify-center relative px-[1vw];
+  .progreso-llenado {
+    @apply absolute left-0 top-0 h-full bg-black rounded-full !ml-0;
+    z-index: 0;
   }
 
-  .linea-tracking :nth-child(1){
-    @apply px-[0];
-  }
-
-  .linea-tracking :nth-child(3){
-    @apply ml-[3vw];
-  }
-
-  .linea-tracking :nth-child(5){
-    @apply mr-[3vw];
+  /* SOLO los slots, no el progreso */
+  .linea-tracking .pasos-contenedor {
+    @apply flex items-center justify-center relative;
+    flex: 1 1 0%;
+    z-index: 1;
   }
 
   .carrito {
-    @apply w-[2.76vw] h-[7.12vh] ml-[1vw] absolute -top-[6.55vh] box-border; 
+    @apply w-[2.76vw] h-[7.12vh] absolute -top-[6.55vh] box-border;
+    left: 50%;
+    transform: translateX(-50%);
   }
-  
 
   .punto {
-    @apply w-1 h-1 bg-white border border-gray-400 rounded-full absolute -top-0.5 ml-[2vw] ;
-  }
-  
-  .punto:not(:last-child){
-    @apply mr-[2vw];
+    @apply w-1 h-1 bg-white border border-gray-400 rounded-full;
+    z-index: 1;
   }
 
+  /* --- Etiquetas --- */
   .etiquetas {
-    @apply flex justify-between items-start text-center text-sm h-auto relative;
+    @apply flex items-start text-center text-sm h-auto relative ml-[2vw] mr-[2vw];
   }
 
   .etapas {
     @apply px-1 flex flex-col items-center;
+    flex: 1 1 0%;
   }
 
   .etapas-titulo {
-    @apply font-semibold text-[clamp(10px,0.8vw,15px)] leading-[1.2] text-center font-ppMoriRegular;
+    @apply font-semibold leading-[1.2] text-center font-ppMoriRegular;
+    font-size: clamp(10px, 0.8vw, 15px); /* fuera de @apply */
   }
 
   .etapas-fecha {
-    @apply text-gray-800 text-[clamp(10px,0.8vw,14px)] leading-[1.2] text-center font-ppMoriRegular;
+    @apply text-gray-800 leading-[1.2] text-center font-ppMoriRegular;
+    font-size: clamp(10px, 0.8vw, 14px);
   }
 
   .pendiente {
-    @apply text-gray-500 text-[clamp(10px,0.8vw,14px)] italic text-center font-ppMoriRegular;
+    @apply text-gray-500 italic text-center font-ppMoriRegular;
+    font-size: clamp(10px, 0.8vw, 14px);
   }
 
   .historial {
     @apply absolute top-[17.4vh] left-[0.8vw] w-1/5 pl-[2vw] flex flex-col items-baseline;
   }
-
   .historial > a {
-    @apply cursor-pointer text-[clamp(10px,0.8vw,16px)] font-ppMoriSemibold colorVerHistorial hover:underline;
+    @apply cursor-pointer font-ppMoriSemibold colorVerHistorial hover:underline;
+    font-size: clamp(10px, 0.8vw, 16px);
   }
 }
 
-.colorVerHistorial {
-  color: #2569b3;
-}
+/* Colores/enlaces */
+.colorVerHistorial { color: #2569b3; }
 
+/* Alertas (sin cambios funcionales) */
 .etapa-alerta {
-  color: #d32f2f; // rojo fuerte
+  color: #d32f2f;
   font-weight: bold;
   display: flex;
   align-items: center;
   gap: 4px;
 }
+.icono-alerta { color: #d32f2f; font-size: 1.2em; margin-right: 4px; }
 
-.icono-alerta {
-  color: #d32f2f;
-  font-size: 1.2em;
-  margin-right: 4px;
-}
-
-/* Común */
+/* Título con ícono */
 .etiquetas .etapas .etapas-titulo {
-  @apply inline-flex items-center gap-1.5 text-center;
+  @apply inline-flex items-center gap-1.5 text-center whitespace-nowrap overflow-hidden text-ellipsis;
 }
 
-/* Mobile */
-@media (max-width: 1023px) {
-  .etiquetas .etapas .etapas-titulo.is-intento {
-    @apply text-[#B37700] font-ppMoriSemibold leading-[1];
-    font-size: 15px; /* Figma: 15px */
-  }
-  .etiquetas .etapas .etapas-titulo .icono-intento { @apply w-4 h-4; }
+
+
+/* Estados de intento — tamaño del texto heredado */
+.etiquetas .etapas .etapas-titulo.is-intento {
+  @apply text-[#B37700] font-ppMoriSemibold leading-[1];
+  font-size: inherit;
 }
 
-/* Desktop */
-@media (min-width: 1024px) {
-  .etiquetas .etapas .etapas-titulo.is-intento {
-    @apply text-[#B37700] font-ppMoriSemibold leading-[1];
-    font-size: 15px; /* Figma: 15px */
-  }
-  .etiquetas .etapas .etapas-titulo .icono-intento { @apply w-4 h-4; }
+/* Ícono X del tamaño del texto */
+.etiquetas .etapas .etapas-titulo .icono-intento {
+  width: 1em; height: 1em; display: inline-block; vertical-align: middle;
+  transform: translateY(1px);
 }

@@ -57,14 +57,15 @@ export class Principal implements OnInit, AfterViewInit {
   estadoTracking = '';
   mensajes: mensajesNovedades[] = [];
   fechaEstimadaEntrega: Map<boolean, string | null> = new Map();
-  estadoGlobal = ''
+  estadoGlobal = '';
   cantGuiasGlobal: number = 0;
+  fechaIntento: string = '';
 
   tabs: Tab[] = [
     { key: 'guia', label: 'Guía' },
     { key: 'ver', label: 'Ver' },
     { key: 'historicos', label: 'Históricos' },
-    { key: 'cambios', label: 'Cambios' },
+    //{ key: 'cambios', label: 'Cambios' },
     { key: 'EntregaOficina', label: 'Entrega en Oficina' },
     { key: 'IntentosEntrega', label: 'Intentos de Entrega' },
   ];
@@ -105,19 +106,23 @@ export class Principal implements OnInit, AfterViewInit {
       await this.bus.request<RespuestaDto>(
         'MF_OrquestadorPrincipal:accionadorMF',
         {
-          accion:'Reclamo-Oficina:validEstGuia',
+          accion: 'Reclamo-Oficina:validEstGuia',
           data: objEnviar,
         }
       );
-    }else if (tab === 'IntentosEntrega') {
-      const objEnviar = { guia: this.guiaGlobal };
-      await this.bus.request<RespuestaDto>(
-        'MF_OrquestadorPrincipal:accionadorMF',
-        {
-          accion:'Entrega-Fallida',
-          data: objEnviar,
-        }
-      );
+    } else if (tab === 'IntentosEntrega') {
+      setTimeout(async () => {
+        await this.bus
+          .request<RespuestaDto>('EntregaFallida:mostrarEntregaFallida', {
+            data: {
+              guia: this.guiaGlobal,
+              fechaIntento: this.fechaIntento,
+            },
+          })
+          .catch((error) => {
+            console.log(error);
+          });
+      }, 0);
     }
   }
 
@@ -152,17 +157,18 @@ export class Principal implements OnInit, AfterViewInit {
 
   validarEsPreenvio(esPreenvio: boolean, fechaEstimadaEntrega: string | null) {
     if (!esPreenvio) {
-      this.fechaEstimadaEntrega = new Map();      
-      
+      this.fechaEstimadaEntrega = new Map();
+
       this.mensajes = [];
       return;
     }
-    this.fechaEstimadaEntrega.set(esPreenvio, fechaEstimadaEntrega);    
+    this.fechaEstimadaEntrega.set(esPreenvio, fechaEstimadaEntrega);
     if (
       fechaEstimadaEntrega != null &&
-       new Date(fechaEstimadaEntrega).getHours() >
-      environment.preguia.preGuiaValidacionHora
+      new Date(fechaEstimadaEntrega).getHours() >
+        environment.preguia.preGuiaValidacionHora
     ) {
+      this.mensajes = [];
       this.mensajes.push(
         {
           mensaje: environment.preguia.preGuiaMensajeInicial,
@@ -189,11 +195,24 @@ export class Principal implements OnInit, AfterViewInit {
 
     this.bus.handle(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
-      async (payload) => {   
-        this.guiaGlobal = (payload as any).guia;
-        this.estadoGlobal = (payload as any).estado.toLocaleLowerCase();
-        this.cantGuiasGlobal = (payload as any).cantidadGuias;
-        this.validarEsPreenvio((payload as any).esPreenvio, (payload as any).fechaEstimadaEntrega);        
+      async (payload) => {
+        this.guiaGlobal =
+          (payload as any).guia == undefined
+            ? this.guiaGlobal
+            : (payload as any).guia;
+        this.estadoGlobal =
+          (payload as any).estado == undefined
+            ? this.estadoGlobal
+            : (payload as any).estado.toLocaleLowerCase();
+        this.cantGuiasGlobal =
+          (payload as any).cantidadGuias == undefined
+            ? this.cantGuiasGlobal
+            : (payload as any).cantidadGuias;
+        this.fechaIntento = (payload as any).fechaIntento;
+        this.validarEsPreenvio(
+          (payload as any).esPreenvio,
+          (payload as any).fechaEstimadaEntrega
+        );
         this.validarPestaniasResponsive(this.estadoGlobal);
         await this.obtenerEstadoDesdeTracking();
         return { ok: true };
@@ -209,7 +228,7 @@ export class Principal implements OnInit, AfterViewInit {
       const accion = (payload as any).accion.split(':')[0];
       const data = (payload as any).data;
       this.MF_Mostrar = accion;
-      if(accion == ''){
+      if (accion == '') {
         this.selectedTab = 'guia';
       }
       setTimeout(async () => {
@@ -225,7 +244,8 @@ export class Principal implements OnInit, AfterViewInit {
 
   validarMostrarPreenvio() {
     if (this.mensajes.length === 0) {
-      const [firstKey, firstValue] = this.fechaEstimadaEntrega.entries().next().value ?? [false, null];
+      const [firstKey, firstValue] = this.fechaEstimadaEntrega.entries().next()
+        .value ?? [false, null];
       this.validarEsPreenvio(firstKey, firstValue);
       return;
     }
@@ -233,7 +253,6 @@ export class Principal implements OnInit, AfterViewInit {
   }
 
   validarPestaniasResponsive(estado: string): void {
-    
     if (
       [
         'devuelto al remitente',
@@ -242,10 +261,14 @@ export class Principal implements OnInit, AfterViewInit {
         'entregado',
       ].includes(estado)
     ) {
-      this.tabsMostrar = this.tabs.filter((tab) => !['cambios', 'IntentosEntrega'].includes(tab.key));
-    } else if(estado != '1º intento entrega'){
-      this.tabsMostrar = this.tabs.filter((tab) => tab.key !== 'IntentosEntrega');
-    }else {
+      this.tabsMostrar = this.tabs.filter(
+        (tab) => !['cambios', 'IntentosEntrega'].includes(tab.key)
+      );
+    } else if (estado != '1º intento entrega') {
+      this.tabsMostrar = this.tabs.filter(
+        (tab) => tab.key !== 'IntentosEntrega'
+      );
+    } else {
       this.tabsMostrar = this.tabs;
     }
   }

@@ -6,7 +6,7 @@
     @apply block h-[2.344vh] top-[1.25vh] mb-[2.5vh] text-left font-ppMoriSemibold;
   }
   .contenedor-header {
-    @apply grid grid-cols-2 gap-1 text-left mb-[2.5vh] text-sm w-full max-w-full overflow-x-hidden;
+    @apply grid grid-cols-2 gap-1 text-left mb-[2.5vh] text-sm w-full max-w-full overflow-x-hidden mt-[2%];
   }
 
   .items-header-izquierda-uno,

@@ -1,0 +1,55 @@
+.custom-spinner {
+  @apply rounded-full;
+  width: 72px;
+  height: 72px;
+
+  background: conic-gradient(rgba(146, 146, 146, 0.55), #6e52e1);
+
+  -webkit-mask: radial-gradient(circle 26px, transparent 0 26px, black 27px);
+  mask: radial-gradient(circle 26px, transparent 0 26px, black 27px);
+
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner-backdrop {
+  position: fixed;       /* covers entire screen */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+
+  background: rgba(0, 0, 0, 0.4); /* semi-transparent backdrop */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* make sure it overlays everything */
+}
+
+/* lista-guias.component.scss */
+.responsive-lista {
+  @apply flex flex-col gap-4 overflow-y-auto hide-scrollbar
+         px-4       /* 28px lat. */
+         pt-4       /* 16px espacio arriba en móvil */
+         max-h-[72vh];
+  @screen sm {
+    @apply px-4 pt-2;  /* 16px lat. y 8px arriba en ≥640px */
+  }
+  @screen md {
+    @apply px-0 pt-0;  /* sin padding en ≥768px */
+  }
+}
+
+.hide-scrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
