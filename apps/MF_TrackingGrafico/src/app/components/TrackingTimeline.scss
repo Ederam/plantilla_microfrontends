@@ -197,3 +197,40 @@
   }
   .etiquetas .etapas .etapas-titulo .icono-intento { @apply w-4 h-4; }
 }
+
+/** * AJuste para iconos y estados
+ */
+
+ /* Asegura layout de título con icono */
+.etiquetas .etapas .etapas-titulo {
+  @apply inline-flex items-center gap-1.5 text-center;
+}
+
+/* Estilo especial para "Primer intento" / "Devuelto al remitente" sin cambiar el tamaño */
+.etiquetas .etapas .etapas-titulo.is-intento {
+  @apply text-[#B37700] font-ppMoriSemibold leading-[1];
+  font-size: inherit; /* hereda el tamaño de .etapas-titulo (mobile y desktop) */
+}
+
+/* Ícono de intento (círculo con X) del mismo tamaño que el texto */
+.etiquetas .etapas .etapas-titulo .icono-intento {
+  width: 1em;   /* igual al alto de la fuente actual */
+  height: 1em;
+  display: inline-block;
+  vertical-align: middle;
+  transform: translateY(1px); /* opcional: leve ajuste de centrado vertical */
+}
+
+/* Si quisieras microajustes por breakpoint, descomenta:
+
+@media (max-width: 1023px) {
+  .etiquetas .etapas .etapas-titulo .icono-intento {
+    transform: translateY(0.5px);
+  }
+}
+@media (min-width: 1024px) {
+  .etiquetas .etapas .etapas-titulo .icono-intento {
+    transform: translateY(1px);
+  }
+}
+*/

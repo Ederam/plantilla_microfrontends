@@ -22,13 +22,21 @@
           <div class="etapas-titulo" [class.is-intento]="esIntento(etapa)">
 
             <!-- Icono X en círculo (hereda el color del texto) -->
-            <ng-container *ngIf="esIntento(etapa)">
+            <!-- <ng-container *ngIf="esIntento(etapa)">
               <svg class="icono-intento" viewBox="0 0 16 16" aria-hidden="true">
                 <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="2" fill="none" />
                 <path d="M5.2 5.2 L10.8 10.8 M10.8 5.2 L5.2 10.8" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" />
               </svg>
+            </ng-container> -->
+            <ng-container *ngIf="esIntento(etapa)">
+              <svg class="icono-intento" viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5" fill="none" />
+                <path d="M5.2 5.2 L10.8 10.8 M10.8 5.2 L5.2 10.8" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" />
+              </svg>
             </ng-container>
+
 
             {{ etapa.titulo }}
           </div>
