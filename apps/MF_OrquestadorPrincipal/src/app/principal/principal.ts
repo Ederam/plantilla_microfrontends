@@ -111,19 +111,19 @@ export class Principal implements OnInit, AfterViewInit {
         }
       );
     } else if (tab === 'IntentosEntrega') {
-    setTimeout(async () => {      
-      await this.bus
-        .request<RespuestaDto>('EntregaFallida:mostrarEntregaFallida', {
-          data: {
-            guia: this.guiaGlobal,
-            fechaIntento: this.fechaIntento,
-          },
-        })
-        .catch((error) => {
-          console.log(error);
-        });
+      setTimeout(async () => {
+        await this.bus
+          .request<RespuestaDto>('EntregaFallida:mostrarEntregaFallida', {
+            data: {
+              guia: this.guiaGlobal,
+              fechaIntento: this.fechaIntento,
+            },
+          })
+          .catch((error) => {
+            console.log(error);
+          });
       }, 0);
-      }
+    }
   }
 
   ngOnInit() {
@@ -178,7 +178,7 @@ export class Principal implements OnInit, AfterViewInit {
           mensaje: environment.preguia.preGuiaMensajeFecha,
           fechaEntrega: fechaEstimadaEntrega,
         }
-      );          
+      );
       return;
     }
 

@@ -29,6 +29,7 @@
     "@types/html2canvas": "^0.5.35",
     "@types/jasmine": "^5.1.8",
     "@types/jest": "^29.5.12",
+    "@types/jquery": "^3.5.33",
     "@types/node": "^18.19.119",
     "@typescript-eslint/utils": "^8.29.0",
     "angular-eslint": "^20.0.0",

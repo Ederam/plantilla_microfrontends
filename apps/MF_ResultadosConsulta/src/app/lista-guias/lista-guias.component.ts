@@ -224,7 +224,7 @@ export class ListaGuiasComponent implements OnInit {
             ? 'Entrega-Fallida'
             : pantalla == 2
             ? 'Reclamo-Oficina:validEstGuia'
-            : 'Devuelto-Remitente',
+            : 'Devuelto-Remitente:obtenerGuia',
         data: objEnviar,
       }
     );
