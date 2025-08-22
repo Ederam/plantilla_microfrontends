@@ -11,10 +11,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import * as pdfjsLib from 'pdfjs-dist';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { ParametrosValidacionToken } from 'shared/src/lib/interfaces/parametros-validacion-token.interface';
-import {
-  RespuestaDto,
-} from '../../modelos/modelosOrquestador';
-
+import { RespuestaDto } from '../../modelos/modelosOrquestador';
 
 @Component({
   selector: 'mi-org-comprobante-envio',
@@ -43,16 +40,9 @@ export class ComprobanteEnvio implements OnInit, AfterViewInit {
     this.bus.handle('Comprobante_Envio:recibirGuia', async (payload: any) => {
       const datos: ParametrosValidacionToken =
         payload.data as ParametrosValidacionToken;
-      console.log(
-        'ComprobanteEnvio initialized',
-        datos.guia,
-        datos.actor,
-        datos.guid
-      );
       this.actorValidacion = datos.actor || '';
       this.guiaGlobal = datos.guia;
       this.guidGlobal = datos.guid;
-      // console.log('ComprobanteEnvio actor', this.actorValidacion);
     });
 
     this.cargarGuiaMock();
@@ -136,10 +126,10 @@ export class ComprobanteEnvio implements OnInit, AfterViewInit {
   }
 
   cerrarModal() {
-    this.bus.request<RespuestaDto>(
-      'MF_OrquestadorPrincipal:accionadorMF',
-      { accion: '' /*Se deja en blanco para cerrarlo*/, data: {} }
-    );
+    this.bus.request<RespuestaDto>('MF_OrquestadorPrincipal:accionadorMF', {
+      accion: '' /*Se deja en blanco para cerrarlo*/,
+      data: {},
+    });
   }
 
   cargarGuiaMock() {
