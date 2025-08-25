@@ -4,7 +4,7 @@
 >
   <div class="custom-spinner"></div>
 </div>
-<div class="responsive-lista flex flex-col text-left overflow-y-auto hide-scrollbar p-0 md:p-6">
+<div class="responsive-lista text-left overflow-y-auto hide-scrollbar p-0 md:p-6">
   <div class="flex justify-between items-center mb-8">
     <h1 class="text-xl font-semibold text-gray-900 p-0 md:p-6">Histórico de envío</h1>
     <button (click)="cerrar()" class="text-2xl text-gray-600 hover:text-gray-800 hidden md:block">
@@ -32,9 +32,11 @@
             <p *ngIf="histDetalle.egT_IdEstadoGuia != '5' && histDetalle.egT_IdEstadoGuia != '10' &&  histDetalle.egT_IdEstadoGuia != '7'">
               {{histDetalle.egT_DescripcionEstado}}
             </p>
+            <div *ngIf="histDetalle.moG_Descripcion"><b>Fallido por: </b>{{histDetalle.moG_Descripcion}}</div>
             <span *ngIf="histDetalle.egT_IdEstadoGuia == '7'" class="inline-block mt-1 bg-[#F7F1E5] text-[#B37700] text-xs px-2 py-0.5 rounded-md">
               {{histDetalle.egT_DescripcionEstado}}
             </span>
+            
             <span *ngIf="histDetalle.tipoGuia == '2'" class="inline-block mt-1 bg-[#F7F1E5] text-[#B37700] text-xs px-2 py-0.5 rounded-md">
               Novedad
             </span>

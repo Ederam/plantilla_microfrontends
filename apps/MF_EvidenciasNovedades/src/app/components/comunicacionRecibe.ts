@@ -58,8 +58,6 @@ export class ComunicacionRecibe {
       async (payload) => {
         const data = (payload as any).data;
         this.mostrarContador = data.activar;
-        console.log('activar contador responsive', data);
-        debugger;
         data.fecha = new Date(data.fecha).toLocaleDateString('es-ES');
         this.ValidarActivarContador(data.fecha, data.guia, data.entregado, data.activar);
       }

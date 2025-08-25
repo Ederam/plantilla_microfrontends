@@ -243,7 +243,6 @@ export class EntregaFallida implements OnInit {
           activar: true,
           fecha: this.detalle.fechaIntento
         }
-        console.log('activar contador entrega fallida', ActivarcontadorObj);
         await this.bus.request<RespuestaDto>(
           'MF_EvidenciasNovedades:ActivarContadorResponsive',
           { data: ActivarcontadorObj }

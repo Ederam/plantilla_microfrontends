@@ -59,7 +59,6 @@ export class DevueltoRemitente implements OnInit, OnDestroy {
   ngOnInit() {
     this.bus.handle('Devuelto-Remitente:obtenerGuia', async (payload: any) => {
       this.numeroGuia = payload.data.guia;
-      console.log('this.numeroGuia: ', this.numeroGuia);
       if (!this.numeroGuia) {
         this.error = 'Falta el número de guía para consultar el detalle.';
         return;
