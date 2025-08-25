@@ -1,9 +1,16 @@
-import { Component, HostListener, inject, Input, OnInit } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  HostListener,
+  inject,
+  NgZone,
+  OnInit,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {EntregaFallidaService,DetalleEntregaFallida} from '../../Services/entrega-fallida.service';
+import { EntregaFallidaService } from '../../Services/entrega-fallida.service';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { TrackingService } from 'apps/MF_TrackingGrafico/src/app/services/tracking.service';
-import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
 import { RespuestaDto } from '../../modelos/modelosOrquestador';
 
 @Component({
@@ -16,6 +23,9 @@ import { RespuestaDto } from '../../modelos/modelosOrquestador';
 export class EntregaFallida implements OnInit {
   private entregaFallidaService = inject(EntregaFallidaService);
   private trackingService = inject(TrackingService);
+  private zone = inject(NgZone);
+  private cdr = inject(ChangeDetectorRef);
+  private bus = inject(MessageBusService);
 
   detalle = {
     guia: '',
@@ -28,7 +38,8 @@ export class EntregaFallida implements OnInit {
     fechaEstimada: '',
     fechaCreacion: '',
   };
-  imagenBlobUrl: string = '';
+
+  imagenBlobUrl = '';
   private guiaRecibida = '';
   private fechaIntento = '';
   private soloFecha = '';
@@ -37,19 +48,47 @@ export class EntregaFallida implements OnInit {
   mostrarTrackingMobile = false;
   mostrarTrackingDesktop = false;
   mostrarImagenes = false;
-  
-
-  private bus = inject(MessageBusService);
+  destinoGuia = '';
 
   ngOnInit(): void {
+    console.log('[EntregaFallida] ngOnInit');
+
+    // 1) PUSH: recibir destino de la card (sin pisar si ya llegó)
+    this.bus.handle(
+      'MF_ResultadosConsulta:enviarDestino',
+      async (payload: any) => {
+        console.log('[EntregaFallida] handler/enviarDestino payload:', payload);
+        const destino = payload?.destinoGuia ?? '';
+        this.zone.run(() => {
+          if (!this.detalle.destino && destino) {
+            this.destinoGuia = destino;
+            this.detalle.destino = destino;
+            this.cdr.detectChanges();
+          }
+        });
+        const ack: RespuestaDto = {
+          operacionExitosa: true,
+          resultado: null as any,
+          mensaje: '',
+          errores: [],
+        };
+        return ack;
+      }
+    );
+    console.log(
+      '[EntregaFallida] handler registrado: MF_ResultadosConsulta:enviarDestino'
+    );
+
+    // 2) PULL: pedir destino cuando el componente está listo
+    this.solicitarDestinoAlResultados();
+
+    // 3) Mostrar pantalla con datos del intento (no pisar destino)
     this.bus.handle(
       'EntregaFallida:mostrarEntregaFallida',
       async (payload: any) => {
         this.guiaRecibida = payload.data.guia;
         this.fechaIntento = payload.data.fechaIntento || '';
 
-        //ajustar y separa fecha de hora
-        // Si viene en formato ISO: "2017-03-23T16:32:14.907"
         if (this.fechaIntento) {
           const { fecha, hora } = this.formatearFechaHora(this.fechaIntento);
           this.soloFecha = fecha;
@@ -59,8 +98,8 @@ export class EntregaFallida implements OnInit {
         if (this.guiaRecibida) {
           this.detalle = {
             guia: this.guiaRecibida,
-            motivo: payload.data.motivo || '',
-            destino: payload.data.destino || '',
+            motivo: payload.data.motivo || this.detalle.motivo,
+            destino: this.detalle.destino || payload.data.destino || '',
             origen: payload.data.origen || '',
             fechaCreacion: payload.data.fechaCreacion || '',
             fechaEstimada: payload.data.fechaEstimada || '',
@@ -68,62 +107,47 @@ export class EntregaFallida implements OnInit {
             hora: this.soloHora,
             evidenciaUrl: '',
           };
-          // Cargar la imagen
+
+          // Cargar imagen evidencia
           this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
-            next: (blob) => {
-              this.imagenBlobUrl = URL.createObjectURL(blob);
-            },
-            error: (err) => {
-              console.error('Error cargando imagen:', err);
-            },
+            next: (blob) => (this.imagenBlobUrl = URL.createObjectURL(blob)),
+            error: (err) => console.error('Error cargando imagen:', err),
           });
-          
-          
-          // Cargar Motivo y Destino de servicio de Tracking
+
+          // Completar motivo/fecha desde tracking (sin pisar destino)
           this.obtenerMotivoPrimerIntento();
         }
       }
     );
-  }
 
-  @HostListener('window:resize', [])
-  onResize() {
+    // Opcional: inicializa flags responsivos
     this.checkScreenSize();
     this.updateFlags();
   }
-  /*
-  private cargarDetalle(): void {
-    this.entregaFallidaService.obtenerDetalle(this.guiaRecibida).subscribe({
-      next: (detalle) => {
-        this.detalle = detalle;
 
-        // Cargar imagen como blob desde el servicio de Evidencias
-        this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
-          next: (blob) => {
-            this.imagenBlobUrl = URL.createObjectURL(blob);
-          },
-          error: (err) => {
-            console.error('Error cargando imagen:', err);
-          },
-        });
-        
-        this.entregaFallidaService.getImagen(this.guiaRecibida).subscribe({
-          next: (blob) => {
-            this.imagenBlobUrl = URL.createObjectURL(blob);
-          },
-          error: (err) => {
-            console.error('Error cargando imagen:', err);
-          },
-        });        
-      },
-      error: (err) => {
-        console.error('Error obteniendo detalle entrega fallida:', err);
-      },
-    });
+  private async solicitarDestinoAlResultados() {
+    try {
+      console.log('[EntregaFallida] solicitando destino a Resultados...');
+      const resp = await this.bus.request<any>(
+        'MF_ResultadosConsulta:solicitarDestino',
+        {}
+      );
+      const destino = resp?.destinoGuia ?? '';
+      if (destino && !this.detalle.destino) {
+        this.destinoGuia = destino;
+        this.detalle.destino = destino;
+        this.cdr.detectChanges();
+        console.log('[EntregaFallida] destino por solicitud:', destino);
+      } else {
+        console.warn('[EntregaFallida] solicitarDestino vacío o ya seteado');
+      }
+    } catch (e) {
+      console.error('[EntregaFallida] error solicitando destino:', e);
+    }
   }
-*/
+
   /**
-   * Obtiene el motivo del primer intento de entrega
+   * Obtiene el motivo del primer intento de entrega (NO pisa destino si ya llegó desde la card)
    */
   private obtenerMotivoPrimerIntento(): void {
     this.trackingService
@@ -131,55 +155,26 @@ export class EntregaFallida implements OnInit {
       .subscribe({
         next: (response) => {
           if (!response.operacionExitosa || !response.resultado) return;
+          const r = response.resultado;
 
-          const resultado = response.resultado;
+          // Actualiza motivo; NO tocar destino si ya existe de la card
+          this.detalle.motivo = r.motivoIntento ?? this.detalle.motivo;
 
-          this.bus.handle(
-            'MF_EntregaFallida:obtenerMotivoPrimerIntento',
-            async (payload: any) => {
-              const idGuia = this.guiaRecibida;
-              const motivo = resultado.idMotivoGuia;
-              return motivo;
-            }
-          );
-
-          if (!this.detalle) {
-            // Creamos detalle si no existe aún
-            this.detalle = {
-              guia: this.guiaRecibida,
-              motivo: resultado.motivoIntento ?? '',
-              destino: resultado.ciudadDestino ?? '',
-              origen: '',
-              fechaCreacion: '',
-              fechaEstimada: '',
-              fechaIntento: this.soloFecha,
-              hora: this.soloHora,
-              evidenciaUrl: '',
-            };
-          } else {
-            // Si ya existe, lo completamos
-            this.detalle.motivo =
-              resultado.motivoIntento ?? this.detalle.motivo;
-            this.detalle.destino =
-              resultado.ciudadDestino ?? this.detalle.destino;
-            if (!this.detalle.fechaIntento && resultado.fechaIntento) {
-              const fechaObj = new Date(resultado.fechaIntento);
-              this.detalle.fechaIntento = fechaObj.toLocaleDateString('es-CO');
-              this.detalle.hora = fechaObj.toLocaleTimeString('es-CO', {
-                hour: '2-digit',
-                minute: '2-digit',
-              });
-            }
+          // Solo si no hay fechaIntento/hora, completa desde tracking
+          if (!this.detalle.fechaIntento && r.fechaIntento) {
+            const f = new Date(r.fechaIntento);
+            this.detalle.fechaIntento = f.toLocaleDateString('es-CO');
+            this.detalle.hora = f.toLocaleTimeString('es-CO', {
+              hour: '2-digit',
+              minute: '2-digit',
+            });
           }
-        },
-        error: (err) => {
-          console.error('Error al obtener motivo del intento:', err);
-        },
-      });
-  }
 
-  private extraerNombreArchivo(url: string): string {
-    return url.split('/').pop() ?? '';
+          this.cdr.detectChanges();
+        },
+        error: (err) =>
+          console.error('Error al obtener motivo del intento:', err),
+      });
   }
 
   private formatearFechaHora(fechaISO: string): {
@@ -196,21 +191,44 @@ export class EntregaFallida implements OnInit {
     };
   }
 
+  @HostListener('window:resize', [])
+  onResize() {
+    this.checkScreenSize();
+    this.updateFlags();
+  }
 
-    private checkScreenSize() {
-    // Tailwind md breakpoint = 768px
+  private checkScreenSize() {
     const width = window.innerWidth;
     this.isMobile = width < 768;
     this.mostrarTrackingMobile = this.isMobile;
     this.mostrarTrackingDesktop = !this.isMobile;
-    if(this.isMobile) {
-    this.activarContadorResponsive();
-    }
+    if (this.isMobile) this.activarContadorResponsive();
   }
 
   updateFlags() {
     const width = window.innerWidth;
     this.isMobile = width <= 768;
+  }
+
+  async activarContadorResponsive() {
+    const ActivarcontadorObj: {
+      guia: string;
+      accionInicioFecha: string | undefined;
+      entregado: string;
+      activar: boolean;
+      fecha: string;
+    } = {
+      guia: this.guiaRecibida,
+      accionInicioFecha: 'accionInicioFecha',
+      entregado: 'false',
+      activar: true,
+      fecha: this.detalle.fechaIntento,
+    };
+    console.log('activar contador entrega fallida', ActivarcontadorObj);
+    await this.bus.request<RespuestaDto>(
+      'MF_EvidenciasNovedades:ActivarContadorResponsive',
+      { data: ActivarcontadorObj }
+    );
   }
 
   AbrirPopUp() {
@@ -221,32 +239,5 @@ export class EntregaFallida implements OnInit {
       guid: emp,
       accion: 'MF_GestionCambios',
     };
-  }
-
-
-  async activarContadorResponsive(){
-    // const urlParams = new URLSearchParams(window.location.search);
-    //     const emp = urlParams.get('emp') ?? '';
-    //     const objEnviar: {activar:boolean;accion: string } = {
-    //       activar: true,
-    //       accion: 'MF_GestionCambios',
-    //     };
-    //     await this.bus.request<RespuestaDto>(
-    //       'MF_OrquestadorPrincipal:accionadorMF',
-    //       { accion: 'MF_EvidenciasNovedades:ActivarContadorResponsive', data: objEnviar }
-    //     );
-      const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string, activar: boolean, fecha: string} =
-        {
-          guia: this.guiaRecibida,
-          accionInicioFecha: 'accionInicioFecha',
-          entregado: 'false',
-          activar: true,
-          fecha: this.detalle.fechaIntento
-        }
-        console.log('activar contador entrega fallida', ActivarcontadorObj);
-        await this.bus.request<RespuestaDto>(
-          'MF_EvidenciasNovedades:ActivarContadorResponsive',
-          { data: ActivarcontadorObj }
-        );
   }
 }
