@@ -6,3 +6,50 @@
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+@media (max-width: 1023px) {
+  .imagen-responsive, .footer-responsive{
+    @apply flex justify-center;
+  }
+
+   .boton-foto {
+    @apply flex btn btn-ghost text-sm text-[#2569B3] font-ppMoriSemibold justify-self-center w-full max-w-full overflow-x-hidden;
+  }
+
+  .grid-principal{
+    @apply grid-rows-3;
+  }
+  .grid-personalizado-uno{
+    @apply row-start-1 grid grid-cols-2 grid-rows-2 !px-4;
+  }
+
+  .grid-personalizado-dos{
+    @apply row-start-2 grid grid-cols-2 grid-rows-2;
+  }
+
+  .grid-personalizado-tres{
+    @apply row-start-3 grid grid-cols-2 grid-rows-2;
+  }
+
+  .primera-fila-iz{
+    @apply row-start-1 col-start-1 max-h-20;
+  }
+
+  .primera-fila-dr{
+    @apply row-start-1 col-start-2 max-h-20;
+  }
+
+  .segunda-fila-iz{
+    @apply row-start-1 col-start-1 mt-[20px] max-h-20;
+  }
+  .segunda-fila-dr{
+    @apply row-start-2 col-start-2;
+  }
+}
+
+@media(min-width:1024px){
+  .grid-principal{
+    @apply grid-cols-3 divide-x divide-gray-300 gap-x-6 text-[1.3vh] text-left;
+  }
+  
+}

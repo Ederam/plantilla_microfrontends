@@ -221,8 +221,14 @@ export class ListaGuiasComponent implements OnInit {
     }
   }
 
-  async verPantallaNueva(pantalla: number, guia: string) {
+  async verPantallaNueva(pantalla: number, guia: string) {    
     const objEnviar = { guia };
+    console.log(pantalla == 1
+            ? 'Entrega-Fallida'
+            : pantalla == 2
+            ? 'Reclamo-Oficina:validEstGuia'
+            : 'Devuelto-Remitente:obtenerGuia',);
+    
     await this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:accionadorMF',
       {

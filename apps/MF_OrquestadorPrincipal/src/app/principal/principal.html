@@ -45,8 +45,7 @@
                 (click)="selectedTab = t.key"
                 [ngClass]="{
                   ' bg-[#E0E0E0] text-gray-900 font-semibold shadow-sm': selectedTab === t.key,
-                  'text-gray-700': selectedTab !== t.key,
-                    'hidden': (t.key === 'EntregaOficina' && MF_Mostrar !== 'Reclamo-Oficina')
+                  'text-gray-700': selectedTab !== t.key,                    
                 }"
                 class="whitespace-nowrap rounded-full px-5 py-2 text-base transition"
                 role="tab"
@@ -82,19 +81,15 @@
                 name="MF_GestionCambios"
               ></router-outlet>
               <mi-org-reclamo-oficina
-                *ngSwitchCase="'EntregaOficina'"
+                *ngSwitchCase="'oficina'"
               ></mi-org-reclamo-oficina>
-              <ng-container *ngSwitchCase="'IntentosEntrega'">
-                <mi-org-devuelto-remitente
-                  *ngIf="estadoGlobal == 'devuelto al remitente'"
-                  class="relative flex-[2]"
-                >
-                </mi-org-devuelto-remitente>
-                <mi-org-entrega-fallida
-                  *ngIf="estadoGlobal != 'devuelto al remitente'"
-                  class="relative flex-[2]"
-                >
+              <ng-container *ngSwitchCase="'intento'">
+                <mi-org-entrega-fallida class="relative flex-[2]">
                 </mi-org-entrega-fallida>
+              </ng-container>
+              <ng-container *ngSwitchCase="'devuelto'">
+                <mi-org-devuelto-remitente class="relative flex-[2]">
+                </mi-org-devuelto-remitente>
               </ng-container>
             </ng-container>
           </div>
@@ -107,9 +102,9 @@
 <ng-template #desktopView>
   <div class="pointer-events-auto relative h-[100vh] w-[100vw] overflow-hidden">
     <router-outlet name="MF_Mapa" class="absolute inset-0 z-0"></router-outlet>
- <div
-      class="bg-chatbot bg-no-repeat absolute bg-contain top-1/2 right-0 z-30 w-[7.11vw] h-[8.6vh] opacity-80 pointer-events-none pointer-events-auto">
-    </div>
+    <div
+      class="bg-chatbot bg-no-repeat absolute bg-contain top-1/2 right-0 z-30 w-[7.11vw] h-[8.6vh] opacity-80 pointer-events-none pointer-events-auto"
+    ></div>
     <div
       class="absolute top-[3.7vh] z-10 flex h-full w-full gap-x-[1.48vw] px-6 pointer-events-none sm:p-0"
     >

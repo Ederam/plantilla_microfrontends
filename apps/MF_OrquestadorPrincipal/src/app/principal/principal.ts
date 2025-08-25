@@ -15,10 +15,10 @@ type TabKey =
   | 'ver'
   | 'historicos'
   | 'cambios'
-  | 'EntregaOficina'
-  | 'IntentosEntrega'
-  | 'DevueltoRemitente'
-  | 'EntregaFallida';
+  | 'oficina'
+  | 'intento'
+  | 'devuelto'
+  | 'entregaFallida';
 
 type TrackingResult = { ok: boolean; data?: any; mensaje?: string };
 
@@ -66,10 +66,11 @@ export class Principal implements OnInit, AfterViewInit {
     { key: 'ver', label: 'Ver' },
     { key: 'historicos', label: 'Históricos' },
     //{ key: 'cambios', label: 'Cambios' },
-    { key: 'EntregaOficina', label: 'Entrega en Oficina' },
-    { key: 'IntentosEntrega', label: 'Intentos de Entrega' },
+    { key: 'oficina', label: 'Entrega en Oficina' },
+    { key: 'intento', label: 'Intentos de Entrega' },
+    { key: 'devuelto', label: 'Devuelto al Remitente' },
   ];
-  tabsMostrar: Tab[] = this.tabs;
+  tabsMostrar: Tab[] = [];
 
   get selectedTab(): TabKey {
     return this._selectedTab;
@@ -101,7 +102,7 @@ export class Principal implements OnInit, AfterViewInit {
           data: { guia: this.guiaGlobal },
         }
       );
-    } else if (tab === 'EntregaOficina') {
+    } else if (tab === 'oficina') {
       const objEnviar = { guia: this.guiaGlobal };
       await this.bus.request<RespuestaDto>(
         'MF_OrquestadorPrincipal:accionadorMF',
@@ -110,7 +111,16 @@ export class Principal implements OnInit, AfterViewInit {
           data: objEnviar,
         }
       );
-    } else if (tab === 'IntentosEntrega') {
+    } else if (tab === 'devuelto') {
+      const objEnviar = { guia: this.guiaGlobal };
+      await this.bus.request<RespuestaDto>(
+        'MF_OrquestadorPrincipal:accionadorMF',
+        {
+          accion: 'Devuelto-Remitente:obtenerGuia',
+          data: objEnviar,
+        }
+      );
+    }else if (tab === 'intento') {
       setTimeout(async () => {
         await this.bus
           .request<RespuestaDto>('EntregaFallida:mostrarEntregaFallida', {
@@ -228,6 +238,7 @@ export class Principal implements OnInit, AfterViewInit {
       const accion = (payload as any).accion.split(':')[0];
       const data = (payload as any).data;
       this.MF_Mostrar = accion;
+
       if (accion == '') {
         this.selectedTab = 'guia';
       }
@@ -252,25 +263,16 @@ export class Principal implements OnInit, AfterViewInit {
     this.mensajes = [];
   }
 
-  validarPestaniasResponsive(estado: string): void {
-    if (
-      [
-        'devuelto al remitente',
-        'reclamar en oficina',
-        'por iniciar',
-        'entregado',
-      ].includes(estado)
-    ) {
-      this.tabsMostrar = this.tabs.filter(
-        (tab) => !['cambios', 'IntentosEntrega'].includes(tab.key)
-      );
-    } else if (estado != '1º intento entrega') {
-      this.tabsMostrar = this.tabs.filter(
-        (tab) => tab.key !== 'IntentosEntrega'
-      );
-    } else {
-      this.tabsMostrar = this.tabs;
-    }
+  validarPestaniasResponsive(estado: string): void {  
+    this.tabsMostrar = [];      
+    const estadosConstantes = ['guia', 'ver', 'historicos'];
+    estadosConstantes.push(`${estado}`);
+    
+    this.tabs.forEach((valor) => {            
+      if (estadosConstantes.some((e) =>  e.includes(valor.key))) {
+        this.tabsMostrar.push({key:valor.key, label: valor.label})
+      }      
+    });   
   }
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;
