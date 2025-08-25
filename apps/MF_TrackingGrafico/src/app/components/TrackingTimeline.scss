@@ -59,7 +59,7 @@
   }
 
   .etapas-titulo {
-    @apply text-[1.875vh] leading-[1.2] text-center font-ppMoriSemibold break-words whitespace-normal;
+    @apply text-[1.875vh] leading-[1.2] text-center font-ppMoriSemibold break-words !whitespace-normal;
   }
 
   .etapas-fecha > div {

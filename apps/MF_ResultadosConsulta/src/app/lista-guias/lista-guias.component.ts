@@ -50,6 +50,8 @@ export class ListaGuiasComponent implements OnInit {
   @ViewChildren('guiaCard', { read: ElementRef })
   guiaCards!: QueryList<ElementRef>;
 
+  private destinoGuia = '';
+
   private bus = inject(MessageBusService);
   private servicio = inject(ConsultarGuiasService);
   private servicioNovedades = inject(consultarNovedadRutaService);
@@ -73,7 +75,9 @@ export class ListaGuiasComponent implements OnInit {
                 const estado = g.preenvio
                   ? 'Por iniciar'
                   : await this.tieneNovedadesEnRuta(g.numeroGuia, g.estadoGuia);
-
+                
+                this.destinoGuia = g.descripcionCiudadDestino;
+                
                 return {
                   numero: g.numeroGuia.toString(),
                   estado: estado,
@@ -105,7 +109,6 @@ export class ListaGuiasComponent implements OnInit {
                 };
               })
             );
-
             // Selecciona primera guía y sincroniza tracking
             this.seleccionada = this.guias[0]?.numero ?? '';
 
