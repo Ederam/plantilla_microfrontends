@@ -17,6 +17,7 @@ import { Router } from '@angular/router';
 import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { consultarNovedadRutaService } from '../services/consultar-novedades-ruta';
+import { envoltorio } from '../Interfaces/envoltorio';
 import { HttpStatusCode } from '@angular/common/http';
 import { novedadesRuta } from '../Interfaces/novedades-ruta';
 import { environment } from '../../environments/environment';
@@ -150,17 +151,20 @@ export class ListaGuiasComponent implements OnInit {
 
             // Seleccionar 1ra guía y preparar destino
             this.seleccionada = this.guias[0]?.numero ?? '';
-            const gSelApi = resp.resultado.guias.find(
-              (guia) => guia.numeroGuia?.toString() === this.seleccionada
+            const datosGuia = resp.resultado.guias.find(
+              (guia) => guia.numeroGuia ?? '' === this.seleccionada
             );
+            // const gSelApi = resp.resultado.guias.find(
+            //   (guia) => guia.numeroGuia?.toString() === this.seleccionada
+            // );
 
-            if (gSelApi) {
+            if (datosGuia) {
               this.destinoGuia =
                 this.capitalizarPrimeraLetra(
-                  gSelApi.descripcionCiudadDestino
+                  datosGuia.descripcionCiudadDestino
                 ) +
                 ', ' +
-                this.capitalizarPrimeraLetra(gSelApi.departamentoDestino);
+                this.capitalizarPrimeraLetra(datosGuia.departamentoDestino);
               console.log(`[ListaGuias] Destino (ini): ${this.destinoGuia}`);
             }
 
@@ -168,9 +172,9 @@ export class ListaGuiasComponent implements OnInit {
             await this.seleccionarGuia(
               this.seleccionada,
               this.guias[0]?.estado ?? '',
-              gSelApi?.preenvio ?? false,
-              gSelApi?.fechaEstimadaEntrega ?? '',
-              gSelApi?.fechaPreenvio ?? '',
+              datosGuia?.preenvio ?? false,
+              datosGuia?.fechaEstimadaEntrega ?? '',
+              datosGuia?.fechaPreenvio ?? '',
               this.destinoGuia ?? ''
             );
 
@@ -215,6 +219,13 @@ export class ListaGuiasComponent implements OnInit {
     await this.enviarDestinoConReintentos(destinoGuia);
   }
 
+  /**
+   *  Verifica si la guia tiene alguna novedad
+   *  Tener en cuenta que aunque el metodo no funcione no arroja errores
+   * @param guia
+   * @param estadoGuia
+   * @returns estado de la guia
+   */
   async tieneNovedadesEnRuta(
     guia: string,
     estadoGuia: string
@@ -240,14 +251,14 @@ export class ListaGuiasComponent implements OnInit {
         respuestaNovedades.resultado[0].descripcionNovedad
       );
       return environment.estados.estadoNovedad;
-    } catch {
+    } catch (error) {
       return estadoGuia;
     }
   }
 
   verificarNovedadesEnRutaObtenidas(guia: string) {
     const tieneNovedad = this.guiasConNovedad.get(guia) ?? '';
-    if (tieneNovedad) {
+    if (tieneNovedad != '') {
       this.enviarDatosMapa({
         tieneNovedadRuta: true,
         descripcionNovedad: tieneNovedad,
@@ -260,8 +271,8 @@ export class ListaGuiasComponent implements OnInit {
       await this.bus.request<TrackingResult>('MF_Mapa:RecibirNovedad', {
         mensaje: novedades.descripcionNovedad,
       });
-    } catch {
-      /* noop */
+    } catch (error) {
+      return;
     }
   }
 
@@ -331,10 +342,13 @@ export class ListaGuiasComponent implements OnInit {
     setTimeout(() => {
       this.cdr.detectChanges();
       const elemento = document.getElementById(`guia-${numero}`);
+      console.log('Elemento a scrollear:', elemento);
+      
       if (elemento) this.scrollConCompensacion(elemento, -80);
     }, 100);
   }
 
+  // === Integración con MF_TrackingGrafico ===
   private async actualizarEstadoDesdeTracking(numero: string) {
     try {
       const trackingResp = await this.bus.request<TrackingResult>(
@@ -343,6 +357,7 @@ export class ListaGuiasComponent implements OnInit {
       );
       if (!trackingResp?.ok || !trackingResp.data) return;
 
+      // Ajusta este path según tu TrackingResponse real
       const estado =
         trackingResp.data?.estadoActual?.nombre ??
         trackingResp.data?.estado ??
@@ -386,10 +401,13 @@ export class ListaGuiasComponent implements OnInit {
       .replace(/[\u0300-\u036f]/g, '');
 
     switch (estadoNormalizado) {
+      // Verde = entregado
       case 'entregado':
         return 'bg-verdeInicial text-verde';
+      //Rojo = problemas / fallos / devoluciones
       case 'devuelto al remitente':
         return 'bg-rojoInicial text-rojo';
+      // Ámbar
       case 'intento de entrega':
       case '1º intento de entrega':
       case '2º intento de entrega':
@@ -397,6 +415,7 @@ export class ListaGuiasComponent implements OnInit {
       case '2º intento entrega':
       case environment.estados.estadoNovedad.toLocaleLowerCase():
         return 'bg-ambarInicial text-ambar';
+      // Azul = en proceso / sin problemas
       case 'bodega de destino            ':
       case 'viajando   ':
       case 'bodega de origen':
@@ -410,6 +429,11 @@ export class ListaGuiasComponent implements OnInit {
     }
   }
 
+  /**
+   * obtiene la posicion del objeto referencia en el DOM y le resta la compensacion
+   * @param target referencia del elemento al cual se le va a hacer scroll
+   * @param compensacion parametro de compensacion en la parte superior que se le va a aplicar
+   */
   scrollConCompensacion(target: Element, compensacion = -50) {
     const scroller = this.ScrollablePadre(target);
     const tRect = target.getBoundingClientRect();
@@ -432,6 +456,11 @@ export class ListaGuiasComponent implements OnInit {
     }
   }
 
+  /**
+   * busca por medio de html el componente padre que contiene el elemento seleccionado
+   * @param el es el elemento seleccionado
+   * @returns
+   */
   ScrollablePadre(el: Element | null): HTMLElement | Document {
     let node: any = el;
     while (node) {
