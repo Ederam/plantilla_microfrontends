@@ -51,13 +51,11 @@ export class EntregaFallida implements OnInit {
   destinoGuia = '';
 
   ngOnInit(): void {
-    console.log('[EntregaFallida] ngOnInit');
-
+    
     // 1) PUSH: recibir destino de la card (sin pisar si ya llegó)
     this.bus.handle(
       'MF_ResultadosConsulta:enviarDestino',
       async (payload: any) => {
-        console.log('[EntregaFallida] handler/enviarDestino payload:', payload);
         const destino = payload?.destinoGuia ?? '';
         this.zone.run(() => {
           if (!this.detalle.destino && destino) {
@@ -75,10 +73,7 @@ export class EntregaFallida implements OnInit {
         return ack;
       }
     );
-    console.log(
-      '[EntregaFallida] handler registrado: MF_ResultadosConsulta:enviarDestino'
-    );
-
+    
     // 2) PULL: pedir destino cuando el componente está listo
     this.solicitarDestinoAlResultados();
 
@@ -127,7 +122,6 @@ export class EntregaFallida implements OnInit {
 
   private async solicitarDestinoAlResultados() {
     try {
-      console.log('[EntregaFallida] solicitando destino a Resultados...');
       const resp = await this.bus.request<any>(
         'MF_ResultadosConsulta:solicitarDestino',
         {}
@@ -136,8 +130,7 @@ export class EntregaFallida implements OnInit {
       if (destino && !this.detalle.destino) {
         this.destinoGuia = destino;
         this.detalle.destino = destino;
-        this.cdr.detectChanges();
-        console.log('[EntregaFallida] destino por solicitud:', destino);
+        this.cdr.detectChanges();        
       } else {
         console.warn('[EntregaFallida] solicitarDestino vacío o ya seteado');
       }

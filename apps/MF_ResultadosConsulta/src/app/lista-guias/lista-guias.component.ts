@@ -60,8 +60,6 @@ export class ListaGuiasComponent implements OnInit {
   }
 
   private async enviarDestinoConReintentos(destinoGuia: string, intentos = 4) {
-    console.log('ENTRADA enviarDestinoConReintentos');
-    
     for (let i = 1; i <= intentos; i++) {
       try {
         const resp = await this.bus.request<RespuestaDto>(
@@ -87,7 +85,6 @@ export class ListaGuiasComponent implements OnInit {
       async (_payload: any) => {
         const guiaSel = this.guias.find((g) => g.numero === this.seleccionada);
         const destinoGuia = guiaSel?.destinoGuia ?? this.destinoGuia ?? '';
-        console.log('[ListaGuias] solicitarDestino -> retorno:', destinoGuia);
         return { destinoGuia };
       }
     );
@@ -166,8 +163,7 @@ export class ListaGuiasComponent implements OnInit {
                   datosGuia.descripcionCiudadDestino
                 ) +
                 ', ' +
-                this.capitalizarPrimeraLetra(datosGuia.departamentoDestino);
-              console.log(`[ListaGuias] Destino (ini): ${this.destinoGuia}`);
+                this.capitalizarPrimeraLetra(datosGuia.departamentoDestino);             
             }
 
             // Abre pantalla correspondiente y emite tracking + push robusto
@@ -198,16 +194,13 @@ export class ListaGuiasComponent implements OnInit {
     fechaPreenvio: string,
     destinoGuia: string
   ) {
-    console.log(
-      `[ListaGuias] emitirGuiaTracking: ${guia}, ${estado}, ${esPreenvio}, ${fechaEstimadaEntrega}, ${fechaPreenvio}, ${destinoGuia}`);
     
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
       guia,
       esPreenvio,
       fechaPreenvio,
     });
-    console.log(`[ListaGuias] guiaConsultar ACK (${guia})`);
-
+    
     this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
       {
@@ -220,12 +213,9 @@ export class ListaGuiasComponent implements OnInit {
       }
     );
 
-    console.log(`[ListaGuias] destino a enviar: ${destinoGuia}`);
     if (estado === '1º Intento Entrega') {
       this.enviarDestinoConReintentos(destinoGuia);
-    }
-    
-    console.log(`[ListaGuias] DESPUES DE enviarDestinoConReintentos`);
+    }    
   }
 
   /**
@@ -343,10 +333,7 @@ export class ListaGuiasComponent implements OnInit {
       fechaPreenvio,
       destinoGuia
     );
-    console.log('Inicio en seleccionarGuia DESPUES de emitirGuiaTracking:');
     // Mover guía seleccionada al tope
-    console.log(`En seleccionarGuia inicio mover guia al tope`);
-    
     const guiaEncontrada = this.guias.find((g) => g.numero === numero);
     this.guias = guiaEncontrada
       ? [guiaEncontrada, ...this.guias.filter((g) => g.numero !== numero)]
@@ -355,8 +342,6 @@ export class ListaGuiasComponent implements OnInit {
     setTimeout(() => {
       this.cdr.detectChanges();
       const elemento = document.getElementById(`guia-${numero}`);
-      console.log('Elemento a scrollear:', elemento);
-      
       if (elemento) this.scrollConCompensacion(elemento, -80);
     }, 100);
   }
@@ -448,8 +433,6 @@ export class ListaGuiasComponent implements OnInit {
    * @param compensacion parametro de compensacion en la parte superior que se le va a aplicar
    */
   scrollConCompensacion(target: Element, compensacion = -50) {
-    console.log('Entrada metodo scrollConCompensacion');
-    
     const scroller = this.ScrollablePadre(target);
     const tRect = target.getBoundingClientRect();
     const sRect =
