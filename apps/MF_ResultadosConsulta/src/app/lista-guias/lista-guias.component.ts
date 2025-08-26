@@ -203,7 +203,7 @@ export class ListaGuiasComponent implements OnInit {
     });
     console.log(`[ListaGuias] guiaConsultar ACK (${guia})`);
 
-    await this.bus.request<RespuestaDto>(
+    this.bus.request<RespuestaDto>(
       'MF_OrquestadorPrincipal:guardarGuiaGlobal',
       {
         guia,
@@ -307,6 +307,8 @@ export class ListaGuiasComponent implements OnInit {
     fechaPreenvio: string,
     destinoGuia: string
   ): Promise<void> {
+    
+    
     this.seleccionada = numero;
 
     // Abrir pantalla correspondiente
@@ -320,9 +322,9 @@ export class ListaGuiasComponent implements OnInit {
     } else {
       await this.cerrarModal();
     }
-
+    
     this.verificarNovedadesEnRutaObtenidas(numero);
-
+    
     // Emitir tracking + “push” robusto de destino
     await this.emitirGuiaTracking(
       this.seleccionada,
@@ -332,8 +334,10 @@ export class ListaGuiasComponent implements OnInit {
       fechaPreenvio,
       destinoGuia
     );
-
+    console.log('Inicio en seleccionarGuia DESPUES de emitirGuiaTracking:');
     // Mover guía seleccionada al tope
+    console.log(`En seleccionarGuia inicio mover guia al tope`);
+    
     const guiaEncontrada = this.guias.find((g) => g.numero === numero);
     this.guias = guiaEncontrada
       ? [guiaEncontrada, ...this.guias.filter((g) => g.numero !== numero)]
@@ -435,6 +439,8 @@ export class ListaGuiasComponent implements OnInit {
    * @param compensacion parametro de compensacion en la parte superior que se le va a aplicar
    */
   scrollConCompensacion(target: Element, compensacion = -50) {
+    console.log('Entrada metodo scrollConCompensacion');
+    
     const scroller = this.ScrollablePadre(target);
     const tRect = target.getBoundingClientRect();
     const sRect =
