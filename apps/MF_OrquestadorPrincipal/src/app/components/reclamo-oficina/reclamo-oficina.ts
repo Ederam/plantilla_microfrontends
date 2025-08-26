@@ -32,7 +32,7 @@ export class ReclamoOficina implements OnInit {
 
     // Handler para recibir guía desde el orquestador
     this.bus.handle('Reclamo-Oficina:validEstGuia', async (payload: any) => {
-      const numeroGuia = payload?.data?.guia ?? payload?.guia;
+      const numeroGuia = payload?.data?.guia ?? payload?.guia;            
       if (numeroGuia) {
         this.guia = String(numeroGuia);
         this.cargarDataEntrega(this.guia);

@@ -15,10 +15,10 @@ type TabKey =
   | 'ver'
   | 'historicos'
   | 'cambios'
-  | 'EntregaOficina'
-  | 'IntentosEntrega'
-  | 'DevueltoRemitente'
-  | 'EntregaFallida';
+  | 'oficina'
+  | 'intento'
+  | 'devuelto'
+  | 'entregaFallida';
 
 type TrackingResult = { ok: boolean; data?: any; mensaje?: string };
 
@@ -66,10 +66,11 @@ export class Principal implements OnInit, AfterViewInit {
     { key: 'ver', label: 'Ver' },
     { key: 'historicos', label: 'Históricos' },
     //{ key: 'cambios', label: 'Cambios' },
-    { key: 'EntregaOficina', label: 'Entrega en Oficina' },
-    { key: 'IntentosEntrega', label: 'Intentos de Entrega' },
+    { key: 'oficina', label: 'Entrega en Oficina' },
+    { key: 'intento', label: 'Intentos de Entrega' },
+    { key: 'devuelto', label: 'Devuelto al Remitente' },
   ];
-  tabsMostrar: Tab[] = this.tabs;
+  tabsMostrar: Tab[] = [];
 
   get selectedTab(): TabKey {
     return this._selectedTab;
@@ -101,7 +102,7 @@ export class Principal implements OnInit, AfterViewInit {
           data: { guia: this.guiaGlobal },
         }
       );
-    } else if (tab === 'EntregaOficina') {
+    } else if (tab === 'oficina') {
       const objEnviar = { guia: this.guiaGlobal };
       await this.bus.request<RespuestaDto>(
         'MF_OrquestadorPrincipal:accionadorMF',
@@ -110,7 +111,16 @@ export class Principal implements OnInit, AfterViewInit {
           data: objEnviar,
         }
       );
-    } else if (tab === 'IntentosEntrega') {
+    } else if (tab === 'devuelto') {
+      const objEnviar = { guia: this.guiaGlobal };
+      await this.bus.request<RespuestaDto>(
+        'MF_OrquestadorPrincipal:accionadorMF',
+        {
+          accion: 'Devuelto-Remitente:obtenerGuia',
+          data: objEnviar,
+        }
+      );
+    }else if (tab === 'intento') {
       setTimeout(async () => {
         await this.bus
           .request<RespuestaDto>('EntregaFallida:mostrarEntregaFallida', {
@@ -120,11 +130,82 @@ export class Principal implements OnInit, AfterViewInit {
             },
           })
           .catch((error) => {
-            console.log(error);
+            console.error(error);
           });
       }, 0);
+    } else if (tab === 'cambios') {
+      const guid = new URLSearchParams(window.location.search).get('emp') || '';
+      const objEnviar = { guia: this.guiaGlobal, guid };
+      await this.bus.request<RespuestaDto>(
+        'MF_ResultadosConsulta:mostrarDatosPosValidacion',
+        {
+          accion: 'MF_GestionCambios',
+          data: objEnviar,
+        }
+      );
     }
   }
+  // async accionResponsive(tab: TabKey) {
+  //   const guid = new URLSearchParams(window.location.search).get('emp') || '';
+
+  //   const acciones: Record<string, { busEvent: string; accion: string, data: any }> = {
+  //     ver: {
+  //       busEvent: 'MF_ResultadosConsulta:mostrarDatosPosValidacion',
+  //       accion: 'Comprobante_Envio',
+  //       data: {
+  //         guia: this.guiaGlobal,
+  //         guid,
+  //       },
+  //     },
+  //     cambios: {
+  //       busEvent: 'MF_ResultadosConsulta:mostrarDatosPosValidacion',
+  //       accion: 'MF_GestionCambios',
+  //       data: {
+  //         guia: this.guiaGlobal,
+  //         guid,
+  //       },
+  //     },
+  //     historicos: {
+  //       busEvent: 'MF_OrquestadorPrincipal:accionadorMF',
+  //       accion: 'MF_HistorialDetallado:BuscarHistorial',
+  //       data: {
+  //         guia: this.guiaGlobal,
+  //       },
+  //     },
+  //     EntregaOficina: {
+  //       busEvent: 'MF_OrquestadorPrincipal:accionadorMF',
+  //       accion: 'Reclamo-Oficina:validEstGuia',
+  //       data: {
+  //         guia: this.guiaGlobal,
+  //       },
+  //     },
+  //     IntentosEntrega: {
+  //       busEvent: 'EntregaFallida:mostrarEntregaFallida',
+  //       accion: '',
+  //       data: {
+  //         guia: this.guiaGlobal,
+  //         fechaIntento: this.fechaIntento,
+  //       },
+  //     },
+  //     DevueltoRemitente: {
+  //       busEvent: 'Devuelto-Remitente:obtenerGuia',
+  //       accion: '',
+  //       data: {
+  //         guia: this.guiaGlobal,
+  //       },
+  //     }
+  //   };
+
+  //   const accion = acciones[tab];
+  //   console.log("accion: ", accion);
+  //   if (accion) {
+  //     setTimeout(async () => {
+  //     await this.bus.request<RespuestaDto>(accion.busEvent, {
+  //       data: accion.data,
+  //     });
+  //   }, 100);
+  //   }
+  // }
 
   ngOnInit() {
     this.checkScreenSize();
@@ -228,6 +309,7 @@ export class Principal implements OnInit, AfterViewInit {
       const accion = (payload as any).accion.split(':')[0];
       const data = (payload as any).data;
       this.MF_Mostrar = accion;
+
       if (accion == '') {
         this.selectedTab = 'guia';
       }
@@ -252,25 +334,16 @@ export class Principal implements OnInit, AfterViewInit {
     this.mensajes = [];
   }
 
-  validarPestaniasResponsive(estado: string): void {
-    if (
-      [
-        'devuelto al remitente',
-        'reclamar en oficina',
-        'por iniciar',
-        'entregado',
-      ].includes(estado)
-    ) {
-      this.tabsMostrar = this.tabs.filter(
-        (tab) => !['cambios', 'IntentosEntrega'].includes(tab.key)
-      );
-    } else if (estado != '1º intento entrega') {
-      this.tabsMostrar = this.tabs.filter(
-        (tab) => tab.key !== 'IntentosEntrega'
-      );
-    } else {
-      this.tabsMostrar = this.tabs;
-    }
+  validarPestaniasResponsive(estado: string): void {  
+    this.tabsMostrar = [];      
+    const estadosConstantes = ['guia', 'ver', 'historicos'];
+    estadosConstantes.push(`${estado}`);
+    
+    this.tabs.forEach((valor) => {            
+      if (estadosConstantes.some((e) =>  e.includes(valor.key))) {
+        this.tabsMostrar.push({key:valor.key, label: valor.label})
+      }      
+    });   
   }
   colapsarPanel() {
     this.mostrarPanel = !this.mostrarPanel;

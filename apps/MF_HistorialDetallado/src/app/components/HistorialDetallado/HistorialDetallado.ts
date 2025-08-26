@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MessageBusService } from '@sigue-tu-envio/event-bus';
 import { RespuestaDto } from '../../modelos/modelosHistorialDetallado';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, PDFFont, PDFPage, rgb } from 'pdf-lib';
 import html2canvas from 'html2canvas';
 import { constantesHistorialDetallado } from '../../constantes/constantesHistorialDetallado';
 import { ConsultarHistoricoService } from '../../Services/consultarHistorico.service';
@@ -25,6 +25,7 @@ export class HistorialDetallado {
   private rutaInicio = `${environment.rutaInicio}`;
   historico: any = [];
   loading = true;
+  datosGuia: any = {};
 
   ngOnInit(): void {
     this.bus.handle(
@@ -43,6 +44,7 @@ export class HistorialDetallado {
       .ConsultarHistorico(guid, guia)
       .subscribe((data: any) => {
         if ((data as any).operacionExitosa) {
+          this.datosGuia = data.resultado?.datosGuia[0];
           this.historico = data.resultado.historialAgrupadoPorDia;
           this.loading = false;
         }
@@ -70,9 +72,9 @@ export class HistorialDetallado {
 
     window.location.assign(`${this.rutaInicio}?emp=${resp.resultado.guid}`);
   }
-  
+
   toNombrePropio(texto: string) {
-  if (!texto) return "";
+    if (!texto) return '';
     return texto.charAt(0).toUpperCase() + texto.slice(1).toLowerCase();
   }
 
@@ -155,13 +157,16 @@ export class HistorialDetallado {
       // (copiamos la 1ra página del membrete para cada hoja)
       const [templatePage] = await finalPdf.copyPages(templatePdf, [0]);
       const page = templatePage;
+
+      await this.dibujarEncabezado(finalPdf, page, this.datosGuia);
+
       const pdfW = page.getWidth();
       const pdfH = page.getHeight();
 
-      const CONTENT_BOX_LEFT = 70; // antes 40
-      const CONTENT_BOX_RIGHT = 70; // antes 40
-      const CONTENT_BOX_TOP = 180; // antes 140
-      const CONTENT_BOX_BOTTOM = 110; // antes 70
+      const CONTENT_BOX_LEFT = 70;
+      const CONTENT_BOX_RIGHT = 70;
+      const CONTENT_BOX_TOP = 280;
+      const CONTENT_BOX_BOTTOM = 110;
 
       const boxW = pdfW - CONTENT_BOX_LEFT - CONTENT_BOX_RIGHT;
       const boxH = pdfH - CONTENT_BOX_TOP - CONTENT_BOX_BOTTOM;
@@ -181,7 +186,7 @@ export class HistorialDetallado {
       const drawW = imgW * scale;
       const drawH = imgH * scale;
 
-      // CAMBIO PRINCIPAL: Posicionar desde la parte superior con un pequeño margen
+      //Posicionar desde la parte superior con un pequeño margen
       const MARGIN_TOP = 15; // Margen adicional para evitar que la línea se salga
       const x = CONTENT_BOX_LEFT + (boxW - drawW) / 2; // mantener centrado horizontalmente
       const y = pdfH - CONTENT_BOX_TOP - drawH - MARGIN_TOP; // posicionar desde arriba con margen (restando para bajar)
@@ -197,6 +202,57 @@ export class HistorialDetallado {
     link.href = URL.createObjectURL(blob);
     link.download = 'Histórico sigue tu envío.pdf';
     link.click();
-    this.loading = false
+    this.loading = false;
+  }
+
+  async dibujarEncabezado(
+    finalPdf: any,
+    page: PDFPage,
+    datos: { adM_NumeroGuia: number; adM_NombreCiudadOrigen: string; adM_NombreCiudadDestino: string; fechaFormateada: string }
+  ) {
+    const fontValue: PDFFont = await finalPdf.embedFont('Helvetica');
+
+    const pdfW = page.getWidth();
+    const pdfH = page.getHeight();
+
+    const LEFT_X = 57;
+    const RIGHT_LABEL_X = Math.round(pdfW / 2);
+    const RIGHT_VALUE_X = RIGHT_LABEL_X - 95;
+    const LINE_H = 18;
+    let yBase = pdfH - 190;
+
+    // valores columna izquierda
+    page.drawText(datos.adM_NumeroGuia.toString(), {
+      x: LEFT_X,
+      y: yBase - LINE_H,
+      font: fontValue,
+      size: 12,
+      color: rgb(0, 0, 0),
+    });
+
+    page.drawText(this.toNombrePropio(datos.adM_NombreCiudadOrigen), {
+      x: LEFT_X,
+      y: yBase - LINE_H * 3,
+      font: fontValue,
+      size: 12,
+      color: rgb(0, 0, 0),
+    });
+
+    // valores columna derecha (más pegados a los labels)
+    page.drawText(this.toNombrePropio(datos.adM_NombreCiudadDestino), {
+      x: RIGHT_VALUE_X,
+      y: yBase - LINE_H,
+      font: fontValue,
+      size: 12,
+      color: rgb(0, 0, 0),
+    });
+
+    page.drawText(datos.fechaFormateada, {
+      x: RIGHT_VALUE_X,
+      y: yBase - LINE_H * 3,
+      font: fontValue,
+      size: 12,
+      color: rgb(0, 0, 0),
+    });
   }
 }

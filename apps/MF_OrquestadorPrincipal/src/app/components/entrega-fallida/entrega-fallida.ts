@@ -51,7 +51,6 @@ export class EntregaFallida implements OnInit {
   destinoGuia = '';
 
   ngOnInit(): void {
-    
     // 1) PUSH: recibir destino de la card (sin pisar si ya llegó)
     this.bus.handle(
       'MF_ResultadosConsulta:enviarDestino',
@@ -73,7 +72,7 @@ export class EntregaFallida implements OnInit {
         return ack;
       }
     );
-    
+
     // 2) PULL: pedir destino cuando el componente está listo
     this.solicitarDestinoAlResultados();
 
@@ -130,7 +129,7 @@ export class EntregaFallida implements OnInit {
       if (destino && !this.detalle.destino) {
         this.destinoGuia = destino;
         this.detalle.destino = destino;
-        this.cdr.detectChanges();        
+        this.cdr.detectChanges();
       } else {
         console.warn('[EntregaFallida] solicitarDestino vacío o ya seteado');
       }
@@ -203,6 +202,20 @@ export class EntregaFallida implements OnInit {
     this.isMobile = width <= 768;
   }
 
+  AbrirPopUp() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const emp = urlParams.get('emp') ?? '';
+    const objEnviar: { guia: string; guid: string; accion: string } = {
+      guia: '1234567',
+      guid: emp,
+      accion: 'MF_GestionCambios',
+    };
+  }
+
+  verImagen() {
+    this.mostrarImagenes = !this.mostrarImagenes;
+  }
+
   async activarContadorResponsive() {
     const ActivarcontadorObj: {
       guia: string;
@@ -217,20 +230,15 @@ export class EntregaFallida implements OnInit {
       activar: true,
       fecha: this.detalle.fechaIntento,
     };
-    console.log('activar contador entrega fallida', ActivarcontadorObj);
     await this.bus.request<RespuestaDto>(
       'MF_EvidenciasNovedades:ActivarContadorResponsive',
       { data: ActivarcontadorObj }
     );
   }
 
-  AbrirPopUp() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const emp = urlParams.get('emp') ?? '';
-    const objEnviar: { guia: string; guid: string; accion: string } = {
-      guia: '1234567',
-      guid: emp,
-      accion: 'MF_GestionCambios',
-    };
+  onMFELoaded(component: any) {
+    if (this.isMobile) {
+      this.activarContadorResponsive();
+    }
   }
 }

@@ -186,7 +186,31 @@
 <a name='L121'></a><a href='#L121'>121</a>
 <a name='L122'></a><a href='#L122'>122</a>
 <a name='L123'></a><a href='#L123'>123</a>
-<a name='L124'></a><a href='#L124'>124</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -309,137 +333,185 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">&lt;div class="flex items-center justify-center"&gt;
-&lt;div *ngIf="!mostrarContador"&gt;
-  &lt;div
-    class="w-[90%] max-w-xs mx-auto bg-white rounded-2xl px-[7%] pt-[7%] pb-[10%] flex flex-col items-center text-center"&gt;
-    &lt;!-- Slide --&gt;
-    &lt;div class="w-full"&gt;
-      &lt;h2
-        style="font-size: 1.1vw"
-        class="PP-Mori font-semibold text-black leading-tight"&gt;
-        {{ slides[current].title }}
-      &lt;/h2&gt;
-      &lt;p
-        style="font-size: 0.7vw"
-        class="text-gray-700 font-semibold leading-snug mt-[6%]"&gt;
-        {{ slides[current].content }}
-      &lt;/p&gt;
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">&lt;ng-template #desktopView&gt;
+  &lt;div class="flex items-center justify-center"&gt;
+    &lt;div *ngIf="!mostrarContador"&gt;
+      &lt;div
+        class="w-[90%] max-w-xs mx-auto bg-white rounded-2xl px-[7%] pt-[7%] pb-[10%] flex flex-col items-center text-center"&gt;
+        &lt;!-- Slide --&gt;
+        &lt;div class="w-full"&gt;
+          &lt;h2 style="font-size: 1.1vw" class="PP-Mori font-semibold text-black leading-tight"&gt;
+            {{ slides[current].title }}
+          &lt;/h2&gt;
+          &lt;p style="font-size: 0.7vw" class="text-gray-700 font-semibold leading-snug mt-[6%]"&gt;
+            {{ slides[current].content }}
+          &lt;/p&gt;
+        &lt;/div&gt;
+&nbsp;
+        &lt;!-- Indicadores --&gt;
+        &lt;div class="flex gap-2 mt-4"&gt;
+          &lt;div *ngFor="let slide of slides; let i = index"
+            class="w-[10px] h-[10px] rounded-full transition-colors duration-300"
+            [ngClass]="current === i ? 'bg-gray-900' : 'bg-gray-300'"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+&nbsp;
+        &lt;!-- Botón --&gt;
+        @if(mostrarHacerCambios){
+        &lt;a style="font-size: 0.8vw" (click)="HacerCambios()" *ngIf="slides[current]?.linkText"
+          class="text-blue-600 font-semibold hover:underline mt-4 mb-4 cursor-pointer"&gt;
+          Hacer cambios
+        &lt;/a&gt;
+        }
+      &lt;/div&gt;
     &lt;/div&gt;
 &nbsp;
-    &lt;!-- Indicadores --&gt;
-&lt;div class="flex gap-2 mt-4"&gt;
-  &lt;div
-    *ngFor="let slide of slides; let i = index"
-    class="w-[10px] h-[10px] rounded-full transition-colors duration-300"
-    [ngClass]="current === i ? 'bg-gray-900' : 'bg-gray-300'"
-  &gt;&lt;/div&gt;
-&lt;/div&gt;
-&nbsp;
-&lt;!-- Botón --&gt;
-&lt;a
-  style="font-size: 0.8vw"
-  (click)="HacerCambios()"
-  *ngIf="slides[current]?.linkText"
-  class="text-blue-600 font-semibold hover:underline mt-4 mb-4 cursor-pointer"&gt;
-  Hacer cambios
-&lt;/a&gt;
-&nbsp;
-  &lt;/div&gt;
-&lt;/div&gt;
-&nbsp;
-&nbsp;
-  &lt;!--Contador--&gt;
-  &lt;div *ngIf="mostrarContador"&gt;
+    &lt;!--Contador--&gt;
+    &lt;div *ngIf="mostrarContador"&gt;
       &lt;div
-  class="w-[90%] max-w-xs mx-auto bg-white rounded-2xl px-[5%] pt-[4%] pb-[4%] flex flex-col items-center text-center"
-&gt;
-  &lt;!-- Título --&gt;
-  &lt;h2 style="font-size: 1vw" class="font-semibold PP-Mori text-gray-900 leading-tight"&gt;
-    Recibe tu envío
-  &lt;/h2&gt;
+        class="w-[90%] max-w-xs mx-auto bg-white rounded-2xl px-[5%] pt-[4%] pb-[4%] flex flex-col items-center text-center"&gt;
+        &lt;!-- Título --&gt;
+        &lt;h2 style="font-size: 1vw" class="font-semibold PP-Mori text-gray-900 leading-tight"&gt;
+          Recibe tu envío
+        &lt;/h2&gt;
 &nbsp;
-  &lt;!-- Subtítulo --&gt;
-  &lt;p style="font-size: 0.7vw" class="text-gray-600 PP-Mori mt-1 leading-tight"&gt;
-    Puedes modificar antes de
-  &lt;/p&gt;
+        &lt;!-- Subtítulo --&gt;
+        &lt;p style="font-size: 0.7vw" class="text-gray-600 PP-Mori mt-1 leading-tight"&gt;
+          Puedes modificar antes de
+        &lt;/p&gt;
 &nbsp;
-  &lt;!-- Contador --&gt;
-  &lt;div class="mt-2 w-full flex justify-center items-end gap-[0.8vw] px-[3vw]"&gt;
+        &lt;!-- Contador --&gt;
+        &lt;div class="mt-2 w-full flex justify-center items-end gap-[0.8vw] px-[3vw]"&gt;
+          &lt;!-- Horas --&gt;
+          &lt;div class="flex flex-col items-center min-w-[24px] max-w-[30px]"&gt;
+            &lt;h3 style="font-size: 1.8vw"
+              class="font-bold PP-Mori countdown-element hours text-custom-gold leading-none"&gt;
+              {{ hours }}
+            &lt;/h3&gt;
+            &lt;p style="font-size: 0.6vw" class="text-gray-800 PP-Mori mt-[1px] leading-none"&gt;
+              Horas
+            &lt;/p&gt;
+          &lt;/div&gt;
+&nbsp;
+          &lt;!-- Separador --&gt;
+          &lt;span class="font-bold text-gray-800 select-none leading-none relative"
+            style="font-size: 1.4vw; top: -1vw"&gt;:&lt;/span&gt;
+&nbsp;
+          &lt;!-- Minutos --&gt;
+          &lt;div class="flex flex-col items-center min-w-[24px] max-w-[30px]"&gt;
+            &lt;h3 style="font-size: 1.8vw"
+              class="font-bold PP-Mori countdown-element minutes text-custom-gold leading-none"&gt;
+              {{ minutes }}
+            &lt;/h3&gt;
+            &lt;p style="font-size: 0.6vw" class="text-gray-800 PP-Mori mt-[1px] leading-none"&gt;
+              Minutos
+            &lt;/p&gt;
+          &lt;/div&gt;
+&nbsp;
+          &lt;!-- Separador --&gt;
+          &lt;span class="font-bold text-gray-800 select-none leading-none relative"
+            style="font-size: 1.4vw; top: -1vw"&gt;:&lt;/span&gt;
+&nbsp;
+          &lt;!-- Segundos --&gt;
+          &lt;div class="flex flex-col items-center min-w-[24px] max-w-[30px]"&gt;
+            &lt;h3 style="font-size: 1.8vw"
+              class="font-bold PP-Mori countdown-element seconds text-custom-gold leading-none"&gt;
+              {{ seconds }}
+            &lt;/h3&gt;
+            &lt;p style="font-size: 0.6vw" class="text-gray-800 PP-Mori mt-[1px] leading-none"&gt;
+              Segundos
+            &lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+&nbsp;
+        &lt;!-- Botón --&gt;
+        &lt;div class="mt-4"&gt;
+          &lt;!-- $event.stopPropagation() --&gt;
+          @if(mostrarHacerCambios){
+          &lt;a (click)="HacerCambios()" style="font-size: 1vw"
+            class="font-semibold text-blue-600 hover:underline cursor-pointer hidden"&gt;
+            Hacer cambios
+          &lt;/a&gt;
+          }
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/ng-template&gt;
+&nbsp;
+&lt;ng-container *ngIf="isMobile; else desktopView"&gt;
+  &lt;div id="horas" class="mt-2 w-full flex justify-center items-end gap-[5vh] px-[5vh]"&gt;
     &lt;!-- Horas --&gt;
-    &lt;div class="flex flex-col items-center min-w-[24px] max-w-[30px]"&gt;
-      &lt;h3
-        style="font-size: 1.8vw"
-        class="font-bold PP-Mori countdown-element hours text-custom-gold leading-none"
-      &gt;
+    &lt;div class="flex flex-col items-center min-w-[60px] max-w-[80px]"&gt;
+      &lt;h3 class="font-bold PP-Mori countdown-element hours text-custom-gold leading-none"&gt;
         {{ hours }}
       &lt;/h3&gt;
-      &lt;p style="font-size: 0.60vw" class="text-gray-800 PP-Mori mt-[1px] leading-none"&gt;
+      &lt;p class="text-gray-800 PP-Mori mt-[4px] leading-none"&gt;
         Horas
       &lt;/p&gt;
     &lt;/div&gt;
 &nbsp;
     &lt;!-- Separador --&gt;
-    &lt;span
-      class="font-bold text-gray-800 select-none leading-none relative"
-      style="font-size: 1.4vw; top: -1.0vw"
-    &gt;:&lt;/span&gt;
+    &lt;span class="font-bold text-gray-800 select-none leading-none relative -top-[1.6vh]"&gt;
+      :
+    &lt;/span&gt;
 &nbsp;
     &lt;!-- Minutos --&gt;
-    &lt;div class="flex flex-col items-center min-w-[24px] max-w-[30px]"&gt;
-      &lt;h3
-        style="font-size: 1.8vw"
-        class="font-bold PP-Mori countdown-element minutes text-custom-gold leading-none"
-      &gt;
+    &lt;div class="flex flex-col items-center min-w-[60px] max-w-[80px]"&gt;
+      &lt;h3 class="font-bold PP-Mori countdown-element minutes text-custom-gold leading-none"&gt;
         {{ minutes }}
       &lt;/h3&gt;
-      &lt;p style="font-size: 0.60vw" class="text-gray-800 PP-Mori mt-[1px] leading-none"&gt;
+      &lt;p class="text-gray-800 PP-Mori mt-[4px] leading-none"&gt;
         Minutos
       &lt;/p&gt;
     &lt;/div&gt;
 &nbsp;
     &lt;!-- Separador --&gt;
-    &lt;span
-      class="font-bold text-gray-800 select-none leading-none relative"
-      style="font-size: 1.4vw; top: -1.0vw"
-    &gt;:&lt;/span&gt;
+    &lt;span class="font-bold text-gray-800 select-none leading-none relative -top-[1.6vh]"&gt;
+      :
+    &lt;/span&gt;
 &nbsp;
     &lt;!-- Segundos --&gt;
-    &lt;div class="flex flex-col items-center min-w-[24px] max-w-[30px]"&gt;
-      &lt;h3
-        style="font-size: 1.8vw"
-        class="font-bold PP-Mori countdown-element seconds text-custom-gold leading-none"
-      &gt;
+    &lt;div class="flex flex-col items-center min-w-[60px] max-w-[80px]"&gt;
+      &lt;h3 class="font-bold PP-Mori countdown-element seconds text-custom-gold leading-none"&gt;
         {{ seconds }}
       &lt;/h3&gt;
-      &lt;p style="font-size: 0.60vw" class="text-gray-800 PP-Mori mt-[1px] leading-none"&gt;
+      &lt;p class="text-gray-800 PP-Mori mt-[4px] leading-none"&gt;
         Segundos
       &lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-&nbsp;
-  &lt;!-- Botón --&gt;
-  &lt;div class="mt-4"&gt;
-    &lt;a
-      (click)="HacerCambios()"
-      style="font-size: 1.0vw"
-      class="font-semibold text-blue-600 hover:underline cursor-pointer"&gt;
-      Hacer cambios
-    &lt;/a&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-&nbsp;
-  &lt;/div&gt;
-&nbsp;
-&lt;/div&gt;
-&nbsp;</pre></td></tr></table></pre>
+&lt;/ng-container&gt;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-08-11T21:31:59.738Z
+                at 2025-08-25T21:48:25.532Z
             </div>
         <script src="prettify.js"></script>
         <script>

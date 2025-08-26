@@ -38,7 +38,7 @@ export class DevueltoRemitente implements OnInit, OnDestroy {
 
   cargando = false;
   error: string | null = null;
-
+  mostrarImanges = false;
   intento1: BloqueIntento = { fecha: null, motivo: null, hora: null };
   intento2: BloqueIntento = { fecha: null, motivo: null, hora: null };
   devolucion: {
@@ -59,7 +59,6 @@ export class DevueltoRemitente implements OnInit, OnDestroy {
   ngOnInit() {
     this.bus.handle('Devuelto-Remitente:obtenerGuia', async (payload: any) => {
       this.numeroGuia = payload.data.guia;
-      console.log('this.numeroGuia: ', this.numeroGuia);
       if (!this.numeroGuia) {
         this.error = 'Falta el número de guía para consultar el detalle.';
         return;
@@ -74,6 +73,8 @@ export class DevueltoRemitente implements OnInit, OnDestroy {
   }
 
   private cargarDatos(numeroGuia: string) {
+    console.log(numeroGuia);
+    
     this.cargando = true;
     this.error = null;
 
@@ -94,7 +95,9 @@ export class DevueltoRemitente implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: ({ devuelto, intento1, intento2 }) => {
-          // Devolución
+          console.log(devuelto);
+          
+          // Devolución                    
           if (devuelto) {
             this.devolucion = {
               fecha: this.formatearFecha(devuelto.devueltoRemitente),
@@ -124,6 +127,10 @@ export class DevueltoRemitente implements OnInit, OnDestroy {
           console.error('[DevueltoRemitente] Error servicio:', e);
         },
       });
+  }
+
+  verImagen(){
+    this.mostrarImanges = !this.mostrarImanges;
   }
 
   /** Adaptador DTO -> ViewModel (y formateo) */
