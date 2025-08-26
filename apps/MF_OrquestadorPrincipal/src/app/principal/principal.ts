@@ -130,11 +130,82 @@ export class Principal implements OnInit, AfterViewInit {
             },
           })
           .catch((error) => {
-            console.log(error);
+            console.error(error);
           });
       }, 0);
+    } else if (tab === 'cambios') {
+      const guid = new URLSearchParams(window.location.search).get('emp') || '';
+      const objEnviar = { guia: this.guiaGlobal, guid };
+      await this.bus.request<RespuestaDto>(
+        'MF_ResultadosConsulta:mostrarDatosPosValidacion',
+        {
+          accion: 'MF_GestionCambios',
+          data: objEnviar,
+        }
+      );
     }
   }
+  // async accionResponsive(tab: TabKey) {
+  //   const guid = new URLSearchParams(window.location.search).get('emp') || '';
+
+  //   const acciones: Record<string, { busEvent: string; accion: string, data: any }> = {
+  //     ver: {
+  //       busEvent: 'MF_ResultadosConsulta:mostrarDatosPosValidacion',
+  //       accion: 'Comprobante_Envio',
+  //       data: {
+  //         guia: this.guiaGlobal,
+  //         guid,
+  //       },
+  //     },
+  //     cambios: {
+  //       busEvent: 'MF_ResultadosConsulta:mostrarDatosPosValidacion',
+  //       accion: 'MF_GestionCambios',
+  //       data: {
+  //         guia: this.guiaGlobal,
+  //         guid,
+  //       },
+  //     },
+  //     historicos: {
+  //       busEvent: 'MF_OrquestadorPrincipal:accionadorMF',
+  //       accion: 'MF_HistorialDetallado:BuscarHistorial',
+  //       data: {
+  //         guia: this.guiaGlobal,
+  //       },
+  //     },
+  //     EntregaOficina: {
+  //       busEvent: 'MF_OrquestadorPrincipal:accionadorMF',
+  //       accion: 'Reclamo-Oficina:validEstGuia',
+  //       data: {
+  //         guia: this.guiaGlobal,
+  //       },
+  //     },
+  //     IntentosEntrega: {
+  //       busEvent: 'EntregaFallida:mostrarEntregaFallida',
+  //       accion: '',
+  //       data: {
+  //         guia: this.guiaGlobal,
+  //         fechaIntento: this.fechaIntento,
+  //       },
+  //     },
+  //     DevueltoRemitente: {
+  //       busEvent: 'Devuelto-Remitente:obtenerGuia',
+  //       accion: '',
+  //       data: {
+  //         guia: this.guiaGlobal,
+  //       },
+  //     }
+  //   };
+
+  //   const accion = acciones[tab];
+  //   console.log("accion: ", accion);
+  //   if (accion) {
+  //     setTimeout(async () => {
+  //     await this.bus.request<RespuestaDto>(accion.busEvent, {
+  //       data: accion.data,
+  //     });
+  //   }, 100);
+  //   }
+  // }
 
   ngOnInit() {
     this.checkScreenSize();

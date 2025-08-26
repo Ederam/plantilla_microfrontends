@@ -127,7 +127,7 @@ export class TrackingTimeline implements OnInit {
                 },
               })
               .catch((error) => {
-                console.log(error);
+                console.error(error);
               });
             //responsive
             await this.bus.request<RespuestaDto>(

@@ -77,7 +77,6 @@ export class ListaGuiasComponent implements OnInit {
                   : await this.tieneNovedadesEnRuta(g.numeroGuia, g.estadoGuia);
                 
                 this.destinoGuia = g.descripcionCiudadDestino;
-                console.log(`Destino de la guía ${this.destinoGuia}`);
                 
                 return {
                   numero: g.numeroGuia.toString(),
@@ -110,15 +109,12 @@ export class ListaGuiasComponent implements OnInit {
                 };
               })
             );
-            console.log('Guías cargadas:', this.guias);
-            
             // Selecciona primera guía y sincroniza tracking
             this.seleccionada = this.guias[0]?.numero ?? '';
 
             const datosGuia = resp.resultado.guias.find(
               (guia) => guia.numeroGuia ?? '' === this.seleccionada
             );
-            console.log('datosGuia:', datosGuia);
             this.seleccionarGuia(
               this.seleccionada,
               this.guias[0]?.estado ?? '',

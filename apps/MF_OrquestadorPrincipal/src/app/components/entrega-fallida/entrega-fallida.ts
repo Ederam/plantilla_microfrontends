@@ -42,6 +42,7 @@ export class EntregaFallida implements OnInit {
   private bus = inject(MessageBusService);
 
   ngOnInit(): void {
+   this. onResize();
     this.bus.handle(
       'EntregaFallida:mostrarEntregaFallida',
       async (payload: any) => {
@@ -203,9 +204,6 @@ export class EntregaFallida implements OnInit {
     this.isMobile = width < 768;
     this.mostrarTrackingMobile = this.isMobile;
     this.mostrarTrackingDesktop = !this.isMobile;
-    if(this.isMobile) {
-    this.activarContadorResponsive();
-    }
   }
 
   updateFlags() {
@@ -223,18 +221,11 @@ export class EntregaFallida implements OnInit {
     };
   }
 
+    verImagen() {
+    this.mostrarImagenes = !this.mostrarImagenes;
+    }
 
   async activarContadorResponsive(){
-    // const urlParams = new URLSearchParams(window.location.search);
-    //     const emp = urlParams.get('emp') ?? '';
-    //     const objEnviar: {activar:boolean;accion: string } = {
-    //       activar: true,
-    //       accion: 'MF_GestionCambios',
-    //     };
-    //     await this.bus.request<RespuestaDto>(
-    //       'MF_OrquestadorPrincipal:accionadorMF',
-    //       { accion: 'MF_EvidenciasNovedades:ActivarContadorResponsive', data: objEnviar }
-    //     );
       const ActivarcontadorObj: { guia: string, accionInicioFecha: string | undefined, entregado: string, activar: boolean, fecha: string} =
         {
           guia: this.guiaRecibida,
@@ -243,10 +234,15 @@ export class EntregaFallida implements OnInit {
           activar: true,
           fecha: this.detalle.fechaIntento
         }
-        console.log('activar contador entrega fallida', ActivarcontadorObj);
         await this.bus.request<RespuestaDto>(
           'MF_EvidenciasNovedades:ActivarContadorResponsive',
           { data: ActivarcontadorObj }
         );
   }
+
+  onMFELoaded(component: any) {
+  if (this.isMobile) {
+    this.activarContadorResponsive();
+  }
+}
 }

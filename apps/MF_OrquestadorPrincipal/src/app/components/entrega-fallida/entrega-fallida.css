@@ -6,3 +6,6 @@
 .hide-scrollbar::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
 }
+.boton-foto {
+    @apply flex btn btn-ghost text-sm text-[#2569B3] font-ppMoriSemibold justify-self-center w-full max-w-full overflow-x-hidden;
+  }

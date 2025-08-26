@@ -58,9 +58,7 @@ export class ComunicacionRecibe {
       async (payload) => {
         const data = (payload as any).data;
         this.mostrarContador = data.activar;
-        console.log('activar contador responsive', data);
-        debugger;
-        data.fecha = new Date(data.fecha).toLocaleDateString('es-ES');
+        data.fecha = this.convertirFecha(data.fecha);
         this.ValidarActivarContador(data.fecha, data.guia, data.entregado, data.activar);
       }
     );
@@ -108,6 +106,7 @@ export class ComunicacionRecibe {
     entregado: string,
     bandera: boolean
   ) {
+    this.isMobile = bandera;
     const date = new Date(accionInicioFecha);
     const resultado = date.toLocaleString('en-US', {
       month: 'short',
@@ -173,5 +172,12 @@ export class ComunicacionRecibe {
         data: objEnviar,
       }
     );
+  }
+
+  convertirFecha(fecha: string): string {
+    const partes = fecha.split('/');
+    if (partes.length !== 3) return '';
+    const [dia, mes, año] = partes;
+  return `${año}-${mes.padStart(2, '0')}-${dia.padStart(2, '0')}`;
   }
 }

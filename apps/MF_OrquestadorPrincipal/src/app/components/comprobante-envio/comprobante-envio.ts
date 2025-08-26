@@ -126,8 +126,6 @@ export class ComprobanteEnvio implements OnInit, AfterViewInit {
 
       //6. Renderizar la página en el canvas
       await page.render({ canvasContext: context!, viewport }).promise;
-
-      console.log('PDF renderizado correctamente en el canvas.');
     } catch (error) {
       console.error('Error al renderizar el PDF:', error);
     }
