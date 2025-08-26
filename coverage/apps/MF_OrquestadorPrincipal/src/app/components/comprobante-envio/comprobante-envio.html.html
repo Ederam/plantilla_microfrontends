@@ -3,15 +3,15 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for apps/MF_OrquestadorPrincipal/src/app/components/comprobante-envio/comprobante-envio.html</title>
+    <title>Code coverage report for src/app/components/comprobante-envio/comprobante-envio.html</title>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="../../../../../../prettify.css" />
-    <link rel="stylesheet" href="../../../../../../base.css" />
-    <link rel="shortcut icon" type="image/x-icon" href="../../../../../../favicon.png" />
+    <link rel="stylesheet" href="../../../../prettify.css" />
+    <link rel="stylesheet" href="../../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style type='text/css'>
         .coverage-summary .sorter {
-            background-image: url(../../../../../../sort-arrow-sprite.png);
+            background-image: url(../../../../sort-arrow-sprite.png);
         }
     </style>
 </head>
@@ -19,7 +19,7 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../../../../../index.html">All files</a> / <a href="index.html">apps/MF_OrquestadorPrincipal/src/app/components/comprobante-envio</a> comprobante-envio.html</h1>
+        <h1><a href="../../../../index.html">All files</a> / <a href="index.html">src/app/components/comprobante-envio</a> comprobante-envio.html</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
@@ -91,7 +91,9 @@
 <a name='L26'></a><a href='#L26'>26</a>
 <a name='L27'></a><a href='#L27'>27</a>
 <a name='L28'></a><a href='#L28'>28</a>
-<a name='L29'></a><a href='#L29'>29</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -121,49 +123,50 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">&lt;!-- Modal (contenedor principal) --&gt;
 &lt;div class="w-full flex items-center justify-center"&gt;
-  &lt;div class="relative bg-white rounded-lg shadow-xl overflow-hidden flex flex-col items-center justify-center w-full p-6"&gt;
-&nbsp;
+  &lt;div
+    class="relative bg-white rounded-lg shadow-xl overflow-hidden flex flex-col items-center justify-center w-full p-6"&gt;
     &lt;!-- Botón de cerrar (esquina superior derecha) --&gt;
-    &lt;button 
-        (click)="cerrarModal()"
-        class="absolute top-4 right-4 text-gray-700 hover:text-black text-xl w-6 h-6 bg-cerrar bg-no-repeat cursor-pointer z-10"
-        aria-label="Cerrar"&gt;
-    &lt;/button&gt;
+    &lt;button (click)="cerrarModal()"
+      class="absolute top-4 right-4 text-gray-700 hover:text-black text-xl w-6 h-6 bg-cerrar bg-no-repeat cursor-pointer z-10 hidden md:block"
+      aria-label="Cerrar"&gt;&lt;/button&gt;
 &nbsp;
     &lt;!-- Título --&gt;
-    &lt;div class="w-full text-left text-[1.5rem] font-ppMoriSemibold py-4"&gt;
-        Datos del envío &lt;span class="font-ppMoriRegular text-[1rem]"&gt;/ {{ actorValidacion }}&lt;/span&gt;
+    &lt;div class="w-full text-left text-lg md:text-[1.5rem] font-ppMoriSemibold py-0 md:py-4"&gt;
+      Datos del envío
+      &lt;span class="font-ppMoriRegular text-sm md:text-[1rem]"&gt;/ {{ actorValidacion }}&lt;/span&gt;
     &lt;/div&gt;
 &nbsp;
     &lt;!-- Contenido PDF embebido --&gt;
-    &lt;div class="flex justify-center items-center w-full py-8"&gt;
-      &lt;img 
-        *ngIf="imagenBase64" 
-        [src]="imagenBase64" alt="Comprobante de envío" 
-        class="block h-auto max-w-[500px] max-h-[600px] object-contain"
-      /&gt;
-    &lt;/div&gt;
-    &lt;canvas #canvas style="display: none;"&gt;&lt;/canvas&gt;
+    &lt;div class="relative flex justify-center items-center w-full py-0 md:py-8 min-h-[250px] md:min-h-[300px]"&gt;
+      &lt;canvas *ngIf="operacionExitosa" #canvas class="max-w-full"&gt;&lt;/canvas&gt;
 &nbsp;
-  &lt;/div&gt;
-&lt;/div&gt;
-&nbsp;</pre></td></tr></table></pre>
+      &lt;div *ngIf="!operacionExitosa"
+        class="flex flex-col items-center justify-center text-gray-500 font-ppMoriRegular text-base md:text-lg"&gt;
+        Imagen no disponible
+      &lt;/div&gt;
+&nbsp;
+      &lt;!-- Loading Overlay --&gt;
+      &lt;div *ngIf="loading" class="absolute inset-0 bg-white/70 flex items-center justify-center z-20"&gt;
+        &lt;div class="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-indigo-600"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
             </div><!-- /wrapper -->
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-08-14T20:16:35.918Z
+                at 2025-08-25T21:49:24.541Z
             </div>
-        <script src="../../../../../../prettify.js"></script>
+        <script src="../../../../prettify.js"></script>
         <script>
             window.onload = function () {
                 prettyPrint();
             };
         </script>
-        <script src="../../../../../../sorter.js"></script>
-        <script src="../../../../../../block-navigation.js"></script>
+        <script src="../../../../sorter.js"></script>
+        <script src="../../../../block-navigation.js"></script>
     </body>
 </html>
     

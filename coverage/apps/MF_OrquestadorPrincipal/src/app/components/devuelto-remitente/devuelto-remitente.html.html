@@ -3,15 +3,15 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for apps/MF_OrquestadorPrincipal/src/app/components/devuelto-remitente/devuelto-remitente.html</title>
+    <title>Code coverage report for src/app/components/devuelto-remitente/devuelto-remitente.html</title>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="../../../../../../prettify.css" />
-    <link rel="stylesheet" href="../../../../../../base.css" />
-    <link rel="shortcut icon" type="image/x-icon" href="../../../../../../favicon.png" />
+    <link rel="stylesheet" href="../../../../prettify.css" />
+    <link rel="stylesheet" href="../../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../../favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style type='text/css'>
         .coverage-summary .sorter {
-            background-image: url(../../../../../../sort-arrow-sprite.png);
+            background-image: url(../../../../sort-arrow-sprite.png);
         }
     </style>
 </head>
@@ -19,7 +19,7 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../../../../../index.html">All files</a> / <a href="index.html">apps/MF_OrquestadorPrincipal/src/app/components/devuelto-remitente</a> devuelto-remitente.html</h1>
+        <h1><a href="../../../../index.html">All files</a> / <a href="index.html">src/app/components/devuelto-remitente</a> devuelto-remitente.html</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
@@ -125,7 +125,21 @@
 <a name='L60'></a><a href='#L60'>60</a>
 <a name='L61'></a><a href='#L61'>61</a>
 <a name='L62'></a><a href='#L62'>62</a>
-<a name='L63'></a><a href='#L63'>63</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -188,6 +202,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">&lt;div class="p-6 bg-white rounded-2xl w-full h-full overflow-y-auto hide-scrollbar"&gt;
+  &lt;!-- Estados --&gt;
+  &lt;div *ngIf="cargando" class="text-[1.3vh] text-gray-500 mb-[1vh]"&gt;Cargando… 🏃‍♀️&lt;/div&gt;
+  &lt;div *ngIf="error" class="text-[1.3vh] text-red-600 mb-[1vh]"&gt;{{ error }}&lt;/div&gt;
+&nbsp;
   &lt;!-- Título --&gt;
   &lt;h2 class="text-left text-[1.85vh] font-ppMoriSemibold mb-[1.5vh]"&gt;
     Detalles del intento
@@ -200,9 +218,9 @@
       &lt;p class="font-ppMoriSemibold text-ambar mb-2"&gt;
         1° intento de entrega fallido
       &lt;/p&gt;
-      &lt;p&gt;&lt;strong&gt;Fecha:&lt;/strong&gt; {{ intento1.fecha }}&lt;/p&gt;
-      &lt;p&gt;&lt;strong&gt;Motivo:&lt;/strong&gt; {{ intento1.motivo }}&lt;/p&gt;
-      &lt;p&gt;&lt;strong&gt;Hora:&lt;/strong&gt; {{ intento1.hora }}&lt;/p&gt;
+      &lt;p&gt;&lt;strong&gt;Fecha:&lt;/strong&gt; {{ intento1.fecha || '—' }}&lt;/p&gt;
+      &lt;p *ngIf="intento1.motivo"&gt;&lt;strong&gt;Motivo:&lt;/strong&gt; {{ intento1.motivo }}&lt;/p&gt;
+      &lt;p&gt;&lt;strong&gt;Hora:&lt;/strong&gt; {{ intento1.hora || '—' }}&lt;/p&gt;
     &lt;/div&gt;
 &nbsp;
     &lt;!-- 2° intento --&gt;
@@ -210,9 +228,9 @@
       &lt;p class="font-ppMoriSemibold text-ambar mb-2"&gt;
         2° intento de entrega fallido
       &lt;/p&gt;
-      &lt;p&gt;&lt;strong&gt;Fecha:&lt;/strong&gt; {{ intento2.fecha }}&lt;/p&gt;
-      &lt;p&gt;&lt;strong&gt;Motivo:&lt;/strong&gt; {{ intento2.motivo }}&lt;/p&gt;
-      &lt;p&gt;&lt;strong&gt;Hora:&lt;/strong&gt; {{ intento2.hora }}&lt;/p&gt;
+      &lt;p&gt;&lt;strong&gt;Fecha:&lt;/strong&gt; {{ intento2.fecha || '—' }}&lt;/p&gt;
+      &lt;p *ngIf="intento2.motivo"&gt;&lt;strong&gt;Motivo:&lt;/strong&gt; {{ intento2.motivo }}&lt;/p&gt;
+      &lt;p&gt;&lt;strong&gt;Hora:&lt;/strong&gt; {{ intento2.hora || '—' }}&lt;/p&gt;
     &lt;/div&gt;
 &nbsp;
     &lt;!-- Devolución --&gt;
@@ -220,18 +238,21 @@
       &lt;p class="font-ppMoriSemibold text-rojo mb-2"&gt;
         Devolución al origen del envío
       &lt;/p&gt;
-      &lt;p&gt;&lt;strong&gt;Fecha:&lt;/strong&gt; {{ devolucion.fecha }}&lt;/p&gt;
-      &lt;p&gt;&lt;strong&gt;Hora:&lt;/strong&gt; {{ devolucion.hora }}&lt;/p&gt;
+      &lt;p&gt;&lt;strong&gt;Fecha:&lt;/strong&gt; {{ devolucion.fecha || '—' }}&lt;/p&gt;
+      &lt;p&gt;&lt;strong&gt;Hora:&lt;/strong&gt; {{ devolucion.hora || '—' }}&lt;/p&gt;
       &lt;p&gt;
         &lt;strong&gt;Guía de la devolución:&lt;/strong&gt;
-        &lt;a href="#" class="text-azulAcento hover:underline"&gt;{{ devolucion.guia }}&lt;/a&gt;
+        &lt;a [href]="devolucion.guia ? '#' : null" class="text-azulAcento hover:underline"&gt;
+          {{ devolucion.guia || '—' }}
+        &lt;/a&gt;
       &lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &nbsp;
   &lt;!-- Imagen centrada --&gt;
   &lt;div class="flex justify-center mt-[2vh] px-[1.5vw]"&gt;
-    &lt;img [src]="evidenciaUrl" alt="Foto de entrega" class="rounded-md shadow-md object-cover max-h-[45vh] w-auto" /&gt;
+    &lt;img [src]="evidenciaUrl || '/assets/imagenes/placeholder-foto-entrega.svg'" alt="Foto de entrega"
+      class="rounded-md shadow-md object-cover max-h-[45vh] w-auto" /&gt;
   &lt;/div&gt;
 &nbsp;
   &lt;!-- Pie de foto --&gt;
@@ -256,16 +277,16 @@
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-08-14T20:16:35.918Z
+                at 2025-08-25T21:49:24.541Z
             </div>
-        <script src="../../../../../../prettify.js"></script>
+        <script src="../../../../prettify.js"></script>
         <script>
             window.onload = function () {
                 prettyPrint();
             };
         </script>
-        <script src="../../../../../../sorter.js"></script>
-        <script src="../../../../../../block-navigation.js"></script>
+        <script src="../../../../sorter.js"></script>
+        <script src="../../../../block-navigation.js"></script>
     </body>
 </html>
     

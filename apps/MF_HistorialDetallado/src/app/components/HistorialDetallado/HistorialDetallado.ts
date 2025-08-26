@@ -208,7 +208,7 @@ export class HistorialDetallado {
   async dibujarEncabezado(
     finalPdf: any,
     page: PDFPage,
-    datos: { adM_NumeroGuia: number; adM_NombreCiudadOrigen: string; adM_NombreCiudadDestino: string; adM_FechaAdmision: string }
+    datos: { adM_NumeroGuia: number; adM_NombreCiudadOrigen: string; adM_NombreCiudadDestino: string; fechaFormateada: string }
   ) {
     const fontValue: PDFFont = await finalPdf.embedFont('Helvetica');
 
@@ -230,7 +230,7 @@ export class HistorialDetallado {
       color: rgb(0, 0, 0),
     });
 
-    page.drawText(datos.adM_NombreCiudadOrigen, {
+    page.drawText(this.toNombrePropio(datos.adM_NombreCiudadOrigen), {
       x: LEFT_X,
       y: yBase - LINE_H * 3,
       font: fontValue,
@@ -239,7 +239,7 @@ export class HistorialDetallado {
     });
 
     // valores columna derecha (más pegados a los labels)
-    page.drawText(datos.adM_NombreCiudadDestino, {
+    page.drawText(this.toNombrePropio(datos.adM_NombreCiudadDestino), {
       x: RIGHT_VALUE_X,
       y: yBase - LINE_H,
       font: fontValue,
@@ -247,7 +247,7 @@ export class HistorialDetallado {
       color: rgb(0, 0, 0),
     });
 
-    page.drawText(datos.adM_FechaAdmision, {
+    page.drawText(datos.fechaFormateada, {
       x: RIGHT_VALUE_X,
       y: yBase - LINE_H * 3,
       font: fontValue,

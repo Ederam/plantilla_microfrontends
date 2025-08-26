@@ -12,6 +12,10 @@
     </button>
   </div>
   <div id="historialDetallado" class="m-auto">
+
+    <!-- <div id="h2c-root">
+      <span class="h2c-badge">this is a test</span>
+    </div> -->
     <div *ngFor="let hist of historico" class="max-w-4xl font-ppMoriRegular mx-auto border-t border-gray-300 pt-4 p-6">
       <p class="font-[600] text-black mb-4 font-ppMoriSemibold">{{toNombrePropio(hist.fechaFormateada)}}</p>
       <div class="relative">
@@ -32,11 +36,10 @@
             <p *ngIf="histDetalle.egT_IdEstadoGuia != '5' && histDetalle.egT_IdEstadoGuia != '10' &&  histDetalle.egT_IdEstadoGuia != '7'">
               {{histDetalle.egT_DescripcionEstado}}
             </p>
-            <div *ngIf="histDetalle.moG_Descripcion"><b>Fallido por: </b>{{histDetalle.moG_Descripcion}}</div>
-            <span *ngIf="histDetalle.egT_IdEstadoGuia == '7'" class="inline-block mt-1 bg-[#F7F1E5] text-[#B37700] text-xs px-2 py-0.5 rounded-md">
+            <div *ngIf="histDetalle.moG_Descripcion && histDetalle.egT_IdEstadoGuia == '7'"><b>Fallido por: </b>{{histDetalle.moG_Descripcion}}</div>
+            <span *ngIf="histDetalle.egT_IdEstadoGuia == '7'" class="inline-block mt-3 bg-[#F7F1E5] text-[#B37700] text-xs px-2 py-0.5 rounded-md">
               {{histDetalle.egT_DescripcionEstado}}
             </span>
-            
             <span *ngIf="histDetalle.tipoGuia == '2'" class="inline-block mt-1 bg-[#F7F1E5] text-[#B37700] text-xs px-2 py-0.5 rounded-md">
               Novedad
             </span>
@@ -61,7 +64,7 @@
                 d="M13.6571 2.30377C10.5331 -0.769227 5.46814 -0.769227 2.34414 2.30377C1.60242 3.02841 1.01305 3.894 0.610657 4.84968C0.208265 5.80536 0.000976563 6.83184 0.000976562 7.86877C0.000976562 8.90571 0.208265 9.93219 0.610657 10.8879C1.01305 11.8435 1.60242 12.7091 2.34414 13.4338L8.00014 18.9988L13.6571 13.4338C14.3989 12.7091 14.9882 11.8435 15.3906 10.8879C15.793 9.93219 16.0003 8.90571 16.0003 7.86877C16.0003 6.83184 15.793 5.80536 15.3906 4.84968C14.9882 3.894 14.3989 3.02841 13.6571 2.30377ZM8.00014 10.4988C7.33214 10.4988 6.70514 10.2388 6.23214 9.76677C5.76389 9.29752 5.50092 8.66168 5.50092 7.99877C5.50092 7.33586 5.76389 6.70002 6.23214 6.23077C6.70414 5.75877 7.33214 5.49877 8.00014 5.49877C8.66814 5.49877 9.29614 5.75877 9.76814 6.23077C10.2364 6.70002 10.4994 7.33586 10.4994 7.99877C10.4994 8.66168 10.2364 9.29752 9.76814 9.76677C9.29614 10.2388 8.66814 10.4988 8.00014 10.4988Z"
                 fill="black" />
             </svg>
-            <p class="font-[600] font-ppMoriSemibold">{{histDetalle.egT_NombreLocalidad}}</p>
+            <p class="font-[600] font-ppMoriSemibold">{{toNombrePropio(histDetalle.egT_NombreLocalidad)}}</p> <p class="font-[600] font-ppMoriSemibold" *ngIf="histDetalle.egT_NombreDepartamento">, {{toNombrePropio(histDetalle.egT_NombreDepartamento)}}</p>
           </div>
         </div>
       </div>
