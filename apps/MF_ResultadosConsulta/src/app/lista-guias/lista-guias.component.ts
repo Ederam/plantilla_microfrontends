@@ -60,6 +60,8 @@ export class ListaGuiasComponent implements OnInit {
   }
 
   private async enviarDestinoConReintentos(destinoGuia: string, intentos = 4) {
+    console.log('ENTRADA enviarDestinoConReintentos');
+    
     for (let i = 1; i <= intentos; i++) {
       try {
         const resp = await this.bus.request<RespuestaDto>(
@@ -196,6 +198,9 @@ export class ListaGuiasComponent implements OnInit {
     fechaPreenvio: string,
     destinoGuia: string
   ) {
+    console.log(
+      `[ListaGuias] emitirGuiaTracking: ${guia}, ${estado}, ${esPreenvio}, ${fechaEstimadaEntrega}, ${fechaPreenvio}, ${destinoGuia}`);
+    
     await this.bus.request<RespuestaDto>('MF_TrackingGrafico:guiaConsultar', {
       guia,
       esPreenvio,
@@ -216,7 +221,11 @@ export class ListaGuiasComponent implements OnInit {
     );
 
     console.log(`[ListaGuias] destino a enviar: ${destinoGuia}`);
-    await this.enviarDestinoConReintentos(destinoGuia);
+    if (estado === '1º Intento Entrega') {
+      this.enviarDestinoConReintentos(destinoGuia);
+    }
+    
+    console.log(`[ListaGuias] DESPUES DE enviarDestinoConReintentos`);
   }
 
   /**
